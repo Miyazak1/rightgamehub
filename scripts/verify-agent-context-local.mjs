@@ -16,13 +16,13 @@ const tests = ['tests/platform/agent-context-v2.test.mjs', 'tests/platform/agent
   'tests/platform/agent-memory-readonly.test.mjs', 'tests/platform/agent-memory-readonly-db.test.cjs',
   'tests/platform/agent-interaction.test.mjs', 'tests/platform/agent-interaction-db.test.cjs',
   'tests/platform/platform-assistant.test.cjs', 'tests/platform/agent-editorial-memory.test.cjs', 'tests/platform/agent-research-evidence-contract.test.cjs'];
-if(channelSuite)tests.push('tests/platform/agent-channel-context.test.mjs','tests/platform/agent-channel-context-db.test.cjs','tests/platform/qq-channel.test.mjs','tests/platform/agent-qq-channel-db.test.cjs');
+if(channelSuite)tests.push('tests/platform/agent-channel-context.test.mjs','tests/platform/agent-channel-context-db.test.cjs','tests/platform/qq-channel.test.mjs','tests/platform/agent-qq-channel-db.test.cjs','tests/platform/qq-channel-plugin.test.mjs','tests/platform/qq-policy-read.test.mjs','tests/platform/agent-qq-admin-db.test.cjs','tests/platform/qq-plugin-stability.test.mjs','tests/platform/qq-password-login.test.cjs');
 const sources = ['apps/api/src/agent-context-service.mjs', 'apps/api/src/agent-context-conversation.mjs', 'apps/api/src/agent-message-envelope.mjs',
   'apps/api/src/agent-interaction-conversation.mjs', 'apps/api/src/platform-assistant.mjs', 'apps/api/src/agent-memory-readonly.mjs',
   'apps/api/src/agent-memory-readonly-contracts.mjs', 'apps/api/src/agent-memory-readonly-adapters.mjs', 'apps/api/src/agent-memory-readonly-transaction.mjs',
   'scripts/verify-agent-context-local.mjs', ...tests];
 if(channelSuite)sources.push('apps/api/src/agent-channel-message-contracts.mjs','apps/api/src/agent-channel-context-protocol.mjs','apps/api/src/agent-channel-message-service.mjs','apps/api/src/agent-channel-message-routes.mjs',
- 'apps/qq-channel/src/message-context.mjs','apps/qq-channel/src/repository.mjs','apps/qq-channel/src/service.mjs','apps/qq-channel/src/agent-bridge.mjs','apps/qq-channel/src/onebot.mjs');
+ 'apps/qq-channel/src/message-context.mjs','apps/qq-channel/src/repository.mjs','apps/qq-channel/src/service.mjs','apps/qq-channel/src/agent-bridge.mjs','apps/qq-channel/src/onebot.mjs','apps/qq-channel/src/plugins/qq/runtime.mjs','apps/qq-channel/src/control-store.mjs','apps/qq-channel/src/control-server.mjs','apps/api/src/qq-admin-protocol.mjs','apps/api/src/agent-qq-admin-service.mjs');
 const sha = value => createHash('sha256').update(value).digest('hex');
 const hashes = () => Object.fromEntries(sources.map(file => [file, sha(fs.readFileSync(path.join(root, file)))]));
 const before = hashes(); let created = false;
@@ -57,11 +57,11 @@ try {
     if (!line) throw Error('DATABASE_ACCEPTANCE_PROOF_REQUIRED'); return JSON.parse(line.slice(2));
   });
   if (!/^# fail 0$/m.test(run.stdout) || !/^# skipped 0$/m.test(run.stdout) || JSON.stringify(before) !== JSON.stringify(hashes())) throw Error('FINAL_SOURCE_OR_TEST_PROOF_INVALID');
-  // Frozen release sources may differ only in the two explicitly opted-in
-  // integration modules. All QQ control/runtime/recovery code stays identical.
+  // Frozen release sources may differ only in the explicitly audited channel
+  // integration and policy-read modules. Native login/recovery stay identical.
   const ledger = JSON.parse(fs.readFileSync(path.join(root, 'docs/releases/non-paper-source-alignment-20261128.json'), 'utf8'));
   const allowed = new Set(['apps/api/src/agent-interaction-conversation.mjs', 'apps/api/src/platform-assistant.mjs']);
-  if(channelSuite)for(const file of ['apps/qq-channel/src/repository.mjs','apps/qq-channel/src/service.mjs','apps/qq-channel/src/agent-bridge.mjs'])allowed.add(file);
+  if(channelSuite)for(const file of ['apps/qq-channel/src/repository.mjs','apps/qq-channel/src/service.mjs','apps/qq-channel/src/agent-bridge.mjs','apps/qq-channel/src/plugins/qq/runtime.mjs','tests/platform/qq-channel-plugin.test.mjs','apps/qq-channel/src/control-store.mjs','apps/qq-channel/src/control-server.mjs','apps/api/src/qq-admin-protocol.mjs','apps/api/src/agent-qq-admin-service.mjs','tests/platform/agent-qq-admin-db.test.cjs'])allowed.add(file);
   const delta = [];
   for (const entry of ledger.sourceFiles) {
     const bytes = fs.readFileSync(path.join(root, entry.path));

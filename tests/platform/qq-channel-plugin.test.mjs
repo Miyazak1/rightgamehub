@@ -35,6 +35,16 @@ test('QQ is a channel plugin independent of GitHub, tool grants and Agent workfl
  assert.equal(createQQChannelPluginHost({env:{AGENT_PLUGINS_DISABLED:'mooyu.github'}}).requirePlugin('mooyu.qq').version,'1.0.0');
  assert.throws(()=>createQQChannelPluginHost({env:{AGENT_PLUGINS_DISABLED:'unknown.plugin'}}),{code:'AGENT_PLUGIN_CONFIGURATION_INVALID'});
 });
+
+test('managed plugin passes the optional V2 client through to its Agent bridge without a legacy provider',async()=>{
+ const f=fixture();let calls=0;
+ f.context.repository.messageContext={prepare:async()=>({schemaVersion:'agent-channel-message-v2',message:'引用测试'})};
+ f.context.repository.enableAgentBridge=async()=>{f.context.repository.agentBridge=true;};
+ Object.assign(f.context.repository,{next:async()=>({status:'queued',message_id:'12',user_id:'100000003',input_text:'引用测试',origin_group_id:f.context.config.groupId}),
+  agentLink:async()=>({request_id:'22222222-2222-4222-a222-222222222222'}),agentLinked:async()=>{},agentDefer:async()=>{}});
+ const runtime=await createQQChannelPluginHost({env:{}}).bindChannel(binding,{...f.context,contextClient:async body=>{calls++;assert.equal(body.operation,'submit');assert.equal(body.input.schemaVersion,'agent-channel-message-v2');return {id:'33333333-3333-4333-a333-333333333333',state:'queued',reply:'已保存'};}});
+ try{await runtime.start();assert.equal((await runtime.tick()).agentWaiting,true);assert.equal(calls,1);}finally{await runtime.close();}
+});
 test('disabled channel cannot construct runtime, open ports or initialize a database',async()=>{
  const f=fixture(),host=createQQChannelPluginHost({env:{AGENT_PLUGINS_DISABLED:'mooyu.qq'}});
  await assert.rejects(host.bindChannel(binding,f.context),{code:'AGENT_PLUGIN_DISABLED'});assert.deepEqual(f.events,[]);

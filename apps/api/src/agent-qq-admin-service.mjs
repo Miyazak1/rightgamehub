@@ -35,7 +35,7 @@ export function createAgentQQAdminService({pool,env={},fetchImpl=fetch}){
    if(!row)throw qqAdminError('QQ_AGENT_NOT_FOUND',404);
    // Service-to-service configuration inspection only; this never grants the
    // chat requester an operator role or forwards a caller-selected operation.
-   return forward({operation:'status',actorId:row.operator_user_id,agentUserId:agentId,args:{}},randomUUID());
+   return forward({operation:'policy',actorId:row.operator_user_id,agentUserId:agentId,args:{}},randomUUID());
   },
   async execute(actor,id,operation,args={},requestId=randomUUID()){
    await authorize(actor,id);return forward({operation,actorId:actor.userId,agentUserId:id,args},requestId);

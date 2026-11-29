@@ -8,7 +8,7 @@ import {QQControlStore} from '../../control-store.mjs';
 import {startQQControlServer} from '../../control-server.mjs';
 const fail=code=>{throw Object.assign(new Error(code),{code});};
 // A trusted channel adapter. It owns no Agent key, model budget, login volume or database pool.
-export function createQQChannelRuntime({config,pool,managed=false,useAgent=false,env=process.env,log=()=>{},assertAvailable=()=>{},binding={id:'mooyu.qq',version:'1.0.0'},repository=null,client=null,provider=null,channelSecret=null,gatewayFactory=(c,o)=>new OneBotGateway(c,o),napcatFactory=o=>new NapCatControl(o),controlFactory=startQQControlServer}={}){
+export function createQQChannelRuntime({config,pool,managed=false,useAgent=false,env=process.env,log=()=>{},assertAvailable=()=>{},binding={id:'mooyu.qq',version:'1.0.0'},repository=null,client=null,contextClient=null,provider=null,channelSecret=null,gatewayFactory=(c,o)=>new OneBotGateway(c,o),napcatFactory=o=>new NapCatControl(o),controlFactory=startQQControlServer}={}){
  if(!config||!pool||typeof managed!=='boolean'||typeof useAgent!=='boolean')fail('QQ_PLUGIN_CONFIG_REQUIRED');
  if(useAgent&&!managed)fail('QQ_AGENT_MANAGED_CHANNEL_REQUIRED');
  repository??=new QQRepository(pool,config);
@@ -24,7 +24,7 @@ export function createQQChannelRuntime({config,pool,managed=false,useAgent=false
   starting=(async()=>{try{
    if(managed)await repository.enableControl();await repository.check();available();
    const secret=managed?(channelSecret??await readFile(env.QQ_ADMIN_SECRET_FILE,'utf8')).trim():null;
-   let bridge=null;if(useAgent){await repository.enableAgentBridge();bridge=new QQAgentBridge({repository,client:client??createQQAgentClient({url:env.QQ_AGENT_API_URL??'http://api:3090',secret,agentId:env.QQ_ADMIN_AGENT_USER_ID})});}
+   let bridge=null;if(useAgent){await repository.enableAgentBridge();bridge=new QQAgentBridge({repository,client:client??createQQAgentClient({url:env.QQ_AGENT_API_URL??'http://api:3090',secret,agentId:env.QQ_ADMIN_AGENT_USER_ID}),contextClient});}
    service=new QQService({config,repository,bridge,provider:useAgent?null:provider??createQQProvider({apiKey:env.DEEPSEEK_API_KEY,model:config.model}),log});
    gateway=gatewayFactory(config,{receive,log});service.gateway=gateway;
    available();const address=await gateway.start();available();started=true;

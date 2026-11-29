@@ -18,6 +18,15 @@ test('QQ administrator controls use real isolated PostgreSQL, authenticated HTTP
   const row=async id=>(await pool.query('SELECT * FROM mooyu_qq.messages WHERE channel_id=$1 AND message_id=$2',[repo.id,String(id)])).rows[0];
   return {input,env,config,repo,service,calls,sends,event,row,store:new QQControlStore(repo),enable:()=>repo.enableControl()};
  }
+ await t.test('fresh minimal policy reads preserve history, revisions, audit and budgets while observing revocation',async()=>{
+  const f=await fixture();await f.enable();const before=await f.store.view();
+  const first=await f.store.policy();assert.deepEqual(first.settings,before.settings);assert.equal(first.revision,before.revision);
+  assert.deepEqual(Object.keys(first).sort(),['revision','settings','binding','paperEnabled'].sort());
+  assert.deepEqual(await f.store.view(),before);
+  await f.store.mutate(crypto.randomUUID(),command({...before.settings,enabled:false,allowedUsers:['300000002']}));
+  const current=await f.store.policy();assert.equal(current.settings.enabled,false);assert.deepEqual(current.settings.allowedUsers,['300000002']);assert.equal(current.revision,2);
+  assert.deepEqual((await f.repo.status()).budget,before.status.budget);
+ });
  await t.test('additive control initialization preserves all legacy history, attempts and audit; legacy worker fails closed',async()=>{
   const f=await fixture();await f.service.receive(f.event(1));await f.service.tick();await f.service.tick();
   const before=await f.row(1),budget=await f.repo.status();await f.enable();await f.enable();
