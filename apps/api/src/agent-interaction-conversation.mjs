@@ -3,7 +3,7 @@ import {createPlatformAssistantProvider,createPlatformAssistantService} from './
 import {parseAssistantOutput} from './assistant-output.mjs';
 import {createAgentRuntimeWorker} from './agent-runtime-worker.mjs';
 import {AGENT_CONVERSATION_WORKFLOW,AGENT_CONVERSATION_ATTEMPT_WORKFLOW,interactionFail,interactionId} from './agent-interaction-contracts.mjs';
-import {AGENT_CONTEXT_CONVERSATION_WORKFLOW,conversationContextMode,quotedContextData} from './agent-context-conversation.mjs';
+import {AGENT_CONTEXT_CONVERSATION_WORKFLOW,AGENT_GOVERNED_CONVERSATION_WORKFLOW,conversationContextMode,quotedContextData} from './agent-context-conversation.mjs';
 
 export const CONVERSATION_RESPONSE_SCHEMA=Object.freeze({key:'agent.conversation.completion',version:1});
 export const CONVERSATION_ATTEMPT_SCHEMA=Object.freeze({key:'agent.conversation.attempt',version:1});
@@ -21,18 +21,21 @@ export function validateConversationAttempt(raw){
  try{return {accepted:true,completion:validateConversationOutput(raw)};}
  catch{return {accepted:false,rawOutput:structuredClone(raw),validationCode:'AGENT_INTERACTION_OUTPUT_INVALID'};}
 }
-export function createAgentConversationExecutor({repository,service,ports,practiceService,platformTools,contextMode='legacy',contextService=null}){
+export function createAgentConversationExecutor({repository,service,ports,practiceService,platformTools,contextMode='legacy',contextService=null,toolInvocationService=null}){
  const mode=conversationContextMode(contextMode,contextService);
  if(mode!=='legacy'&&contextService.agentId!==service.agentId)interactionFail('AGENT_CONTEXT_CONFIG_REQUIRED',503);
+ if(toolInvocationService&&mode!=='unified')interactionFail('AGENT_UNIFIED_TOOL_CONTEXT_REQUIRED',503);
  const {runtimeRepository,providerGateway}=ports,pool=repository.pool;
  const readRun=async id=>(await pool.query('SELECT id,status,workflow_version,output_id,error_code,input_json FROM agent_runs WHERE id=$1 AND agent_user_id=$2',[id,service.agentId])).rows[0];
  return async function execute(row,{signal}={}){
   const {agent,principal}=await service.authorize(row.origin_json);
   const id=interactionId([row.id,'conversation-run']);let run=await readRun(id);
-  if(run?.workflow_version===3&&mode!=='unified')interactionFail('AGENT_CONTEXT_RESUME_DISABLED',409);
-  const unified=run?run.workflow_version===3:mode==='unified';
+  if(run?.workflow_version>=3&&mode!=='unified')interactionFail('AGENT_CONTEXT_RESUME_DISABLED',409);
+  if(run?.workflow_version===4&&!toolInvocationService)interactionFail('AGENT_UNIFIED_TOOL_CONTEXT_REQUIRED',503);
+  const unified=run?run.workflow_version>=3:mode==='unified';
   if(row.input_json.messageV2?.requiredContextVersion===2&&!unified)interactionFail('AGENT_CHANNEL_CONTEXT_EXECUTOR_REQUIRED',409);
-  const workflow=unified?AGENT_CONTEXT_CONVERSATION_WORKFLOW:run?.workflow_version===1||!ports.conversationAttempts?AGENT_CONVERSATION_WORKFLOW:AGENT_CONVERSATION_ATTEMPT_WORKFLOW;
+  const governed=run?run.workflow_version===4:Boolean(toolInvocationService);
+  const workflow=governed?AGENT_GOVERNED_CONVERSATION_WORKFLOW:unified?AGENT_CONTEXT_CONVERSATION_WORKFLOW:run?.workflow_version===1||!ports.conversationAttempts?AGENT_CONVERSATION_WORKFLOW:AGENT_CONVERSATION_ATTEMPT_WORKFLOW;
   const access={origin:row.origin_json,interactionId:row.id};
   if(!run){
    if(mode==='shadow')await contextService.shadow(access);
@@ -65,9 +68,10 @@ export function createAgentConversationExecutor({repository,service,ports,practi
     return {...generated,output,responseRef:{finishReason:'stop'}};
    }});
    const baseTools=await service.tools(current,{platformTools,actor:principal.actor});
-   const tools=unified?{...baseTools,execute:async(...args)=>{await validateContext(context.run.input);return baseTools.execute(...args);}}:baseTools;
+   let toolOrdinal=0;
+   const tools=unified?{...baseTools,execute:async(actor,name,args)=>{await validateContext(context.run.input);const result=governed?await toolInvocationService.invoke({binding:{kind:'interaction',interactionId:row.id},parent:{runId:id,stageId:context.stage.id,workerId:execution.workerId,leaseToken:execution.leaseToken},requestId:row.id,ordinal:++toolOrdinal,name,args,signal:execution.signal}):await baseTools.execute(actor,name,args);await validateContext(context.run.input);return result;}}:baseTools;
    const assistant=createPlatformAssistantService({practiceService,tools,provider,agentIdentity:context.run.configSnapshot.agentIdentity,
-    quotedData:quotedContextData(freshContext),
+    quotedData:quotedContextData(freshContext),preferenceData:freshContext?.preferenceData??null,
     receiptResolver:async(_actor,requestId)=>service.historicalReceipt(row,requestId)});
    const result=await assistant.send(principal.actor,{requestId:row.id,message:context.run.input.message,context:context.run.input.context,history:context.run.input.history});
    if(unified)await validateContext(context.run.input);

@@ -3,6 +3,7 @@ import { memoryFail } from './agent-memory-readonly-contracts.mjs';
 
 export const AGENT_CONTEXT_CONVERSATION_WORKFLOW = Object.freeze({ ...AGENT_CONVERSATION_ATTEMPT_WORKFLOW,
   workflowVersion: 3, inputSchema: 'agent-conversation-input-v2' });
+export const AGENT_GOVERNED_CONVERSATION_WORKFLOW=Object.freeze({...AGENT_CONTEXT_CONVERSATION_WORKFLOW,workflowVersion:4});
 
 // A factory option, never an environment toggle or a client-provided field.
 export function conversationContextMode(mode = 'legacy', service = null) {

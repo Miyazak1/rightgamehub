@@ -1,4 +1,5 @@
 import { communityApi } from './community.mjs';
+import{agentMemoryApi}from'./agent-memory.mjs';
 export class ApiError extends Error {
   constructor({ code = 'NETWORK_ERROR', message = '请求失败，请稍后重试。', status = 0, retryable = true, requestId = null, details = {} } = {}) {
     super(message); this.name = 'ApiError'; this.code = code; this.status = status; this.retryable = retryable; this.requestId = requestId; this.details = details && typeof details === 'object' && !Array.isArray(details) ? details : {};
@@ -119,6 +120,7 @@ export function createApiClient({ baseUrl = '', fetchImpl = globalThis.fetch, ge
     return request(path,{signal:options.signal,auth:true,responseBlobLimit:64*1024**2,requestTimeoutMs:options.requestTimeoutMs??120000,headers:{Accept:options.accept??'application/zip'}});
   }
   return {
+    ...agentMemoryApi(request),
     ...communityApi(request),
     listBlogArticles: ({ limit = 20, cursor = null, locale = null, q = null, author = null } = {}, options) => request(`/v1/blog/articles?${new URLSearchParams(Object.fromEntries(Object.entries({ limit, cursor, locale, q, author }).filter(([, value]) => value != null && value !== '')))}`, options),
     getBlogArticle: (slug, options) => request(`/v1/blog/articles/${encodeURIComponent(slug)}`, options),

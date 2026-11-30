@@ -38,7 +38,7 @@ export function createAgentChannelMessageService({ repository, interactionServic
       const row = await repository.get(interactionId);
       if (row?.kind !== 'message' || !row.input_json.messageV2?.channelSource || !['completed', 'failed', 'needs-review'].includes(receipt.state)) memoryFail('AGENT_CHANNEL_DELIVERY_NOT_READY', 409);
       const run = row.run_id ? await withAgentMemoryReadOnly(repository.pool, async db => (await db.query('SELECT workflow_version,input_json FROM agent_runs WHERE id=$1 AND agent_user_id=$2', [row.run_id, agentId])).rows[0]) : null;
-      if (!run || run.workflow_version !== 3) memoryFail('AGENT_CHANNEL_CONTEXT_RUN_REQUIRED', 409);
+      if (!run || ![3,4].includes(run.workflow_version)) memoryFail('AGENT_CHANNEL_CONTEXT_RUN_REQUIRED', 409);
       await contextService.revalidate({ origin, interactionId }, run.input_json.contextV2);
       await interactionService.authorize(origin);
       return receipt;
