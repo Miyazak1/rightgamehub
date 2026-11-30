@@ -45,6 +45,13 @@ test('managed plugin passes the optional V2 client through to its Agent bridge w
  const runtime=await createQQChannelPluginHost({env:{}}).bindChannel(binding,{...f.context,contextClient:async body=>{calls++;assert.equal(body.operation,'submit');assert.equal(body.input.schemaVersion,'agent-channel-message-v2');return {id:'33333333-3333-4333-a333-333333333333',state:'queued',reply:'已保存'};}});
  try{await runtime.start();assert.equal((await runtime.tick()).agentWaiting,true);assert.equal(calls,1);}finally{await runtime.close();}
 });
+test('formal context flag is strict and cannot silently run with a legacy repository',async()=>{
+ const f=fixture(),host=createQQChannelPluginHost({env:{}});
+ await assert.rejects(host.bindChannel(binding,{...f.context,env:{...f.context.env,QQ_AGENT_CONTEXT_ENABLED:'1'}}),{code:'QQ_AGENT_CONTEXT_ENABLE_FLAG_INVALID'});
+ await assert.rejects(host.bindChannel(binding,{...f.context,useAgent:false,env:{...f.context.env,QQ_AGENT_CONTEXT_ENABLED:'true'}}),{code:'QQ_AGENT_CONTEXT_MANAGED_AGENT_REQUIRED'});
+ await assert.rejects(host.bindChannel(binding,{...f.context,env:{...f.context.env,QQ_AGENT_CONTEXT_ENABLED:'true'}}),{code:'QQ_AGENT_CONTEXT_REPOSITORY_REQUIRED'});
+ assert.deepEqual(f.events,[]);
+});
 test('disabled channel cannot construct runtime, open ports or initialize a database',async()=>{
  const f=fixture(),host=createQQChannelPluginHost({env:{AGENT_PLUGINS_DISABLED:'mooyu.qq'}});
  await assert.rejects(host.bindChannel(binding,f.context),{code:'AGENT_PLUGIN_DISABLED'});assert.deepEqual(f.events,[]);

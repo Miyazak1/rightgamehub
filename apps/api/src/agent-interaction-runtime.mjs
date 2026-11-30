@@ -5,6 +5,7 @@ import {createAgentConversationExecutor,validateConversationOutput,validateConve
 import {createAgentInteractionWorker} from './agent-interaction-worker.mjs';
 import {loadAgentInteractionConfig} from './agent-interaction-config.mjs';
 import {pluginFail} from './agent-plugin-contract.mjs';
+import {createUnifiedAgentArchitecture} from './agent-unified-architecture.mjs';
 
 // The API accepts durable work; this separate process executes it through the
 // existing Agent gateways, keys and ledgers. No channel-owned model is created.
@@ -23,8 +24,9 @@ export function createAgentInteractionRuntime({env=process.env,pool,service,prac
    return result;
   }});
  const repository=new PostgresAgentInteractionRepository(runtime.pool);
- const conversation=createAgentConversationExecutor({repository,service,ports:{...runtime,conversationAttempts:true},practiceService,platformTools});
+ const unified=config.unified?createUnifiedAgentArchitecture({pool:runtime.pool,repository,service,ports:{...runtime,conversationAttempts:true},practiceService,platformTools,memoryControls:true,compatibility:config.compatibility}):null;
+ const conversation=unified?.conversation??createAgentConversationExecutor({repository,service,ports:{...runtime,conversationAttempts:true},practiceService,platformTools});
  const plugins=pluginHost.bindRuntime({core:runtime,env,repository,service});
  const worker=createAgentInteractionWorker({repository,service,conversation,taskExecutor:plugins.executeTask,agentId:config.agentId,log});
- return {worker,runtime,plugins:pluginHost.status,close:async()=>{worker.stop();await plugins.close();await runtime.close();}};
+ return {worker,runtime,unified,plugins:pluginHost.status,close:async()=>{worker.stop();await plugins.close();await runtime.close();}};
 }

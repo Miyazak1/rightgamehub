@@ -1,4 +1,4 @@
-// Not registered by production bootstrap. Every entry point shares the same
+// Registered only by the explicit unified startup switch. All entries share the
 // management service and derives its access from authenticated server context.
 export function registerAgentMemoryManagementRoutes(app,{service,requireAuth,resolveAccess}={}){
  if(!service?.agentId||typeof requireAuth!=='function'||typeof resolveAccess!=='function')throw Error('AGENT_MEMORY_ROUTES_CONFIG_REQUIRED');

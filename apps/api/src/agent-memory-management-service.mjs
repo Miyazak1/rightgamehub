@@ -138,5 +138,16 @@ export function createAgentMemoryManagementService({pool,interactionService,base
   if(before.revisionToken!==(await inspect(access)).revisionToken)memoryFail('AGENT_MEMORY_SOURCE_CHANGED',409);
   return freezeMemory({...view,sources,declaration,scope:before.a.origin?'conversation':'operator',limits:{entries:200,conversationTurns:4,research:20,editorial:200},physicalContentDeleted:false});
  }
- return Object.freeze({agentId,execute,list,workspace,explain,binding,contextRevision,preferences,governedMemoryService:governed});
+ async function verifyReceipt(rawAccess,rawCommand,rawReceipt){
+  const access=structuredClone(rawAccess),command=normalizeMemoryCommand(rawCommand),receipt=structuredClone(rawReceipt),a=await authorize(access),persistedReceipt={...receipt};delete persistedReceipt.replayed;
+  await withAgentMemoryReadOnly(pool,async c=>{
+   const e=(await c.query('SELECT request_sha256,receipt_json,authority_json FROM agent_memory_control_events WHERE agent_user_id=$1 AND scope_key=$2 AND request_id=$3',[agentId,a.key,command.requestId])).rows[0];
+   if(!e||e.request_sha256!==stableHash(command)||stableHash(e.receipt_json)!==stableHash(persistedReceipt)||stableHash(e.authority_json)!==stableHash(a.authority))memoryFail('AGENT_MEMORY_RECEIPT_INVALID',403);
+   const current=(await rows(c,a.key)).find(r=>r.memory_id===receipt.memoryId);
+   if(!current||current.revision!==receipt.appliedRevision||current.state!==receipt.appliedState)memoryFail('AGENT_MEMORY_SOURCE_CHANGED',409);
+   if(['active','proposed'].includes(current.state)&&current.expires_at&&new Date(current.expires_at)<=clock())memoryFail('AGENT_MEMORY_SOURCE_CHANGED',409);
+  });
+  await authorize(access);return true;
+ }
+ return Object.freeze({agentId,execute,list,workspace,explain,binding,contextRevision,preferences,verifyReceipt,governedMemoryService:governed});
 }

@@ -5,10 +5,10 @@ module.exports=async({t,fixture,db,repo,runtime,load})=>{
  const{PostgresAgentToolGatewayRepository}=await load('agent-tool-gateway-repository.mjs'),{createAgentRuntimePolicyService}=await load('agent-runtime-policy-service.mjs');
  const{createGovernedAgentContextService}=await load('agent-memory-governed-context.mjs'),{createAgentContextService}=await load('agent-context-service.mjs');
  const{createAgentMemoryWebAccess}=await load('agent-memory-web-access.mjs');
- const configure=async(f,providerGateway={})=>{
+ const configure=async(f,providerGateway={},memoryControls=false)=>{
   const platformTools={descriptions:UNIFIED_INTERACTION_TOOLS.filter(x=>['search_capabilities','get_capability','open_capability','get_my_learning_data'].includes(x.name)).map(x=>({name:x.name})),execute:async(actor,name,args)=>({name,result:{actor:actor.userId,...args},...(name==='open_capability'?{action:{kind:'navigate',capabilityId:'test',route:'/tools/test',title:'Test'},result:{status:'navigation_requested'}}:{})})};
   const ports={runtimeRepository:runtime,toolRepository:new PostgresAgentToolGatewayRepository(db),policyService:createAgentRuntimePolicyService({pool:db}),providerGateway,conversationAttempts:true};
-  const assembly=createUnifiedAgentArchitecture({pool:db,repository:repo,service:f.interaction,ports,platformTools,practiceService:{}});
+  const assembly=createUnifiedAgentArchitecture({pool:db,repository:repo,service:f.interaction,ports,platformTools,practiceService:{},memoryControls});
   await assembly.registerCatalog(f.owner);
   return{assembly,ports};
  };
@@ -102,6 +102,86 @@ module.exports=async({t,fixture,db,repo,runtime,load})=>{
   for(let i=0;i<2;i++)await assert.rejects(assistant.send({userId:f.user},input),{code:'AGENT_UNIFIED_TOOL_OUTCOME_UNCERTAIN',uncertain:true});
   assert.equal(executions,1);assert.equal(completions,1);assert.equal((await db.query("SELECT count(*)::int n FROM agent_runs WHERE agent_user_id=$1 AND status='uncertain'",[f.agentId])).rows[0].n,1);
   assert.equal((await repo.children(m.id)).length,1);
+ });
+ await t.test('formal QQ memory controls require a new explicit confirmation, preserve scopes and verify durable receipts without a model',async()=>{
+  const f=await fixture(),{assembly}=await configure(f,{},true),o=f.qq();
+  async function send(text,origin={...o,eventRef:String(Number(o.eventRef)+Math.floor(Math.random()*9000000))}){
+   const accepted=await assembly.channelService.qqReceive(origin,{schemaVersion:'agent-channel-message-v2',requestId:randomUUID(),message:text,replyTo:null,referenceResolution:null,source:{schemaVersion:'qq-message-source-v2',botId:origin.botId,groupId:origin.groupId,userId:origin.actorRef,messageId:origin.eventRef,mentions:[origin.botId],replyMessageId:null}});
+   const row=await repo.claim(f.agentId,'message');assert.equal(row.id,accepted.id);const result=await assembly.conversation(row);await repo.settle(row,{result});return{row:await repo.get(row.id),result,origin};
+  }
+  const p=await send('记忆 设置：我希望回答简短'),r=p.result.memoryControl.receipt,key=r.memoryId.slice(0,8);
+  assert.equal((await assembly.memory.preferences({origin:p.origin,interactionId:p.row.id})).items.length,0);
+  assert.match(p.result.reply,/另发/);assert.equal((await assembly.channelService.deliveryCheck(p.origin,p.row.id)).reply,p.result.reply);
+  const again=await assembly.conversation(p.row);assert.equal(again.memoryControl.receipt.memoryId,r.memoryId);
+  assert.equal((await db.query('SELECT count(*)::int n FROM agent_memory_control_events WHERE agent_user_id=$1',[f.agentId])).rows[0].n,1);
+  const c=await send('记忆 确认 '+key+'/1');assert.equal(c.result.memoryControl.receipt.appliedState,'active');assert.equal((await assembly.memory.preferences({origin:c.origin,interactionId:c.row.id})).items.length,1);
+  await assert.rejects(assembly.channelService.deliveryCheck(p.origin,p.row.id),{code:'AGENT_MEMORY_SOURCE_CHANGED'});
+  await assert.rejects(assembly.memoryControl.validate(c.row,{...c.result,reply:'伪造确认'}),{code:'AGENT_MEMORY_RECEIPT_INVALID'});
+  const correction=await send('记忆 更正 '+key+'/2：我希望回答详细');assert.equal(correction.result.memoryControl.receipt.appliedState,'proposed');
+  const corrected=await send('记忆 确认 '+key+'/3');assert.equal(corrected.result.memoryControl.receipt.appliedRevision,4);
+  const revoked=await send('记忆 撤回 '+key+'/4');assert.equal(revoked.result.memoryControl.receipt.appliedState,'revoked');assert.equal((await assembly.memory.preferences({origin:revoked.origin,interactionId:revoked.row.id})).items.length,0);
+  const listed=await send('记忆 列表');assert.match(listed.result.reply,/revoked/);assert(!listed.result.reply.includes('回答详细'));
+  assert.equal((await db.query('SELECT count(*)::int n FROM agent_provider_calls p JOIN agent_run_actions a ON a.id=p.action_id JOIN agent_runs r ON r.id=a.run_id WHERE r.agent_user_id=$1',[f.agentId])).rows[0].n,0);
+  const foreign={...c.row,origin_json:{...c.row.origin_json,actorRef:'52399347',conversationRef:'3922489710:905757031:52399347'}};
+  await assert.rejects(assembly.memoryControl.validate(foreign,c.result));
+  assert.equal((await db.query('SELECT count(*)::int n FROM agent_memory_preference_versions WHERE agent_user_id=$1',[f.agentId])).rows[0].n,2);
+ });
+ await t.test('formal application and executor factories share real authenticated memory and v4 wiring without automatic grants',async()=>{
+  const f=await fixture(),{createRuntime}=await load('runtime.mjs'),{createAgentInteractionRuntime}=await load('agent-interaction-runtime.mjs');
+  const {randomBytes,createHash}=require('node:crypto'),token=randomBytes(32).toString('hex'),device=randomUUID();
+  await db.query("INSERT INTO device_grants(id,user_id,device_label,client_kind,scopes,authenticated_at,expires_at)VALUES($1,$2,'Formal isolated acceptance','browser',ARRAY['profile:read'],now(),now()+interval '1 hour')",[device,f.user]);
+  await db.query("INSERT INTO access_tokens(id,token_hash,grant_id,expires_at)VALUES($1,$2,$3,now()+interval '1 hour')",[randomUUID(),createHash('sha256').update(token).digest(),device]);
+  const env={NODE_ENV:'test',DATABASE_URL:process.env.QA_LEDGER_TEST_URL,OTP_HMAC_KEY:'fixture-only'.repeat(4),PRACTICE_ENABLED:'false',GUESS_BAIKE_AUTOMATION_ENABLED:'false',AGENT_INTERACTIONS_ENABLED:'true',AGENT_INTERACTIONS_AGENT_USER_ID:f.agentId,AGENT_UNIFIED_ARCHITECTURE_MODE:'unified',AGENT_SECRET_ENCRYPTION_KEY:'ce'.repeat(32),AGENT_PLUGINS_DISABLED:'mooyu.github'};
+  const application=createRuntime({env,loadTrustedRules:false});let execution,calls=0;const prompts=[];
+  const oldOutbox=(await db.query('SELECT id,to_jsonb(o) value FROM agent_runtime_outbox o ORDER BY id')).rows;
+  try{
+   const before=(await db.query('SELECT count(*)::int n FROM agent_capability_grants WHERE agent_user_id=$1',[f.agentId])).rows[0].n;
+   await (await load('agent-interaction-bootstrap.mjs')).bootstrapAgentInteractions({repository:repo,runtimeRepository:runtime,agentId:f.agentId,pluginHost:application.agentInteractionBaseService.pluginHost,unified:true});
+   assert.equal((await db.query('SELECT count(*)::int n FROM agent_capability_grants WHERE agent_user_id=$1',[f.agentId])).rows[0].n,before);
+   const modelId='fixture-formal-entry',governance=new (await load('agent-provider-gateway-repository.mjs')).PostgresAgentProviderGatewayRepository(db),vault=(await load('agent-secret-vault.mjs')).createAgentSecretVault({masterKey:env.AGENT_SECRET_ENCRYPTION_KEY});
+   await governance.registerModel({provider:'deepseek',modelId,catalogVersion:1,status:'active',taskClasses:['structured-generation'],supportsJsonSchema:true,maxInputTokens:60000,maxOutputTokens:7000,inputPriceMicrousdPerMillion:2000000,outputPriceMicrousdPerMillion:4000000,config:{fixture:true}});
+   await db.query("INSERT INTO agent_blog_automation_settings(agent_user_id,enabled,model,topic_scope,updated_by_user_id)VALUES($1,false,$2,'Formal isolated acceptance',$3)",[f.agentId,modelId,f.owner]);
+   const secret=vault.encrypt(f.agentId,'deepseek','disposable-not-a-real-key');await db.query("INSERT INTO agent_provider_secrets(agent_user_id,provider,ciphertext,nonce,auth_tag,key_fingerprint,key_last_four,updated_by_user_id)VALUES($1,'deepseek',$2,$3,$4,$5,$6,$7)",[f.agentId,secret.ciphertext,secret.nonce,secret.authTag,secret.fingerprint,secret.lastFour,f.owner]);
+   execution=createAgentInteractionRuntime({env,pool:application.database.pool,service:application.agentInteractionBaseService,practiceService:application.practiceService,platformTools:application.agentPlatformBaseTools,adapter:async({request})=>{calls++;prompts.push(request.messages);return{providerRequestId:'formal-'+randomUUID(),output:JSON.stringify({reply:'正式入口回答'}),usage:{inputTokens:20,outputTokens:10},responseRef:{finishReason:'stop'}};}});
+   const headers={authorization:'Bearer '+token},conversationId=randomUUID();
+   const send=async message=>{const r=await application.app.inject({method:'POST',url:'/v1/me/assistant/messages',headers,payload:{requestId:randomUUID(),conversationId,message}});assert.equal(r.statusCode,200,r.body);return r.json().data.interaction.id;};
+   const id=await send('记忆 设置：我希望回答简短');assert((await execution.worker.tick('message')).completed);assert.equal(calls,0);
+   const scope=new URLSearchParams({scope:'conversation',interactionId:id}),workspace=await application.app.inject({url:'/v1/me/agent/memory/workspace?'+scope,headers});assert.equal(workspace.statusCode,200,workspace.body);const item=workspace.json().data.items[0];assert.equal(item.state,'proposed');
+   const confirm=await application.app.inject({method:'POST',url:'/v1/me/agent/memory/commands?'+scope,headers,payload:f.command('confirm',item.memoryId,1)});assert.equal(confirm.statusCode,200,confirm.body);
+   const question=await send('正式入口普通问题');assert((await execution.worker.tick('message')).completed);assert.equal(calls,1);assert(prompts[0].some(m=>m.content.includes('我希望回答简短')&&m.content.includes('agent-preference-data-v1')));
+   const receipt=await application.app.inject({url:'/v1/me/agent/interactions/'+question,headers});assert.equal(receipt.statusCode,200,receipt.body);assert.equal(receipt.json().data.reply,'正式入口回答');
+   assert.equal((await db.query('SELECT workflow_version FROM agent_runs WHERE id=(SELECT run_id FROM agent_interactions WHERE id=$1)',[question])).rows[0].workflow_version,4);
+   assert.equal((await repo.get(question)).input_json.messageV2.requiredConversationVersion,4);
+   assert.equal((await application.agentInteractionService.capabilities()).available,true);
+   assert.equal((await application.app.inject('/v1/me/agent/memory/workspace?'+scope)).statusCode,401);
+   assert.equal((await application.app.inject({url:'/v1/me/agent/memory/workspace?scope=operator',headers})).statusCode,403);
+   assert.equal((await db.query('SELECT count(*)::int n FROM agent_schedules WHERE agent_user_id=$1',[f.agentId])).rows[0].n,0);
+   const compatEnv={...env,AGENT_UNIFIED_ARCHITECTURE_MODE:'guarded-compat'},compat=createRuntime({env:compatEnv,loadTrustedRules:false});let compatExecution;
+   try{
+    await (await load('agent-interaction-bootstrap.mjs')).bootstrapAgentInteractions({repository:repo,runtimeRepository:runtime,agentId:f.agentId,pluginHost:compat.agentInteractionBaseService.pluginHost,unified:true,compatibility:true});
+    compatExecution=createAgentInteractionRuntime({env:compatEnv,pool:compat.database.pool,service:compat.agentInteractionBaseService,practiceService:compat.practiceService,platformTools:compat.agentPlatformBaseTools,adapter:async({request})=>{calls++;prompts.push(request.messages);return{providerRequestId:'compat-'+randomUUID(),output:JSON.stringify({reply:'兼容入口回答'}),usage:{inputTokens:20,outputTokens:10},responseRef:{finishReason:'stop'}};}});
+    const sendCompat=async message=>{const r=await compat.app.inject({method:'POST',url:'/v1/me/assistant/messages',headers,payload:{requestId:randomUUID(),conversationId,message}});assert.equal(r.statusCode,200,r.body);return r.json().data.interaction.id;};
+    const first=await sendCompat('兼容模式保持已确认偏好');assert((await compatExecution.worker.tick('message')).completed);
+    assert.equal((await repo.get(first)).input_json.messageV2.requiredConversationVersion,3);
+    assert.equal((await db.query('SELECT workflow_version FROM agent_runs WHERE id=(SELECT run_id FROM agent_interactions WHERE id=$1)',[first])).rows[0].workflow_version,3);
+    assert(prompts.at(-1).some(m=>m.content.includes('我希望回答简短')&&m.content.includes('agent-preference-data-v1')));
+    assert.equal(compat.platformAgentTools,compat.agentPlatformBaseTools);
+    assert.equal((await compat.agentInteractionService.capabilities()).available,true);
+    const revoked=await compat.app.inject({method:'POST',url:'/v1/me/agent/memory/commands?'+scope,headers,payload:f.command('revoke',item.memoryId,2)});assert.equal(revoked.statusCode,200,revoked.body);
+    const second=await sendCompat('兼容模式撤回后的新问题');assert((await compatExecution.worker.tick('message')).completed);
+    assert(!prompts.at(-1).some(m=>m.content.includes('agent-preference-data-v1')&&m.content.includes('我希望回答简短')));
+    assert.equal((await db.query('SELECT count(*)::int n FROM agent_capability_grants WHERE agent_user_id=$1',[f.agentId])).rows[0].n,before);
+    const unsafe=createRuntime({env:{...env,AGENT_UNIFIED_ARCHITECTURE_MODE:'legacy'},loadTrustedRules:false});
+    try{await assert.rejects(unsafe.assertAgentEntryMode(),{code:'AGENT_UNIFIED_GUARDED_FALLBACK_REQUIRED'});}finally{await unsafe.app.close();}
+   }finally{await compatExecution?.close();await compat.app.close();}
+   const mismatchedId=await send('不允许旧执行器静默接管的新问题');
+   const old=createAgentInteractionRuntime({env:{...env,AGENT_UNIFIED_ARCHITECTURE_MODE:'legacy'},pool:application.database.pool,service:application.agentInteractionBaseService,practiceService:application.practiceService,platformTools:application.agentPlatformBaseTools,adapter:async()=>assert.fail('legacy executor must not invoke provider for a governed message')});
+   try{assert.equal((await old.worker.tick('message')).code,'AGENT_CHANNEL_CONTEXT_EXECUTOR_REQUIRED');assert.equal((await repo.get(mismatchedId)).state,'failed');assert.equal(calls,3);}finally{await old.close();}
+   if(oldOutbox.length)assert.deepEqual((await db.query('SELECT id,to_jsonb(o) value FROM agent_runtime_outbox o WHERE id=ANY($1::uuid[]) ORDER BY id',[oldOutbox.map(x=>x.id)])).rows,oldOutbox);
+   const {ENTRY_OUTBOX_SQL,assessEntryOutbox}=await import('/app/scripts/agent-production-entry-window.mjs');
+   const outbox=assessEntryOutbox((await db.query(ENTRY_OUTBOX_SQL+" AND r.agent_user_id='"+f.agentId+"'")).rows[0].json_build_object);
+   assert.equal(outbox.total,3);assert.equal(outbox.retained,3);assert.equal(outbox.blocking,0);
+  }finally{await execution?.close();await application.app.close();}
  });
  console.log(JSON.stringify({result:'AGENT_UNIFIED_ARCHITECTURE_DB_ACCEPTED',toolNames:8,automaticGrants:false,liveServicesTouched:false,paperEnabled:false}));
 };

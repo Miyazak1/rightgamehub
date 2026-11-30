@@ -30,6 +30,10 @@ sources.push(...["apps/api/src/agent-memory-web-access.mjs","apps/api/src/agent-
 if(focused)tests.splice(0,tests.length,'tests/platform/agent-memory-lifecycle.test.mjs','tests/platform/agent-memory-lifecycle-db.test.cjs');
 tests.push('tests/platform/agent-unified-architecture.test.mjs');sources.push('tests/platform/agent-unified-architecture.test.mjs');
 sources.push('packages/platform-client/src/App.jsx','tests/browser/agent-memory-management-harness.jsx','scripts/preview-agent-memory-management-local.mjs');
+tests.push('tests/platform/agent-production-entry.test.mjs');
+tests.push('tests/platform/agent-production-release.test.mjs');sources.push('tests/platform/agent-production-release.test.mjs','scripts/agent-production-entry-window.mjs','scripts/migrate-agent-memory-only.mjs','scripts/agent-production-entry-release-plan.mjs');
+tests.push('tests/platform/agent-memory-migration-db.test.cjs');sources.push('tests/platform/agent-memory-migration-db.test.cjs');
+sources.push('tests/platform/agent-production-entry.test.mjs','apps/api/src/agent-memory-chat-control.mjs','apps/api/src/agent-interaction-config.mjs','apps/api/src/agent-interaction-bootstrap.mjs','apps/api/src/agent-interaction-bootstrap-cli.mjs','apps/api/src/agent-interaction-runtime.mjs','apps/api/src/agent-interaction-worker-cli.mjs','apps/api/src/runtime.mjs','apps/api/src/app.mjs');
 const sha = value => createHash('sha256').update(value).digest('hex');
 const hashes = () => Object.fromEntries(sources.map(file => [file, sha(fs.readFileSync(path.join(root, file)))]));
 const before = hashes(); let created = false;
@@ -50,7 +54,10 @@ try {
     await new Promise(resolve => setTimeout(resolve, 1000));
   }
   if (!ready) throw Error('ISOLATED_DATABASE_NOT_READY');
-  const mounts = ['apps/api/src', 'apps/api/migrations', 'apps/qq-channel/src', 'tests', 'scripts', 'packages', 'shared', 'config'].flatMap(relative =>
+  // Preserve image-provided workspace dependency links. Binding the complete
+  // packages root hides creator-tools/node_modules and breaks full API imports.
+  const packageSources=fs.readdirSync(path.join(root,'packages'),{withFileTypes:true}).filter(d=>d.isDirectory()).flatMap(d=>fs.readdirSync(path.join(root,'packages',d.name)).filter(n=>!['node_modules','.runtime'].includes(n)).map(n=>'packages/'+d.name+'/'+n));
+  const mounts = ['apps/api/src', 'apps/api/migrations', 'apps/qq-channel/src', 'tests', 'scripts', 'shared', 'config',...packageSources].flatMap(relative =>
     ['--mount', `type=bind,source=${path.join(root, relative)},target=/app/${relative},readonly`]);
   const run = spawnSync('docker', ['run', '--rm', '--name', owner + '-tests', '--label', 'mooyu.local.context.owner=' + owner, '--network', 'container:' + owner,
     '--memory', '1g', '--tmpfs', '/tmp:rw,exec', '--workdir', '/app', ...mounts, '--env', 'QA_LEDGER_TEST_ISOLATED=1',
@@ -70,6 +77,7 @@ try {
   const allowed = new Set(['apps/api/src/agent-channel-message-service.mjs','apps/api/src/agent-interaction-conversation.mjs','apps/api/src/platform-assistant.mjs','apps/api/src/agent-context-conversation.mjs',...["packages/platform-api-client/src/agent-memory.mjs","packages/platform-api-client/src/index.mjs","packages/platform-api-client/src/practice.mjs","packages/platform-client/src/AgentMemoryManager.jsx","packages/platform-client/src/AgentMemoryManager.css","packages/platform-client/src/PlatformAssistant.jsx","packages/platform-client/src/AgentAdmin.jsx"]]);
   if(channelSuite)for(const file of ['apps/qq-channel/src/repository.mjs','apps/qq-channel/src/service.mjs','apps/qq-channel/src/agent-bridge.mjs','apps/qq-channel/src/plugins/qq/runtime.mjs','tests/platform/qq-channel-plugin.test.mjs','apps/qq-channel/src/control-store.mjs','apps/qq-channel/src/control-server.mjs','apps/api/src/qq-admin-protocol.mjs','apps/api/src/agent-qq-admin-service.mjs','tests/platform/agent-qq-admin-db.test.cjs'])allowed.add(file);
   const delta = [];
+  for(const file of ['apps/api/src/runtime.mjs','apps/api/src/app.mjs','apps/api/src/agent-interaction-config.mjs','apps/api/src/agent-interaction-bootstrap.mjs','apps/api/src/agent-interaction-bootstrap-cli.mjs','apps/api/src/agent-interaction-runtime.mjs','apps/api/src/agent-interaction-worker-cli.mjs'])allowed.add(file);
   for (const entry of ledger.sourceFiles) {
     const bytes = fs.readFileSync(path.join(root, entry.path));
     const current = sha(entry.normalization === 'lf' ? Buffer.from(bytes.toString('utf8').replace(/\r\n/g, '\n')) : bytes);

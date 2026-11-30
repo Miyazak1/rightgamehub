@@ -31,8 +31,9 @@ export function agentMessageEnvelope(agentId, row) {
     || row.actor_ref !== origin.actorRef || row.conversation_ref !== origin.conversationRef) memoryFail('AGENT_CONTEXT_SOURCE_INVALID', 503);
   let replyTo = null, channelSource = null, referenceResolution = null;
   if (row.input_json.messageV2 !== undefined) {
-    if (!memoryExact(row.input_json.messageV2, ['schemaVersion', 'replyTo', 'channelSource', 'referenceResolution', 'requiredContextVersion']) || row.input_json.messageV2.schemaVersion !== 'agent-message-source-v2'
-      || (row.input_json.messageV2.requiredContextVersion !== undefined && row.input_json.messageV2.requiredContextVersion !== 2)) memoryFail('AGENT_MESSAGE_V2_INVALID');
+    if (!memoryExact(row.input_json.messageV2, ['schemaVersion', 'replyTo', 'channelSource', 'referenceResolution', 'requiredContextVersion','requiredConversationVersion']) || row.input_json.messageV2.schemaVersion !== 'agent-message-source-v2'
+      || (row.input_json.messageV2.requiredContextVersion !== undefined && row.input_json.messageV2.requiredContextVersion !== 2)
+      || (row.input_json.messageV2.requiredConversationVersion!==undefined&&![3,4].includes(row.input_json.messageV2.requiredConversationVersion))) memoryFail('AGENT_MESSAGE_V2_INVALID');
     replyTo = normalizeAgentMessageInputV2({ schemaVersion: 'agent-message-input-v2', requestId: row.input_json.requestId,
       message: row.input_json.message, context: row.input_json.context, replyTo: row.input_json.messageV2.replyTo }).messageV2.replyTo;
     if(row.input_json.messageV2.channelSource !== undefined){
@@ -60,8 +61,9 @@ export function createAgentMessageIngressV2({ repository, interactionService }) 
     if (origin.channel === 'qq' && input.context) memoryFail('AGENT_INTERACTION_CONTEXT');
     if (origin.channel === 'web' && origin.eventRef.toLowerCase() !== input.requestId) memoryFail('AGENT_INTERACTION_REQUEST_CONFLICT', 409);
     if(trustedMetadata!==null){
-      if(!memoryExact(trustedMetadata,['channelSource','referenceResolution','requiredContextVersion'])||trustedMetadata.requiredContextVersion!==2)memoryFail('AGENT_CHANNEL_SOURCE_INVALID');
+      if(!memoryExact(trustedMetadata,['channelSource','referenceResolution','requiredContextVersion','requiredConversationVersion'])||trustedMetadata.requiredContextVersion!==2||(trustedMetadata.requiredConversationVersion!==undefined&&![3,4].includes(trustedMetadata.requiredConversationVersion)))memoryFail('AGENT_CHANNEL_SOURCE_INVALID');
       input.messageV2={...input.messageV2,requiredContextVersion:2};
+      if(trustedMetadata.requiredConversationVersion!==undefined)input.messageV2.requiredConversationVersion=trustedMetadata.requiredConversationVersion;
       if(origin.channel==='qq'){
         const channelSource=normalizeQQMessageSource(origin,trustedMetadata.channelSource);
         const referenceResolution=normalizeChannelReferenceResolution(channelSource,trustedMetadata.referenceResolution,input.messageV2.replyTo);
