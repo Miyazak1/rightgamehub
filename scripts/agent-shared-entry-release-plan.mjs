@@ -4,6 +4,43 @@ import{Cutover,composeArgs,fingerprint,PAPER_KEYS,WINDOW_QUERIES,SCHEDULE_INVARI
 import{ENTRY_OUTBOX_SQL,assessEntryOutbox}from'./agent-production-entry-window.mjs';
 const sha=x=>crypto.createHash('sha256').update(x).digest('hex'),quote=x=>"'"+x.replaceAll("'","'\\''")+"'";
 const env=c=>Object.fromEntries(c.Config.Env.map(x=>{const i=x.indexOf('=');return[x.slice(0,i),x.slice(i+1)];}));
+const DOWNLOAD_BINDINGS=[['AGENT_DOWNLOADS_DIR','/srv/agent-downloads'],['DESKTOP_DOWNLOADS_DIR','/srv/desktop-downloads']];
+export function resolveComposeEnvironment(web,{verifyDirectory=source=>fs.statSync(source).isDirectory()}={}){
+ const values={};
+ for(const[key,destination]of DOWNLOAD_BINDINGS){
+  const matches=(web.Mounts??[]).filter(m=>m.Destination===destination);
+  if(matches.length!==1||matches[0].Type!=='bind'||matches[0].RW!==false)throw Error('ENTRY_DOWNLOAD_MOUNT_REVIEW_REQUIRED');
+  const source=matches[0].Source;
+  if(typeof source!=='string'||!path.posix.isAbsolute(source)||/[\r\n\0]/.test(source)||!verifyDirectory(source))throw Error('ENTRY_DOWNLOAD_SOURCE_REVIEW_REQUIRED');
+  values[key]=source;
+ }
+ return values;
+}
+export function composeProcessEnvironment(composeEnvironment,apiEnvironment,inherited=process.env){
+ const values={...Object.fromEntries(Object.entries(inherited).filter(([key])=>!key.startsWith('MOOYU_CUTOVER_API_'))),...composeEnvironment};
+ for(const[k,v]of Object.entries(apiEnvironment)){
+  if(!/^[A-Za-z_][A-Za-z0-9_]*$/.test(k)||typeof v!=='string'||v.includes('\0'))throw Error('ENTRY_API_COMPOSE_BINDING_INVALID');
+  values['MOOYU_CUTOVER_API_'+k]=v;
+ }
+ return values;
+}
+export function composeModel(tool,compose,composeEnvironment,apiEnvironment={}){
+ return JSON.parse(tool.run([...compose.args,'config','--format','json'],{cwd:compose.directory,env:composeProcessEnvironment(composeEnvironment,apiEnvironment)}));
+}
+function readDocker(args,options={}){
+ const r=spawnSync('docker',args,{encoding:'utf8',windowsHide:true,timeout:180000,maxBuffer:16000000,...options});
+ if(r.status!==0){
+  const error=Error('ENTRY_READ_COMMAND_FAILED');
+  error.operation=args[0]==='compose'?'compose-config':args[0]==='exec'?'readonly-sql':args[0];
+  error.missingVariableNames=[...new Set([...(r.stderr??'').matchAll(/required variable ([A-Za-z_][A-Za-z0-9_]*)/g)].map(m=>m[1]))].slice(0,30);
+  throw error;
+ }
+ return r.stdout?.trim()??'';
+}
+function composeExports(values){
+ if(Object.entries(values).some(([k,v])=>!DOWNLOAD_BINDINGS.some(([key])=>key===k)||typeof v!=='string'||!path.posix.isAbsolute(v)||/[\r\n\0]/.test(v)))throw Error('ENTRY_COMPOSE_ENVIRONMENT_INVALID');
+ return Object.entries(values).sort().map(([k,v])=>'export '+k+'='+quote(v)+'\n').join('');
+}
 export function assertEntryPermissionCompatibility(manifest){
  const p=manifest.acceptance?.productionPermissions;
  if(manifest.entryAuthority!=='existing-domain-entry-v1'||manifest.automaticGrants!==false
@@ -19,10 +56,10 @@ export function entryOverlay(role,service,image,mode,retainedEnvironment={}){
  const changes=['api','executor'].includes(role)?{AGENT_UNIFIED_ARCHITECTURE_MODE:mode,AGENT_SHARED_SESSIONS_ENABLED:String(mode==='unified'),AGENT_CONVERSATION_SUMMARY_ENABLED:String(mode==='unified'),...Object.fromEntries(PAPER_KEYS.map(k=>[k,'false']))}:role==='qq'?{QQ_AGENT_CONTEXT_ENABLED:'true',QQ_AGENT_SHARED_QUOTES_ENABLED:String(mode==='unified')}:{};
  return{services:{[service]:{image,...(Object.keys(retainedEnvironment).length||Object.keys(changes).length?{environment:{...retainedEnvironment,...changes}}:{})}}};
 }
-export function releaseCommands(roles,record,tool,node=process.execPath){
- const command=(r,tail,overlay='target')=>['docker',...r.compose.args,'-f',path.join(record,overlay+'-'+r.role+'.json'),...tail].map(quote).join(' ');
+export function releaseCommands(roles,record,tool,node=process.execPath,composeEnvironment={}){
+ const command=(r,tail,overlay='target')=>[node,tool,'compose',record,r.role,overlay,...tail].map(quote).join(' ');
  const check=[node,tool,'check',record].map(quote).join(' '),byRole=n=>roles.find(r=>r.role===n);
- const header='#!/usr/bin/env bash\nset -euo pipefail\numask 077\n'+check+'\n';
+ const header='#!/usr/bin/env bash\nset -euo pipefail\numask 077\n'+composeExports(composeEnvironment)+check+'\n';
  const stop=['qq','executor','api'].map(n=>command(byRole(n),['stop','--timeout','60',byRole(n).compose.service]));
  const migrate=command(byRole('api'),['run','--rm','--no-deps','--pull','never',byRole('api').compose.service,'node','scripts/migrate-agent-shared-only.mjs']);
  const bootstrap=command(byRole('api'),['run','--rm','--no-deps','--pull','never',byRole('api').compose.service,'node','apps/api/src/agent-interaction-bootstrap-cli.mjs']);
@@ -37,9 +74,9 @@ export function planEntryRelease(releaseDir,specFile,record,{run}={}){
  const manifest=JSON.parse(fs.readFileSync(path.join(releaseDir,'release-manifest.json'))),spec=JSON.parse(fs.readFileSync(specFile));
  if(manifest.schemaVersion!=='agent-production-entry-release-v1'||!['unified','guarded-compat'].includes(spec.mode)||!/^[-a-f0-9]{36}$/.test(spec.agentId)||Object.keys(spec.roles??{}).sort().join(',')!=='api,executor,qq,web'||!Array.isArray(spec.protected)||!spec.protected.length)throw Error('ENTRY_SPEC_REVIEW_REQUIRED');
  assertSharedRelease(manifest);
- const tool=new Cutover(record,{run}),roles=[];
+ const tool=new Cutover(record,{run:run??readDocker}),roles=[],composeEnvironment=resolveComposeEnvironment(tool.inspect(spec.roles.web)),apiComposeEnvironment=env(tool.inspect(spec.roles.api));
  for(const [role,container]of Object.entries(spec.roles)){
-  const c=tool.inspect(container),compose=composeArgs(c),e=env(c),model=JSON.parse(tool.run([...compose.args,'config','--format','json'])),service=model.services[compose.service];
+  const c=tool.inspect(container),compose=composeArgs(c),e=env(c),model=composeModel(tool,compose,composeEnvironment,apiComposeEnvironment),service=model.services[compose.service];
   if(!c.State.Running||!service)throw Error('ENTRY_RUNNING_COMPOSE_ROLE_REQUIRED');
   if(c.Mounts.some(m=>['/app/apps/api','/app/apps/qq-channel','/app/packages','/srv/gamehub'].some(p=>p.startsWith(m.Destination)||m.Destination.startsWith(p))))throw Error('ENTRY_CODE_MASKING_MOUNT');
   const image=JSON.parse(tool.run(['image','inspect',service.image]))[0];
@@ -71,17 +108,52 @@ export function planEntryRelease(releaseDir,specFile,record,{run}={}){
  if(!Array.isArray(spec.oldLockFiles)||!spec.oldLockFiles.length)throw Error('ENTRY_OLD_LOCK_INVENTORY_REQUIRED');
  const locks=spec.oldLockFiles.map(file=>({file,sha256:sha(fs.readFileSync(file))}));
  const manifestPath=path.join(releaseDir,'release-manifest.json');
- const state={schemaVersion:'agent-entry-review-record-v1',spec,roles,protectedRoles,guards,qqGuards,counts,locks,sourceFileHashes,manifestPath,manifestSha256:sha(fs.readFileSync(manifestPath)),createdAt:new Date().toISOString()};
+ const hostTool=path.join(import.meta.dirname,'agent-shared-entry-release-plan.mjs');
+ const hostToolHashes=Object.fromEntries(['agent-shared-entry-release-plan.mjs','agent-server-cutover.mjs','agent-production-entry-window.mjs'].map(name=>{const file=path.join(import.meta.dirname,name);return[file,sha(fs.readFileSync(file))];}));
+ const state={schemaVersion:'agent-entry-review-record-v1',composeContextVersion:2,spec,roles,protectedRoles,guards,qqGuards,counts,locks,sourceFileHashes,composeEnvironment,hostToolHashes,manifestPath,manifestSha256:sha(fs.readFileSync(manifestPath)),createdAt:new Date().toISOString()};
  fs.mkdirSync(record,{recursive:true,mode:0o700});fs.writeFileSync(path.join(record,'state.private.json'),JSON.stringify(state,null,2),{mode:0o600});
  for(const r of roles){for(const prefix of['target','compat'])fs.writeFileSync(path.join(record,prefix+'-'+r.role+'.json'),JSON.stringify(entryOverlay(r.role,r.compose.service,manifest.images[r.role==='executor'?'api':r.role].id,prefix==='compat'?'guarded-compat':spec.mode,r.environment),null,2),{mode:0o600});for(const file of r.compose.files){const target=path.join(record,sha(file)+'.compose.private');fs.copyFileSync(file,target);fs.chmodSync(target,0o600);}}
- const commands=releaseCommands(roles,record,path.join(releaseDir,'scripts/agent-shared-entry-release-plan.mjs'));
+ const commands=releaseCommands(roles,record,hostTool,process.execPath,composeEnvironment);
  for(const [name,text]of Object.entries(commands))fs.writeFileSync(path.join(record,name+'.review-only.sh'),text,{mode:0o600});
  const backups=Object.entries(spec.databases).map(([key,d])=>['docker','exec',d.container,'pg_dump','-U',d.user,'-d',d.database,'--format=custom'].map(quote).join(' ')+' > '+quote(path.join(record,key+'.dump')));
- fs.writeFileSync(path.join(record,'backup.review-only.sh'),'#!/usr/bin/env bash\nset -euo pipefail\numask 077\n'+[process.execPath,path.join(releaseDir,'scripts/agent-shared-entry-release-plan.mjs'),'window',record].map(quote).join(' ')+'\n'+backups.join('\n')+'\ncd '+quote(record)+'\nsha256sum api.dump qq.dump > BACKUP-SHA256SUMS\n',{mode:0o600});
- return{result:'ENTRY_COMMANDS_PREPARED_FOR_REVIEW',record,counts,windowClear:Object.values(counts).every(n=>n===0),commandsExecuted:false,permissionsModified:false,onlineChanged:false};
+ fs.writeFileSync(path.join(record,'backup.review-only.sh'),'#!/usr/bin/env bash\nset -euo pipefail\numask 077\n'+composeExports(composeEnvironment)+[process.execPath,hostTool,'window',record].map(quote).join(' ')+'\n'+backups.join('\n')+'\ncd '+quote(record)+'\nsha256sum api.dump qq.dump > BACKUP-SHA256SUMS\n',{mode:0o600});
+ return{result:'ENTRY_COMMANDS_PREPARED_FOR_REVIEW',record,counts,windowClear:Object.values(counts).every(n=>n===0),composeEnvironmentPreserved:true,apiComposeBindingsPreserved:true,composeContextVersion:2,hostToolsPinned:true,commandsExecuted:false,permissionsModified:false,onlineChanged:false};
 }
-function check(record,{backupRequired=true,compatibility=false}={}){
- const s=JSON.parse(fs.readFileSync(path.join(record,'state.private.json'))),tool=new Cutover(record);
+function verifyRecordFiles(s){
+ if(s.composeContextVersion!==2)throw Error('ENTRY_COMPOSE_CONTEXT_VERSION_REQUIRED');
+ if(!s.hostToolHashes||Object.keys(s.hostToolHashes).length!==3)throw Error('ENTRY_HOST_TOOL_PROOF_REQUIRED');
+ for(const[file,expected]of Object.entries(s.hostToolHashes))if(sha(fs.readFileSync(file))!==expected)throw Error('ENTRY_HOST_TOOL_CHANGED');
+ if(sha(fs.readFileSync(s.manifestPath))!==s.manifestSha256)throw Error('ENTRY_RELEASE_MANIFEST_CHANGED');
+ for(const[file,expected]of Object.entries(s.sourceFileHashes))if(sha(fs.readFileSync(file))!==expected)throw Error('ENTRY_ORIGINAL_COMPOSE_OR_SECRET_CHANGED');
+ for(const lock of s.locks)if(sha(fs.readFileSync(lock.file))!==lock.sha256)throw Error('ENTRY_OLD_LOCK_CHANGED');
+}
+export function composeInvocation(s,role,prefix,tail,inherited=process.env){
+ const r=s.roles.find(r=>r.role===role),api=s.roles.find(r=>r.role==='api');
+ if(!['api','executor','qq','web'].includes(role)||!r||!api||!['target','compat'].includes(prefix)||!Array.isArray(tail)||tail.some(v=>typeof v!=='string'))throw Error('ENTRY_COMPOSE_INVOCATION_INVALID');
+ const service=r.compose.service,allowed=[['up','-d','--no-build','--no-deps','--pull','never',service]];
+ if(['qq','executor','api'].includes(role))allowed.push(['stop','--timeout','60',service]);
+ if(role==='api'){
+  allowed.push(['run','--rm','--no-deps','--pull','never',service,'node','apps/api/src/agent-interaction-bootstrap-cli.mjs']);
+  if(prefix==='target')allowed.push(['run','--rm','--no-deps','--pull','never',service,'node','scripts/migrate-agent-shared-only.mjs']);
+ }
+ if(!allowed.some(a=>JSON.stringify(a)===JSON.stringify(tail)))throw Error('ENTRY_COMPOSE_ACTION_NOT_REVIEWED');
+ return{args:[...r.compose.args,'-f',path.join(s.recordDirectory,prefix+'-'+role+'.json'),...tail],options:{cwd:r.compose.directory,env:composeProcessEnvironment(s.composeEnvironment,api.environment,inherited)}};
+}
+export function runReviewedCompose(record,role,prefix,tail,{run}={}){
+ const s=JSON.parse(fs.readFileSync(path.join(record,'state.private.json')));verifyRecordFiles(s);
+ const invocation=composeInvocation({...s,recordDirectory:record},role,prefix,tail);
+ const tool=new Cutover(record,{run:run??readDocker});
+ if(JSON.stringify(resolveComposeEnvironment(tool.inspect(s.spec.roles.web)))!==JSON.stringify(s.composeEnvironment))throw Error('ENTRY_DOWNLOAD_SOURCE_CHANGED');
+ const r=s.roles.find(r=>r.role===role);if(!r)throw Error('ENTRY_COMPOSE_INVOCATION_INVALID');
+ const manifest=JSON.parse(fs.readFileSync(s.manifestPath));assertSharedRelease(manifest);
+ const expected=entryOverlay(role,r.compose.service,manifest.images[role==='executor'?'api':role].id,prefix==='compat'?'guarded-compat':s.spec.mode,r.environment);
+ if(JSON.stringify(JSON.parse(fs.readFileSync(path.join(record,prefix+'-'+role+'.json'))))!==JSON.stringify(expected))throw Error('ENTRY_REVIEWED_OVERLAY_CHANGED');
+ return tool.run(invocation.args,invocation.options);
+}
+export function check(record,{backupRequired=true,compatibility=false,run}={}){
+ const s=JSON.parse(fs.readFileSync(path.join(record,'state.private.json'))),tool=new Cutover(record,{run});
+ verifyRecordFiles(s);
+ if(JSON.stringify(resolveComposeEnvironment(tool.inspect(s.spec.roles.web)))!==JSON.stringify(s.composeEnvironment))throw Error('ENTRY_DOWNLOAD_SOURCE_CHANGED');
  if(sha(fs.readFileSync(s.manifestPath))!==s.manifestSha256)throw Error('ENTRY_RELEASE_MANIFEST_CHANGED');
  const manifest=JSON.parse(fs.readFileSync(s.manifestPath));assertSharedRelease(manifest);
  const migrations=tool.jsonSQL(s.spec.databases.api,'SELECT json_agg(json_build_array(version,checksum_sha256) ORDER BY version) FROM schema_migrations');if(![166,167,168].includes(migrations?.length)||JSON.stringify(migrations)!==JSON.stringify(manifest.migrations.slice(0,migrations.length)))throw Error('ENTRY_SCHEMA_BASELINE_REVIEW_REQUIRED');
@@ -98,5 +170,6 @@ function check(record,{backupRequired=true,compatibility=false}={}){
  console.log(JSON.stringify({result:'ENTRY_RELEASE_WINDOW_CLEAR',backupChecked:backupRequired,servicesRestarted:false,tasksRetried:false}));
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
- try{const[command,...args]=process.argv.slice(2);if(command==='plan'&&args.length===3)console.log(JSON.stringify(planEntryRelease(...args)));else if(['check','check-compat','window'].includes(command)&&args.length===1)check(args[0],{backupRequired:command!=='window',compatibility:command==='check-compat'});else throw Error('ENTRY_PLAN_ARGUMENTS_REQUIRED');}catch(error){console.error(JSON.stringify({code:/^ENTRY_[A-Z_]+$/.test(error.message)?error.message:'ENTRY_READONLY_PLAN_FAILED',servicesRestarted:false,tasksRetried:false}));process.exitCode=1;}
+ const[command,...args]=process.argv.slice(2);
+ try{if(command==='plan'&&args.length===3)console.log(JSON.stringify(planEntryRelease(...args)));else if(command==='compose'&&args.length>=4){const result=runReviewedCompose(args[0],args[1],args[2],args.slice(3));if(result)process.stdout.write(result+'\n');}else if(['check','check-compat','window'].includes(command)&&args.length===1)check(args[0],{backupRequired:command!=='window',compatibility:command==='check-compat'});else throw Error('ENTRY_PLAN_ARGUMENTS_REQUIRED');}catch(error){console.error(JSON.stringify({code:/^ENTRY_[A-Z_]+$/.test(error.message)?error.message:'ENTRY_READONLY_PLAN_FAILED',operation:error.operation??null,missingVariableNames:error.missingVariableNames??[],servicesRestarted:command==='compose'?null:false,executionMayHaveStarted:command==='compose',tasksRetried:false}));process.exitCode=1;}
 }
