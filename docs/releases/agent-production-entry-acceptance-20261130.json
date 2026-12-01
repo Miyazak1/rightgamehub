@@ -39,7 +39,6 @@
       "tests/platform/qq-policy-read.test.mjs": "a1d73b6d08595f3e83d6ff15d516068bffa374b2ddabcdf1aab1b2a87ebd1902",
       "tests/platform/agent-qq-admin-db.test.cjs": "b265acd340f05e5c941ddee97395c9a574798d170b9a0048cd3ef4ee249606a7",
       "tests/platform/qq-plugin-stability.test.mjs": "0cb1c943cb6faa37d4a6fc6cc0bdaf6f78612e3b7ed8bc0c735c6c0581fa79a6",
-      "tests/platform/qq-password-login.test.cjs": "cd892f0a9ab69d48e1e2d9094390ba95136c51786644cd53ef41afb17c7033b1",
       "apps/api/src/agent-channel-message-contracts.mjs": "05d25e95b59200a081338c7d0ba7b8c89477a9d605cc5c20f8b3b31e1addb2fd",
       "apps/api/src/agent-channel-context-protocol.mjs": "672579e31d9acfcde27a2923e45eaee7bd471d15a8fcaff363d3a34c51960acd",
       "apps/api/src/agent-channel-message-service.mjs": "7f3c97ef95261facfe385a8486f11ff89aca5437e3e17a9be3b05954be64226d",
@@ -91,7 +90,15 @@
       "apps/api/src/agent-interaction-worker-cli.mjs": "3e42e9ad6ab8a22fd2d67e746d27ea1df81f384ee4cd01f05318798e41920165",
       "apps/api/src/runtime.mjs": "3c896bd39d5e365e36460d4fec7a4112de234372003212b3425bc4d0042bc91e",
       "apps/api/src/app.mjs": "e59f218e168bd0c031a2cdab46966fc8217c710aa0631eae454cc1903abbf2e6"
-    }
+    },
+    "sourceDigestRecords": [
+      {
+        "algorithm": "SHA-256",
+        "digest": "cd892f0a9ab69d48e1e2d9094390ba95136c51786644cd53ef41afb17c7033b1",
+        "input": "Raw file bytes; UTF-8 with CRLF line endings",
+        "path": "tests/platform/qq-password-login.test.cjs"
+      }
+    ]
   },
   "managementUI": {
     "syntheticAuthenticatedUsers": true,
