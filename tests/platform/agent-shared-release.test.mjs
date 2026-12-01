@@ -1,0 +1,29 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {checkSharedMigrationCatalog} from '../../scripts/migrate-agent-shared-only.mjs';
+import {entryOverlay,releaseCommands,assertSharedRelease} from '../../scripts/agent-shared-entry-release-plan.mjs';
+test('shared migration accepts only exact reviewed 166/167/168 prefixes',()=>{
+ const catalog=Array.from({length:168},(_,i)=>({version:String(i+1).padStart(4,'0'),name:i===166?'0167_agent_memory_lifecycle.sql':i===167?'0168_agent_shared_conversations.sql':'old.sql',checksum:'sum'+i}));
+ const rows=catalog.map(m=>({version:m.version,checksum_sha256:m.checksum}));
+ for(const size of[166,167,168])assert.deepEqual(checkSharedMigrationCatalog(catalog,rows.slice(0,size)),catalog.slice(size));
+ for(const bad of[rows.slice(0,165),[...rows,rows[0]],rows.map((m,i)=>i===3?{...m,checksum_sha256:'changed'}:m),[rows[1],rows[0],...rows.slice(2)]])assert.throws(()=>checkSharedMigrationCatalog(catalog,bad));
+ assert.throws(()=>checkSharedMigrationCatalog(catalog.slice(0,167),rows.slice(0,166)));
+});
+test('shared target and compatibility overlay preserve environment and close shared features on rollback',()=>{
+ const image='sha256:'+'a'.repeat(64),retained={DATABASE_URL:'retained-fixture-reference',AGENT_SHARED_SESSIONS_ENABLED:'true'};
+ const target=entryOverlay('api','api',image,'unified',retained).services.api.environment;
+ assert.equal(target.DATABASE_URL,retained.DATABASE_URL);assert.equal(target.AGENT_SHARED_SESSIONS_ENABLED,'true');assert.equal(target.AGENT_CONVERSATION_SUMMARY_ENABLED,'true');
+ const compat=entryOverlay('executor','executor',image,'guarded-compat',retained).services.executor.environment;
+ assert.equal(compat.AGENT_SHARED_SESSIONS_ENABLED,'false');assert.equal(compat.AGENT_CONVERSATION_SUMMARY_ENABLED,'false');
+ assert(Object.entries(compat).filter(([k])=>/PAPER/.test(k)).every(([,v])=>v==='false'));
+ const roles=['api','executor','qq','web'].map(role=>({role,compose:{args:['compose','-f','/original/compose.json'],service:role}}));
+ const commands=releaseCommands(roles,'/private/record','/tools/plan.mjs','/root/node');
+ assert(commands.upgrade.includes('migrate-agent-shared-only.mjs'));assert(!commands.compatibility.includes('migrate-agent-shared-only.mjs'));
+ for(const bad of['down','restart','napcat','database','desktop','retry','prune'])assert(!commands.upgrade.includes("'"+bad+"'"));
+ assert(commands.upgrade.includes("'--no-deps' '--pull' 'never'"));assert(commands.compatibility.includes("'check-compat'"));
+});
+test('shared release requires real local evidence and unchanged production grant model',()=>{
+ const manifest={entryAuthority:'existing-domain-entry-v1',automaticGrants:false,features:{sharedConversations:true},migrations:Array(168),acceptance:{sharedLive:{result:'AGENT_SHARED_CONVERSATIONS_REAL_LOCAL_ACCEPTED'},productionPermissions:{result:'AGENT_PRODUCTION_PERMISSION_COMPATIBILITY_ACCEPTED',existingGrantCount:9,tools:8,automaticGrants:false}}};
+ assert.doesNotThrow(()=>assertSharedRelease(manifest));
+ for(const bad of[{...manifest,features:{}},{...manifest,migrations:Array(167)},{...manifest,automaticGrants:true},{...manifest,acceptance:{...manifest.acceptance,sharedLive:{}}}])assert.throws(()=>assertSharedRelease(bad));
+});
