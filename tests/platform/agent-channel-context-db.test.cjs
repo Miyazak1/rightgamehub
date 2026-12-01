@@ -59,13 +59,13 @@ test('D2 channel ingress: native fake QQ and authenticated Web traverse the unif
   await db.query('CREATE DATABASE ' + qqDatabase); qqUrl.pathname = '/' + qqDatabase;
   qqPool = new pg.Pool({ connectionString: qqUrl.href, max: 8 }); qqPool.on('error', () => {});
   let fixtureIndex = 0, remoteSequence = 900000;
-  async function fixture({groupId='200000001'}={}) {
+  async function fixture({groupId='200000001',sharedQuotes=false}={}) {
     const index = ++fixtureIndex, user = String(300000000 + index * 10), second = String(300000001 + index * 10);
     const config = parseConfig({ enabled: true, botId: String(100000000 + index * 10), groupId, allowedUsers: [user, second], dailyCalls: 100, userDailyCalls: 100,
       dailyTokens: 2000000, userMinuteMessages: 10, groupMinuteMessages: 30 }, { QQ_DATABASE_URL: qqUrl.href, QQ_ACCESS_TOKEN: 'offline-channel-token-'.repeat(3) });
     currentConfig = config; centralEnabled = true;
     let time = null, loseResponse = false, uncertain = false;
-    const metadata = createQQMessageContextAdapter({ agentId, clock: () => time ?? new Date() });
+    const metadata = createQQMessageContextAdapter({ agentId, clock: () => time ?? new Date(),sharedQuotes });
     const repo = new QQRepository(qqPool, config, { messageContext: metadata }); await repo.initialize(); await repo.enableControl(); await repo.enableAgentBridge();
     const bodies = [];
     const fetchImpl = async (url, options) => {
@@ -222,6 +222,16 @@ test('D2 channel ingress: native fake QQ and authenticated Web traverse the unif
     const { agentChannelSignature } = await load('agent-channel-protocol.mjs'), timestamp = String(Date.now()), requestId = randomUUID(), payload = { agentId, operation: 'submit', origin: { channel: 'qq' } };
     const v1Replay = await app.inject({ method: 'POST', url: '/v2/internal/agent/qq/messages', payload, headers: { 'x-agent-channel-time': timestamp, 'x-agent-channel-request': requestId, 'x-agent-channel-signature': agentChannelSignature(secret, timestamp, requestId, payload) } }); assert.equal(v1Replay.statusCode, 401);
   });
+  await t.test('opt-in worker maps cross-member native metadata and digest without loading foreign plaintext',async()=>{
+    const f=await fixture({sharedQuotes:true}),first=await round(f,901,'foreign quote original');
+    const target=f.sends.at(-1).remoteId;await f.service.receive(f.event(902,'quote other member',target,f.second));const sql=[];
+    const c={query:(query,args)=>{sql.push(query);return qqPool.query(query,args);}};
+    const prepared=await f.metadata.prepare(c,await f.row(902),f.config,randomUUID());
+    assert.equal(prepared.referenceResolution.reason,'shared-native-candidate');assert.equal(prepared.replyTo.actorRef,f.user);assert.equal(prepared.replyTo.reference.interactionId,first.row.id);
+    assert.equal(prepared.referenceResolution.sourceValueSha256,stableHash(first.result.reply));assert(!sql.some(q=>/^SELECT input_text,reply/.test(q)));
+    await f.service.tick();
+  });
+
   const protectedAfter = (await db.query(`SELECT
     (SELECT md5(string_agg(to_jsonb(t)::text,'' ORDER BY to_jsonb(t)::text)) FROM agent_capability_grants t) AS grants,
     (SELECT md5(string_agg(to_jsonb(t)::text,'' ORDER BY to_jsonb(t)::text)) FROM agent_blog_automation_settings t) AS plans,
@@ -230,4 +240,5 @@ test('D2 channel ingress: native fake QQ and authenticated Web traverse the unif
   assert.equal((await db.query('SELECT count(*)::int AS n FROM agent_tool_calls c JOIN agent_run_actions a ON a.id=c.action_id WHERE a.run_id IN(SELECT id FROM agent_runs WHERE agent_user_id=$1)', [agentId])).rows[0].n, 0);
   console.log(JSON.stringify({ result: 'AGENT_CHANNEL_CONTEXT_DB_ACCEPTED', syntheticProviderCalls: prompts.length, channelFixtures: fixtureIndex, realProviderCalls: 0,
     realQQLogins: 0, realQQSends: 0, schemaMigrationsAdded: false, nativeRecoveryChanged: false, protectedSettingsUnchanged: true, oldLiveTasksRetried: false, liveServicesTouched: false }));
+
 });

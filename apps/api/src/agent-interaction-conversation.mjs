@@ -33,6 +33,7 @@ export function createAgentConversationExecutor({repository,service,ports,practi
  const readRun=async id=>(await pool.query('SELECT id,status,workflow_version,output_id,error_code,input_json FROM agent_runs WHERE id=$1 AND agent_user_id=$2',[id,service.agentId])).rows[0];
  return async function execute(row,{signal}={}){
   if(row.input_json.messageV2?.conversationProjectionVersion===1&&!contextService?.sharedSessionVersion)interactionFail('AGENT_SESSION_EXECUTOR_REQUIRED',409);
+  if(row.input_json.messageV2?.requiredSharedQuoteVersion===1&&contextService?.sharedQuoteVersion!==1)interactionFail('AGENT_SHARED_QUOTE_EXECUTOR_REQUIRED',409);
   const {agent,principal}=await service.authorize(row.origin_json);
   const id=interactionId([row.id,'conversation-run']);let run=await readRun(id);
   if(run?.workflow_version>=3&&mode!=='unified')interactionFail('AGENT_CONTEXT_RESUME_DISABLED',409);

@@ -4,8 +4,11 @@ import {createQQMessageContextAdapter}from'../apps/qq-channel/src/message-contex
 import {createQQChannelPluginHost}from'../apps/qq-channel/src/plugin-catalog.mjs';import{OneBotGateway}from'../apps/qq-channel/src/onebot.mjs';
 const s=JSON.parse(fs.readFileSync('/config/worker.private.json','utf8'));
 if(s.schemaVersion!=='qq-shared-live-worker-v1'||!/^qq_shared_live_[a-f0-9]{32}$/.test(s.labId)||s.config.botId!=='3922489710')throw Error('LOCAL_LIVE_SCOPE_REQUIRED');
+let sharedQuoteAcceptance=false;
+try{const a=JSON.parse(fs.readFileSync('/config/shared-quote-acceptance.private.json','utf8'));if(a.schemaVersion!=='qq-shared-quote-local-v1'||a.labId!==s.labId||a.enabled!==true)throw Error('LOCAL_SHARED_QUOTE_SCOPE_REQUIRED');sharedQuoteAcceptance=true;}catch(error){if(error.code!=='ENOENT')throw error;}
+if(sharedQuoteAcceptance)s.env={...s.env,QQ_AGENT_CONTEXT_ENABLED:'true',QQ_AGENT_SHARED_QUOTES_ENABLED:'true'};
 const{Pool}=createRequire(new URL('../apps/qq-channel/package.json',import.meta.url))('pg'),config=parseConfig(s.config,s.env),pool=new Pool({connectionString:config.databaseUrl,max:6,statement_timeout:10000});
-const repository=new QQRepository(pool,config,{messageContext:createQQMessageContextAdapter({agentId:s.agentId})});
+const repository=new QQRepository(pool,config,{messageContext:createQQMessageContextAdapter({agentId:s.agentId,sharedQuotes:sharedQuoteAcceptance})});
 const ingress={observed:0,marked:0,accepted:0,rejected:0,replayed:0,disconnects:0},host=createQQChannelPluginHost({env:s.env});let runtime,gateway,last=null,control;
 const log=v=>{if(['listening','control-listening','gateway-connected','gateway-disconnected','worker-waiting','admission','admission-failed'].includes(v.event))console.log(JSON.stringify({at:new Date().toISOString(),event:v.event,code:v.code??null}));};
 async function receive(event,handler){

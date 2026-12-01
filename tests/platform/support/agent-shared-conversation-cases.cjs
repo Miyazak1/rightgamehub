@@ -6,7 +6,7 @@ module.exports=async({t,fixture,db,repo,runtime,load,configure})=>{
   if(qq){const {createAgentInteractionService}=await load('agent-interaction-service.mjs');f={...f,interaction:createAgentInteractionService({repository:repo,agentId:f.agentId,readQQPolicy:async()=>{if(++policyReads>policyReadLimit)throw Object.assign(Error(),{code:'QQ_CONTROL_RATE_LIMIT'});return{agentId:f.agentId,botId:'3922489710',groupId:'905757031',allowedUsers:secondAllowed?['495469022','52399347']:['495469022'],enabled};}})};}
   const {assembly,ports}=await configure(f,providerGateway,true,{sharedSessionsEnabled:true,summariesEnabled:true,clock});
   async function send(text,origin=qq?f.qq():f.origin(),{reply='合成回复',control=false,model=false,quote=null}={}){
-   const input=origin.channel==='qq'?{schemaVersion:'agent-channel-message-v2',requestId:randomUUID(),message:text,replyTo:quote?{agentId:f.agentId,channel:'qq',actorRef:origin.actorRef,conversationRef:origin.conversationRef,reference:{kind:'conversation',interactionId:quote.id,part:'reply'}}:null,referenceResolution:quote?{state:'resolved',reason:'native-source-mapped',nativeMessageId:'999999',sourceValueSha256:stableHash(quote.row.result_json.reply)}:null,source:{schemaVersion:'qq-message-source-v2',botId:origin.botId,groupId:origin.groupId,userId:origin.actorRef,messageId:origin.eventRef,mentions:[origin.botId],replyMessageId:quote?'999999':null}}:{schemaVersion:'agent-web-message-v2',requestId:origin.eventRef,conversationId:origin.conversationRef,message:text,replyTo:null};
+   const input=origin.channel==='qq'?{schemaVersion:'agent-channel-message-v2',requestId:randomUUID(),message:text,replyTo:quote?{agentId:f.agentId,channel:'qq',actorRef:quote.origin.actorRef,conversationRef:quote.origin.conversationRef,reference:{kind:'conversation',interactionId:quote.id,part:quote.part??'reply'}}:null,referenceResolution:quote?{state:'resolved',reason:quote.origin.actorRef===origin.actorRef?'native-source-mapped':'shared-native-candidate',nativeMessageId:'999999',sourceValueSha256:quote.hash??stableHash(quote.part==='request'?quote.row.input_json.message:quote.row.result_json.reply)}:null,source:{schemaVersion:'qq-message-source-v2',botId:origin.botId,groupId:origin.groupId,userId:origin.actorRef,messageId:origin.eventRef,mentions:[origin.botId],replyMessageId:quote?'999999':null}}:{schemaVersion:'agent-web-message-v2',requestId:origin.eventRef,conversationId:origin.conversationRef,message:text,replyTo:null};
    const receipt=origin.channel==='qq'?await assembly.channelService.qqReceive(origin,input):await assembly.channelService.webReceive({userId:origin.actorRef},input);
    const leased=await repo.claim(f.agentId,'message');assert.equal(leased.id,receipt.id);
    const result=control||model?await assembly.conversation(leased):{reply};await repo.settle(leased,{result});
@@ -19,6 +19,53 @@ module.exports=async({t,fixture,db,repo,runtime,load,configure})=>{
  const invariant=async f=>(await db.query(`SELECT json_build_object('grants',(SELECT json_agg(g ORDER BY id) FROM agent_capability_grants g WHERE agent_user_id=$1),
   'schedules',(SELECT json_agg(s ORDER BY id) FROM agent_schedules s WHERE agent_user_id=$1),'settings',(SELECT json_agg(b) FROM agent_blog_automation_settings b WHERE agent_user_id=$1),
   'participants',(SELECT json_agg(p ORDER BY channel,actor_ref) FROM agent_channel_participants p WHERE agent_user_id=$1)) value`,[f.agentId])).rows[0].value;
+ await t.test('native cross-member quote resolves only a current shared source, with author and exact text provenance',async()=>{
+  const x=await setup({qq:true}),{f,assembly,send,command}=x,other=()=>f.qq('52399347');
+  const privateA=await send('PRIVATE BEFORE SHARED 3901'),a=await send('创建锚点'),b=await send('乙锚点',other()),room=await x.create(a);
+  await assembly.sessions.execute(b.access,command('join',{sessionId:room.sessionId,expectedRevision:room.revision}));
+  const source=await send('共享原文 岩雀7041',{...f.qq()},{reply:'共享答复 溪桥8526'});
+  const incoming=await send('只读被引用原文',other(),{quote:{...source,part:'request'}}),request=await assembly.context.assemble(incoming.access);
+  assert.equal(request.quote.state,'resolved');assert.equal(request.quote.content.text,source.row.input_json.message);assert.equal(request.quote.provenance.sourceActorRef,source.origin.actorRef);
+  assert.equal(request.quote.provenance.sharedSessionId,room.sessionId);assert.equal(request.message.requiredSharedQuoteVersion,1);assert.equal(assembly.context.sharedQuoteVersion,1);
+  const outgoing=await send('只读被引用回复',other(),{quote:source}),reply=await assembly.context.assemble(outgoing.access);
+  assert.equal(reply.quote.content.text,source.row.result_json.reply);assert.equal(reply.quote.authority,'data-only');assert.equal(reply.quote.provenance.sourceValueSha256,stableHash(source.row.result_json.reply));
+  assert(!JSON.stringify(reply).includes('PRIVATE BEFORE SHARED'));assert.deepEqual(reply.preferenceData.items,[]);
+  const mismatch=await send('伪造传输正文摘要',other(),{quote:{...source,hash:'0'.repeat(64)}});assert.equal((await assembly.context.assemble(mismatch.access)).quote.reason,'native-source-text-mismatch');
+  const privateQuote=await send('引用另一个人的私人原文',other(),{quote:privateA}),blocked=await assembly.context.assemble(privateQuote.access);
+  assert.equal(blocked.quote.state,'forbidden');assert(!JSON.stringify(blocked).includes('PRIVATE BEFORE SHARED'));
+ });
+ await t.test('cross-member quote is revoked with membership/lifecycle and cannot fall back to private read',async()=>{
+  const x=await setup({qq:true}),{f,assembly,send,command}=x,other=()=>f.qq('52399347'),a=await send('甲锚点'),b=await send('乙锚点',other()),room=await x.create(a);
+  const joined=await assembly.sessions.execute(b.access,command('join',{sessionId:room.sessionId,expectedRevision:room.revision}));
+  const source=await send('只能在有效话题读到的原文',{...f.qq()},{reply:'退出后不能从引用恢复'}),q=await send('共享跨人引用',other(),{quote:source}),before=await assembly.context.assemble(q.access);
+  assert.equal(before.quote.state,'resolved');
+  await assembly.sessions.execute(a.access,command('leave',{sessionId:room.sessionId,expectedRevision:joined.revision}));
+  await assert.rejects(assembly.context.revalidate(q.access,before));
+  const after=await send('退出后的全新引用',other(),{quote:source}),hidden=await assembly.context.assemble(after.access);assert.equal(hidden.quote.state,'forbidden');assert(!JSON.stringify(hidden).includes('退出后不能从引用恢复'));
+  assert.equal((await repo.get(source.id)).result_json.reply,'退出后不能从引用恢复');
+ });
+ await t.test('source withdrawal and author revocation invalidate native cross-member quotes without rewriting originals',async()=>{
+  for(const action of ['forget','revoke']){
+   const x=await setup({qq:true}),{f,assembly,send,command}=x,other=()=>f.qq('52399347'),a=await send('甲'),b=await send('乙',other()),room=await x.create(a);
+   await assembly.sessions.execute(b.access,command('join',{sessionId:room.sessionId,expectedRevision:room.revision}));
+   const source=await send('撤回来源',other(),{reply:'撤回后不可引用的答复'}),quote=await send('引用另一成员答复',f.qq(),{quote:source}),frozen=await assembly.context.assemble(quote.access);
+   assert.equal(frozen.quote.state,'resolved');
+   if(action==='forget'){const control=await send('记忆 帮助',other(),{control:true});await assembly.memory.execute(control.access,{schemaVersion:'agent-memory-command-v1',requestId:randomUUID(),operation:'forget',reference:{kind:'conversation',interactionId:source.id,part:'request'},expectedRevision:0});}else x.revokeSecond();
+   await assert.rejects(assembly.context.revalidate(quote.access,frozen));
+   const next=await send('全新引用请求',f.qq(),{quote:source});
+   if(action==='revoke')await assert.rejects(assembly.context.assemble(next.access),{code:'AGENT_INTERACTION_CHANNEL_DENIED'});
+   else{const current=await assembly.context.assemble(next.access);assert.equal(current.quote.state,'forbidden');assert(!JSON.stringify(current).includes('撤回后不可引用的答复'));}
+   assert.equal((await repo.get(source.id)).result_json.reply,'撤回后不可引用的答复');
+  }
+ });
+ await t.test('cross-member candidate cannot target another agent/group or use an executor without the quote feature',async()=>{
+  const x=await setup({qq:true}),{f,assembly,send,command}=x,a=await send('甲'),b=await send('乙',f.qq('52399347')),room=await x.create(a);
+  await assembly.sessions.execute(b.access,command('join',{sessionId:room.sessionId,expectedRevision:room.revision}));
+  const source=await send('同群来源'),quote=await send('跨人引用',f.qq('52399347'),{quote:source});
+  for(const changed of[{...quote.input.replyTo,agentId:randomUUID()},{...quote.input.replyTo,conversationRef:'3922489710:905757032:495469022'},{...quote.input.replyTo,reference:{...quote.input.replyTo.reference,part:'task-reply',taskId:randomUUID()}}])await assert.rejects(assembly.channelService.qqReceive({...quote.origin,eventRef:String(Number(quote.origin.eventRef)+100000)}, {...quote.input,requestId:randomUUID(),source:{...quote.input.source,messageId:String(Number(quote.origin.eventRef)+100000)},replyTo:changed}),{code:'AGENT_CHANNEL_REFERENCE_INVALID'});
+  const {createAgentConversationExecutor}=await load('agent-interaction-conversation.mjs'),legacy=createAgentConversationExecutor({repository:repo,service:f.interaction,ports:x.ports,practiceService:{},contextMode:'unified',contextService:{...assembly.context,sharedQuoteVersion:0}});
+  await assert.rejects(legacy(quote.row),{code:'AGENT_SHARED_QUOTE_EXECUTOR_REQUIRED'});
+ });
  await t.test('shared sessions require explicit invitations/joins and isolate private history, preferences and personal tools',async()=>{
   const x=await setup(),{f,assembly,send,create,command}=x,bOrigin=()=>f.origin(f.other,randomUUID()),a=await send('私人暗号 A。我喜欢简短回答'),b=await send('私人暗号 B',bOrigin());
   const pref=await assembly.memory.execute(a.access,f.proposal(a));await assembly.memory.execute(a.access,f.command('confirm',pref.memoryId,1));

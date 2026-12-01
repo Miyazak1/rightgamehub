@@ -1,0 +1,240 @@
+{
+  "result": "AGENT_CROSS_MEMBER_QUOTES_AND_STABILITY_LOCAL_ACCEPTED",
+  "status": "accepted-local",
+  "at": "2026-12-01T09:03:45.861Z",
+  "localOnly": true,
+  "fullRegression": {
+    "passed": 244,
+    "frozenSourcesChecked": 388,
+    "proof": "E:/CodexData/build/Right/agent-server-preflight/20261201/cross-member-quote-full-r2/acceptance.json"
+  },
+  "realCrossMemberQuote": {
+    "result": "REAL_QQ_CROSS_MEMBER_QUOTE_ACCEPTED",
+    "at": "2026-12-01T08:57:20.469Z",
+    "sourceInteractionId": "29e23997-6c5f-599f-8af7-6e97140df48c",
+    "quoteInteractionId": "6aa96a4b-24d2-5390-8874-30980421812d",
+    "sessionId": "3ae5ee42-6e67-4347-8964-ac89f3b647f4",
+    "checks": {
+      "exactSource": true,
+      "exactQuoteReply": true,
+      "differentRealActors": true,
+      "sameTopic": true,
+      "quoteVersion": true,
+      "nativeReplyMapping": true,
+      "APIReference": true,
+      "nativeTextHash": true,
+      "originalText": true,
+      "sourceAuthor": true,
+      "sourceSession": true,
+      "replyDelivered": true,
+      "sourceDelivered": true,
+      "sourcesAuthorized": true,
+      "privateDataAbsent": true,
+      "oneAttemptEach": true,
+      "withinAge": true,
+      "originalCallLimit": true
+    },
+    "sourceAgeSeconds": 181.845,
+    "providerCalls": 24,
+    "oldTasksRetried": false,
+    "onlineTouched": false
+  },
+  "stability": {
+    "result": "QQ_LOCAL_STABILITY_SPECIAL_COMPOSITE_ACCEPTED",
+    "coverageCount": 35,
+    "soak": {
+      "result": "QQ_SOCKET_SOAK_ACCEPTED",
+      "elapsedMilliseconds": 180001,
+      "reconnectCycles": 60,
+      "nativeSamples": 36,
+      "statusReads": 60000,
+      "uniqueSyntheticMessages": 60,
+      "duplicateFrames": 9,
+      "wrongGroupIgnored": 4,
+      "acknowledgedSends": 59,
+      "uncertainSends": 1,
+      "pendingActions": 0,
+      "peakSocketClients": 1,
+      "backendTaskStayedBlocked": true,
+      "nativeBackend": "synthetic; real sampling timers",
+      "realQQLoginUsed": false,
+      "realModelCalls": 0,
+      "oldTasksRetried": false
+    },
+    "splitRunEvidence": true,
+    "initialFailedRunRetained": true,
+    "proof": "E:/CodexData/build/Right/agent-server-preflight/20261201/qq-stability-guardian-correction-r1/composite-acceptance.json"
+  },
+  "preservation": {
+    "staticAndHistoricalTables": 14,
+    "unchanged": true,
+    "oldFailuresRemainOneAttempt": true,
+    "privateConfigFilesUnchanged": true,
+    "newQrRefreshAndLoginAudited": true,
+    "permissionsOrBudgetLimitsExpanded": false,
+    "originalProviderCountBefore": 22,
+    "providerCountAfter": 24,
+    "quotaReset": false
+  },
+  "evidence": {
+    "apiReload": "E:/CodexData/build/Right/agent-server-preflight/20261201/qq-shared-real-lab-r1/api-reload-1796114389486.json",
+    "workerStartOnly": "E:/CodexData/build/Right/agent-server-preflight/20261201/qq-shared-real-lab-r1/cross-quote-worker-start-only-verified.json",
+    "beforeCloseQuoteRead": "E:/CodexData/build/Right/agent-server-preflight/20261201/qq-shared-real-lab-r1/cross-quote-before-close-read.json",
+    "nativeDigestContract": "E:/CodexData/build/Right/agent-server-preflight/20261201/qq-shared-real-lab-r1/cross-quote-digest-contract.json",
+    "preservation": "E:/CodexData/build/Right/agent-server-preflight/20261201/qq-shared-real-lab-r1/cross-quote-preservation-proof.json",
+    "transportRecovery": "E:/CodexData/build/Right/agent-server-preflight/20261201/qq-shared-real-lab-r1/disconnect-1796115225835.json",
+    "afterCloseQuoteRead": "E:/CodexData/build/Right/agent-server-preflight/20261201/qq-shared-real-lab-r1/cross-quote-after-close-read.json",
+    "finalPreservation": "E:/CodexData/build/Right/agent-server-preflight/20261201/qq-shared-real-lab-r1/cross-quote-preservation-final.json",
+    "finalRealObservation": "E:/CodexData/build/Right/agent-server-preflight/20261201/qq-shared-real-lab-r1/cross-quote-final-observation.json"
+  },
+  "sourceDigestRecords": [
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-channel-message-service.mjs",
+      "digest": "442b1624a6fe0ff577bcd214e40c18672c5d4915d8966961288f4670e43740cf"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-common-conversation-context.mjs",
+      "digest": "0b0dcea105274aa7cc0145aea41e0e4a82fdd5a5835a9c0fd3ca79b277b775bd"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-context-service.mjs",
+      "digest": "161cc565cf997ae0df677e0afd36145b2bd3fbc55586fdc577c12e55e8ef427c"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-conversation-projection-service.mjs",
+      "digest": "83aa239ebc721147d83d97ab62e070b66fa0535a9c696b2eae47df95cfd2246e"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-interaction-conversation.mjs",
+      "digest": "128e0e0f9c880e87202aa167919dc3b31be9a0ab3b9cd7fa158b0afa1d3be73d"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-message-envelope.mjs",
+      "digest": "95c2bd639a9db5d9fefecc4f4a098bdd03b2002813e206bf8d967c3e9e9078cc"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-unified-architecture.mjs",
+      "digest": "51ec2678fc56c1ef7711c5289a6c8bf391c2034bc531d2ae532b326d6facb091"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/qq-channel/src/message-context.mjs",
+      "digest": "104e4cc9395eafe4f7815e0bd445c29d1c6d268b796b468ba27ebfa0065abcde"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/qq-channel/src/plugins/qq/runtime.mjs",
+      "digest": "3610c55cce7e4ef0caa643256176215ec18412ed490c23f57cfab2f0974d84bb"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "scripts/qq-shared-live-worker.mjs",
+      "digest": "802705506ce4e38d54075217c588010b232af164b86def7558c2324ce93163d0"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "scripts/qq-shared-live-audit.mjs",
+      "digest": "9c22e9cd1e9e5fbdd1d6b68323f52e18ca3f58d3f255fea6e58148333786d05c"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "scripts/reload-qq-shared-quote-worker-local.mjs",
+      "digest": "ac83291924454e47ae34aa56e4dedcf38a27e4677cfbdf893ce147e873aa04d3"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "scripts/verify-qq-stability-local.mjs",
+      "digest": "9dc052c0fc3dd815f63b2ed04db56fc3b55c01b6138fe2729fa5c2dd9828c6be"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/qq-transport-soak.test.mjs",
+      "digest": "fc30d24e0b8287e459720c2bda4c1e133119b4393ed1bf8c5cdf12487288612d"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/agent-channel-context-db.test.cjs",
+      "digest": "ef88ce6a1cc92ca83d1b8808e34082ef5efe2aeb379ab6a28ac10dcf739e58b3"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/qq-channel-plugin.test.mjs",
+      "digest": "1f4b081b991903da72c683271c27c5064d14307f63b808c21bc68a1d82f8077d"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/support/agent-shared-conversation-cases.cjs",
+      "digest": "9f8e9be26fbe794f6dc990ab1b16b2877faea607ca0ec732badac92549b7a1a5"
+    }
+  ],
+  "uncovered": [
+    "actual host power failure and gateway restart recovery",
+    "long-term or 24-hour stability",
+    "actual Tencent kick deliberately injected in this phase",
+    "real cross-member human request quote (API/offline covered; real bot reply covered)",
+    "production Compose/release window and full production browser retest"
+  ],
+  "oldReleaseArchiveUnchanged": true,
+  "newReleasePrepared": false,
+  "onlineTouched": false,
+  "paperEnabled": false,
+  "oldTasksRetried": false,
+  "committed": false,
+  "pushed": false,
+  "closedTopicQuoteCheck": {
+    "result": "CROSS_MEMBER_QUOTE_CLOSED_RECALL_DENIED",
+    "at": "2026-12-01T09:01:26.524Z",
+    "sessionState": "closed",
+    "revision": 3,
+    "bothMembersLeft": true,
+    "deniedCode": "AGENT_SESSION_SOURCE_CHANGED",
+    "oldCompletedResultRetained": true,
+    "oldTasksRetried": false,
+    "newModelCalls": 0,
+    "readOnly": true,
+    "onlineTouched": false
+  },
+  "fixtureIncidents": [
+    {
+      "stage": "worker-load",
+      "code": "QQ_AGENT_SHARED_QUOTE_CONTEXT_REQUIRED",
+      "resolution": "QA-only in-memory paired flags, start-only compensation, original private config and data preserved",
+      "failedRecordRetained": true
+    },
+    {
+      "stage": "qr-refresh",
+      "code": "QQ_CONTROL_INPUT",
+      "resolution": "first request rejected before mutation; new request used authoritative login revision and succeeded",
+      "failedRecordRetained": true
+    },
+    {
+      "stage": "stability-container",
+      "code": "EROFS",
+      "resolution": "single guardian rerun with container-only /var/lock tmpfs",
+      "failedRecordRetained": true
+    }
+  ],
+  "nativeLoginIncident": {
+    "marker": "KickedOffline",
+    "markerAt": "2026-12-01T07:47:47.024178849Z",
+    "beforeThisGoal": true,
+    "causeNotInferred": true,
+    "manualQrRefreshAndLoginObserved": true,
+    "nativeGatewayRestarted": false
+  },
+  "finalRealObservation": {
+    "healthySamples": 6,
+    "distinctSnapshots": 6,
+    "observedMilliseconds": 26159,
+    "longTermStabilityProven": false
+  },
+  "publicationStateAsOf": "2026-12-01T09:03:45.861Z",
+  "publicationNote": "Commit/push flags describe the local acceptance capture; later source publication and release status are tracked in PR #11."
+}

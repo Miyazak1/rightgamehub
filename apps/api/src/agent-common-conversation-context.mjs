@@ -10,7 +10,7 @@ export function createCommonConversationContext({base,projections,withAuthorizat
   if(Buffer.byteLength(JSON.stringify(out))>value.limits.maxContextBytes)memoryFail('AGENT_CONTEXT_BUDGET_EXCEEDED',413);
   return freezeMemory(out);
  };
- return Object.freeze({agentId:base.agentId,sharedSessionVersion:1,
+ return Object.freeze({agentId:base.agentId,sharedSessionVersion:1,sharedQuoteVersion:projections.sharedQuoteVersion,
   async assemble(access){return withAuthorizationSnapshot(async()=>{const value=await base.assemble(access),data=await projections.project(access,{materialize:true});await base.revalidate(access,value);return finish(value,data);});},
   async revalidate(access,projection){return withAuthorizationSnapshot(async()=>{
    if(stableHash(projection?.conversationData)!==projection?.conversationDataSha256)memoryFail('AGENT_SESSION_SOURCE_CHANGED',409);

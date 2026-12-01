@@ -119,5 +119,24 @@ export function createAgentConversationProjectionService({pool,interactionServic
   });
   return value;
  }
- return Object.freeze({agentId,project});
+ async function resolveQuote(access,message,limits){
+  const target=message.replyTo,deny=reason=>({state:'forbidden',reason,reference:null});
+  if(!sessions||message.requiredSharedQuoteVersion!==1||message.referenceResolution?.reason!=='shared-native-candidate'
+   ||target?.agentId!==agentId||target.channel!=='qq'||target.actorRef===message.scope.actorRef
+   ||target.conversationRef!==[message.spaceRef.botId,message.spaceRef.groupId,target.actorRef].join(':')||!['request','reply'].includes(target.reference?.part))return deny('shared-native-source-forbidden');
+  // This is the same bounded, lifecycle- and lineage-filtered source set used
+  // by the common projection. Never fall back to a foreign private memory read.
+  const before=await read(access,Date.now()+8000),row=before.rows.find(r=>r.id===target.reference.interactionId&&r.actor_ref===target.actorRef&&r.conversation_ref===target.conversationRef);
+  if(!before.session||before.session.sessionId!==message.sharedSession?.sessionId||!row)return deny('shared-native-source-unavailable');
+  const request=target.reference.part==='request',text=request?row.input_json.message:row.result_json?.reply;
+  if(typeof text!=='string')memoryFail('AGENT_SESSION_SOURCE_INVALID',503);
+  const content={role:request?'user':'assistant',text},age=clock().getTime()-new Date(row.created_at).getTime();
+  if(message.referenceResolution.sourceValueSha256!==stableHash(text))return{state:'missing',reason:'native-source-text-mismatch',reference:target.reference};
+  if(age<0||age>limits.quoteMaxAgeSeconds*1000)return{state:'expired',reason:'quote-context-age-limit',reference:target.reference};
+  if(Buffer.byteLength(JSON.stringify(content))>limits.maxQuoteBytes)return{state:'missing',reason:'quote-context-byte-limit',reference:target.reference};
+  return{state:'resolved',reference:target.reference,content,contentSha256:stableHash(content),authority:'data-only',provenance:{store:'agent_interactions',recordId:row.id,
+   field:request?'input_json.message':'result_json.reply',runId:row.run_id??null,parentInteractionId:null,createdAt:iso(row.created_at),inputSha256:request?row.input_sha256:null,
+   sourceValueSha256:stableHash(text),sourceActorRef:row.actor_ref,sharedSessionId:before.session.sessionId,sharedSessionRevision:before.session.revision}};
+ }
+ return Object.freeze({agentId,project,resolveQuote,sharedQuoteVersion:sessions?1:0});
 }

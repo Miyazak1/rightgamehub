@@ -14,8 +14,11 @@ export function createQQChannelRuntime({config,pool,managed=false,useAgent=false
  if(useAgent&&!managed)fail('QQ_AGENT_MANAGED_CHANNEL_REQUIRED');
  if(env.QQ_AGENT_CONTEXT_ENABLED!=null&&!['true','false'].includes(env.QQ_AGENT_CONTEXT_ENABLED))fail('QQ_AGENT_CONTEXT_ENABLE_FLAG_INVALID');
  if(env.QQ_AGENT_CONTEXT_ENABLED==='true'&&(!managed||!useAgent))fail('QQ_AGENT_CONTEXT_MANAGED_AGENT_REQUIRED');
- repository??=new QQRepository(pool,config,{messageContext:env.QQ_AGENT_CONTEXT_ENABLED==='true'?createQQMessageContextAdapter({agentId:env.QQ_ADMIN_AGENT_USER_ID}):null});
+ if(env.QQ_AGENT_SHARED_QUOTES_ENABLED!=null&&!['true','false'].includes(env.QQ_AGENT_SHARED_QUOTES_ENABLED))fail('QQ_AGENT_SHARED_QUOTE_FLAG_INVALID');
+ if(env.QQ_AGENT_SHARED_QUOTES_ENABLED==='true'&&env.QQ_AGENT_CONTEXT_ENABLED!=='true')fail('QQ_AGENT_SHARED_QUOTE_CONTEXT_REQUIRED');
+ repository??=new QQRepository(pool,config,{messageContext:env.QQ_AGENT_CONTEXT_ENABLED==='true'?createQQMessageContextAdapter({agentId:env.QQ_ADMIN_AGENT_USER_ID,sharedQuotes:env.QQ_AGENT_SHARED_QUOTES_ENABLED==='true'}):null});
  if(env.QQ_AGENT_CONTEXT_ENABLED==='true'&&!repository.messageContext)fail('QQ_AGENT_CONTEXT_REPOSITORY_REQUIRED');
+ if(env.QQ_AGENT_SHARED_QUOTES_ENABLED==='true'&&repository.messageContext?.sharedQuoteVersion!==1)fail('QQ_AGENT_SHARED_QUOTE_REPOSITORY_REQUIRED');
  const controller=new AbortController();let service,gateway,napcat,control,starting=null,started=false,closed=false,lastFault=null,sampleTimer=null,sampling=null,lastSampleFault=null,lastSampleLogged=0;
  const status=()=>({plugin:{...binding},started,stopped:controller.signal.aborted,managed,executionMode:useAgent?'agent':'legacy',contextProtocol:useAgent&&(contextClient||env.QQ_AGENT_CONTEXT_ENABLED==='true')?'context-v2':'v1',lastFault,paperEnabled:false});
  const pluginStatus=()=>{let enabled=true;try{assertAvailable();}catch{enabled=false;}return {plugins:[{...binding,kind:'channel',activeVersion:true,enabled}],channelRuntime:status()};};

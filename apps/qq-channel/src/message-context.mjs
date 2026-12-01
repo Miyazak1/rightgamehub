@@ -21,14 +21,14 @@ export function parseInboundWithContext(config, event) {
 
 // Only metadata is appended to the existing immutable event journal. The
 // accepted input and metadata share the existing admission transaction.
-export function createQQMessageContextAdapter({ agentId, clock = () => new Date(), maxAgeSeconds = 600 }) {
-  if (!interactionUuid(agentId) || typeof clock !== 'function' || !Number.isSafeInteger(maxAgeSeconds) || maxAgeSeconds < 1 || maxAgeSeconds > 600) reject('QQ_CONTEXT_CONFIG_INVALID');
+export function createQQMessageContextAdapter({ agentId, clock = () => new Date(), maxAgeSeconds = 600,sharedQuotes=false }) {
+  if (!interactionUuid(agentId) || typeof sharedQuotes!=='boolean'||typeof clock !== 'function' || !Number.isSafeInteger(maxAgeSeconds) || maxAgeSeconds < 1 || maxAgeSeconds > 600) reject('QQ_CONTEXT_CONFIG_INVALID');
   async function event(c, channelId, messageId, type) {
     const rows = (await c.query('SELECT details FROM mooyu_qq.events WHERE channel_id=$1 AND message_id=$2 AND event_type=$3 ORDER BY id LIMIT 2', [channelId, messageId, type])).rows;
     if (rows.length > 1) reject('QQ_CONTEXT_JOURNAL_AMBIGUOUS');
     return rows[0]?.details ?? null;
   }
-  return Object.freeze({ parseInbound: parseInboundWithContext,
+  return Object.freeze({ parseInbound: parseInboundWithContext,sharedQuoteVersion:sharedQuotes?1:0,
     async record(c, input, config) {
       if (!input.channelSource || input.channelSource.groupId !== config.groupId) reject('QQ_CONTEXT_SOURCE_REQUIRED');
       await c.query(`INSERT INTO mooyu_qq.events(channel_id,message_id,event_type,details) VALUES($1,$2,'message-context-v2',$3)`,
@@ -55,6 +55,7 @@ export function createQQMessageContextAdapter({ agentId, clock = () => new Date(
         // loaded. Native bot replies require an acknowledged remote message ID.
         const targets = (await c.query(`SELECT m.message_id,m.user_id,m.origin_group_id,m.created_at,m.status,m.error_code,
             m.remote_message_id,l.interaction_id,l.task_id,d.source_message_id,
+            encode(sha256(convert_to(to_jsonb(CASE WHEN m.remote_message_id=$3 AND m.status='delivered' THEN m.reply ELSE m.input_text END)::text,'UTF8')),'hex') AS source_value_sha256,
             EXISTS(SELECT 1 FROM mooyu_qq.agent_image_pages p WHERE p.channel_id=m.channel_id AND p.message_id=m.message_id) AS image
           FROM mooyu_qq.messages m LEFT JOIN mooyu_qq.agent_deliveries d ON d.channel_id=m.channel_id AND d.message_id=m.message_id
           LEFT JOIN mooyu_qq.agent_links l ON l.channel_id=m.channel_id AND l.message_id=COALESCE(d.source_message_id,m.message_id)
@@ -66,19 +67,29 @@ export function createQQMessageContextAdapter({ agentId, clock = () => new Date(
         if (targets.length === 1) {
           const target = targets[0], outbound = target.remote_message_id === targetId && target.status === 'delivered';
           const age = new Date(clock()).getTime() - new Date(target.created_at).getTime();
-          if (target.user_id !== row.user_id) referenceResolution = resolution('forbidden', 'participant-scope-mismatch');
+          const foreign=target.user_id!==row.user_id;
+          if (foreign&&!sharedQuotes) referenceResolution = resolution('forbidden', 'participant-scope-mismatch');
           else if (!Number.isFinite(age) || age < 0 || age > maxAgeSeconds * 1000) referenceResolution = resolution('expired', 'native-source-age-limit');
           else if (target.image || !interactionUuid(target.interaction_id) || (outbound && target.error_code && !target.source_message_id)) referenceResolution = resolution('missing', 'native-source-not-mappable');
           else {
             const task = outbound && target.source_message_id ? target.task_id : null;
-            if (!(outbound && target.source_message_id) || interactionUuid(task)) {
-              replyTo = { agentId, channel: 'qq', actorRef: row.user_id, conversationRef: [config.botId, config.groupId, row.user_id].join(':'),
+            if(foreign&&task)referenceResolution=resolution('forbidden','shared-task-source-forbidden');
+            else if (!(outbound && target.source_message_id) || interactionUuid(task)) {
+              replyTo = { agentId, channel: 'qq', actorRef: target.user_id, conversationRef: [config.botId, config.groupId, target.user_id].join(':'),
                 reference: { kind: 'conversation', interactionId: target.interaction_id, part: outbound ? task ? 'task-reply' : 'reply' : 'request', ...(task ? { taskId: task } : {}) } };
-              referenceResolution = resolution('resolved', 'native-source-mapped');
+              referenceResolution = resolution('resolved',foreign?'shared-native-candidate':'native-source-mapped');
+              if(foreign){
+                // Native mapping is only a candidate, not shared permission.
+                // Hash in PostgreSQL; no other member's plaintext crosses this
+                // adapter. The API must authorize current topic participation.
+                if(!/^[a-f0-9]{64}$/.test(target.source_value_sha256??''))reject('QQ_CONTEXT_SOURCE_CHANGED');
+                referenceResolution.sourceValueSha256=target.source_value_sha256;
+              }else{
               const visible=(await c.query(`SELECT input_text,reply FROM mooyu_qq.messages WHERE channel_id=$1 AND message_id=$2 AND user_id=$3 AND origin_group_id=$4`,
                 [config.channelId,target.message_id,row.user_id,config.groupId])).rows[0];
               if(!visible || typeof (outbound?visible.reply:visible.input_text)!=='string')reject('QQ_CONTEXT_SOURCE_CHANGED');
               referenceResolution.sourceValueSha256=stableHash(outbound?visible.reply:visible.input_text);
+              }
             }
           }
         }

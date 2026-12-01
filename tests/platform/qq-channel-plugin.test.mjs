@@ -108,3 +108,10 @@ test('legacy CLI disabled-plugin startup exits without contacting the configured
  const r=spawnSync(process.execPath,['apps/qq-channel/src/cli.mjs',file,'--run'],{cwd:path.resolve(import.meta.dirname,'../..'),encoding:'utf8',windowsHide:true,timeout:10000,env:{...process.env,AGENT_PLUGINS_DISABLED:'mooyu.qq',QQ_ADMIN_ENABLED:'false',QQ_AGENT_INTERACTIONS_ENABLED:'false',QQ_ACCESS_TOKEN:'fixture-cli-token-'.repeat(3),QQ_DATABASE_URL:'postgresql://127.0.0.1:1/mooyu_qq_local_plugin',PAPER_STUDY_ENABLED:'false'}});
  assert.equal(r.status,0,r.stderr);assert.equal(JSON.parse(r.stdout).event,'disabled');assert.ok(!r.stdout.includes('fixture-cli-token'));
 });
+
+test('shared native quotes require explicit context and a matching repository adapter',async()=>{
+ const {createQQChannelRuntime}=await import('../../apps/qq-channel/src/plugins/qq/runtime.mjs');const f=fixture(),create=env=>createQQChannelRuntime({...f.context,env:{...f.context.env,...env}});
+ assert.throws(()=>create({QQ_AGENT_SHARED_QUOTES_ENABLED:'yes'}),{code:'QQ_AGENT_SHARED_QUOTE_FLAG_INVALID'});
+ assert.throws(()=>create({QQ_AGENT_SHARED_QUOTES_ENABLED:'true'}),{code:'QQ_AGENT_SHARED_QUOTE_CONTEXT_REQUIRED'});
+ assert.throws(()=>create({QQ_AGENT_SHARED_QUOTES_ENABLED:'true',QQ_AGENT_CONTEXT_ENABLED:'true'}),{code:'QQ_AGENT_CONTEXT_REPOSITORY_REQUIRED'});
+});

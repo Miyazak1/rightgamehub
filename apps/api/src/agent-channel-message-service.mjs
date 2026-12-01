@@ -30,8 +30,11 @@ export function createAgentChannelMessageService({ repository, interactionServic
         || input.schemaVersion !== 'agent-channel-message-v2') memoryFail('AGENT_CHANNEL_MESSAGE_INVALID');
       const source = normalizeQQMessageSource(origin, input.source), replyTo = input.replyTo ?? null;
       const referenceResolution = normalizeChannelReferenceResolution(source, input.referenceResolution, replyTo);
-      if (replyTo && (replyTo.agentId !== agentId || replyTo.channel !== 'qq' || replyTo.actorRef !== origin.actorRef
-        || replyTo.conversationRef !== origin.conversationRef)) memoryFail('AGENT_CHANNEL_REFERENCE_INVALID');
+      if(replyTo){
+        const foreign=replyTo.actorRef!==origin.actorRef;
+        if(replyTo.agentId!==agentId||replyTo.channel!=='qq'||replyTo.conversationRef!==[origin.botId,origin.groupId,replyTo.actorRef].join(':')
+          ||(foreign&&(!sharedSessions||!commonContext||referenceResolution?.reason!=='shared-native-candidate'||!['request','reply'].includes(replyTo.reference?.part))))memoryFail('AGENT_CHANNEL_REFERENCE_INVALID');
+      }
       return submit(origin, { schemaVersion: 'agent-message-input-v2', requestId: input.requestId, message: input.message, replyTo },
         { channelSource: source, referenceResolution, requiredContextVersion:2 });
     },

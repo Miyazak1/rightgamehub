@@ -32,9 +32,9 @@ export function createUnifiedAgentArchitecture({pool,repository,service,ports,pr
  const agentId=service.agentId,baseMemoryService=createAgentMemoryReadOnlyService({pool,interactionService:service,clock});
  const memory=createAgentMemoryManagementService({pool,interactionService:service,baseMemoryService,clock});
  const memoryControl=memoryControls?createMemoryChatControl({memory}):null;
- const baseContext=createGovernedAgentContextService({contextService:createAgentContextService({pool,repository,interactionService:service,memoryService:memory.governedMemoryService,clock}),managementService:memory});
  const sessions=sharedSessionsEnabled?createAgentSharedSessionService({pool,interactionService:service,memory,clock}):null;
  const projections=(sharedSessionsEnabled||summariesEnabled)?createAgentConversationProjectionService({pool,interactionService:service,memory,sessions,clock,summariesEnabled}):null;
+ const baseContext=createGovernedAgentContextService({contextService:createAgentContextService({pool,repository,interactionService:service,memoryService:memory.governedMemoryService,clock,sharedQuoteResolver:sessions?projections.resolveQuote:null}),managementService:memory});
  const context=projections?createCommonConversationContext({base:baseContext,projections,withAuthorizationSnapshot:service.withAuthorizationSnapshot}):baseContext;
  const sessionControl=sessions?createSharedSessionControl({sessions}):null;
  const sharedTaskContext=createConversationTaskContextGuard({repository,contextService:context,agentId,enabled:Boolean(projections)});
