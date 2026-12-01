@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "agent-shared-production-baseline-review-v1",
+  "result": "R2_PRODUCTION_BASELINE_READONLY_REVIEWED",
+  "evidenceKind": "user-supplied Baota terminal screenshots; selected facts transcribed and reviewed, not a machine-exported full inventory",
+  "observedAt": "2026-12-01T09:28:29.526Z",
+  "paperFlagsObservedAt": "2026-12-01T09:29:55.887Z",
+  "releaseSourceHead": "d6e6ab44c9fba7fcb257feeb50749e2c1eaa9920",
+  "api": {
+    "migrationCount": 166,
+    "latestMigration": "0166",
+    "matchesReviewedR2Prefix": true,
+    "outbox": {
+      "total": 178,
+      "retainedFinished": 178,
+      "blocking": 0
+    },
+    "interactions": {
+      "completed": 32,
+      "failed": 9
+    },
+    "runs": {
+      "succeeded": 83,
+      "failed": 28
+    },
+    "stages": {
+      "succeeded": 377,
+      "failed": 28,
+      "cancelled": 75
+    },
+    "providers": {
+      "succeeded": 141,
+      "failed": 5
+    },
+    "budgetReservations": {
+      "settled": 146
+    },
+    "capabilityGrantRows": 9,
+    "interactionToolGrantRows": 0,
+    "schedules": [
+      {
+        "workflow": "blog.project.discovery-shadow",
+        "version": 4,
+        "enabled": true,
+        "timezone": "Asia/Shanghai",
+        "nextFireAt": "2026-12-02T02:00:00+00:00"
+      }
+    ],
+    "unifiedRuntimeFilesAbsent": true
+  },
+  "qq": {
+    "deliveredMessages": 51,
+    "agentLinks": 26,
+    "agentDeliveries": 15,
+    "eventHistory": 257,
+    "pendingLinks": 0,
+    "settingsFingerprintUnchangedFromEarlierScreenshot": true,
+    "controlSettingsFingerprintUnchangedFromEarlierScreenshot": true
+  },
+  "preservation": {
+    "containersUnchangedDuringAudit": true,
+    "oldLockRecords": 3,
+    "allExecutionLocked": true,
+    "oldLockDigestsMatchEarlierEvidence": true,
+    "paperServicesNotRunning": true,
+    "sixPaperEnableFlagsFalseIn": [
+      "api",
+      "interaction-executor",
+      "qq-worker"
+    ],
+    "initialBroadPaperSummaryInconclusive": true,
+    "followupExplicitSixFlagReadPassed": true
+  },
+  "limits": {
+    "crossDatabaseAtomic": false,
+    "fullServerInventoryMachineVerified": false,
+    "mergedProductionComposeValidated": false,
+    "releaseWindowApproved": false,
+    "onlineBehaviorTested": false,
+    "loginOrQRRequested": false
+  },
+  "servicesRestarted": false,
+  "configurationWritten": false,
+  "migrationsApplied": false,
+  "oldTasksRetried": false,
+  "rawMessagesOrCredentialsRecorded": false,
+  "paperSystemsEnabled": false
+}

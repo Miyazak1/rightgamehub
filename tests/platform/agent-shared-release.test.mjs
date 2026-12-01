@@ -23,7 +23,16 @@ test('shared target and compatibility overlay preserve environment and close sha
  assert(commands.upgrade.includes("'--no-deps' '--pull' 'never'"));assert(commands.compatibility.includes("'check-compat'"));
 });
 test('shared release requires real local evidence and unchanged production grant model',()=>{
- const manifest={entryAuthority:'existing-domain-entry-v1',automaticGrants:false,features:{sharedConversations:true},migrations:Array(168),acceptance:{sharedLive:{result:'AGENT_SHARED_CONVERSATIONS_REAL_LOCAL_ACCEPTED'},productionPermissions:{result:'AGENT_PRODUCTION_PERMISSION_COMPATIBILITY_ACCEPTED',existingGrantCount:9,tools:8,automaticGrants:false}}};
+ const manifest={entryAuthority:'existing-domain-entry-v1',automaticGrants:false,features:{sharedConversations:true,crossMemberQuotes:true},migrations:Array(168),acceptance:{sharedLive:{result:'AGENT_SHARED_CONVERSATIONS_REAL_LOCAL_ACCEPTED'},crossMemberQuotes:{result:'AGENT_CROSS_MEMBER_QUOTES_AND_STABILITY_LOCAL_ACCEPTED',requiredVersion:1},productionPermissions:{result:'AGENT_PRODUCTION_PERMISSION_COMPATIBILITY_ACCEPTED',existingGrantCount:9,tools:8,automaticGrants:false}}};
  assert.doesNotThrow(()=>assertSharedRelease(manifest));
  for(const bad of[{...manifest,features:{}},{...manifest,migrations:Array(167)},{...manifest,automaticGrants:true},{...manifest,acceptance:{...manifest.acceptance,sharedLive:{}}}])assert.throws(()=>assertSharedRelease(bad));
+});
+
+test('r2 target enables cross-member native quotes only with context; compatibility explicitly disables them',()=>{
+ const image='sha256:'+'a'.repeat(64);assert.deepEqual(entryOverlay('qq','qq',image,'unified').services.qq.environment,{QQ_AGENT_CONTEXT_ENABLED:'true',QQ_AGENT_SHARED_QUOTES_ENABLED:'true'});
+ const compat=entryOverlay('qq','qq',image,'guarded-compat',{QQ_AGENT_SHARED_QUOTES_ENABLED:'true',KEEP_VALUE:'retained'}).services.qq.environment;assert.equal(compat.QQ_AGENT_CONTEXT_ENABLED,'true');assert.equal(compat.QQ_AGENT_SHARED_QUOTES_ENABLED,'false');assert.equal(compat.KEEP_VALUE,'retained');
+});
+test('r2 refuses an old package or an unverified shared-quote executor version',()=>{
+ const m={entryAuthority:'existing-domain-entry-v1',automaticGrants:false,features:{sharedConversations:true,crossMemberQuotes:true},migrations:Array(168),acceptance:{sharedLive:{result:'AGENT_SHARED_CONVERSATIONS_REAL_LOCAL_ACCEPTED'},crossMemberQuotes:{result:'AGENT_CROSS_MEMBER_QUOTES_AND_STABILITY_LOCAL_ACCEPTED',requiredVersion:1},productionPermissions:{result:'AGENT_PRODUCTION_PERMISSION_COMPATIBILITY_ACCEPTED',existingGrantCount:9,tools:8,automaticGrants:false}}};
+ for(const version of[undefined,0,2])assert.throws(()=>assertSharedRelease({...m,acceptance:{...m.acceptance,crossMemberQuotes:{...m.acceptance.crossMemberQuotes,requiredVersion:version}}}),/ENTRY_SHARED_QUOTE_RELEASE_PROOF_REQUIRED/);assert.throws(()=>assertSharedRelease({...m,features:{sharedConversations:true}}),/ENTRY_SHARED_QUOTE_RELEASE_PROOF_REQUIRED/);
 });

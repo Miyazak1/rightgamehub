@@ -12,10 +12,11 @@ export function assertEntryPermissionCompatibility(manifest){
 export function assertSharedRelease(manifest){
  assertEntryPermissionCompatibility(manifest);
  if(manifest.features?.sharedConversations!==true||manifest.acceptance?.sharedLive?.result!=='AGENT_SHARED_CONVERSATIONS_REAL_LOCAL_ACCEPTED'||manifest.migrations?.length!==168)throw Error('ENTRY_SHARED_RELEASE_PROOF_REQUIRED');
+ if(manifest.features?.crossMemberQuotes!==true||manifest.acceptance?.crossMemberQuotes?.result!=='AGENT_CROSS_MEMBER_QUOTES_AND_STABILITY_LOCAL_ACCEPTED'||manifest.acceptance.crossMemberQuotes.requiredVersion!==1)throw Error('ENTRY_SHARED_QUOTE_RELEASE_PROOF_REQUIRED');
 }
 export function entryOverlay(role,service,image,mode,retainedEnvironment={}){
  if(!['api','executor','qq','web'].includes(role)||!['unified','guarded-compat'].includes(mode)||!/^sha256:[a-f0-9]{64}$/.test(image))throw Error('ENTRY_OVERLAY_INVALID');
- const changes=['api','executor'].includes(role)?{AGENT_UNIFIED_ARCHITECTURE_MODE:mode,AGENT_SHARED_SESSIONS_ENABLED:String(mode==='unified'),AGENT_CONVERSATION_SUMMARY_ENABLED:String(mode==='unified'),...Object.fromEntries(PAPER_KEYS.map(k=>[k,'false']))}:role==='qq'?{QQ_AGENT_CONTEXT_ENABLED:'true'}:{};
+ const changes=['api','executor'].includes(role)?{AGENT_UNIFIED_ARCHITECTURE_MODE:mode,AGENT_SHARED_SESSIONS_ENABLED:String(mode==='unified'),AGENT_CONVERSATION_SUMMARY_ENABLED:String(mode==='unified'),...Object.fromEntries(PAPER_KEYS.map(k=>[k,'false']))}:role==='qq'?{QQ_AGENT_CONTEXT_ENABLED:'true',QQ_AGENT_SHARED_QUOTES_ENABLED:String(mode==='unified')}:{};
  return{services:{[service]:{image,...(Object.keys(retainedEnvironment).length||Object.keys(changes).length?{environment:{...retainedEnvironment,...changes}}:{})}}};
 }
 export function releaseCommands(roles,record,tool,node=process.execPath){
