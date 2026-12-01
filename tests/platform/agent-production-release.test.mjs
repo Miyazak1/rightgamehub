@@ -1,7 +1,13 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import{assessEntryOutbox,ENTRY_OUTBOX_SQL}from'../../scripts/agent-production-entry-window.mjs';
 import{checkMemoryMigrationCatalog}from'../../scripts/migrate-agent-memory-only.mjs';
-import{entryOverlay,releaseCommands}from'../../scripts/agent-production-entry-release-plan.mjs';
+import{entryOverlay,releaseCommands,assertEntryPermissionCompatibility}from'../../scripts/agent-production-entry-release-plan.mjs';
+
+test('full v4 release requires accepted nine-grant compatibility rather than eight new grants',()=>{
+ const manifest={entryAuthority:'existing-domain-entry-v1',automaticGrants:false,acceptance:{productionPermissions:{result:'AGENT_PRODUCTION_PERMISSION_COMPATIBILITY_ACCEPTED',existingGrantCount:9,tools:8,automaticGrants:false}}};
+ assert.doesNotThrow(()=>assertEntryPermissionCompatibility(manifest));
+ for(const bad of [{},{...manifest,automaticGrants:true},{...manifest,entryAuthority:'unreviewed'}, {...manifest,acceptance:{productionPermissions:{...manifest.acceptance.productionPermissions,existingGrantCount:8}}}])assert.throws(()=>assertEntryPermissionCompatibility(bad),/ENTRY_PERMISSION_COMPATIBILITY_PROOF_REQUIRED/);
+});
 test('review commands address only four named roles and compatibility rollback retains governance',()=>{
  const image='sha256:'+'a'.repeat(64),roles=['api','executor','qq','web'].map(role=>({role,compose:{args:['compose','-f','/original/compose.json'],service:role}}));
  assert.equal(entryOverlay('api','api',image,'guarded-compat').services.api.environment.AGENT_UNIFIED_ARCHITECTURE_MODE,'guarded-compat');

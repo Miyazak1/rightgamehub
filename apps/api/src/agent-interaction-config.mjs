@@ -10,5 +10,8 @@ export function loadAgentInteractionConfig(env={}){
  const unified=mode!=='legacy';
  if(unified&&!enabled)interactionFail('AGENT_UNIFIED_INTERACTIONS_REQUIRED',503);
  if(unified&&!env.AGENT_SECRET_ENCRYPTION_KEY)interactionFail('AGENT_UNIFIED_SECRET_REQUIRED',503);
- return {enabled,agentId,unified,mode,compatibility:mode==='guarded-compat'};
+ for(const key of ['AGENT_SHARED_SESSIONS_ENABLED','AGENT_CONVERSATION_SUMMARY_ENABLED'])if(env[key]!==undefined&&!['true','false'].includes(env[key]))interactionFail('AGENT_SESSION_ENABLE_FLAG_INVALID',503);
+ const sharedSessions=env.AGENT_SHARED_SESSIONS_ENABLED==='true',summaries=env.AGENT_CONVERSATION_SUMMARY_ENABLED==='true';
+ if((sharedSessions||summaries)&&mode!=='unified')interactionFail('AGENT_SESSION_UNIFIED_REQUIRED',503);
+ return {enabled,agentId,unified,mode,compatibility:mode==='guarded-compat',sharedSessions,summaries};
 }

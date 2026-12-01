@@ -107,7 +107,7 @@ test('D2 isolated shadow and opt-in ordinary chat preserve scope, sources and ru
   await context.shadow(access(anchor)); await context.assemble(access(anchor));
   assert.deepEqual(await fingerprint(), readBaseline);
   const lifecycleTables=['agent_memory_entries','agent_memory_preference_versions','agent_memory_control_events'];
-  assert.equal(Object.keys(before).filter(name=>!lifecycleTables.includes(name)).length,297);
+  assert.equal(Object.keys(before).filter(name=>!lifecycleTables.includes(name)).length,302);
   assert(lifecycleTables.every(name=>Object.hasOwn(before,name)));
 
   await t.test('a foreign quoted source is forbidden and an unknown same-scope source is missing', async () => {

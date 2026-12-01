@@ -25,7 +25,7 @@ test('controlled memory lifecycle: real stores, permissions, irreversible suppre
   async function message(text='我喜欢简短回答',o=origin(),complete=false){const r=await repo.accept({agentId,origin:o,input:{requestId:randomUUID(),message:text,context:null}});if(complete){const leased=await repo.claim(agentId,'message');assert.equal(leased.id,r.id);await repo.settle(leased,{result:{reply:'reply '+text}});}return{id:r.id,access:{origin:o,interactionId:r.id}};}
   const proposal=(m,extra={})=>({schemaVersion:'agent-memory-command-v1',requestId:randomUUID(),operation:'propose',expectedRevision:0,sourceInteractionId:m.id,value:'我喜欢简短回答',...extra});
   const command=(operation,memoryId,expectedRevision,extra={})=>({schemaVersion:'agent-memory-command-v1',requestId:randomUUID(),operation,memoryId,expectedRevision,...extra});
-  return{owner,user,other,agentId,thread,origin,qq,interaction,base,make,service,operator,message,proposal,command,disable:()=>enabled=false,advance:ms=>now=new Date(now.getTime()+ms)};
+  return{owner,user,other,agentId,thread,origin,qq,interaction,base,make,service,operator,message,proposal,command,clock:()=>now,disable:()=>enabled=false,advance:ms=>now=new Date(now.getTime()+ms)};
  }
  await t.test('preferences require a same-user literal source and explicit confirmation; no implicit model writes',async()=>{
   const f=await fixture(),m=await f.message(),cmd=f.proposal(m),r=await f.service.execute(m.access,cmd);
@@ -142,7 +142,8 @@ test('controlled memory lifecycle: real stores, permissions, irreversible suppre
   const f=await fixture(),m=await f.message();
   async function fingerprints(){const out={};for(const{tablename:n}of(await db.query("SELECT tablename FROM pg_tables WHERE schemaname='public' AND tablename NOT IN ('agent_memory_entries','agent_memory_preference_versions','agent_memory_control_events') ORDER BY tablename")).rows){const rs=(await db.query('SELECT row_to_json(t)::text AS value FROM "'+n+'" t')).rows.map(x=>x.value).sort();out[n]=stableHash(rs);}return out;}
   const before=await fingerprints(),p=await f.service.execute(m.access,f.proposal(m));await f.service.execute(m.access,f.command('confirm',p.memoryId,1));await f.service.execute(m.access,f.command('forget',p.memoryId,2));
-  assert.deepEqual(await fingerprints(),before);assert.equal(Object.keys(before).length,297);
+  assert.deepEqual(await fingerprints(),before);assert.equal(Object.keys(before).length,302);
+  for(const table of ['agent_shared_sessions','agent_shared_session_members','agent_shared_session_messages','agent_shared_session_events','agent_conversation_summaries'])assert(Object.hasOwn(before,table));
  });
  await t.test('explicit HTTP management derives identity server-side and rejects body-supplied authority',async()=>{
   const f=await fixture(),m=await f.message(),other=await f.message('other',f.origin(f.other));
@@ -189,5 +190,5 @@ test('controlled memory lifecycle: real stores, permissions, irreversible suppre
   assert.equal((await db.query('SELECT count(*)::int AS n FROM agent_memory_entries WHERE agent_user_id=$1',[f.agentId])).rows[0].n,0);
  });
  await require('./support/agent-unified-architecture-cases.cjs')({t,fixture,db,repo,runtime,load});
- console.log(JSON.stringify({result:'AGENT_MEMORY_LIFECYCLE_LOCAL_ACCEPTED',legacyTablesPreserved:297,newTables:3,providerCalls:0,networkCalls:0,onlineTouched:false,oldTasksRetried:false,paperEnabled:false}));
+ console.log(JSON.stringify({result:'AGENT_MEMORY_LIFECYCLE_LOCAL_ACCEPTED',legacyTablesPreserved:297,additionalStoresPreserved:5,newTables:3,providerCalls:0,networkCalls:0,onlineTouched:false,oldTasksRetried:false,paperEnabled:false}));
 });

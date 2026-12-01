@@ -42,7 +42,11 @@ export function createAgentContextService({ pool, interactionService, memoryServ
       const target = message.replyTo;
       quote = { state: 'forbidden', reason: 'scope-mismatch', reference: null };
       if (same(message.scope, { agentId: target.agentId, channel: target.channel, actorRef: target.actorRef, conversationRef: target.conversationRef })) {
-        const record = records.find(record => same(record.reference, target.reference));
+        let record = records.find(record => same(record.reference, target.reference));
+        // A shared topic intentionally has no default personal history. An
+        // explicit own-source quote uses the existing scoped reference read;
+        // the common projection additionally checks current topic eligibility.
+        if(!record&&message.sharedSession){const quoted=await memoryService.read(access,{kind:'conversation',reference:target.reference});record=quoted.records.find(item=>same(item.reference,target.reference));}
         quote = { state: 'missing', reason: 'outside-authorized-four-turn-window', reference: target.reference };
         if (record) {
           const age = Date.parse(capturedAt) - Date.parse(record.provenance.createdAt);

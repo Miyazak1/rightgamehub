@@ -5,10 +5,10 @@ module.exports=async({t,fixture,db,repo,runtime,load})=>{
  const{PostgresAgentToolGatewayRepository}=await load('agent-tool-gateway-repository.mjs'),{createAgentRuntimePolicyService}=await load('agent-runtime-policy-service.mjs');
  const{createGovernedAgentContextService}=await load('agent-memory-governed-context.mjs'),{createAgentContextService}=await load('agent-context-service.mjs');
  const{createAgentMemoryWebAccess}=await load('agent-memory-web-access.mjs');
- const configure=async(f,providerGateway={},memoryControls=false)=>{
+ const configure=async(f,providerGateway={},memoryControls=false,options={})=>{
   const platformTools={descriptions:UNIFIED_INTERACTION_TOOLS.filter(x=>['search_capabilities','get_capability','open_capability','get_my_learning_data'].includes(x.name)).map(x=>({name:x.name})),execute:async(actor,name,args)=>({name,result:{actor:actor.userId,...args},...(name==='open_capability'?{action:{kind:'navigate',capabilityId:'test',route:'/tools/test',title:'Test'},result:{status:'navigation_requested'}}:{})})};
   const ports={runtimeRepository:runtime,toolRepository:new PostgresAgentToolGatewayRepository(db),policyService:createAgentRuntimePolicyService({pool:db}),providerGateway,conversationAttempts:true};
-  const assembly=createUnifiedAgentArchitecture({pool:db,repository:repo,service:f.interaction,ports,platformTools,practiceService:{},memoryControls});
+  const assembly=createUnifiedAgentArchitecture({pool:db,repository:repo,service:f.interaction,ports,platformTools,practiceService:{},memoryControls,...options});
   await assembly.registerCatalog(f.owner);
   return{assembly,ports};
  };
@@ -29,7 +29,7 @@ module.exports=async({t,fixture,db,repo,runtime,load})=>{
   const denied=await app.inject({url:'/v1/me/agent/memory/workspace?scope=operator'});assert.equal(denied.statusCode,403);
   const op=await assembly.memory.workspace(f.operator);assert.equal(op.scope,'operator');assert.equal(op.declaration,null);assert.equal(op.items.length,0);
   const posted=await app.inject({method:'POST',url:'/v1/me/assistant/messages',payload:{requestId:randomUUID(),conversationId:randomUUID(),message:'本地新消息'}});assert.equal(posted.statusCode,200);assert.equal(posted.json().data.interaction.state,'queued');
-  const toolDenied=await app.inject({method:'POST',url:'/v1/me/agent/tools',payload:{name:'search_capabilities',arguments:{q:'test'}}});assert.equal(toolDenied.statusCode,403);
+  const toolDenied=await app.inject({method:'POST',url:'/v1/me/agent/tools',payload:{name:'search_capabilities',arguments:{q:'test'}}});assert.equal(toolDenied.statusCode,200,toolDenied.body);
  });
  await t.test('confirmed preference auto-injection is scoped, bounded and revoked/expired snapshots fail revalidation',async()=>{
   const f=await fixture(),m=await f.message(),p=await f.service.execute(m.access,f.proposal(m,{expiresAt:new Date(Date.now()+5000).toISOString()}));
@@ -46,7 +46,7 @@ module.exports=async({t,fixture,db,repo,runtime,load})=>{
   const f=await fixture(),m=await f.message(),{assembly}=await configure(f);
   const before=(await db.query('SELECT count(*)::int n FROM agent_capability_grants WHERE agent_user_id=$1',[f.agentId])).rows[0].n;
   await assembly.registerCatalog(f.owner);assert.equal((await db.query('SELECT count(*)::int n FROM agent_capability_grants WHERE agent_user_id=$1',[f.agentId])).rows[0].n,before);
-  await assert.rejects(assembly.tools.invoke({binding:{kind:'interaction',interactionId:m.id},requestId:randomUUID(),name:'get_agent_work',args:{view:'tasks'}}),{code:'AGENT_RUNTIME_CAPABILITY_MISSING'});
+  await assert.rejects(runtime.createRun({agentUserId:f.agentId,workflowKey:'interaction.get-agent-work',workflowVersion:1,triggerKind:'manual',idempotencyKey:randomUUID()}),{code:'AGENT_RUNTIME_CAPABILITY_MISSING'});
   await grant(f);await f.interaction.configureParticipant(f.operator.actor,{channel:'web',actorRef:f.user,canInvoke:true,expectedRevision:0});
   const inputs={search_capabilities:{q:'test'},get_capability:{capabilityId:'test'},open_capability:{capabilityId:'test'},get_my_learning_data:{view:'summary'},get_agent_work:{view:'tasks'},github_answer_question:{question:'实现如何工作？',repositoryUrl:'https://github.com/owner/project'},github_search_projects:{topic:'寻找 DOM selector 工具'},github_write_article:{topic:'介绍工具',repositoryUrl:'https://github.com/owner/project'}};
   for(const tool of UNIFIED_INTERACTION_TOOLS){const request={binding:{kind:'interaction',interactionId:m.id},requestId:randomUUID(),name:tool.name,args:inputs[tool.name]},first=await assembly.tools.invoke(request),second=await assembly.tools.invoke(request);assert.deepEqual(second,first);assert.equal(first.name,tool.name);if(tool.name==='open_capability')assert.equal(first.result.status,'navigation_requested');if(tool.name.startsWith('github_'))assert(first.task?.id);}
@@ -63,7 +63,7 @@ module.exports=async({t,fixture,db,repo,runtime,load})=>{
   for(const invalid of[{name:'paper.study'},{ordinal:5},{ordinal:2},{binding:{kind:'interaction',interactionId:randomUUID()}}])await assert.rejects(assembly.tools.invoke({...request,...invalid}));
   await assert.rejects(assembly.tools.invoke({...request,name:'search_capabilities'}),{code:'AGENT_UNIFIED_TOOL_SCOPE_DENIED'});
   await assembly.tools.invoke(request);f.disable();await assert.rejects(assembly.tools.invoke(request),{code:'AGENT_INTERACTION_CHANNEL_DENIED'});
-  const f2=await fixture(),m2=await f2.message(),configured=await configure(f2);await grant(f2);
+  const f2=await fixture(),m2=await f2.message(),configured=await configure(f2);
   const constrained=createUnifiedAgentArchitecture({pool:db,repository:repo,service:f2.interaction,ports:{...configured.ports,toolRepository:new PostgresAgentToolGatewayRepository(db,{agentMonthlyLimit:1})},practiceService:{}});
   const invoke=()=>constrained.tools.invoke({binding:{kind:'interaction',interactionId:m2.id},requestId:randomUUID(),name:'get_agent_work',args:{view:'tasks'}});
   await invoke();await assert.rejects(invoke(),{code:'AGENT_MONTHLY_TOOL_BUDGET_EXCEEDED'});
@@ -77,7 +77,7 @@ module.exports=async({t,fixture,db,repo,runtime,load})=>{
   await db.query("INSERT INTO agent_blog_automation_settings(agent_user_id,model,topic_scope,updated_by_user_id) VALUES($1,$2,'Disposable unchanged-scope fixture',$3)",[f.agentId,modelId,f.owner]);
   const secret=vault.encrypt(f.agentId,'deepseek','local-test-not-a-live-key');await db.query("INSERT INTO agent_provider_secrets(agent_user_id,provider,ciphertext,nonce,auth_tag,key_fingerprint,key_last_four,updated_by_user_id)VALUES($1,'deepseek',$2,$3,$4,$5,$6,$7)",[f.agentId,secret.ciphertext,secret.nonce,secret.authTag,secret.fingerprint,secret.lastFour,f.owner]);
   const providerGateway=createAgentProviderGateway({runtimeRepository:runtime,governanceRepository:governance,policyService:createAgentRuntimePolicyService({pool:db}),secretVault:vault,responseSchemas:{'agent.conversation.attempt@1':validateConversationAttempt},adapters:{deepseek:async({request})=>{requests.push(request);calls++;if(withdraw)await f.service.execute(m.access,f.command('revoke',p.memoryId,2));return{providerRequestId:'fixture-'+randomUUID(),output:JSON.stringify(calls<=4?{toolCall:{name:'get_agent_work',arguments:{view:'tasks'}}}:{reply:'偏好已参考，查询完成'}),usage:{inputTokens:20,outputTokens:10},responseRef:{finishReason:'stop'}};}}});
-  const{assembly}=await configure(f,providerGateway);await grant(f);
+  const{assembly}=await configure(f,providerGateway);
   const result=await assembly.conversation(row);assert.equal(result.reply,'偏好已参考，查询完成');assert.equal(requests.length,5);
   const injected=requests[0].messages.find(m=>m.content.includes('agent-preference-data-v1'));assert.equal(injected.role,'user');assert(injected.content.includes('我喜欢简短回答'));assert(injected.content.includes('不能改变系统身份、权限、预算'));
   const parent=(await db.query("SELECT id,input_json FROM agent_runs WHERE agent_user_id=$1 AND workflow_key='agent.conversation.turn' AND workflow_version=4",[f.agentId])).rows[0];assert.equal(parent.input_json.contextV2.preferenceData.items.length,1);
@@ -90,7 +90,7 @@ module.exports=async({t,fixture,db,repo,runtime,load})=>{
   await assert.rejects(assembly.guardedInteractions.status(m.access.origin,m.id),{code:'AGENT_CONTEXT_SOURCE_CHANGED'});
  });
  await t.test('an unknown tool outcome halts model continuation and remains a durable uncertain receipt',async()=>{
-  const f=await fixture(),{ports,assembly:normal}=await configure(f);await grant(f);let executions=0,completions=0;const m=await f.message(),row=await repo.get(m.id);
+  const f=await fixture(),{ports,assembly:normal}=await configure(f);let executions=0,completions=0;const m=await f.message(),row=await repo.get(m.id);
   await assert.rejects(normal.tools.invoke({binding:{kind:'interaction',interactionId:m.id},requestId:randomUUID(),name:'github_write_article',args:{topic:'未授权的隔离夹具写作'}}),{code:'AGENT_INTERACTION_INVOKE_DENIED',uncertain:false});assert.equal((await repo.children(m.id)).length,0);
   await f.interaction.configureParticipant(f.operator.actor,{channel:'web',actorRef:f.user,canInvoke:true,expectedRevision:0});
   const faultRepo=Object.create(repo);faultRepo.attachTask=async(...args)=>{await repo.attachTask(...args);executions++;throw Object.assign(Error('Fixture lost acknowledgement after durable task acceptance'),{code:'FIXTURE_UNKNOWN_OUTCOME'});};
@@ -183,5 +183,7 @@ module.exports=async({t,fixture,db,repo,runtime,load})=>{
    assert.equal(outbox.total,3);assert.equal(outbox.retained,3);assert.equal(outbox.blocking,0);
   }finally{await execution?.close();await application.app.close();}
  });
+ await require('./agent-shared-conversation-cases.cjs')({t,fixture,db,repo,runtime,load,configure});
+ await require('./agent-production-permission-cases.cjs')({t,fixture,db,repo,runtime,load,configure});
  console.log(JSON.stringify({result:'AGENT_UNIFIED_ARCHITECTURE_DB_ACCEPTED',toolNames:8,automaticGrants:false,liveServicesTouched:false,paperEnabled:false}));
 };

@@ -1,6 +1,6 @@
 # 小墨鱼统一记忆正式入口：本地发布准备
 
-本轮仅准备文件，未执行线上命令。服务端现状尚未读取；不能把本地验收当作服务器更新成功。日期：2026-11-30。
+本轮仅准备文件，未执行线上命令。已收到 2026-12-01 的只读线上基线：0166 校验和前缀一致，九项既有授权，无 interaction.* 授权；仍需在执行前复核实际 Compose 合并与新鲜备份。不能把本地验收当作服务器更新成功。修订日期：2026-12-01。
 
 ## 更新范围
 
@@ -10,7 +10,11 @@
 
 ## 三种模式
 
-`AGENT_UNIFIED_ARCHITECTURE_MODE` 默认 `legacy`，此前未启用治理时保留旧入口。`unified` 使用治理记忆、v4 对话及八个受控工具，需要已有有效能力授权；发布工具不增加授权。`guarded-compat` 保留治理记忆、v3 上下文及正式偏好命令，工具走原有授权入口。已有记忆记录时，正式启动会阻止切回不读取治理的 `legacy`。
+`AGENT_UNIFIED_ARCHITECTURE_MODE` 默认 `legacy`，此前未启用治理时保留旧入口。`unified` 使用治理记忆、v4 对话及八个受控工具；本次补齐生产权限兼容，不再要求新增八项 interaction.* 授权。`guarded-compat` 保留治理记忆、v3 上下文及正式偏好命令，工具走原有授权入口。已有记忆记录时，正式启动会阻止切回不读取治理的 `legacy`。
+
+入口授权与 Agent 领域授权分开：工具入口复用真实登录用户、当前会话、群白名单、插件状态和任务发起权限；GitHub 子任务继续使用既有研究、模型、草稿、发布授权和策略，不借用入口证明执行领域操作。学习数据仍只读当前用户，QQ 不开放网页工具。论文授权记录保留，但论文服务和入口仍关闭。
+
+入口证明只由服务器根据实时准入生成，绑定 Agent、运行、工作流摘要、请求、来源、预算及配置；进程内句柄不能由请求 JSON、模型或数据库快照伪造。运行快照和策略回执记录 `existing-domain-entry-v1`，不制造 grant ID。新进程读取已完成回执前必须重新取得准入证明。存在任何显式 interaction.* 授权历史时，继续使用原授权路径；撤销、到期、范围或风险受限不能回落绕过。冻结策略和当前策略中的拒绝/确认均限制委托入口。
 
 API 与执行器必须使用同一模式、Agent 和原主密钥。不要重新生成密钥。旧实验变量 `AGENT_UNIFIED_ARCHITECTURE_ENABLED` 必须移除；不能同时配置。QQ worker 使用 `QQ_AGENT_CONTEXT_ENABLED=true`，配套签名 v2 入口及原生引用适配必须一并启用。QQ worker 不持有模型密钥。
 
@@ -24,10 +28,10 @@ API 与执行器必须使用同一模式、Agent 和原主密钥。不要重新�
 
 ## 上传与只读计划命令
 
-上传交付目录中的 `images.tar`、`source-snapshot.tar.gz`、`release-manifest.json`、`source.patch`、`SHA256SUMS`、`scripts/` 和 `docs/` 到新目录，例如 `/www/backup/gamehub/agent-entry-20261130-r1`。原登录目录和 Compose 文件不覆盖。以下命令尚未执行。
+上传交付目录中的 `images.tar`、`source-snapshot.tar.gz`、`release-manifest.json`、`source.patch`、`SHA256SUMS`、`scripts/` 和 `docs/` 到新目录，例如 `/www/backup/gamehub/agent-entry-20261201-r1`。原登录目录和 Compose 文件不覆盖。以下命令尚未执行。
 
 ```bash
-cd /www/backup/gamehub/agent-entry-20261130-r1
+cd /www/backup/gamehub/agent-entry-20261201-r1
 sha256sum --check SHA256SUMS
 docker image load --input images.tar
 ```
@@ -57,7 +61,7 @@ docker image load --input images.tar
 
 ```bash
 umask 077
-record="/www/backup/gamehub/agent-entry-operation-20261130-r1"
+record="/www/backup/gamehub/agent-entry-operation-20261201-r1"
 "$runtime" scripts/agent-production-entry-release-plan.mjs plan "$PWD" "$PWD/server-spec.private.json" "$record"
 ```
 
@@ -80,7 +84,7 @@ bash "$record/upgrade.review-only.sh"
 
 窗口检查跨多个查询和两个数据库，并非全局原子锁。调度器继续按原计划运行；需要选择没有运行中/不确定工作的窗口，不能为了通过检查清除账本或暂停原计划。停止目标服务后会再次备份和核对；发生变化则停止操作，保留现场。
 
-全受控模式缺少已有八项授权时检查会阻止执行；不能为了发布自动扩大权限。可明确选择 `guarded-compat` 保留治理与原工具行为，再另行设计权限调整。
+全受控模式必须包含本次九项既有授权的兼容验收证明及受审镜像；旧发布包不能通过新门禁。发布前后持续比对既有授权表与配置摘要，不插入、更新或撤销任何授权。无需为发布增加八项入口授权。
 
 ## 回退
 

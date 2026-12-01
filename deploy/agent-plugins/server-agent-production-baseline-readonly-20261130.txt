@@ -21,8 +21,9 @@ nice -n 10 "$runtime" <<'AGENT_BASELINE_READONLY_NODE'
 // Read-only baseline collection; no host files, application factories or login APIs are invoked.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),{spawnSync}=require('node:child_process');
 const DB_CODE=`
-const fs=require('node:fs'),crypto=require('node:crypto'),{createRequire}=require('node:module'),{Pool}=createRequire('/app/apps/api/package.json')('pg');
+const fs=require('node:fs'),crypto=require('node:crypto'),{createRequire}=require('node:module');
 const role=process.argv[1],url=process.env[role==='qq'?'QQ_DATABASE_URL':'DATABASE_URL'];
+const {Pool}=createRequire(role==='qq'?'/app/apps/qq-channel/package.json':'/app/apps/api/package.json')('pg');
 if(!url)throw Error('DATABASE_REFERENCE_MISSING');
 const pool=new Pool({connectionString:url,max:1,connectionTimeoutMillis:5000,application_name:'mooyu-production-baseline-readonly',options:'-c default_transaction_read_only=on -c statement_timeout=6000 -c lock_timeout=1000',...(process.env.DATABASE_SSL==='true'?{ssl:{rejectUnauthorized:true}}:{})});
 const report={role,readOnly:true,results:{},errors:[]};

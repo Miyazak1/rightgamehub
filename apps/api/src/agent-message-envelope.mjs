@@ -1,6 +1,7 @@
 import { normalizeInteractionInput, normalizeInteractionOrigin, interactionUuid } from './agent-interaction-contracts.mjs';
 import { normalizeMemoryReference, memoryExact, memoryFail, memoryIso, freezeMemory } from './agent-memory-readonly-contracts.mjs';
 import { normalizeQQMessageSource, normalizeChannelReferenceResolution } from './agent-channel-message-contracts.mjs';
+import {normalizeSessionBinding} from './agent-shared-session-contracts.mjs';
 
 // V2 is a separate internal ingress contract. V1 and practice context keep
 // their original strict fields; no browser/QQ route is enabled by this module.
@@ -31,7 +32,7 @@ export function agentMessageEnvelope(agentId, row) {
     || row.actor_ref !== origin.actorRef || row.conversation_ref !== origin.conversationRef) memoryFail('AGENT_CONTEXT_SOURCE_INVALID', 503);
   let replyTo = null, channelSource = null, referenceResolution = null;
   if (row.input_json.messageV2 !== undefined) {
-    if (!memoryExact(row.input_json.messageV2, ['schemaVersion', 'replyTo', 'channelSource', 'referenceResolution', 'requiredContextVersion','requiredConversationVersion']) || row.input_json.messageV2.schemaVersion !== 'agent-message-source-v2'
+    if (!memoryExact(row.input_json.messageV2, ['schemaVersion', 'replyTo', 'channelSource', 'referenceResolution', 'requiredContextVersion','requiredConversationVersion','sharedSession','sharedSessionControl','conversationProjectionVersion']) || row.input_json.messageV2.schemaVersion !== 'agent-message-source-v2'
       || (row.input_json.messageV2.requiredContextVersion !== undefined && row.input_json.messageV2.requiredContextVersion !== 2)
       || (row.input_json.messageV2.requiredConversationVersion!==undefined&&![3,4].includes(row.input_json.messageV2.requiredConversationVersion))) memoryFail('AGENT_MESSAGE_V2_INVALID');
     replyTo = normalizeAgentMessageInputV2({ schemaVersion: 'agent-message-input-v2', requestId: row.input_json.requestId,
@@ -42,6 +43,9 @@ export function agentMessageEnvelope(agentId, row) {
     }else if(row.input_json.messageV2.referenceResolution !== undefined) memoryFail('AGENT_CHANNEL_REFERENCE_INVALID');
   }
   const input = normalizeInteractionInput({ requestId: row.input_json.requestId, message: row.input_json.message, context: row.input_json.context });
+  const shared=row.input_json.messageV2?.sharedSession?normalizeSessionBinding(row.input_json.messageV2.sharedSession):null;
+  if(row.input_json.messageV2?.sharedSessionControl!==undefined&&row.input_json.messageV2.sharedSessionControl!==1)memoryFail('AGENT_SESSION_BINDING_INVALID');
+  if(row.input_json.messageV2?.conversationProjectionVersion!==undefined&&row.input_json.messageV2.conversationProjectionVersion!==1)memoryFail('AGENT_SESSION_BINDING_INVALID');
   return freezeMemory({ schemaVersion: 'agent-message-envelope-v2', messageRef: row.id,
     sourceRef: { store: 'agent_interactions', recordId: row.id, field: 'input_json.message', inputSha256: row.input_sha256 },
     scope: { agentId, channel: origin.channel, actorRef: origin.actorRef, conversationRef: origin.conversationRef },
@@ -52,10 +56,10 @@ export function agentMessageEnvelope(agentId, row) {
     // Legacy interactions do not retain raw mention segments. Never invent
     // native metadata from a display name or text that happens to contain @.
     mentions: channelSource ? { state: 'verified-channel', items: channelSource.mentions } : { state: 'not-recorded', items: [] },
-    replyTo, ...(channelSource ? { channelSource, referenceResolution } : {}), practiceContext: input.context });
+    replyTo,...(shared?{sharedSession:shared}:{}), ...(channelSource ? { channelSource, referenceResolution } : {}), practiceContext: input.context });
 }
 
-export function createAgentMessageIngressV2({ repository, interactionService }) {
+export function createAgentMessageIngressV2({ repository, interactionService,sharedSessions=null,commonContext=false }) {
   return Object.freeze({ async receive(rawOrigin, rawInput, trustedMetadata = null) {
     const origin = normalizeInteractionOrigin(rawOrigin), input = normalizeAgentMessageInputV2(rawInput);
     if (origin.channel === 'qq' && input.context) memoryFail('AGENT_INTERACTION_CONTEXT');
@@ -71,7 +75,9 @@ export function createAgentMessageIngressV2({ repository, interactionService }) 
       }else if(trustedMetadata.channelSource!==undefined||trustedMetadata.referenceResolution!==undefined)memoryFail('AGENT_CHANNEL_SOURCE_INVALID');
     }
     await interactionService.authorize(origin);
-    const row = await repository.accept({ agentId: interactionService.agentId, origin, input });
+    if(commonContext)input.messageV2={...input.messageV2,conversationProjectionVersion:1};
+    if(sharedSessions)input.messageV2={...input.messageV2,...await sharedSessions.prepareMessage(origin,input)};
+    const row = await repository.accept({ agentId: interactionService.agentId, origin, input,...(sharedSessions?{onAccepted:sharedSessions.bindAccepted}:{}) });
     return agentMessageEnvelope(interactionService.agentId, row);
   } });
 }

@@ -1,6 +1,6 @@
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import {spawnSync} from 'node:child_process';
 const root=path.resolve(import.meta.dirname,'..'),out=path.resolve(process.argv[2]??''),packaged=process.argv[3]==='--image';
-if(process.argv.length!==(packaged?5:3)||packaged&&!/^sha256:[a-f0-9]{64}$/.test(process.argv[4])||!out.toLowerCase().startsWith('e:\\codexdata\\build\\right\\agent-server-preflight\\20261130\\')||fs.existsSync(out))throw Error('FRESH_LOCAL_FORMAL_LAB_REQUIRED');
+if(process.argv.length!==(packaged?5:3)||packaged&&!/^sha256:[a-f0-9]{64}$/.test(process.argv[4])||!out.toLowerCase().startsWith('e:\\codexdata\\build\\right\\agent-server-preflight\\20261201\\')||fs.existsSync(out))throw Error('FRESH_LOCAL_FORMAL_LAB_REQUIRED');
 const id=crypto.randomBytes(16).toString('hex'),label='right.agent.formal-entry',prefix='right-formal-'+id.slice(0,12),pg='sha256:b8faeff7712663c2773a190181e1246e37e364b887611c04658c28b44e2408fe',image=packaged?process.argv[4]:'sha256:0bd01de2df9ebae386cd5636f2a2f4282e2250bb917ed88fda90c4ab65a89459';
 const docker=args=>{const r=spawnSync('docker',args,{encoding:'utf8',windowsHide:true,timeout:90000,maxBuffer:4*1024*1024});if(r.status!==0)throw Error('LOCAL_FORMAL_DOCKER_FAILED');return r.stdout.trim();};
 const inspect=name=>JSON.parse(docker(['inspect',name]))[0],privateDir=path.join(out,'private');fs.mkdirSync(privateDir,{recursive:true});

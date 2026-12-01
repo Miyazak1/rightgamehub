@@ -4,6 +4,11 @@ import{Cutover,composeArgs,fingerprint,PAPER_KEYS,WINDOW_QUERIES,SCHEDULE_INVARI
 import{ENTRY_OUTBOX_SQL,assessEntryOutbox}from'./agent-production-entry-window.mjs';
 const sha=x=>crypto.createHash('sha256').update(x).digest('hex'),quote=x=>"'"+x.replaceAll("'","'\\''")+"'";
 const env=c=>Object.fromEntries(c.Config.Env.map(x=>{const i=x.indexOf('=');return[x.slice(0,i),x.slice(i+1)];}));
+export function assertEntryPermissionCompatibility(manifest){
+ const p=manifest.acceptance?.productionPermissions;
+ if(manifest.entryAuthority!=='existing-domain-entry-v1'||manifest.automaticGrants!==false
+  ||p?.result!=='AGENT_PRODUCTION_PERMISSION_COMPATIBILITY_ACCEPTED'||p.existingGrantCount!==9||p.tools!==8||p.automaticGrants!==false)throw Error('ENTRY_PERMISSION_COMPATIBILITY_PROOF_REQUIRED');
+}
 export function entryOverlay(role,service,image,mode,retainedEnvironment={}){
  if(!['api','executor','qq','web'].includes(role)||!['unified','guarded-compat'].includes(mode)||!/^sha256:[a-f0-9]{64}$/.test(image))throw Error('ENTRY_OVERLAY_INVALID');
  const changes=['api','executor'].includes(role)?{AGENT_UNIFIED_ARCHITECTURE_MODE:mode,...Object.fromEntries(PAPER_KEYS.map(k=>[k,'false']))}:role==='qq'?{QQ_AGENT_CONTEXT_ENABLED:'true'}:{};
@@ -82,10 +87,7 @@ function check(record,{backupRequired=true,compatibility=false}={}){
  for(const[table,expected]of Object.entries(s.guards)){const actual=tool.sql(s.spec.databases.api,table==='schedules'?SCHEDULE_INVARIANT_SQL:`SELECT md5(COALESCE(jsonb_agg(to_jsonb(t) ORDER BY to_jsonb(t)::text)::text,'')) FROM ${table} t`);if(actual!==expected)throw Error('ENTRY_PERMISSION_BUDGET_OR_SCHEDULE_CHANGED');}
  for(const[table,expected]of Object.entries(s.qqGuards))if(tool.sql(s.spec.databases.qq,`SELECT md5(COALESCE(jsonb_agg(to_jsonb(t) ORDER BY to_jsonb(t)::text)::text,'')) FROM ${table} t`)!==expected)throw Error('ENTRY_QQ_PERMISSION_OR_BUDGET_CHANGED');
  for(const[db,table,where,optional]of WINDOW_QUERIES){if(!tool.exists(s.spec.databases[db],table)){if(!optional)throw Error('ENTRY_REQUIRED_LEDGER_MISSING');continue;}const n=table==='agent_runtime_outbox'?assessEntryOutbox(tool.jsonSQL(s.spec.databases.api,ENTRY_OUTBOX_SQL)).blocking:Number(tool.sql(s.spec.databases[db],`SELECT count(*) FROM ${table} t WHERE ${where}`));if(n!==0)throw Error('ENTRY_ACTIVE_OR_UNCERTAIN_WORK');}
- if(s.spec.mode==='unified'&&!compatibility){
-  const keys=['search-capabilities','get-capability','open-capability','get-my-learning-data','get-agent-work','github-answer-question','github-search-projects','github-write-article'].map(x=>'interaction.'+x);
-  const n=Number(tool.sql(s.spec.databases.api,`SELECT count(DISTINCT capability_key) FROM agent_capability_grants WHERE agent_user_id='${s.spec.agentId}' AND capability_key IN(${keys.map(x=>"'"+x+"'").join(',')}) AND contract_version=1 AND status='active' AND valid_from<=now() AND (valid_until IS NULL OR valid_until>now())`));if(n!==8)throw Error('ENTRY_UNIFIED_EXISTING_GRANTS_REQUIRED');
- }
+ if(s.spec.mode==='unified'&&!compatibility)assertEntryPermissionCompatibility(manifest);
  if(backupRequired){for(const file of['api.dump','qq.dump','BACKUP-SHA256SUMS']){const st=fs.statSync(path.join(record,file));if(!st.isFile()||!st.size||st.mtimeMs<Date.parse(s.createdAt)||Date.now()-st.mtimeMs>1800000)throw Error('ENTRY_FRESH_BACKUP_REQUIRED');}const r=spawnSync('sha256sum',['--check','BACKUP-SHA256SUMS'],{cwd:record,encoding:'utf8'});if(r.status!==0)throw Error('ENTRY_BACKUP_CHECKSUM_MISMATCH');}
  console.log(JSON.stringify({result:'ENTRY_RELEASE_WINDOW_CLEAR',backupChecked:backupRequired,servicesRestarted:false,tasksRetried:false}));
 }

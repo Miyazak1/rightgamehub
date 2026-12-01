@@ -32,6 +32,7 @@ export function createAgentConversationExecutor({repository,service,ports,practi
  const {runtimeRepository,providerGateway}=ports,pool=repository.pool;
  const readRun=async id=>(await pool.query('SELECT id,status,workflow_version,output_id,error_code,input_json FROM agent_runs WHERE id=$1 AND agent_user_id=$2',[id,service.agentId])).rows[0];
  return async function execute(row,{signal}={}){
+  if(row.input_json.messageV2?.conversationProjectionVersion===1&&!contextService?.sharedSessionVersion)interactionFail('AGENT_SESSION_EXECUTOR_REQUIRED',409);
   const {agent,principal}=await service.authorize(row.origin_json);
   const id=interactionId([row.id,'conversation-run']);let run=await readRun(id);
   if(run?.workflow_version>=3&&mode!=='unified')interactionFail('AGENT_CONTEXT_RESUME_DISABLED',409);
@@ -80,7 +81,7 @@ export function createAgentConversationExecutor({repository,service,ports,practi
     await validateContext(context.run.input);return result;
    }}:baseTools;
    const assistant=createPlatformAssistantService({practiceService,tools,provider,agentIdentity:context.run.configSnapshot.agentIdentity,
-    quotedData:quotedContextData(freshContext),preferenceData:freshContext?.preferenceData??null,
+    conversationData:freshContext?.conversationData??null,quotedData:quotedContextData(freshContext),preferenceData:freshContext?.preferenceData??null,
     receiptResolver:async(_actor,requestId)=>service.historicalReceipt(row,requestId)});
    const result=await assistant.send(principal.actor,{requestId:row.id,message:context.run.input.message,context:context.run.input.context,history:context.run.input.history});
    if(unified)await validateContext(context.run.input);
