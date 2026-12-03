@@ -1,6 +1,6 @@
 {
   "schemaVersion": "qq-terminal-work-window-compatibility-v1",
-  "result": "LOCAL_TERMINAL_READONLY_WORK_POLICY_ACCEPTED_ONLINE_RECHECK_PENDING",
+  "result": "LOCAL_AND_ONLINE_TERMINAL_READONLY_WORK_POLICY_ACCEPTED",
   "date": "2026-12-03",
   "sourceObservation": {
     "screenshot": "codex-clipboard-9cfced42-6cfd-4bea-b670-1eff00199eba.png",
@@ -70,5 +70,17 @@
   "existingServicesRestarted": false,
   "oldLocksChanged": false,
   "paperEnabled": false,
-  "onlineAcceptancePending": true
+  "onlineAcceptancePending": false,
+  "onlineFollowup": {
+    "preflightSource": "user screenshot codex-clipboard-28f0bc75-266c-47c8-b3c5-2b2d653156d9.png",
+    "result": "QQ_SINGLE_TRANSPORT_DRILL_PLAN_READY",
+    "total": 208,
+    "retained": 208,
+    "legacyRetained": 207,
+    "completedReadOnlyWorkRetained": 1,
+    "blocking": 0,
+    "eventsModified": false,
+    "actualToolReceiptQualified": true,
+    "scope": "Existing read-only predicate checks qualified the production tool receipt; no tool was invoked or replayed by the audit."
+  }
 }
