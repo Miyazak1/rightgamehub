@@ -1,6 +1,7 @@
 // Inspect already generated private evidence only. No restore or acceptance override.
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';
 import readline from 'node:readline';import {pathToFileURL} from 'node:url';
+import {normalizeNamedTableChecks,checkNormalizationDefinitions,CHECK_NORMALIZATION_VERSION} from './agent-restore-check-normalization.mjs';
 const hash=v=>crypto.createHash('sha256').update(v).digest('hex');
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const knownType=v=>new Set(['DATABASE','DATABASE PROPERTIES','SCHEMA','EXTENSION','COMMENT','TYPE','FUNCTION','PROCEDURE','TABLE','TABLE DATA','SEQUENCE','SEQUENCE OWNED BY','SEQUENCE SET','VIEW','MATERIALIZED VIEW','MATERIALIZED VIEW DATA','INDEX','CONSTRAINT','FK CONSTRAINT','TRIGGER','RULE','ACL','DEFAULT ACL','POLICY','ROW SECURITY','BLOB','BLOBS','BLOB COMMENTS','PUBLICATION','PUBLICATION TABLE','EVENT TRIGGER','FOREIGN TABLE','SERVER','USER MAPPING','SECURITY LABEL']).has(v)?v:'OTHER';
@@ -45,6 +46,29 @@ export function compareSchemaBlocks(a,b) {
   uniqueLabels:left.size===a.blocks.length&&right.size===b.blocks.length,differentBlocksCount:difference.length,differentBlocks:difference.slice(0,20),
   heuristicOnly:true,acceptanceRuleChanged:false};
 }
+export async function normalizedCheckEvidence(file) {
+ let inCopy=false,sql='',bytes=0;
+ for await(const line of readline.createInterface({input:fs.createReadStream(file),crlfDelay:Infinity})) {
+  bytes+=Buffer.byteLength(line)+1;if(bytes>2*1024**3)throw Error('DIAGNOSTIC_FILE_LIMIT_EXCEEDED');
+  if(inCopy){if(line==='\\.')inCopy=false;continue;}
+  if(/^COPY .+ FROM stdin;$/.test(line)){inCopy=true;continue;}
+  if(/^SELECT pg_catalog\.setval\(/.test(line)||/^-- (?:Started on |Completed on )/.test(line)||/^\\(?:un)?restrict [A-Za-z0-9]+$/.test(line))continue;
+  sql+=line+'\n';if(sql.length>32*1024*1024)throw Error('SCHEMA_NORMALIZATION_LIMIT');
+ }
+ if(inCopy)throw Error('TRUNCATED_COPY_DATA');const normalized=normalizeNamedTableChecks(sql);
+ return {rawSchemaSha256:hash(sql),normalizedSchemaSha256:hash(normalized.normalizedSQL),checks:normalized.checks};
+}
+export function compareCheckEvidence(a,b) {
+ const x=new Map(a.checks.map(c=>[c.key,c])),y=new Map(b.checks.map(c=>[c.key,c]));
+ if(x.size!==a.checks.length||y.size!==b.checks.length)throw Error('CHECK_LABEL_COLLISION');
+ const changed=[];for(const key of new Set([...x.keys(),...y.keys()])) {
+  const p=x.get(key),q=y.get(key);
+  if(!p||!q||p.rawSha256!==q.rawSha256)changed.push({checkLabelSha256:hash(key),bothPresent:!!p&&!!q,canonicalEqual:!!p&&!!q&&p.canonicalSha256===q.canonicalSha256});
+ }
+ return {normalizationVersion:CHECK_NORMALIZATION_VERSION,normalizedSchemaEqual:a.normalizedSchemaSha256===b.normalizedSchemaSha256,
+  originalCheckCount:a.checks.length,restoredCheckCount:b.checks.length,differentRawChecks:changed.length,
+  everyChangedCheckCanonicalEqual:changed.every(c=>c.canonicalEqual),changedChecks:changed.slice(0,20),acceptanceRuleChanged:false};
+}
 export async function inspectRestoreEvidence(record,{readJSON=f=>JSON.parse(fs.readFileSync(f)),validateFile=()=>{}}={}) {
  const stoppedFile=path.join(record,'stopped.json');validateFile(stoppedFile);const stopped=readJSON(stoppedFile);
  if(stopped.result!=='DATABASE_RESTORE_DRILL_STOPPED'||stopped.code!=='FULL_RESTORE_CONTENT_MISMATCH')throw Error('EXACT_MISMATCH_RECORD_REQUIRED');
@@ -60,7 +84,7 @@ export async function inspectRestoreEvidence(record,{readJSON=f=>JSON.parse(fs.r
   restoreAccepted:false,acceptanceRuleChanged:false,backupModified:false,sourceDatabaseModified:false,targetsStarted:false,servicesRestarted:false,
   restoreRepeated:false,tasksRetried:false,rawSQLOrDataOrCredentialsPrinted:false};
 }
-export function mismatchDiagnosticShell() {
+export function mismatchDiagnosticShell({checkNormalization=false}={}) {
  return `#!/usr/bin/env bash
 set -euo pipefail
 umask 077
@@ -84,11 +108,22 @@ ${compareStoredFingerprints.toString()}
 ${schemaBlocks.toString()}
 ${compareSchemaBlocks.toString()}
 ${inspectRestoreEvidence.toString()}
+${checkNormalization?'const CHECK_NORMALIZATION_VERSION='+JSON.stringify(CHECK_NORMALIZATION_VERSION)+';\n'+checkNormalizationDefinitions()+'\n'+normalizedCheckEvidence.toString()+'\n'+compareCheckEvidence.toString():''}
 try {
  const {context,privateFile,identity,inspect,json}=await import(pathToFileURL(path.join(process.argv[3],'scripts/agent-recovery-drill-common.mjs')).href);
  const ctx=await context(process.argv[2]),record=process.argv[4];
  if(!/^\\/www\\/backup\\/gamehub\\/agent-database-restore-drill-20261203-[A-Za-z0-9]{6}$/.test(record))throw Error('RECORD_PATH_INVALID');
  const result=await inspectRestoreEvidence(record,{validateFile:privateFile});
+ ${checkNormalization?`const {dumpFingerprint}=await import(pathToFileURL(path.join(process.argv[3],'scripts/agent-database-restore-drill.mjs')).href);
+ for(const comparison of result.comparisons) {
+  const name=comparison.database,pin=json(privateFile(path.join(record,name+'-comparison.private.json'))),
+    original=privateFile(path.join(record,name+'-original.private.sql')),restored=privateFile(path.join(record,name+'-restored.private.sql'));
+  const freshOriginal=await dumpFingerprint(original),freshRestored=await dumpFingerprint(restored);
+  if(!same(freshOriginal,pin.original)||!same(freshRestored,pin.restored))throw Error('SAVED_FINGERPRINT_CHANGED');
+  const a=await normalizedCheckEvidence(original),b=await normalizedCheckEvidence(restored);
+  if(a.rawSchemaSha256!==pin.original.schemaSha256||b.rawSchemaSha256!==pin.restored.schemaSha256)throw Error('SCHEMA_EXTRACTION_CHANGED');
+  comparison.booleanCheckNormalization={...compareCheckEvidence(a,b),allRowAndSequenceFingerprintsRecomputed:true,privateEvidenceMatchesSavedFingerprints:true};
+ }`:''}
  const plan=json(privateFile(path.join(record,'plan.private.json')));
  result.productionContainerIdentitiesUnchangedSinceRestoreStart=plan.sourceContainers.every(c=>identity(inspect(c.name))===c.hash);
  ctx.assertPreserved();console.log(JSON.stringify(result));
@@ -98,5 +133,6 @@ RESTORE_MISMATCH_READONLY
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){
  const out=path.resolve(process.argv[2]??'');if(!/^E:\\CodexData\\(?:temp|build\\Right)\\/i.test(out))throw Error('E_OUTPUT_REQUIRED');
- fs.writeFileSync(out,mismatchDiagnosticShell().replace(/\r\n/g,'\n'),{flag:'wx'});console.log(out);
+ const mode=process.argv[3]??'';if(!['','--check-normalization'].includes(mode))throw Error('UNKNOWN_DIAGNOSTIC_MODE');
+ fs.writeFileSync(out,mismatchDiagnosticShell({checkNormalization:mode==='--check-normalization'}).replace(/\r\n/g,'\n'),{flag:'wx'});console.log(out);
 }
