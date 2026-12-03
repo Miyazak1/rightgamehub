@@ -1,11 +1,11 @@
 {
   "schemaVersion": "agent-database-restore-completion-r4-v1",
   "date": "2026-12-03",
-  "result": "LOCAL_R4_RESTORE_COMPLETION_ACCEPTED_SERVER_PENDING",
+  "result": "LOCAL_AND_PRODUCTION_R4_RESTORE_COMPLETION_ACCEPTED",
   "serverObservation": {
     "source": "user screenshot codex-clipboard-cf4160b7-c178-4923-9288-3dfe23e74465.png",
     "tables": 308,
-    "rows": 484442,
+    "rows": 48442,
     "sequences": 12,
     "tableDataEqual": true,
     "sequencesEqual": true,
@@ -125,7 +125,7 @@
   "newReceiptDirectoryOnly": true,
   "exclusiveCompletionMarker": true,
   "automaticRetry": false,
-  "onlineCompletionExecuted": false,
+  "onlineCompletionExecuted": true,
   "existingServicesRestarted": false,
   "oldTasksRetried": false,
   "paperEnabled": false,
@@ -134,5 +134,22 @@
     "scripts/package-agent-recovery-drills-local.mjs": "d0e304fc5dca88a1f88343032ba6b1054ed1c6bffe57758482bf834601182713",
     "scripts/agent-restore-check-normalization.mjs": "4268e991aafa787f1b265654d97b5156a0036c96791bf26f0279b4cc79515fed",
     "tests/platform/agent-restore-completion.test.mjs": "9df01d0667faef171423ab3570b7eea7696994dea18ada57be82b632963c91f7"
+  },
+  "rowCountCorrection": {
+    "date": "2026-12-03",
+    "source": "Final server receipt screenshot codex-clipboard-748e5f75-47c5-4026-9dcc-1c8036bbfb15.png",
+    "previousTranscription": 484442,
+    "correctRows": 48442,
+    "reason": "One extra digit was transcribed by the agent; runtime fingerprints always used the actual count.",
+    "sealedArtifactsRewritten": false
+  },
+  "serverCompletion": {
+    "source": "user screenshot codex-clipboard-748e5f75-47c5-4026-9dcc-1c8036bbfb15.png",
+    "result": "FULL_LOGICAL_DATABASE_RESTORE_ISOLATED_ACCEPTED",
+    "apiRows": 48442,
+    "qqRows": 451,
+    "productionPreserved": true,
+    "isolatedTargetsStopped": true,
+    "oldFailureRecordRetained": true
   }
 }

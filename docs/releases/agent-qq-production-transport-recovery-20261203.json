@@ -51,9 +51,7 @@
   "nativeQQOfflineRecoveryTested": false,
   "longTermStabilityProven": false,
   "databaseRestoreDrillExecuted": true,
-  "acceptancePending": [
-    "Read-only diagnosis and successful isolated full restoration of fresh production database backups"
-  ],
+  "acceptancePending": [],
   "postReplyWindow": {
     "total": 209,
     "retained": 209,
@@ -88,5 +86,11 @@
     "source": "user screenshot codex-clipboard-112cda6c-29a7-408d-8440-c60ba9609472.png",
     "restoreAccepted": false,
     "automaticRetry": false
+  },
+  "databaseRestoreDrillAccepted": true,
+  "databaseRestoreCompletion": {
+    "source": "user screenshot codex-clipboard-748e5f75-47c5-4026-9dcc-1c8036bbfb15.png",
+    "result": "FULL_LOGICAL_DATABASE_RESTORE_ISOLATED_ACCEPTED",
+    "priorFailureRetained": true
   }
 }
