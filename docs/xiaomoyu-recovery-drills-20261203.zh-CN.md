@@ -6,9 +6,13 @@
 
 `scripts/package-agent-recovery-drills-local.mjs` 生成独立小包，不修改已部署的 r2 发布包。输出在 E 盘构建目录。服务端将小包解压到 `/www/backup/gamehub/agent-recovery-drills-20261203`，在宝塔终端执行 `bash run.sh plan`。脚本要求唯一的现有 preparation-report，校验既有 Node、源文件、清单、容器身份与旧锁，并只读核对配置。
 
+2026-12-03 r3 使用生成器参数 `--r3`，独立解压到 `/www/backup/gamehub/agent-recovery-drills-20261203-r3`，原目录和包保留。`qq-plan` 只预检 QQ；`database-plan` 只预检数据库恢复资源，两项单独返回结果。
+
 ## QQ 传输断开
 
-`bash run.sh qq-disconnect-once`：请预留两分钟不发群消息的安静窗口。脚本要求当前连接健康、无执行中或不确定任务、未来三分钟无计划触发。旧的已终结 outbox 保留事件沿用发布时的只读判定，不标记、不删除、不重派。
+`bash run.sh qq-disconnect-once`：请预留两分钟不发群消息的安静窗口。脚本要求当前连接健康、无执行中或不确定任务、未来三分钟无计划触发。旧的已终结 outbox 保留事件不标记、不删除、不重派。
+
+r3 仅为 QQ 传输演练补充固定 `interaction.get-agent-work@1` 的终态判定。该工具按 targetRunId 直接执行，不消费全局 outbox；初版遗漏其正常保留事件，出现“任务、阶段成功但窗口被拦”的情况。新增条件要求固定工作流清单摘要、唯一已完成 tool 阶段/动作、一次成功且已确认的只读工具调用、对应产物/摘要/原生工具回执关联，以及父任务已终结（如存在）。事件必须 pending、attempts=0，所有租约为空，payload 精确匹配。正在执行、失败或不确定的工具调用、未知版本/清单、写工具、缺回执或关联不匹配仍阻塞。其余原判定不变；原部署/升级门禁文件和生产数据库行均不修改。服务端新的 QQ 预检会只读核对实际回执，截图中的终态本身不代替这一步。
 
 脚本持有 guardian 原有 OS mutex；不修改 timer、guardian 配额或旧应用锁。在 QQ worker 网络命名空间中，要求只有一条本机 6700 端口到原生网关的 IPv4 TCP 连接，限定两端 IP 和端口，调用一次 `ss -K`。不改防火墙、不退出 QQ。若 `ss`、`nsenter` 或内核能力不可用，停止并返回错误，不安装工具或改用更大范围的故障。当天故障标记以独占创建写入新文件；再次执行会停止，不清除标记或自动重试。
 

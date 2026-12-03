@@ -4,6 +4,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
+import {completedWorkQueryWindowSQL,WORK_QUERY_POLICY} from './agent-recovery-terminal-work-policy.mjs';
 
 export const fail = code => { throw Error(code); };
 export const sha = value => crypto.createHash('sha256').update(value).digest('hex');
@@ -61,7 +62,7 @@ export function configuration(db) {
   values.qq=sql(db.qq,"SELECT md5(COALESCE(jsonb_agg(to_jsonb(t)-'updated_at'-'login_revision' ORDER BY channel_id)::text,'')) FROM mooyu_qq.control_settings t");
   return values;
 }
-export async function context(reportFile) {
+export async function context(reportFile,{completedReadOnlyWork=false}={}) {
   if(process.platform!=='linux'||process.getuid()!==0) fail('LINUX_ROOT_HOST_REQUIRED');
   if(!/^\/www\/backup\/gamehub\/agent-unified-review-20261202-[A-Za-z0-9]{6,12}\/preparation-report\.json$/.test(reportFile??'')) fail('EXACT_PREPARATION_REPORT_REQUIRED');
   privateFile(reportFile); const p=json(reportFile), record=path.join(p.reviewDirectory,'plan');
@@ -95,7 +96,12 @@ export async function context(reportFile) {
     for(const [role,table,where,optional] of WINDOW_QUERIES) {
       const exists=sql(db[role],"SELECT to_regclass('"+table+"') IS NOT NULL")==='t';
       if(!exists) { if(optional) continue; fail('REQUIRED_LEDGER_MISSING'); }
-      const n=table==='agent_runtime_outbox'?assessEntryOutbox(sqlJSON(db.api,ENTRY_OUTBOX_SQL)).blocking:Number(sql(db[role],`SELECT count(*) FROM ${table} t WHERE ${where}`));
+      let n;
+      if(table==='agent_runtime_outbox') {
+        const proof=sqlJSON(db.api,completedReadOnlyWork?completedWorkQueryWindowSQL(ENTRY_OUTBOX_SQL):ENTRY_OUTBOX_SQL);
+        n=assessEntryOutbox(proof).blocking;
+        if(completedReadOnlyWork)console.log(JSON.stringify({section:'qqDrillOutboxProof',policy:WORK_QUERY_POLICY,...proof,blocking:n,eventsModified:false}));
+      } else n=Number(sql(db[role],`SELECT count(*) FROM ${table} t WHERE ${where}`));
       if(n!==0) fail('ACTIVE_OR_UNCERTAIN_WORK_NO_RETRY');
     }
     const upcoming=Number(sql(db.api,"SELECT count(*) FROM agent_schedules WHERE enabled AND next_fire_at <= now()+interval '3 minutes'"));

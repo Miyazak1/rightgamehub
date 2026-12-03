@@ -2,10 +2,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {fileHash} from './agent-recovery-drill-common.mjs';
-const root=path.resolve(import.meta.dirname,'..'),out=path.resolve(process.argv[2]??'');
+const root=path.resolve(import.meta.dirname,'..'),out=path.resolve(process.argv[2]??''),revision=process.argv[3]??'';
+if(!['','--r3'].includes(revision))throw Error('UNKNOWN_BUNDLE_REVISION');
 if(!/^E:\\CodexData\\build\\Right\\/i.test(out)||fs.existsSync(out))throw Error('NEW_E_BUILD_OUTPUT_REQUIRED');
-const dir=path.join(out,'agent-recovery-drills-20261203');fs.mkdirSync(path.join(dir,'scripts'),{recursive:true});
-for(const f of ['agent-recovery-drill-common.mjs','agent-database-restore-drill.mjs','agent-qq-transport-drill.mjs'])fs.copyFileSync(path.join(root,'scripts',f),path.join(dir,'scripts',f));
+const stem='agent-recovery-drills-20261203'+(revision?'-r3':''),dir=path.join(out,stem);fs.mkdirSync(path.join(dir,'scripts'),{recursive:true});
+for(const f of ['agent-recovery-drill-common.mjs','agent-database-restore-drill.mjs','agent-qq-transport-drill.mjs','agent-recovery-terminal-work-policy.mjs'])fs.copyFileSync(path.join(root,'scripts',f),path.join(dir,'scripts',f));
 fs.copyFileSync(path.join(root,'docs/xiaomoyu-recovery-drills-20261203.zh-CN.md'),path.join(dir,'README.zh-CN.md'));
 const shell=`#!/usr/bin/env bash
 set -euo pipefail
@@ -21,6 +22,10 @@ node_hash=$(awk -F '"' '$2=="nodeSha256" {print $4; exit}' "$report")
 [[ "$node_hash" =~ ^[a-f0-9]{64}$ ]]
 printf '%s  %s\\n' "$node_hash" "$runtime" | sha256sum --check --status -
 case "\${1:-plan}" in
+ qq-plan)
+  nice -n 10 "$runtime" scripts/agent-qq-transport-drill.mjs plan "$report" ;;
+ database-plan)
+  nice -n 10 "$runtime" scripts/agent-database-restore-drill.mjs plan "$report" ;;
  plan)
   nice -n 10 "$runtime" scripts/agent-qq-transport-drill.mjs plan "$report"
   nice -n 10 "$runtime" scripts/agent-database-restore-drill.mjs plan "$report" ;;
@@ -36,6 +41,6 @@ esac
 fs.writeFileSync(path.join(dir,'run.sh'),shell.replace(/\r\n/g,'\n'));
 const files=['README.zh-CN.md','run.sh',...fs.readdirSync(path.join(dir,'scripts')).map(f=>'scripts/'+f)].sort();
 fs.writeFileSync(path.join(dir,'SHA256SUMS'),files.map(f=>fileHash(path.join(dir,f))+'  '+f).join('\n')+'\n');
-const archive=path.join(out,'agent-recovery-drills-20261203.tar.gz'),r=spawnSync('tar',['-czf',archive,'-C',out,path.basename(dir)],{encoding:'utf8',windowsHide:true});if(r.status!==0)throw Error('BUNDLE_ARCHIVE_FAILED');
+const archive=path.join(out,stem+'.tar.gz'),r=spawnSync('tar',['-czf',archive,'-C',out,path.basename(dir)],{encoding:'utf8',windowsHide:true});if(r.status!==0)throw Error('BUNDLE_ARCHIVE_FAILED');
 const sha256=fileHash(archive);fs.writeFileSync(archive+'.sha256',sha256+'  '+path.basename(archive)+'\n');
 console.log(JSON.stringify({result:'RECOVERY_DRILL_COMPANION_BUNDLE_READY',archive,sha256,bytes:fs.statSync(archive).size,sealedReleaseModified:false,onlineExecuted:false}));

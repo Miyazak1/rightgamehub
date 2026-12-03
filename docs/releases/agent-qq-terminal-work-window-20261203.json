@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "qq-terminal-work-window-compatibility-v1",
+  "result": "LOCAL_TERMINAL_READONLY_WORK_POLICY_ACCEPTED_ONLINE_RECHECK_PENDING",
+  "date": "2026-12-03",
+  "sourceObservation": {
+    "screenshot": "codex-clipboard-9cfced42-6cfd-4bea-b670-1eff00199eba.png",
+    "outbox": {
+      "total": 208,
+      "legacyRetained": 207,
+      "blocking": 1
+    },
+    "blocker": {
+      "workflowKey": "interaction.get-agent-work",
+      "workflowVersion": 1,
+      "stageKey": "execute",
+      "runState": "succeeded",
+      "stageState": "succeeded",
+      "attempts": 0,
+      "eventLeasePresent": false,
+      "stageLeasePresent": false,
+      "payloadMatches": true
+    },
+    "otherObservedWindowCounts": 0,
+    "upcomingSchedulesWithin180Seconds": 0,
+    "onlineToolReceiptNotYetChecked": true
+  },
+  "cause": "Targeted tool execution deliberately skips global outbox dispatch; initial drill predicate omitted this completed read-only workflow.",
+  "scope": "QQ transport drill only; one exact workflow/version/manifest, complete tool receipt and artifact linkage required. Legacy deployment predicate unchanged.",
+  "localVerification": {
+    "result": "QQ_TERMINAL_WORK_WINDOW_POLICY_LOCAL_ACCEPTED",
+    "capturedAt": "2026-12-03T04:54:19.194Z",
+    "manifestSha256": "bece37f803f0fa7c8bc4057c9aed6ac4f818987731ff62d3209ca9fadf892f57",
+    "exactReadOnlyWorkflowOnly": true,
+    "legacyPolicyUnchanged": true,
+    "positiveCases": 2,
+    "negativeCases": 35,
+    "realPostgres": true,
+    "oldEventStillPending": true,
+    "sourceRowsUnchangedAfterReads": true,
+    "productionConnected": false,
+    "modelsInvoked": false,
+    "liveFaultInjected": false,
+    "existingServicesRestarted": false,
+    "oldTasksRetried": false,
+    "sourceSha256": {
+      "scripts/agent-recovery-terminal-work-policy.mjs": "24967b87e4a21311e59cb1b3b8561f52d68bd89cbbb5eb78f50f69a30288b6f9",
+      "scripts/agent-recovery-drill-common.mjs": "cbbc91f0c51e325fafa127c847088436de38e6ffd82aad056d9b97196de4ad8a",
+      "scripts/agent-qq-transport-drill.mjs": "bddd18138f53aab1e99a66f55f8532fd180213c0f02a1a92065a9c6115cafbd7",
+      "scripts/package-agent-recovery-drills-local.mjs": "ecebaf32333a5f40c95903c415ca4a27deb29bbc26c8220ed81b3f791142aafe"
+    }
+  },
+  "pureRegression": {
+    "passed": 12,
+    "failed": 0
+  },
+  "bundle": {
+    "name": "agent-recovery-drills-20261203-r3.tar.gz",
+    "sha256": "81712417bbfc7189d9acfc90d7793dbb98da9d46aef3a57eb06768bec86450e8",
+    "bytes": 16850
+  },
+  "oldCompanionBundle": {
+    "sha256": "79cc2099650ead203194acfa544861f99e5e6021ab7d93318992a214cdc43266",
+    "rehashedUnchanged": true
+  },
+  "sourceEventModified": false,
+  "sourceEventMarkedDelivered": false,
+  "tasksRetried": false,
+  "onlineChanged": false,
+  "faultInjected": false,
+  "existingServicesRestarted": false,
+  "oldLocksChanged": false,
+  "paperEnabled": false,
+  "onlineAcceptancePending": true
+}

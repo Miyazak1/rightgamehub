@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {fail,run,inspect,json,writeNew,env,sample,healthy,wait,context,newRecord,safeError,sqlJSON,privateFile} from './agent-recovery-drill-common.mjs';
+import {WORK_QUERY_POLICY} from './agent-recovery-terminal-work-policy.mjs';
 
 function ipv4(v) { return typeof v==='string'&&/^\d+\.\d+\.\d+\.\d+$/.test(v)&&v.split('.').every(n=>Number(n)<=255); }
 export function socketTuple(raw,{localIP,peerIP,port=6700}) {
@@ -44,7 +45,7 @@ export async function observeReconnect({initial,faultAt,readTuple,readSample,sle
 }
 export async function main(argv=process.argv.slice(2)) {
   const [mode,reportFile,receiptDir]=argv;if(!['plan','disconnect-once','verify-new-reply'].includes(mode)) fail('EXPLICIT_TRANSPORT_MODE_REQUIRED');
-  const ctx=await context(reportFile);ctx.assertIdle();ctx.assertPreserved();
+  const ctx=await context(reportFile,{completedReadOnlyWork:true});ctx.assertIdle();ctx.assertPreserved();
   if(!healthy(sample())) fail('FRESH_HEALTHY_LOGIN_REQUIRED');
   if(mode==='verify-new-reply') {
     if(!/^\/www\/backup\/gamehub\/agent-qq-transport-drill-20261203-[A-Za-z0-9]{6}$/.test(receiptDir??'')) fail('EXACT_DRILL_RECORD_REQUIRED');
@@ -60,7 +61,7 @@ export async function main(argv=process.argv.slice(2)) {
     caps=json(capsFile),attempts=JSON.stringify(caps.attempts);
   if(caps.manualRequired!==false) fail('GUARDIAN_MANUAL_REVIEW_PENDING');
   const e=endpoints(),tuple=socketTuple(readSockets(e),e);
-  const plan={result:'QQ_SINGLE_TRANSPORT_DRILL_PLAN_READY',oneExactSocket:true,disconnects:1,maximumObservationSeconds:90,
+  const plan={result:'QQ_SINGLE_TRANSPORT_DRILL_PLAN_READY',outboxPolicy:WORK_QUERY_POLICY,oneExactSocket:true,disconnects:1,maximumObservationSeconds:90,
     serviceRestarts:0,loginOrQRRequests:0,modelCalls:0,messagesSent:0,oldTasksRetried:false,firewallChanged:false};
   if(mode==='plan') return plan;
   // The shell wrapper holds the guardian's existing OS mutex for this operation.
