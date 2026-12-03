@@ -3,10 +3,10 @@ import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {fileHash} from './agent-recovery-drill-common.mjs';
 const root=path.resolve(import.meta.dirname,'..'),out=path.resolve(process.argv[2]??''),revision=process.argv[3]??'';
-if(!['','--r3'].includes(revision))throw Error('UNKNOWN_BUNDLE_REVISION');
+if(!['','--r3','--r4'].includes(revision))throw Error('UNKNOWN_BUNDLE_REVISION');
 if(!/^E:\\CodexData\\build\\Right\\/i.test(out)||fs.existsSync(out))throw Error('NEW_E_BUILD_OUTPUT_REQUIRED');
-const stem='agent-recovery-drills-20261203'+(revision?'-r3':''),dir=path.join(out,stem);fs.mkdirSync(path.join(dir,'scripts'),{recursive:true});
-for(const f of ['agent-recovery-drill-common.mjs','agent-database-restore-drill.mjs','agent-qq-transport-drill.mjs','agent-recovery-terminal-work-policy.mjs'])fs.copyFileSync(path.join(root,'scripts',f),path.join(dir,'scripts',f));
+const stem='agent-recovery-drills-20261203'+(revision?'-'+revision.slice(2):''),dir=path.join(out,stem);fs.mkdirSync(path.join(dir,'scripts'),{recursive:true});
+for(const f of ['agent-recovery-drill-common.mjs','agent-database-restore-drill.mjs','agent-qq-transport-drill.mjs','agent-recovery-terminal-work-policy.mjs','agent-restore-check-normalization.mjs'])fs.copyFileSync(path.join(root,'scripts',f),path.join(dir,'scripts',f));
 fs.copyFileSync(path.join(root,'docs/xiaomoyu-recovery-drills-20261203.zh-CN.md'),path.join(dir,'README.zh-CN.md'));
 const shell=`#!/usr/bin/env bash
 set -euo pipefail
@@ -35,6 +35,11 @@ case "\${1:-plan}" in
   nice -n 10 "$runtime" scripts/agent-qq-transport-drill.mjs verify-new-reply "$report" "\${2:?EXACT_DRILL_RECORD_REQUIRED}" ;;
  database-restore-isolated)
   nice -n 10 "$runtime" scripts/agent-database-restore-drill.mjs restore-isolated "$report" ;;
+ database-complete-isolated)
+  failures=(/www/backup/gamehub/agent-database-restore-drill-20261203-*/stopped.json)
+  if (( \${#failures[@]} != 1 )); then echo UNIQUE_PRIOR_RESTORE_REQUIRED; exit 2; fi
+  prior_record=$(dirname -- "\${failures[0]}")
+  nice -n 10 "$runtime" scripts/agent-database-restore-drill.mjs complete-existing-api "$report" "$prior_record" ;;
  *) echo UNKNOWN_DRILL_COMMAND; exit 2 ;;
 esac
 `;

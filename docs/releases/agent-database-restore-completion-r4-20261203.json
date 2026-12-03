@@ -1,0 +1,138 @@
+{
+  "schemaVersion": "agent-database-restore-completion-r4-v1",
+  "date": "2026-12-03",
+  "result": "LOCAL_R4_RESTORE_COMPLETION_ACCEPTED_SERVER_PENDING",
+  "serverObservation": {
+    "source": "user screenshot codex-clipboard-cf4160b7-c178-4923-9288-3dfe23e74465.png",
+    "tables": 308,
+    "rows": 484442,
+    "sequences": 12,
+    "tableDataEqual": true,
+    "sequencesEqual": true,
+    "strictSchemaEqual": false,
+    "changedTableBlocks": 4,
+    "originalNamedChecks": 1537,
+    "restoredNamedChecks": 1537,
+    "changedRawChecks": 5,
+    "everyChangedCheckCanonicalEqual": true,
+    "normalizedSchemaEqual": true,
+    "allRowAndSequenceFingerprintsRecomputed": true,
+    "privateEvidenceMatchesSavedFingerprints": true,
+    "productionContainerIdentitiesUnchangedSinceRestoreStart": true
+  },
+  "localRealRestores": {
+    "result": "FULL_DATABASE_RESTORE_LOCAL_ACCEPTED",
+    "capturedAt": "2026-12-03T12:31:43.077Z",
+    "fixtures": [
+      {
+        "database": "fixture",
+        "sourceMajor": 16,
+        "sourceImage": "sha256:029660641a0cfc575b14f336ba448fb8a75fd595d42e1fa316b9fb4378742297",
+        "backup": {
+          "sha256": "5c4c8ccc7a9585dca5c6f0f0f8887eab3d3836304605a57756c5b615a9955709",
+          "bytes": 9107,
+          "startedAt": "2026-12-03T12:30:05.106Z",
+          "completedAt": "2026-12-03T12:30:05.373Z"
+        },
+        "target": "agent-restore-drill-fixture-4c01f59c5f0b0c1e",
+        "volume": "agent-restore-drill-fixture-4c01f59c5f0b0c1e-data",
+        "network": "none",
+        "publishedPorts": 0,
+        "fullLogicalRestore": true,
+        "tableDataCompared": 4,
+        "rowsCompared": 6,
+        "sequenceStatesCompared": 2,
+        "schemaOwnerAclAndOtherSQLMatched": true,
+        "allCopyDataMatched": true,
+        "retainedBackup": true,
+        "strictSchemaMatched": false,
+        "normalizedSchemaMatched": true,
+        "checkNormalizationVersion": "named-table-check-and-v1",
+        "normalizedCheckCount": 1,
+        "applicationStarted": false,
+        "oldTasksRetried": false,
+        "roleCredentialsRestored": false,
+        "sourceImageTag": "postgres:16.10-alpine",
+        "sourceRestarted": false,
+        "tamperedBackupDataRejected": true
+      },
+      {
+        "database": "fixture",
+        "sourceMajor": 17,
+        "sourceImage": "sha256:b8faeff7712663c2773a190181e1246e37e364b887611c04658c28b44e2408fe",
+        "backup": {
+          "sha256": "cbf3a45a9984beda28a942d3eaf6621d9e5bc140c739c38ffe87a22ad4dc7ffa",
+          "bytes": 9322,
+          "startedAt": "2026-12-03T12:31:01.769Z",
+          "completedAt": "2026-12-03T12:31:02.344Z"
+        },
+        "target": "agent-restore-drill-fixture-b48ba8de14a84ff1",
+        "volume": "agent-restore-drill-fixture-b48ba8de14a84ff1-data",
+        "network": "none",
+        "publishedPorts": 0,
+        "fullLogicalRestore": true,
+        "tableDataCompared": 4,
+        "rowsCompared": 6,
+        "sequenceStatesCompared": 2,
+        "schemaOwnerAclAndOtherSQLMatched": true,
+        "allCopyDataMatched": true,
+        "retainedBackup": true,
+        "strictSchemaMatched": false,
+        "normalizedSchemaMatched": true,
+        "checkNormalizationVersion": "named-table-check-and-v1",
+        "normalizedCheckCount": 1,
+        "applicationStarted": false,
+        "oldTasksRetried": false,
+        "roleCredentialsRestored": false,
+        "sourceImageTag": "postgres:17",
+        "sourceRestarted": false,
+        "tamperedBackupDataRejected": true
+      }
+    ],
+    "productionDatabasesUsed": false,
+    "existingServicesRestarted": false,
+    "realProviderCalls": 0,
+    "oldTasksRetried": false,
+    "syntheticOnly": true,
+    "ownedTargetsStoppedAndRetained": true,
+    "sourceSha256": {
+      "scripts/agent-recovery-drill-common.mjs": "cbbc91f0c51e325fafa127c847088436de38e6ffd82aad056d9b97196de4ad8a",
+      "scripts/agent-database-restore-drill.mjs": "ae93cfd6463ccc5681867f0d0f161bbfe9864b06b15d2c69e9e05a6b339a6250",
+      "scripts/agent-restore-check-normalization.mjs": "4268e991aafa787f1b265654d97b5156a0036c96791bf26f0279b4cc79515fed",
+      "scripts/verify-agent-database-restore-local.mjs": "8e3d162bd5d116b9c3fa0d5c003b46fc4579f441c12fd90c9bfdd0a333b1b587"
+    }
+  },
+  "pureRegression": {
+    "passed": 14,
+    "failed": 0
+  },
+  "priorApiEvidenceReuse": {
+    "localPublicSchemaReplayPassed": true,
+    "backupPinAndFingerprintTamperingRejected": true,
+    "oldTargetRestarted": false,
+    "oldFilesModified": false
+  },
+  "bundle": {
+    "name": "agent-recovery-drills-20261203-r4.tar.gz",
+    "sha256": "ace35ce56182c2c986ae9f8cd39a3450e05d9da5133fcc58660c4414c5efb50a",
+    "bytes": 21088
+  },
+  "originalR3Package": {
+    "sha256": "81712417bbfc7189d9acfc90d7793dbb98da9d46aef3a57eb06768bec86450e8",
+    "rehashedUnchanged": true
+  },
+  "completionScope": "Revalidate pinned existing API evidence, keep original failure/backup/target untouched, restore only previously unattempted QQ database into new network-none target, no application connected.",
+  "newReceiptDirectoryOnly": true,
+  "exclusiveCompletionMarker": true,
+  "automaticRetry": false,
+  "onlineCompletionExecuted": false,
+  "existingServicesRestarted": false,
+  "oldTasksRetried": false,
+  "paperEnabled": false,
+  "sourceSha256": {
+    "scripts/agent-database-restore-drill.mjs": "ae93cfd6463ccc5681867f0d0f161bbfe9864b06b15d2c69e9e05a6b339a6250",
+    "scripts/package-agent-recovery-drills-local.mjs": "d0e304fc5dca88a1f88343032ba6b1054ed1c6bffe57758482bf834601182713",
+    "scripts/agent-restore-check-normalization.mjs": "4268e991aafa787f1b265654d97b5156a0036c96791bf26f0279b4cc79515fed",
+    "tests/platform/agent-restore-completion.test.mjs": "9df01d0667faef171423ab3570b7eea7696994dea18ada57be82b632963c91f7"
+  }
+}

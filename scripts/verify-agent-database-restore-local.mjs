@@ -32,6 +32,8 @@ CREATE TABLE archive.parts_2026 PARTITION OF archive.parts FOR VALUES FROM ('202
 INSERT INTO archive.parts VALUES(1,'2026-12-03');
 CREATE TABLE public.identity_rows(id bigint GENERATED ALWAYS AS IDENTITY, note_id bigint REFERENCES public.notes(id));
 INSERT INTO public.identity_rows(note_id) VALUES(1);
+CREATE TABLE public.bool_checks(a integer,b integer,c integer,CONSTRAINT bool_check CHECK (a BETWEEN 1 AND 5 AND b>0 AND c>0));
+INSERT INTO public.bool_checks VALUES(2,3,4);
 CREATE VIEW public.note_view AS SELECT id,content FROM public.notes;
 CREATE FUNCTION public.noop_trigger() RETURNS trigger LANGUAGE plpgsql AS 'BEGIN RETURN NEW; END';
 CREATE TRIGGER preserve_note BEFORE UPDATE ON public.notes FOR EACH ROW EXECUTE FUNCTION public.noop_trigger();
@@ -52,5 +54,5 @@ COMMENT ON TABLE public.notes IS 'Synthetic restore fixture; no user data';`]);
 const result={result:'FULL_DATABASE_RESTORE_LOCAL_ACCEPTED',capturedAt:new Date().toISOString(),fixtures:receipts,
   productionDatabasesUsed:false,existingServicesRestarted:false,realProviderCalls:0,oldTasksRetried:false,
   syntheticOnly:true,ownedTargetsStoppedAndRetained:true,
-  sourceSha256:Object.fromEntries(['scripts/agent-recovery-drill-common.mjs','scripts/agent-database-restore-drill.mjs','scripts/verify-agent-database-restore-local.mjs'].map(f=>[f,fileHash(new URL('../'+f,import.meta.url))]))};
+  sourceSha256:Object.fromEntries(['scripts/agent-recovery-drill-common.mjs','scripts/agent-database-restore-drill.mjs','scripts/agent-restore-check-normalization.mjs','scripts/verify-agent-database-restore-local.mjs'].map(f=>[f,fileHash(new URL('../'+f,import.meta.url))]))};
 writeNew(path.join(out,'acceptance.json'),result);console.log(JSON.stringify(result));
