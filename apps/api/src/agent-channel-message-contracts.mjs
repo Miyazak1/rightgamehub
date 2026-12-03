@@ -1,20 +1,26 @@
 import { normalizeInteractionOrigin } from './agent-interaction-contracts.mjs';
 import { memoryExact, memoryFail } from './agent-memory-readonly-contracts.mjs';
+import {normalizeModeBinding} from './agent-plugins/banter/contracts.mjs';
 
 export const nativeMessageId = value => typeof value === 'string' && /^-?(0|[1-9][0-9]{0,15})$/.test(value)
   && Number.isSafeInteger(Number(value)) && String(Number(value)) === value;
 
-export function normalizeQQMessageSource(originValue, source) {
+function normalizeSource(originValue, source,allowProbe=false) {
   const origin = normalizeInteractionOrigin(originValue);
-  if (origin.channel !== 'qq' || !memoryExact(source, ['schemaVersion', 'botId', 'groupId', 'userId', 'messageId', 'mentions', 'replyMessageId'])
-    || source.schemaVersion !== 'qq-message-source-v2' || source.botId !== origin.botId || source.groupId !== origin.groupId
+  const natural=source?.schemaVersion==='qq-message-source-v3',probe=source?.schemaVersion==='qq-message-probe-v1';
+  if(probe&&!allowProbe)memoryFail('AGENT_CHANNEL_SOURCE_INVALID');
+  if (origin.channel !== 'qq' || !memoryExact(source, ['schemaVersion', 'botId', 'groupId', 'userId', 'messageId', 'mentions', 'replyMessageId',...(natural?['modeBinding']:[])])
+    || !['qq-message-source-v2','qq-message-source-v3','qq-message-probe-v1'].includes(source.schemaVersion) || source.botId !== origin.botId || source.groupId !== origin.groupId
     || source.userId !== origin.actorRef || source.messageId !== origin.eventRef || !nativeMessageId(source.messageId)
-    || !Array.isArray(source.mentions) || source.mentions.length < 1 || source.mentions.length > 32
+    || !Array.isArray(source.mentions) || source.mentions.length < (natural||probe?0:1) || source.mentions.length > 32
     || source.mentions.some(id => typeof id !== 'string' || !/^[1-9][0-9]{4,15}$/.test(id) || !Number.isSafeInteger(Number(id)))
-    || !source.mentions.includes(origin.botId) || new Set(source.mentions).size !== source.mentions.length
+    || (!natural&&!probe&&!source.mentions.includes(origin.botId)) || ((natural||probe)&&source.mentions.some(id=>id!==origin.botId)) || new Set(source.mentions).size !== source.mentions.length
     || (source.replyMessageId !== null && !nativeMessageId(source.replyMessageId))) memoryFail('AGENT_CHANNEL_SOURCE_INVALID');
+  if(natural)normalizeModeBinding(source.modeBinding);
   return structuredClone(source);
 }
+export const normalizeQQMessageSource=(origin,source)=>normalizeSource(origin,source);
+export function normalizeQQMessageProbe(origin,source){if(source?.schemaVersion!=='qq-message-probe-v1')memoryFail('AGENT_MODE_PROBE_INVALID');return normalizeSource(origin,source,true);}
 
 export function normalizeChannelReferenceResolution(source, value, replyTo) {
   if (!source?.replyMessageId) {

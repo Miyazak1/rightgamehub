@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "agent-recovery-drills-local-v1",
+  "result": "LOCAL_RECOVERY_TOOLS_ACCEPTED_SERVER_EXECUTION_PENDING",
+  "date": "2026-12-03",
+  "baseCommit": "b4b953716b5320e66a9a789d545471d0cc6c22ea",
+  "businessRegression": {
+    "result": "AGENT_UNIFIED_ARCHITECTURE_LOCAL_ACCEPTED",
+    "passedTests": 269,
+    "frozenSourcesChecked": 388,
+    "realProviderCalls": 0
+  },
+  "supplementalPureTests": {
+    "passed": 6,
+    "failed": 0,
+    "includes": "3 new recovery tests, 2 client transports, 1 schedule comparison; not added to overlapping business test counts"
+  },
+  "linuxPreparationFixture": {
+    "passed": 1,
+    "realCredentialsUsed": false
+  },
+  "databaseRestore": {
+    "result": "FULL_DATABASE_RESTORE_LOCAL_ACCEPTED",
+    "syntheticOnly": true,
+    "fixtures": [
+      {
+        "database": "fixture",
+        "sourceMajor": 16,
+        "sourceImage": "sha256:029660641a0cfc575b14f336ba448fb8a75fd595d42e1fa316b9fb4378742297",
+        "network": "none",
+        "publishedPorts": 0,
+        "fullLogicalRestore": true,
+        "tableDataCompared": 3,
+        "rowsCompared": 5,
+        "sequenceStatesCompared": 2,
+        "schemaOwnerAclAndOtherSQLMatched": true,
+        "allCopyDataMatched": true,
+        "retainedBackup": true,
+        "applicationStarted": false,
+        "oldTasksRetried": false,
+        "roleCredentialsRestored": false,
+        "sourceImageTag": "postgres:16.10-alpine",
+        "sourceRestarted": false,
+        "tamperedBackupDataRejected": true,
+        "backupSha256": "bafafd9d00027c9eb3f31869fb563760187f4c3ed1368c63d2c522d77fc61871",
+        "backupBytes": 8539
+      },
+      {
+        "database": "fixture",
+        "sourceMajor": 17,
+        "sourceImage": "sha256:b8faeff7712663c2773a190181e1246e37e364b887611c04658c28b44e2408fe",
+        "network": "none",
+        "publishedPorts": 0,
+        "fullLogicalRestore": true,
+        "tableDataCompared": 3,
+        "rowsCompared": 5,
+        "sequenceStatesCompared": 2,
+        "schemaOwnerAclAndOtherSQLMatched": true,
+        "allCopyDataMatched": true,
+        "retainedBackup": true,
+        "applicationStarted": false,
+        "oldTasksRetried": false,
+        "roleCredentialsRestored": false,
+        "sourceImageTag": "postgres:17",
+        "sourceRestarted": false,
+        "tamperedBackupDataRejected": true,
+        "backupSha256": "058f37d401e40cb08905b7f7ab05cb7cb7bb0de9bafe774a5ef16a7ff740d229",
+        "backupBytes": 8744
+      }
+    ],
+    "sourceDatabasesRestarted": false,
+    "sourceMajorVersions": [
+      16,
+      17
+    ],
+    "databasePropertiesAndAclCompared": true,
+    "largeObjectsCompared": true,
+    "network": "none",
+    "applicationConnected": false,
+    "isolatedTargetsStopped": true,
+    "oldBackupsRetained": true
+  },
+  "qqTransport": {
+    "parserAndObservationTestsPassed": true,
+    "localKernelResetExecuted": false,
+    "productionFaultInjected": false,
+    "productionPostRecoveryReplyVerified": false,
+    "oneExactTCPConnectionOnly": true,
+    "automaticRetry": false,
+    "nativeGatewayRestartAllowed": false
+  },
+  "bundle": {
+    "name": "agent-recovery-drills-20261203.tar.gz",
+    "bytes": 14932,
+    "sha256": "79cc2099650ead203194acfa544861f99e5e6021ab7d93318992a214cdc43266",
+    "linuxChecksumsAndSyntaxPassed": true
+  },
+  "sealedRelease": {
+    "name": "agent-unified-entry-20261202-r2-verified.tar.gz",
+    "sha256": "a5ba70ba79eb844f6da78d09e3b8440f77da10026508742ea44428ce2f752b49",
+    "rehashedUnchanged": true
+  },
+  "sourceSha256": {
+    "scripts/agent-recovery-drill-common.mjs": "5b7e5bca77c47da3876d48017d6cc39cedd58d5951d63658f9d41a70a92b694d",
+    "scripts/agent-database-restore-drill.mjs": "061aea120f8f49e244770a2fa4afcf135315a8a5d408c522744a784acc1513f0",
+    "scripts/agent-qq-transport-drill.mjs": "67a8dfbee730ea04e72580169f1b9dfba0bf65f70e56e5880625c59e0b636af0",
+    "scripts/verify-agent-database-restore-local.mjs": "13b38df0a44938e278bebf5c1661b96d77b36ae50e2f7e4efc5df6cb2d270bc9",
+    "scripts/package-agent-recovery-drills-local.mjs": "cf9177f767a4ada9b71312d50bd25cf5c0c1277434640ec7bcbd3f4c37a88d2a",
+    "tests/platform/agent-recovery-drill.test.mjs": "ecae0eab8ca6c7b790f45b6cc1cff3aeecabf059b5b2c6960c9ce916eacb253e"
+  },
+  "limits": [
+    "Production transport and production-backup isolated restore await user BaoTa execution",
+    "No native QQ offline, gateway restart or database outage injected",
+    "No cross-database atomic snapshot, cluster-global role credentials/memberships, physical/PITR or external-volume restore",
+    "No restored database application failover or RTO/RPO assertion",
+    "No long-term production stability assertion"
+  ],
+  "onlineUpdatedByThisTask": false,
+  "existingServicesRestarted": false,
+  "oldTasksRetried": false,
+  "paperSystemsEnabled": false,
+  "banterEnabledOnline": false,
+  "localSecretReview": {
+    "highConfidenceCredentialPatternsFound": 0,
+    "reviewedCandidates": "Dynamic generated credentials, interpolated local DB URLs and explicit synthetic fixture values only",
+    "gitGuardianStatus": "New PR head check pending; local scan is not GitGuardian"
+  }
+}

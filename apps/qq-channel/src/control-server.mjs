@@ -14,14 +14,19 @@ export async function startQQControlServer({secret,agentUserId,store,napcat,gate
    let command;try{command=JSON.parse(raw);}catch{throw qqAdminError('QQ_CONTROL_INPUT',400);}
    validateQQCommand(command,requestId,agentUserId);
    const now=Date.now();for(const [key,value]of rates)if(now-value.at>60000)rates.delete(key);
-   const rate=rates.get(command.actorId)??{at:now,count:0};if(++rate.count>60||rates.size>128)throw qqAdminError('QQ_CONTROL_RATE_LIMIT',429);rates.set(command.actorId,rate);
+   // Permission revalidation has its own bounded per-Agent read budget. It
+   // cannot consume or bypass the unchanged operator/login action budgets.
+   const policyRead=command.operation==='policy',rateKey=policyRead?'policy:'+agentUserId:command.actorId;
+   const rate=rates.get(rateKey)??{at:now,count:0};if(++rate.count>(policyRead?600:60)||rates.size>128)throw qqAdminError('QQ_CONTROL_RATE_LIMIT',429);rates.set(rateKey,rate);
    if(command.operation==='password'){
     const key='password:'+command.actorId,entry=rates.get(key)??{at:now,count:0};
     if(++entry.count>5)throw qqAdminError('QQ_CONTROL_RATE_LIMIT',429);rates.set(key,entry);
     if(command.args.uin!==(await store.repository.check()).botId)throw qqAdminError('QQ_LOGIN_ACCOUNT_MISMATCH',409);
    }
    let data;
-   if(command.operation==='status'){
+   if(command.operation==='policy'){
+    data=await store.policy();
+   }else if(command.operation==='status'){
     const view=await store.view(),binding=await store.repository.check();
     // Management reads never authenticate against, sample, or reconfigure QQ.
     const runtime=napcat.snapshot?.(binding)??{available:false,observation:'unknown',phase:'unknown'};

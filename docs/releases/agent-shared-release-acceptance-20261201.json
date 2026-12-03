@@ -1,0 +1,154 @@
+{
+  "result": "AGENT_SHARED_RELEASE_LOCAL_ACCEPTED",
+  "at": "2026-12-01T08:12:33.485Z",
+  "sourceHeadAtBuild": "8df68ade9f2c4fa836ba485f39004c89de577036",
+  "worktreeToolChangesIncluded": true,
+  "images": {
+    "api": {
+      "tag": "mooyu-agent-shared-api:20261201-r1",
+      "id": "sha256:15bdde89d688835b854538a1bbe71f1d21c8ec0e0443fe3f7257ed9ab9de818d",
+      "baseImageId": "sha256:0bd01de2df9ebae386cd5636f2a2f4282e2250bb917ed88fda90c4ab65a89459"
+    },
+    "qq": {
+      "tag": "mooyu-agent-shared-qq:20261201-r1",
+      "id": "sha256:22505a4298bfb747022e1608bcd0c2ca965b5d10d067c98135374be7465b98cc",
+      "baseImageId": "sha256:be0862d58bfc8a18fd697f364d61f262df173e41a92f8efa5da34062b4f46ca0"
+    },
+    "web": {
+      "tag": "mooyu-agent-shared-web:20261201-r1",
+      "id": "sha256:84130dc32577fec6a44a9e23a8e0acf7b03c1382bd1193083d3464acc2f1da4c",
+      "baseImageId": "sha256:617e51376cc11595057f6ea73f82ae5520a9ad9360698d08769829798d726516"
+    }
+  },
+  "sourceFilesVerified": 116,
+  "existingWebResourcesPreserved": 516,
+  "coreRegressionPassed": 238,
+  "releasePureTestsPassed": 3,
+  "migrationDatabases": 3,
+  "oldTableComparisons": 595,
+  "atomicMigrationFailureRolledBack": true,
+  "packagedSharedApiControls": true,
+  "packagedQQMessages": 7,
+  "packagedQQDuplicateNoSecondReply": true,
+  "packagedQQReconnect": true,
+  "realQQEvidenceReused": true,
+  "realProviderCallsThisPackagingPhase": 0,
+  "fullProductionBrowserRetested": false,
+  "serverInventoryVerified": false,
+  "onlineUpdated": false,
+  "oldTasksRetried": false,
+  "paperEnabled": false,
+  "updateScope": [
+    "api",
+    "interaction-executor",
+    "web",
+    "qq-worker"
+  ],
+  "protectedScope": [
+    "qq-gateway",
+    "databases",
+    "desktop",
+    "scheduler",
+    "paper-services"
+  ],
+  "archive": {
+    "result": "SHARED_ARCHIVE_STREAM_VERIFIED",
+    "at": "2026-12-01T08:14:59.177Z",
+    "archive": "E:\\CodexData\\build\\Right\\agent-server-preflight\\20261201\\agent-shared-entry-20261201-r1.tar.gz",
+    "archiveSha256": "249aad2ede7db79333e27fd1eef2964957fa4728bad0d88975ff783dc1ca39eb",
+    "members": 20,
+    "bytes": 589934756,
+    "allMemberDigestsMatched": true,
+    "noLargeExtractionDirectory": true,
+    "onlineTouched": false
+  },
+  "originalQQPreservation": {
+    "result": "ORIGINAL_REAL_QQ_CONTAINERS_PRESERVED",
+    "at": "2026-12-01T08:13:15.801Z",
+    "roles": [
+      "api",
+      "worker",
+      "database",
+      "gateway"
+    ],
+    "identitiesImagesStartsAndRestartsUnchanged": true,
+    "onlineUpdated": false,
+    "nativeQQRestarted": false,
+    "oldTasksRetried": false
+  },
+  "gitGuardianAtPreparation": {
+    "head": "8df68ade9f2c4fa836ba485f39004c89de577036",
+    "checkId": 142485556825,
+    "status": "completed",
+    "conclusion": "skipped",
+    "reason": "operator tagged known historical source-digest alert as false positive",
+    "notZeroFindings": true
+  },
+  "evidence": {
+    "manifest": "E:/CodexData/build/Right/agent-server-preflight/20261201/agent-shared-release-r1/release-manifest.json",
+    "migration": "E:/CodexData/build/Right/agent-server-preflight/20261201/agent-shared-package-tests-r1/migration-acceptance.json",
+    "migrationTap": "E:/CodexData/build/Right/agent-server-preflight/20261201/agent-shared-package-tests-r1/migration-tests.tap",
+    "packagedAPI": "E:/CodexData/build/Right/agent-server-preflight/20261201/agent-shared-packaged-lab-r1/shared-package-acceptance.json",
+    "packagedQQ": "E:/CodexData/build/Right/agent-server-preflight/20261201/agent-shared-packaged-lab-r1/formal-qq-acceptance.json"
+  },
+  "harnessCorrection": {
+    "initialExpectedHttpStatus": 202,
+    "formalRouteHttpStatus": 200,
+    "businessCodeChanged": false,
+    "verificationUsedNewRequests": true
+  },
+  "sourceDigestRecords": [
+    {
+      "algorithm": "sha256",
+      "path": "scripts/migrate-agent-shared-only.mjs",
+      "digest": "992f9ecc44f415e0797685eebcd0c3dfec5f12dcd2426e786d9ecae36ef00125"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "scripts/agent-shared-entry-release-plan.mjs",
+      "digest": "fbcbe624336ad20ca934143aef8e4aa89a53e15ca7f537301d3c7a0ee31f56db"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "scripts/prepare-agent-shared-release-local.mjs",
+      "digest": "e66ff4c5865584021dad6477d926a520697c05f8e27f57af7d0f2f9ab3c38f36"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "scripts/finalize-agent-shared-release-local.mjs",
+      "digest": "76f84868b3fe254141107cb84e4dc8443fd0afb0ec299128f4daa57c0abc79e7"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "scripts/start-agent-shared-release-lab.mjs",
+      "digest": "743f09b81f613890e2bdbc118b7f54e86a7708b6e58e84ebd63f37b579945aa0"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "scripts/verify-agent-shared-package-local.mjs",
+      "digest": "c0f19d7e269846cdfdbaa1bedb4cac6f8084af5d1d1dcc4d17e3185d5ffbf91a"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "scripts/verify-agent-shared-archive-local.mjs",
+      "digest": "df17c819303708cf27f1174b6b335ad5236594325849d9fb2f4b9a7574a7b395"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/agent-shared-release.test.mjs",
+      "digest": "95dff1631ea53dbfcb490d2f7919262933ef0d45397c4a77fe527b42e8263899"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/agent-shared-release-db.test.cjs",
+      "digest": "04075ac74fca114d9aa7ebd3ee7c91df7ec8cc72b3181cb583cd3fb40c51ca7e"
+    }
+  ],
+  "uncovered": [
+    "actual production Compose merge and fresh release window",
+    "full production login/browser retest",
+    "native QQ kick, gateway restart, host failure and long-duration stress",
+    "cross-member native quote adapter",
+    "semantic model summaries and roast/natural no-mention mode"
+  ]
+}

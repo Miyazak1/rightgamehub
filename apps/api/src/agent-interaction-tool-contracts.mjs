@@ -1,0 +1,6 @@
+const names=['search_capabilities','get_capability','open_capability','get_my_learning_data','get_agent_work','github_answer_question','github_search_projects','github_write_article'];
+export const UNIFIED_INTERACTION_TOOLS=Object.freeze(names.map(name=>{
+ const key='interaction.'+name.replaceAll('_','-'),task=name.startsWith('github_');
+ return Object.freeze({name,toolKey:key,contractVersion:1,status:'active',capabilityKey:key,riskLevel:task?'L2':'L1',executionClass:'in-process',effectClass:task?'idempotent-write':'read-only',inputSchema:{key:'interaction.tool.input',version:1},outputSchema:{key:'interaction.tool.output',version:1},networkPolicy:{allowedOrigins:[]},filesystemPolicy:{read:false,write:false},timeoutSeconds:30,outputLimitBytes:1000000});
+}));
+export const interactionToolWorkflow=tool=>({schemaVersion:'agent-workflow-v1',workflowKey:tool.toolKey,workflowVersion:1,inputSchema:'interaction-tool-input-v1',outputSchema:'interaction-tool-output-v1',requiredCapabilities:[{key:tool.capabilityKey,version:1}],defaultBudget:{providerCalls:0,toolCalls:1,inputTokens:0,outputTokens:0,wallClockSeconds:40},stages:[{key:'execute',kind:'tool',dependsOn:[],maxAttempts:1,timeoutSeconds:30,capability:{key:tool.capabilityKey,version:1},idempotencyMode:'key'}]});

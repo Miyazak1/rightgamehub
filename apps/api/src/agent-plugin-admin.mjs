@@ -1,5 +1,6 @@
 import {PostgresAgentInteractionRepository} from './agent-interaction-repository.mjs';
 import {GITHUB_PLUGIN_MANIFEST} from './agent-plugins/github/index.mjs';
+import {BANTER_PLUGIN_MANIFEST} from './agent-plugins/banter/index.mjs';
 import {interactionFail,interactionUuid} from './agent-interaction-contracts.mjs';
 
 const safeCode=value=>/^[A-Z][A-Z0-9_]{0,79}$/u.test(value??'')?value:null;
@@ -32,7 +33,8 @@ export function createAgentPluginAdminService({pool,interactionService,qqAdminSe
     lastFault:runtime?.lastFault?{code:safeCode(runtime.lastFault.code)??'QQ_WORKER_UNAVAILABLE',at:runtime.lastFault.at}:null,
     reasonCode:!installed?'QQ_PLUGIN_STATUS_UPGRADE_REQUIRED':null};
   }catch(e){qq={id:'mooyu.qq',name:'QQ 沟通渠道',kind:'channel',version:null,enabled:null,state:'unavailable',reasonCode:safeCode(e.code)??'QQ_CONTROL_UNAVAILABLE'};}
-  return {checkedAt:new Date().toISOString(),plugins:[{id:GITHUB_PLUGIN_MANIFEST.id,name:GITHUB_PLUGIN_MANIFEST.displayName,kind:'capability',version:github?.version??GITHUB_PLUGIN_MANIFEST.version,enabled:github?.enabled??null,state:host?'assembled':'not-configured',admission,executorState:'not-probed',grants:grants.map(r=>({key:r.capability_key,version:r.contract_version,status:r.status,effective:r.effective})),recentFaults:faults},qq],activationMode:'service-config',paperEnabled:false};
+  const presentation=host?.status().find(p=>p.id===BANTER_PLUGIN_MANIFEST.id&&p.activeVersion);
+  return {checkedAt:new Date().toISOString(),plugins:[{id:GITHUB_PLUGIN_MANIFEST.id,name:GITHUB_PLUGIN_MANIFEST.displayName,kind:'capability',version:github?.version??GITHUB_PLUGIN_MANIFEST.version,enabled:github?.enabled??null,state:host?'assembled':'not-configured',admission,executorState:'not-probed',grants:grants.map(r=>({key:r.capability_key,version:r.contract_version,status:r.status,effective:r.effective})),recentFaults:faults},qq,...(presentation?[{id:presentation.id,name:BANTER_PLUGIN_MANIFEST.displayName,version:presentation.version,kind:'presentation',enabled:presentation.enabled,state:'assembled',admission,grants:[],recentFaults:[]}]:[])],activationMode:'service-config',paperEnabled:false};
  }};
 }
 

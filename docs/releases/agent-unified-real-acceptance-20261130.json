@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "result": "UNIFIED_ARCHITECTURE_LOCAL_REAL_ACCEPTED",
+  "capturedAt": "2026-11-30T09:39:32.541Z",
+  "baseCommit": "4726f12a718a774ffc8530f60a6dccd664f4a915",
+  "dedicatedBranch": "codex/agent-memory-lifecycle-20261129",
+  "prHeadBranch": "codex/agent-channel-live-20261129",
+  "labId": "qq_unified_live_0e4ed35f6b6030dbec7114b42b915a13",
+  "offline": {
+    "passed": 176,
+    "failed": 0,
+    "skipped": 0,
+    "sourceFiles": 65,
+    "frozenSourcesChecked": 388,
+    "backendEvidenceSha256": "daf516173cac84c5992a81695da1527d04dfb2ecf06c4ae61efa15a7a574dc0d",
+    "frontendEvidenceSha256": "7c83a4605cb29f9813ce79c6f89c2466e508638cd37d4d3cbb19d66dcd376474",
+    "frontendSourcesUnchanged": true
+  },
+  "real": {
+    "model": "deepseek-flash",
+    "messages": 18,
+    "providerCalls": 18,
+    "callLimit": 20,
+    "deliveredReplies": 17,
+    "toolCalls": 1,
+    "toolKey": "interaction.get-agent-work",
+    "toolStage": "tool",
+    "preferenceLifecycle": {
+      "setAndConfirm": true,
+      "autoInject": true,
+      "correctAndReconfirm": true,
+      "revokeAfterFix": true,
+      "naturalExpiry": true,
+      "retainedEntries": 2,
+      "retainedVersions": 3,
+      "retainedEvents": 7
+    },
+    "nativeQuote": {
+      "verified": true,
+      "interactionId": "eb6bbc40-149f-5baa-8f5f-c7514c349af6",
+      "sourceInteractionId": "f66cbba3-789f-5af3-8176-0a2ffde96d5d",
+      "nativeRemoteIdHashesMatch": true,
+      "sourcePlaintextHashesMatch": true,
+      "exactReplyMatched": true,
+      "beforeFinalPromptFix": true,
+      "finalPromptFixRecheck": {
+        "verified": true,
+        "interactionId": "53f713ee-2816-5f12-85c1-b53500cd92d9",
+        "sourceInteractionId": "f765dba4-0ade-580a-8065-731507004057",
+        "nativeRemoteIdHashesMatch": true,
+        "sourcePlaintextHashesMatch": true,
+        "exactReplySha256": "1de5495d95a18bb628ebe8147e7f61046737bcc926fe89460e630a959a21b214",
+        "userConfirmed": true
+      }
+    },
+    "isolationNegativeChecks": 21,
+    "duplicateToolEvent": {
+      "providerBefore": 14,
+      "providerAfter": 14,
+      "toolBefore": 1,
+      "toolAfter": 1,
+      "memoryAndSendReceiptsUnchanged": true
+    },
+    "recovery": {
+      "transportOnly": true,
+      "observedReconnectMs": 6401,
+      "reloginNeeded": false,
+      "containersRestarted": false,
+      "newReplyVerified": true,
+      "stabilityObservedMs": 56681,
+      "distinctFreshSamples": 8,
+      "identitiesImagesMountsUnchanged": true,
+      "observationAfterLastApiReload": true
+    },
+    "deliveredFailureNotices": 1,
+    "completedInteractions": 17,
+    "failedInteractionsRetained": 1,
+    "approvedAdditionalCallLimit": 4,
+    "additionalCallsUsed": 2
+  },
+  "firstFailuresRetained": [
+    {
+      "interactionId": "f66cbba3-789f-5af3-8176-0a2ffde96d5d",
+      "reason": "Answer matched but native quote absent; excluded from quote pass"
+    },
+    {
+      "interactionId": "2ca4196e-2c58-596d-8b1e-ed27fbd737fd",
+      "reason": "Empty effective preference set omitted from model messages; historical suffix persisted",
+      "fix": "Explicit empty collection and fixed priority policy; preserve history and user-data-only preference values",
+      "newPassingInteractionId": "cdc613ba-9236-5940-87a0-686e12e4b56b"
+    },
+    {
+      "interactionId": "6ec37419-3ad1-56b7-8d86-11b30e35f2ab",
+      "reason": "Native quote resolved, but initial 16-call fixture cap rejected completion before provider invocation",
+      "newPassingInteractionId": "53f713ee-2816-5f12-85c1-b53500cd92d9",
+      "oldTaskRetried": false
+    }
+  ],
+  "localReload": {
+    "onlyApi": true,
+    "recordsUnchanged": true,
+    "mountOrderReview": true,
+    "approvedAllowanceReloadOnlyApi": true,
+    "allowanceReloadRecordsUnchanged": true
+  },
+  "preservation": {
+    "originalLocalDatabaseApiWorkerStillStopped": true,
+    "originalContainersImagesLoginMountUnchanged": true,
+    "privateConfigHashesUnchanged": true,
+    "oldTasksRetried": false,
+    "oldLocksModified": false,
+    "permissionsBudgetsPlansChanged": false,
+    "paperSystemsActivated": false,
+    "productionTouched": false,
+    "mainMerged": false
+  },
+  "notCovered": [
+    "Second human QQ client end-to-end cross-member isolation; covered by signed API/database negatives only",
+    "Tencent remote kick/session invalidation, sustained native failure or long-term stability",
+    "Real external execution of the other seven tool entries; covered by isolated contracts/leases/budget regression",
+    "Production bootstrap enablement, migration/deployment and existing online contract grants",
+    "Production natural-language preference confirmation; real tests use explicit local QA controller"
+  ],
+  "evidence": [
+    {
+      "file": "snapshot-1796031456780.json",
+      "sha256": "69338a3df18a1ef98e2f3e1a46aac6ab0f0aab0060cba0f34ca205b4c3b6e221"
+    },
+    {
+      "file": "isolation-1796028551365.json",
+      "sha256": "553c4e8eeee02679b32f1290eb00503dbde1d5d0f0d56e77c75e1428f1b56615"
+    },
+    {
+      "file": "duplicate-1796030729769.json",
+      "sha256": "1bbc690d71485c1ece69ede64744a5ab1a633bd3310827d1b7b217f56c568b7e"
+    },
+    {
+      "file": "disconnect-1796030749166.json",
+      "sha256": "40e2f83e42cd880b99ba1517e168f7460b5eb4c0991b11906c60105f4584176c"
+    },
+    {
+      "file": "stability-1796030825958.json",
+      "sha256": "16bac41647acd954bc6a7c06ac393f1907c4dc60375a2fda5afe7b549ef4ca37"
+    },
+    {
+      "file": "api-reload-review-1796030375689.json",
+      "sha256": "b18a294777d203d8bc6d93ada96929462c7551cbe8dc0054ac89f118d17c5e8d"
+    },
+    {
+      "file": "api-reload-1796031367498.json",
+      "sha256": "75df4b8604b39910e5274e0105ae708d64fbe519301096719db4e06a0b84fa03"
+    },
+    {
+      "file": "stability-1796031549826.json",
+      "sha256": "c43147ca04f17ab57591560ceff27aaf03903b2ffb84f282527efca50b8929dc"
+    }
+  ],
+  "sourceSha256": {
+    "apps/api/src/agent-context-service.mjs": "3f0422b4151be0f4c1a5a0bcd8834727ac9b9062289adcf4dd2febe9810f37c4",
+    "apps/api/src/agent-context-conversation.mjs": "d45b375321feec97a2d7b86bdb570a5a6dc92f939099f41dd8201f2835e61af8",
+    "apps/api/src/agent-message-envelope.mjs": "b7c76a526977189c788e04b3db9855f3f4c11a960fe005ff2f4e8d5d9dfbeb1b",
+    "apps/api/src/agent-interaction-conversation.mjs": "f42da5662d43ca3e629ca98a56196fe28f17e288fb7b79eb9aaa58350ab72000",
+    "apps/api/src/platform-assistant.mjs": "c92416d83694ca2613ed4a7af8b1ed760cfc02f1ba1555789e3958414f3e764e",
+    "apps/api/src/agent-memory-readonly.mjs": "db5472d2da10382f0ad6490212d10d641a8ce77e094d08e5b730485babc544f4",
+    "apps/api/src/agent-memory-readonly-contracts.mjs": "8beb16d3656a134238a0445c48464bda17ba999b5e1fcb8b93c04fb859d2112b",
+    "apps/api/src/agent-memory-readonly-adapters.mjs": "140a5bf546d11db876b76f89ba5617c1c8c95c73d9b502cbd177c8ca86b25632",
+    "apps/api/src/agent-memory-readonly-transaction.mjs": "3c39c19c445eae91d7dedef207e51bbdbef5574a014f6bb2285f79af282dba5e",
+    "scripts/verify-agent-unified-architecture-local.mjs": "0f151143af1d3c0856286a8b674ec777547d6d5336eee92a01f44e4b5aece4d6",
+    "tests/platform/agent-context-v2.test.mjs": "d03008b0a01839e30c82b04dda4ff9edf5e3961834ce614b36da985ebde40307",
+    "tests/platform/agent-context-v2-db.test.cjs": "a66cb8f60e6650c38befa2b996ce987ebe8bbf8c902bb57a37799d58d2ae4d26",
+    "tests/platform/agent-memory-readonly.test.mjs": "9509a35829d847a5d084f59c75e71050ddd2ae5d74fbb2173489c2fff2407dd5",
+    "tests/platform/agent-memory-readonly-db.test.cjs": "6a2a889e3542cd94a6e9534c49a0c9cba0317b417b07a614a2b50df585a16213",
+    "tests/platform/agent-interaction.test.mjs": "de78fbc3de2d8dd2a27acd1ec79b5a02390b769d1cf24faacc111da45d533b7d",
+    "tests/platform/agent-interaction-db.test.cjs": "572cc872b03eeb3d4ffb15bcfa5d991db54219e33a0d2e1a63dfeffd5aa73449",
+    "tests/platform/platform-assistant.test.cjs": "906bfeed001aaff30801d705bd508a9628125d56d6f6bbd8fd0d667e980e7364",
+    "tests/platform/agent-editorial-memory.test.cjs": "a8a82a10e3dfc469bccf4c7daf8a9bf0be74afe44741b73f2a9a82ddc07830cc",
+    "tests/platform/agent-research-evidence-contract.test.cjs": "5ae73372b8e5951b84856188291515ec89940787a8e6f074191efa1dc694745d",
+    "tests/platform/agent-channel-context.test.mjs": "dc2b06bd7739333990935e6e8413a1c838a5ff282e0d22f498c8a3e74878d197",
+    "tests/platform/agent-channel-context-db.test.cjs": "efef857c6ce8db703829651d361631e862d21af1da58b8557ca079cf235e45db",
+    "tests/platform/qq-channel.test.mjs": "7b0a1083c148ce1b01182c1938338b8330a7741b842e0ecf59e6427add2c7b99",
+    "tests/platform/agent-qq-channel-db.test.cjs": "499c50078c8a8a761c59cfb5f7991688a6967cf7d5be6aaf0720bb0310a3321a",
+    "tests/platform/qq-channel-plugin.test.mjs": "55279aae5389c9268b208f6daea40f0dfdac251718531bfc636372ee9bc73978",
+    "tests/platform/qq-policy-read.test.mjs": "a1d73b6d08595f3e83d6ff15d516068bffa374b2ddabcdf1aab1b2a87ebd1902",
+    "tests/platform/agent-qq-admin-db.test.cjs": "b265acd340f05e5c941ddee97395c9a574798d170b9a0048cd3ef4ee249606a7",
+    "tests/platform/qq-plugin-stability.test.mjs": "0cb1c943cb6faa37d4a6fc6cc0bdaf6f78612e3b7ed8bc0c735c6c0581fa79a6",
+    "apps/api/src/agent-channel-message-contracts.mjs": "05d25e95b59200a081338c7d0ba7b8c89477a9d605cc5c20f8b3b31e1addb2fd",
+    "apps/api/src/agent-channel-context-protocol.mjs": "672579e31d9acfcde27a2923e45eaee7bd471d15a8fcaff363d3a34c51960acd",
+    "apps/api/src/agent-channel-message-service.mjs": "39c95a32ca009982653f2796e886d0863763f36a6e3411a2a7a50a388b8581b7",
+    "apps/api/src/agent-channel-message-routes.mjs": "3a3d2a93cfc43bab86619e0d6ceca19dc245676057e8a0fda40dbcf77251908b",
+    "apps/qq-channel/src/message-context.mjs": "d293ea5892dcdc24fb810f9a09fad5be31220668054a7663d6354d64d48a40d5",
+    "apps/qq-channel/src/repository.mjs": "02834a875eca2baf70f41e841e9f21c9eb4d22ab0a0d9fddc1d5a66e0aabd661",
+    "apps/qq-channel/src/service.mjs": "4cefe743fe78c4b979e76f0762c09b6a35ceaf8c73b1bfcd4a8660afa95b2168",
+    "apps/qq-channel/src/agent-bridge.mjs": "18e6d56d621246888c717c305a7b108c67f847380d36694b1fc26e2663e91e35",
+    "apps/qq-channel/src/onebot.mjs": "e4ada4477fdbe28ad8882e574a31d3e61e1814cf15da34ef82c6e68b2d837f0a",
+    "apps/qq-channel/src/plugins/qq/runtime.mjs": "5db0bcee1b84bfc12fdc241e9423b69ede2747bf52e77039439804a241e06ddf",
+    "apps/qq-channel/src/control-store.mjs": "547f0fbf9f14b27080643a2d158dd52b4d54430b820588220cfe3a9c423a833f",
+    "apps/qq-channel/src/control-server.mjs": "f1a28576939500894e96e6c8f0c8afb86e0a04d365a54754be6025b8c3598346",
+    "apps/api/src/qq-admin-protocol.mjs": "2f6d26af1fca44cb86ec7d45ec95e5cc0ec399c23ce8131ac3efba4fbecf8d17",
+    "apps/api/src/agent-qq-admin-service.mjs": "fd3f3f6d4df6139616ebde0b74c2e7d599a52e2f6c67a77c97baf0a47d6e30b9",
+    "apps/api/migrations/0167_agent_memory_lifecycle.sql": "a4dca4ad49bb7697852e2d9396535a023503f04e26e23c657a0c55e10e1b5b6e",
+    "apps/api/src/agent-memory-management-contracts.mjs": "ef07752115fd1d5ac031627ee5a01598dcc82002bfab3965fdf9799fd0d650f7",
+    "apps/api/src/agent-memory-management-service.mjs": "0774dcbc24515ce73e2628b12300f0696f2c52c0886d1d0738622354016bd943",
+    "apps/api/src/agent-memory-command-execution.mjs": "6ad8dc4ab2c0f0df498dad681943976855cc3182118cadbfe2267c80bc2e98b8",
+    "apps/api/src/agent-memory-management-routes.mjs": "e34025117032f29f88936e679fd6db1c89f3ddf2435869b10115eb61a2a3a201",
+    "apps/api/src/agent-memory-governed-context.mjs": "5fb93eeb131bc075d2d48903a7bc14f7e0065779664297a636cf1d43eb2f376b",
+    "tests/platform/agent-memory-lifecycle.test.mjs": "7a76ef9c627888b7e54b7198f648c32fcf43ddf9098b8ad6fafdbefc9927b936",
+    "tests/platform/agent-memory-lifecycle-db.test.cjs": "4d02d865c63be7a454831d3be25f03474cb78d0d1dd50d8aec19303c994739f0",
+    "apps/api/src/agent-memory-web-access.mjs": "1b42aee396a498f8cf94587fe3bee296bfc8730d7a4936acde096ade7cd8c344",
+    "apps/api/src/agent-unified-tool-invocation.mjs": "483d5ffd466ca08e588963510d1a80662e673d330af33bf33bff8400a1344479",
+    "apps/api/src/agent-unified-architecture.mjs": "2d2f98f353f03aac552f523e1aa4ed902deabc55c9e7d9d5e068af2277668e5d",
+    "tests/platform/support/agent-unified-architecture-cases.cjs": "1f7c81af5045508ce0acd468ccec38699a9b37d97f9e88e11c145cce7f35938c",
+    "packages/platform-api-client/src/agent-memory.mjs": "8bcf65abc089adf0082a79207eb7c22a8ecaba0f7b87bfdacd05bac3583fb6ef",
+    "packages/platform-api-client/src/index.mjs": "6df474dbb272439d019156797b8b6bcc8446cf6fadcef6ed530d73cf3a874558",
+    "packages/platform-api-client/src/practice.mjs": "90d531f9c2c78f866991f8b6f278dfcabd091cff62e4a82f76f805e775736869",
+    "packages/platform-client/src/AgentMemoryManager.jsx": "b997005a653d932b34eb8197a8c6058698f2fb56c53041cc91cc1de3fb14b1fc",
+    "packages/platform-client/src/AgentMemoryManager.css": "b0d0bb6519f310b68670fd5b931190e70790cc9c7953875240564996b0c092b4",
+    "packages/platform-client/src/PlatformAssistant.jsx": "ce1dd8741bae7d02e8e2de132f47707ae20668c35ae1bd0a6133080d64f078dc",
+    "packages/platform-client/src/AgentAdmin.jsx": "00946de76773504239424018e872b1b82cf1680fc04c9790c02e904d3ef98882",
+    "tests/platform/agent-unified-architecture.test.mjs": "d97f67074c6f2c425dd31795655f1c6e64f2fe4060f76a4bfc4f9b60f1a9e0b1",
+    "packages/platform-client/src/App.jsx": "4abfaf473c5c71eb4fa136809cba988cdbee00a3533d391571ea4cf1f148c275",
+    "tests/browser/agent-memory-management-harness.jsx": "70e58ce212a2c5ee988020500681cd0fcf0e40d36a118a04aa08a7669ef5d917",
+    "scripts/preview-agent-memory-management-local.mjs": "4d46bd6e59df5f8f6184bd6f1af2a056e45a9ebaf1957cfd4a56ab99316d4d62",
+    "scripts/qq-unified-live-api.mjs": "fcdb0aeb9477590fd175a7fa0e7c7f28ab484e82615d4ce09171dc85f2ff48a9",
+    "scripts/qq-unified-live-call-extension.mjs": "194f9c91a31ff83bb47b7758130745a388e0264f3905e382409463904355412b",
+    "scripts/qq-unified-live-check.mjs": "89bae62a1300a4ef96a7944caf97ceb2f7b950ce2e28db36f520f0aa21f00102",
+    "scripts/qq-unified-live-db-audit.mjs": "602679c6c4b2e394debdff4527a23a187edd3251dcb6d328b1d91c41a07902f2",
+    "scripts/qq-unified-live-isolation.mjs": "365fc6ccf9ad70ffbea5b2d47576fac78fac7b0a766647881b6979164c51dd55",
+    "scripts/qq-unified-live-observer.mjs": "a90ccb4d4514fb31a434543f9c7b4ad56502f0c38295277e0140656487011962",
+    "scripts/qq-unified-live-reload-api.mjs": "88c2edd43a2e28ef957b3ff774b7701097436fbe3ebe43c05a552176a1c8ef53",
+    "scripts/qq-unified-live-stability.mjs": "fec05f105de1b517e21b180eaabcdd7d71d63dd99f992230e34e296aafcd035f",
+    "scripts/qq-unified-live-worker.mjs": "ce6d3e3561c216d6d01fcf3e9b4b001c0468bc28703182aa32a0c8012cf38423",
+    "scripts/qq-unified-native-quote-readonly.mjs": "7c4c9d4565845567c8ebd8850b0e49c8e9d8d226855967348b83ef618f04bb56",
+    "scripts/resume-qq-unified-live-lab.mjs": "8f79b7ce288440261c1fe3f805706963353c800cc4c0210740630390a1976703",
+    "scripts/start-qq-unified-live-lab.mjs": "4865addc4488c3b21ea61fefeb9410960c508ed24f22cb2d4c563f81f0c5e55a"
+  },
+  "sourceDigestRecords": [
+    {
+      "algorithm": "SHA-256",
+      "digest": "cd892f0a9ab69d48e1e2d9094390ba95136c51786644cd53ef41afb17c7033b1",
+      "input": "Raw file bytes; UTF-8 with CRLF line endings",
+      "path": "tests/platform/qq-password-login.test.cjs"
+    }
+  ]
+}

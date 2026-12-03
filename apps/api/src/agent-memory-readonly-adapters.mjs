@@ -3,10 +3,11 @@ import { stableHash } from './researcher-qa-protocol/stable-json.mjs';
 import { memoryFail, memoryRecord, memoryIso } from './agent-memory-readonly-contracts.mjs';
 
 export async function readConversationMemory(db, agentId, origin, interactionId, request, capturedAt) {
-  const target = (await db.query(`SELECT id,agent_user_id,channel,actor_ref,conversation_ref,created_at,kind
+  const target = (await db.query(`SELECT id,agent_user_id,channel,actor_ref,conversation_ref,created_at,kind,input_json
     FROM agent_interactions WHERE id=$1 AND agent_user_id=$2 AND channel=$3 AND actor_ref=$4 AND conversation_ref=$5 AND kind='message'`,
   [interactionId, agentId, origin.channel, origin.actorRef, origin.conversationRef])).rows[0];
   if (!target) memoryFail('AGENT_MEMORY_NOT_FOUND', 404);
+  if(target.input_json?.messageV2?.sharedSession&&!request.reference)return{records:[],compatibility:{history:[]}};
   // Preserve legacy four-turn order and earliest completed child selection, but
   // also validate the child's ownership instead of trusting parent_id alone.
   const rows = (await db.query(`SELECT message.id,message.input_json,message.result_json,message.input_sha256,message.run_id,message.created_at,
@@ -19,8 +20,10 @@ export async function readConversationMemory(db, agentId, origin, interactionId,
       ORDER BY child.created_at LIMIT 1) task ON true
     WHERE message.agent_user_id=$1 AND message.channel=$2 AND message.actor_ref=$3 AND message.conversation_ref=$4
       AND message.kind='message' AND message.state='completed' AND message.created_at<$5
+      AND ($6::boolean OR (message.input_json->'messageV2'->>'sharedSession' IS NULL
+      AND message.input_json->'messageV2'->>'sharedSessionControl' IS NULL))
     ORDER BY message.created_at DESC,message.id DESC LIMIT 4`,
-  [agentId, origin.channel, origin.actorRef, origin.conversationRef, target.created_at])).rows.reverse();
+  [agentId, origin.channel, origin.actorRef, origin.conversationRef, target.created_at,Boolean(request.reference)])).rows.reverse();
   const scope = { agentId, visibility: 'participant', channel: origin.channel, actorRef: origin.actorRef, conversationRef: origin.conversationRef };
   const records = [], history = [];
   for (const row of rows) {

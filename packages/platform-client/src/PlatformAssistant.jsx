@@ -7,6 +7,8 @@ import './PlatformAssistant.css';
 import PlatformAgentCards from './PlatformAgentCards.jsx';
 import {validAgentNavigation} from './agent-navigation.mjs';
 import AvatarView from './AvatarView.jsx';
+import AgentMemoryManager from './AgentMemoryManager.jsx';
+import AgentSessionManager from './AgentSessionManager.jsx';
 
 const Assistant = createContext(null);
 export const usePlatformAssistant = () => useContext(Assistant);
@@ -117,7 +119,7 @@ export function PlatformAssistantProvider({ children, api, avatarApi, profile, h
     try { await requestHostAssistant(host,{context:value,intent,prompt:hostPracticePrompt(value,intent)}); setHostNotice(en?'Sent to your host chat.':'已交给宿主聊天。'); }
     catch { setHostNotice(en?'Host chat is unavailable. Copy the question context and paste it into your host chat.':'当前宿主未提供消息接口，请复制题目上下文后粘贴到宿主聊天。'); }
   },[mode,host,send,en]);
-  const value = useMemo(()=>({state,setState,mode,context,registerContext,askQuestion,hostNotice,send,owner,availability,host,go,openCapability,navigation,
+  const value = useMemo(()=>({state,setState,mode,context,registerContext,askQuestion,hostNotice,send,owner,availability,host,go,openCapability,navigation,api,
     profile:profile?.id===owner?profile:null,avatarApi,
     retryConnection:()=>{setAvailability(null);api.getAssistantCapabilities().then(({data})=>setAvailability(data)).catch(()=>setAvailability({available:false}));},
     stop:()=>{pending.current?.abort();setState(s=>({...s,messages:s.messages.map(m=>m.status==='pending'&&m.interaction?{...m,status:'interrupted'}:m)}));},newChat:()=>{generation.current++;pending.current?.abort();pending.current=null;expectedNavigation.current=null;setNavigation(null);setState(s=>({...fresh(),open:true,width:s.width}));},
@@ -146,6 +148,10 @@ export function PracticeAssistantActions({context}) {
 export function AssistantWorkspace({children}) {
   const a=usePlatformAssistant(),{locale}=useI18n(),en=locale==='en',log=useRef(null),panel=useRef(null),lastFocus=useRef(null);
   const [resizing,setResizing]=useState(false);
+  const [sessionOpen,setSessionOpen]=useState(false);
+  const [memoryOpen,setMemoryOpen]=useState(false),[memoryAnchor,setMemoryAnchor]=useState(null);
+  const memorySources=a?.state.messages.filter(m=>m.role==='assistant'&&m.interaction?.id)??[];
+  const sourceId=memorySources.some(m=>m.interaction.id===memoryAnchor)?memoryAnchor:memorySources.at(-1)?.interaction.id;
   const followReplies=useRef(true),previousCount=useRef(0);
   const open=a?.mode==='platform'&&a.state.open;
   useEffect(()=>{
@@ -180,7 +186,9 @@ export function AssistantWorkspace({children}) {
     {a.mode==='platform'&&<><div className="assistant-player-entry"><AssistantToggle/></div><aside id="platform-assistant" className="platform-assistant" ref={panel} tabIndex={-1} hidden={!open} onKeyDown={e=>{if(e.key==='Escape'){e.preventDefault();a.setState(s=>({...s,open:false}));}}} aria-label={en?'Mooyu assistant':'墨鱼助手'}>
       <div className="assistant-resize" role="separator" aria-label={en?'Assistant width':'助手宽度'} aria-orientation="vertical" aria-valuemin={300} aria-valuemax={520} aria-valuenow={a.state.width} tabIndex={0}
         onPointerDown={e=>{e.preventDefault();setResizing(true);}} onKeyDown={e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();a.setState(s=>({...s,width:Math.min(520,Math.max(300,s.width+(e.key==='ArrowLeft'?20:-20)))}));}}}/>
-      <header className="assistant-heading"><div className="assistant-brand"><span className="assistant-brand-mark" aria-hidden="true">✦</span><div><strong>{en?'Mooyu assistant':'墨鱼助手'}</strong><small>{en?'Your platform workspace':'全局对话'}</small></div></div><div className="assistant-heading-actions"><button onClick={a.newChat} disabled={pending} aria-label={en?'New chat':'新对话'} title={en?'New chat':'新对话'}>＋</button><button aria-label={en?'Close assistant':'收起助手'} title={en?'Close assistant':'收起助手'} onClick={()=>a.setState(s=>({...s,open:false}))}>×</button></div></header>
+      <header className="assistant-heading"><div className="assistant-brand"><span className="assistant-brand-mark" aria-hidden="true">✦</span><div><strong>{en?'Mooyu assistant':'墨鱼助手'}</strong><small>{en?'Your platform workspace':'全局对话'}</small></div></div><div className="assistant-heading-actions">{a.owner&&(a.availability?.sharedSessions||a.availability?.conversationSummaries)&&<button disabled={!sourceId} aria-label="管理共享话题与会话摘要" onClick={()=>setSessionOpen(true)}>{a.availability?.sharedSessions?'话题':'摘要'}</button>}{a.owner&&a.availability?.mode==='agent'&&<button disabled={!sourceId} aria-label="管理当前会话记忆" onClick={()=>setMemoryOpen(true)}>记忆</button>}<button onClick={a.newChat} disabled={pending} aria-label={en?'New chat':'新对话'} title={en?'New chat':'新对话'}>＋</button><button aria-label={en?'Close assistant':'收起助手'} title={en?'Close assistant':'收起助手'} onClick={()=>a.setState(s=>({...s,open:false}))}>×</button></div></header>
+      {sessionOpen&&sourceId&&<div className="assistant-memory-panel"><AgentSessionManager key={a.owner+':'+sourceId} api={a.api} owner={a.owner} interactionId={sourceId} enableSharing={Boolean(a.availability?.sharedSessions)} onClose={()=>setSessionOpen(false)}/></div>}
+      {memoryOpen&&sourceId&&<div className="assistant-memory-panel"><label>偏好声明来源<select value={sourceId} onChange={e=>setMemoryAnchor(e.target.value)}>{memorySources.map(m=><option key={m.interaction.id} value={m.interaction.id}>{m.request?.content?.slice(0,50)||'本人消息'}</option>)}</select></label><AgentMemoryManager key={a.owner+':'+sourceId} api={a.api} owner={a.owner} scope={{scope:'conversation',interactionId:sourceId}} onClose={()=>setMemoryOpen(false)}/></div>}
       <div className="assistant-context"><div className="assistant-context-label"><span aria-hidden="true">{a.context?'▤':'◈'}</span><strong>{questionLabel(a.context,en)}{a.context?.total?' / '+a.context.total:''}</strong></div>
         <p>{a.context?.prompt || (en?'Learning, games and tools in one workspace.':'学习、游戏和工具，共用一个对话工作区。')}</p>
         {a.context&&<button onClick={()=>a.setState(s=>({...s,pinned:s.pinned?null:a.context}))}>{a.state.pinned?(en?'Unpin · Follow page':'取消固定 · 跟随页面'):(en?'Following page · Pin':'跟随页面 · 固定此题')}</button>}

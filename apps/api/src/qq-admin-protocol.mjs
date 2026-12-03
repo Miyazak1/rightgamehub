@@ -13,7 +13,7 @@ export function verifyQQSignature(secret,headers,body,now=Date.now()){
  return requestId;
 }
 export function validateQQCommand(body,requestId,agentUserId){
- if(!body||Object.getPrototypeOf(body)!==Object.prototype||Object.keys(body).some(key=>!['operation','actorId','agentUserId','args'].includes(key))||!qqUuid(body.actorId)||body.agentUserId!==agentUserId||!qqUuid(requestId)||!['status','qr','refresh','configure','password'].includes(body.operation))throw qqAdminError('QQ_CONTROL_INPUT',400);
+ if(!body||Object.getPrototypeOf(body)!==Object.prototype||Object.keys(body).some(key=>!['operation','actorId','agentUserId','args'].includes(key))||!qqUuid(body.actorId)||body.agentUserId!==agentUserId||!qqUuid(requestId)||!['status','policy','qr','refresh','configure','password'].includes(body.operation))throw qqAdminError('QQ_CONTROL_INPUT',400);
  if(!body.args||Object.getPrototypeOf(body.args)!==Object.prototype)throw qqAdminError('QQ_CONTROL_INPUT',400);
  const keys=body.operation==='configure'?['expectedRevision','settings']:body.operation==='refresh'?['expectedLoginRevision']:body.operation==='password'?['expectedLoginRevision','uin','password']:[];
  if(Object.keys(body.args).some(key=>!keys.includes(key))||keys.some(key=>!Object.hasOwn(body.args,key)))throw qqAdminError('QQ_CONTROL_INPUT',400);

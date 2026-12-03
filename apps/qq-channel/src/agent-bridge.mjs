@@ -10,12 +10,13 @@ export function createQQAgentClient({url,secret,agentId,fetchImpl=fetch,protocol
  if(!['api','localhost','127.0.0.1','[::1]'].includes(endpoint.hostname)||endpoint.protocol!=='http:'||endpoint.username||endpoint.password||!/^[a-f0-9]{64}$/i.test(secret??'')||!/^[a-f0-9-]{36}$/i.test(agentId??''))fail('QQ_AGENT_CONFIG_INVALID');
  return async(body,{signal}={})=>{
   const timestamp=String(Date.now()),requestId=randomUUID(),payload={agentId,...body};
-  let response;try{response=await fetchImpl(endpoint,{method:'POST',redirect:'error',signal:AbortSignal.any([AbortSignal.timeout(10000),...(signal?[signal]:[])]),headers:{'content-type':'application/json','x-agent-channel-time':timestamp,'x-agent-channel-request':requestId,'x-agent-channel-signature':sign(secret,timestamp,requestId,payload)},body:JSON.stringify(payload)});}catch{fail('QQ_AGENT_UNAVAILABLE',true);}
+  let response;try{response=await fetchImpl(endpoint,{method:'POST',redirect:'error',signal:AbortSignal.any([AbortSignal.timeout(body.operation==='mode-probe'?1500:10000),...(signal?[signal]:[])]),headers:{'content-type':'application/json','x-agent-channel-time':timestamp,'x-agent-channel-request':requestId,'x-agent-channel-signature':sign(secret,timestamp,requestId,payload)},body:JSON.stringify(payload)});}catch{fail('QQ_AGENT_UNAVAILABLE',true);}
   const reader=response.body.getReader();let size=0;const chunks=[];
    try{while(true){const {value,done}=await reader.read();if(done)break;size+=value.byteLength;if(size>(body.operation==='article-image'?1500000:131072)){await reader.cancel();fail('QQ_AGENT_RESPONSE_TOO_LARGE');}chunks.push(Buffer.from(value));}}finally{reader.releaseLock();}
   let result;try{result=JSON.parse(Buffer.concat(chunks).toString('utf8'));}catch{fail('QQ_AGENT_RESPONSE_INVALID',true);}
   if(!response.ok)fail(/^[A-Z0-9_]{1,100}$/.test(result?.error?.code??'')?result.error.code:'QQ_AGENT_REJECTED',response.status>=500||response.status===429);
   if(body.operation==='article-image')return validateArticleImage(result?.data);
+  if(body.operation==='mode-probe'){if(result?.data?.schemaVersion!=='agent-mode-probe-receipt-v1'||typeof result.data.allowed!=='boolean'||(result.data.allowed?!result.data.modeBinding:result.data.modeBinding!==null))fail('QQ_AGENT_RESPONSE_INVALID');return result.data;}
   if(typeof result?.data?.id!=='string'||!['queued','running','waiting','completed','failed','needs-review'].includes(result.data.state)||typeof result.data.reply!=='string')fail('QQ_AGENT_RESPONSE_INVALID');
   return result.data;
  };

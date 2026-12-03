@@ -3,6 +3,16 @@ import {applyQQControlPolicy} from './config.mjs';
 import {qqAdminError,qqPolicyView} from '../../api/src/qq-admin-protocol.mjs';
 export class QQControlStore{
  constructor(repository){this.repository=repository;}
+ async policy(){
+  // Every authorization reads the current policy; no native sampling, audit
+  // history, cached grants, or login actions are part of this internal view.
+  const repo=this.repository,client=await repo.pool.connect();
+  try{return await repo.transaction(client,async c=>{
+   const config=await repo.check(c);
+   const row=(await c.query('SELECT revision,policy FROM mooyu_qq.control_settings WHERE channel_id=$1',[repo.id])).rows[0];
+   return {revision:row.revision,settings:row.policy,binding:{botId:config.botId,interactionProtocolVersion:1,executionMode:repo.agentBridge?'agent':'channel'},paperEnabled:false};
+  });}finally{client.release();}
+ }
  async view(){
   const repo=this.repository,client=await repo.pool.connect();
   try{return await repo.transaction(client,async c=>{

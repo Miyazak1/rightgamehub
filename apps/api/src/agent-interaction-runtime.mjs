@@ -5,6 +5,8 @@ import {createAgentConversationExecutor,validateConversationOutput,validateConve
 import {createAgentInteractionWorker} from './agent-interaction-worker.mjs';
 import {loadAgentInteractionConfig} from './agent-interaction-config.mjs';
 import {pluginFail} from './agent-plugin-contract.mjs';
+import {createUnifiedAgentArchitecture} from './agent-unified-architecture.mjs';
+import {createConversationTaskContextGuard,guardConversationTaskCore} from './agent-conversation-task-context.mjs';
 
 // The API accepts durable work; this separate process executes it through the
 // existing Agent gateways, keys and ledgers. No channel-owned model is created.
@@ -23,8 +25,17 @@ export function createAgentInteractionRuntime({env=process.env,pool,service,prac
    return result;
   }});
  const repository=new PostgresAgentInteractionRepository(runtime.pool);
- const conversation=createAgentConversationExecutor({repository,service,ports:{...runtime,conversationAttempts:true},practiceService,platformTools});
+ const unified=config.unified?createUnifiedAgentArchitecture({pool:runtime.pool,repository,service,ports:{...runtime,conversationAttempts:true},practiceService,platformTools,memoryControls:true,compatibility:config.compatibility,sharedSessionsEnabled:config.sharedSessions,summariesEnabled:config.summaries,banterEnabled:config.banter}):null;
+ const conversation=unified?.conversation??createAgentConversationExecutor({repository,service,ports:{...runtime,conversationAttempts:true},practiceService,platformTools});
  const plugins=pluginHost.bindRuntime({core:runtime,env,repository,service});
- const worker=createAgentInteractionWorker({repository,service,conversation,taskExecutor:plugins.executeTask,agentId:config.agentId,log});
- return {worker,runtime,plugins:pluginHost.status,close:async()=>{worker.stop();await plugins.close();await runtime.close();}};
+ const sharedTaskContext=unified?.sharedTaskContext??createConversationTaskContextGuard({repository,agentId:config.agentId,enabled:false});
+ const workerService={...service,async authorizeTask(row){await sharedTaskContext.validate(row);return service.authorizeTask?service.authorizeTask(row):service.authorize(row.origin_json);}};
+ const taskExecutor=async(row,options)=>{
+  const shared=await sharedTaskContext.validate(row);if(!shared)return plugins.executeTask(row,options);
+  const validate=()=>sharedTaskContext.validate(row),scopedService={...service,async authorize(...args){await validate();return service.authorize(...args);}};
+  const scoped=pluginHost.bindRuntime({core:guardConversationTaskCore(runtime,validate),env,repository,service:scopedService});
+  try{const result=await scoped.executeTask(row,options);await validate();return result;}finally{await scoped.close();}
+ };
+ const worker=createAgentInteractionWorker({repository,service:workerService,conversation,taskExecutor,agentId:config.agentId,log});
+ return {worker,runtime,unified,plugins:pluginHost.status,close:async()=>{worker.stop();await plugins.close();await runtime.close();}};
 }

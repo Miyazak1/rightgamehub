@@ -3,6 +3,7 @@ import { withTransaction } from './database.mjs';
 import { assertStateTransition, normalizeActionDefinition, normalizeWorkflowManifest, workflowManifestDigest } from './agent-runtime-contracts.mjs';
 import { stableHash } from './researcher-qa-protocol/stable-json.mjs';
 import {isDatabaseJson} from './text-boundaries.mjs';
+import {freezeInteractionEntryAuthority} from './agent-interaction-entry-authority.mjs';
 
 export class AgentRuntimeRepositoryError extends Error {
   constructor(code) {
@@ -146,7 +147,7 @@ export class PostgresAgentRuntimeRepository {
 
   async createRun({
     id = crypto.randomUUID(), agentUserId, workflowKey, workflowVersion, triggerKind, triggerRef = null,
-    idempotencyKey, input = {}, config = {}, budget = null, handoff = null,
+    idempotencyKey, input = {}, config = {}, budget = null, handoff = null, entryAuthority = null,
   }) {
     return withTransaction(this.pool, async client => {
       handoff = normalizeRunHandoff(handoff);
@@ -169,7 +170,10 @@ export class PostgresAgentRuntimeRepository {
           AND (valid_until IS NULL OR valid_until>now())
           AND (capability_key,contract_version) IN (SELECT * FROM unnest($2::text[],$3::integer[]))
         ORDER BY capability_key,contract_version,id`, [agentUserId, required.map(item => item.key), required.map(item => item.version)])).rows : [];
-      for (const capability of required) if (!grants.some(grant => grant.capability_key === capability.key && grant.contract_version === capability.version)) fail('AGENT_RUNTIME_CAPABILITY_MISSING');
+      const delegatedEntry = await freezeInteractionEntryAuthority({handle:entryAuthority,pool:this.pool,client,
+        run:{id,agentUserId,workflowKey,workflowVersion,triggerKind,triggerRef,idempotencyKey,input,config,budget:budget??manifest.defaultBudget},manifest});
+      for (const capability of required) if (!grants.some(grant => grant.capability_key === capability.key && grant.contract_version === capability.version)
+        && !(delegatedEntry?.toolKey === capability.key && delegatedEntry.contractVersion === capability.version)) fail('AGENT_RUNTIME_CAPABILITY_MISSING');
       const inputHash = stableHash(input);
       const existing = (await client.query(`SELECT * FROM agent_runs
         WHERE agent_user_id=$1 AND workflow_key=$2 AND idempotency_key=$3 FOR UPDATE`, [agentUserId, workflowKey, idempotencyKey])).rows[0];
@@ -207,6 +211,7 @@ export class PostgresAgentRuntimeRepository {
       const capabilitySnapshot = {
         schemaVersion: 'agent-capability-snapshot-v1',
         grants: grants.map(grant => ({ id: grant.id, key: grant.capability_key, version: grant.contract_version, scope: grant.scope_json, riskCeiling: grant.risk_ceiling })),
+        ...(delegatedEntry ? {entryAuthority:delegatedEntry} : {}),
       };
       const run = (await client.query(`INSERT INTO agent_runs(
         id,agent_user_id,workflow_key,workflow_version,manifest_sha256,trigger_kind,trigger_ref,idempotency_key,status,

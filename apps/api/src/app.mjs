@@ -1,5 +1,6 @@
 import { registerPlatformAssistantRoutes } from './platform-assistant.mjs';
 import {registerAgentInteractionRoutes} from './agent-interaction-routes.mjs';
+import {registerAgentChannelMessageRoutes} from './agent-channel-message-routes.mjs';
 import { registerPlatformAgentRoutes } from './platform-agent-tools.mjs';
 import { PracticeError } from './practice/error.mjs';
 import { registerPracticeRoutes } from './practice/routes.mjs';
@@ -329,6 +330,10 @@ export function createApp(dependencies) {
   if (practiceService) registerPracticeRoutes(app, {service:practiceService, requireAuth});
   if (dependencies.platformAssistantService) registerPlatformAssistantRoutes(app, {service:dependencies.platformAssistantService, requireAuth});
   if(dependencies.agentInteractionService)registerAgentInteractionRoutes(app,{service:dependencies.agentInteractionService,requireAuth,channelSecret:dependencies.agentChannelSecret});
+  if(dependencies.agentUnifiedArchitecture){
+    dependencies.agentUnifiedArchitecture.registerRoutes(app,{requireAuth});
+    registerAgentChannelMessageRoutes(app,{service:dependencies.agentUnifiedArchitecture.channelService,requireAuth,channelSecret:dependencies.agentChannelSecret,enableQQ:Boolean(dependencies.agentChannelSecret)});
+  }
   if (dependencies.platformAgentTools) registerPlatformAgentRoutes(app, {tools:dependencies.platformAgentTools,requireAuth});
   if (dependencies.paperStudyService) registerPaperStudyRoutes(app,{service:dependencies.paperStudyService,requireAuth});
   if (researchQaHttpGateway) registerResearchQaHttpRoutes(app,{gateway:researchQaHttpGateway,requireAuth});

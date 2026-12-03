@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "agent-qq-production-transport-recovery-v1",
+  "date": "2026-12-03",
+  "result": "QQ_PRODUCTION_TRANSPORT_RECOVERY_AND_NEW_ROUNDTRIP_ACCEPTED",
+  "execution": "User executed authorized r3 command in BaoTa; no direct agent server shell",
+  "source": "user screenshot codex-clipboard-8b24554c-eb29-4263-a9fc-f7d3a5f41185.png",
+  "transport": {
+    "result": "QQ_SINGLE_TRANSPORT_AUTORECONNECT_ACCEPTED",
+    "reconnectedMilliseconds": 5212,
+    "observedMilliseconds": 11012,
+    "freshHealthySnapshots": 3,
+    "newTupleObserved": true,
+    "loginRetained": true,
+    "oneFaultIssued": true
+  },
+  "preservation": {
+    "productionContainersUnchanged": true,
+    "authorityAndDefinitionsUnchanged": true,
+    "oldLocksUnchanged": true,
+    "nativeRecoveryAttemptsUnchanged": true,
+    "eventsModified": false,
+    "oldTasksRetried": false,
+    "servicesRestarted": false,
+    "qrOrLoginRequested": false,
+    "firewallChanged": false
+  },
+  "window": {
+    "total": 208,
+    "retained": 208,
+    "legacyRetained": 207,
+    "completedReadOnlyWorkRetained": 1,
+    "blocking": 0
+  },
+  "realNewMessage": {
+    "actorSuffix": "9022",
+    "requestMarker": "线上恢复验收20261203",
+    "expectedReply": "恢复成功8137",
+    "userReportedExactReply": true,
+    "backendMatchingRequestCount": 1,
+    "backendProviderCalls": 1,
+    "nativeReplyBackendConfirmed": true,
+    "backendReceiptPending": false,
+    "backendSource": "user screenshot codex-clipboard-c73212b5-ffcb-425f-bbd5-12b4e8f0e68c.png",
+    "backendResult": "QQ_TRANSPORT_RECOVERY_NEW_ROUNDTRIP_ACCEPTED",
+    "backendSuccessfulProviderCalls": 1,
+    "providerCountEvidence": "The accepted verifier requires exactly one provider call and one successful call; screenshot right edge truncates the count fields.",
+    "oldMessagesReplayed": false
+  },
+  "auditModelsInvoked": false,
+  "auditMessagesSent": false,
+  "nativeQQOfflineRecoveryTested": false,
+  "longTermStabilityProven": false,
+  "databaseRestoreDrillExecuted": true,
+  "acceptancePending": [],
+  "postReplyWindow": {
+    "total": 209,
+    "retained": 209,
+    "legacyRetained": 208,
+    "completedReadOnlyWorkRetained": 1,
+    "blocking": 0,
+    "eventsModified": false
+  },
+  "databaseRestorePreflight": {
+    "source": "user screenshot codex-clipboard-c73212b5-ffcb-425f-bbd5-12b4e8f0e68c.png",
+    "result": "ISOLATED_RESTORE_PLAN_READY",
+    "sources": [
+      "api",
+      "qq"
+    ],
+    "newTargetsOnly": true,
+    "network": "none",
+    "publishedPorts": 0,
+    "sourceWrites": false,
+    "oldBackupsRetained": true,
+    "onlineServicesRestarted": false,
+    "oldTasksRetried": false,
+    "crossDatabaseAtomic": false,
+    "clusterRoleCredentialsCovered": false,
+    "externalVolumesCovered": false,
+    "actualRestoreExecuted": false
+  },
+  "databaseRestoreAttempt": {
+    "result": "DATABASE_RESTORE_DRILL_STOPPED",
+    "code": "FULL_RESTORE_CONTENT_MISMATCH",
+    "completedDatabases": 0,
+    "source": "user screenshot codex-clipboard-112cda6c-29a7-408d-8440-c60ba9609472.png",
+    "restoreAccepted": false,
+    "automaticRetry": false
+  },
+  "databaseRestoreDrillAccepted": true,
+  "databaseRestoreCompletion": {
+    "source": "user screenshot codex-clipboard-748e5f75-47c5-4026-9dcc-1c8036bbfb15.png",
+    "result": "FULL_LOGICAL_DATABASE_RESTORE_ISOLATED_ACCEPTED",
+    "priorFailureRetained": true
+  }
+}

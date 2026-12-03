@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "result": "LOCAL_REAL_QQ_CONTEXT_SCOPED_ACCEPTANCE_PASSED",
+  "branch": "codex/agent-channel-live-20261129",
+  "baseCommit": "cc84df720155cd6e473b4e11952a19027f1154b2",
+  "productionDeployed": false,
+  "paperDevelopmentIncluded": false,
+  "paperSystemsEnabled": false,
+  "mainMerged": false,
+  "onlineConfigurationChanged": false,
+  "onlineServicesRestarted": false,
+  "oldTasksRetried": false,
+  "oldDataAndLocksPreserved": true,
+  "changes": [
+    "Forward optional contextClient through the QQ plugin runtime",
+    "Separate signed current-policy reads from management status/login request quotas",
+    "Add opt-in isolated local real-model and native QQ acceptance tooling"
+  ],
+  "policyLimits": {
+    "readPerAgentPerMinute": 600,
+    "managementPerActorPerMinute": 60,
+    "passwordPerActorPerMinute": 5,
+    "authorizationCached": false
+  },
+  "regression": {
+    "passed": 146,
+    "failed": 0,
+    "skipped": 0,
+    "sourceHashesMatched": true,
+    "frozenSourcesChecked": 388,
+    "acceptanceSha256": "a02cbe5b83cc3b267ec659409016f59aaefca34db0b6b3d241b0519abe62d572"
+  },
+  "realModelPreflight": {
+    "calls": 3,
+    "requestedModel": "deepseek-flash",
+    "citedSourceMatched": true,
+    "recentDistractorRejected": true,
+    "acceptanceSha256": "9afffe89a4e760ce56fcd3f867cab1a89c1c780e5ab5dbded5599cd98ee03669"
+  },
+  "realQQ": {
+    "modelCalls": 6,
+    "successfulModelReplies": 6,
+    "retainedEarlierFailedMessage": 1,
+    "realQQNativeQuote": true,
+    "olderQuoteBeatsRecentDistractor": true,
+    "visibleReplyAndNativeIdTrace": true,
+    "duplicateDeliveryNoExtraModelOrSend": true,
+    "realLocalAPIPermissionNegativeCases": 5,
+    "realLocalDBMemoryIsolationCases": 10,
+    "localWebSocketAutoReconnect": true,
+    "newMessageAfterReconnectAndUserConfirmed": true,
+    "shortObservationFreshSamples": 8,
+    "shortObservationMs": 56664,
+    "transportRecoveryObservedMs": 6100,
+    "userConfirmedReplies": true,
+    "credentialsPublished": false
+  },
+  "uncovered": {
+    "secondHumanQQClientIsolationNotExercised": true,
+    "remoteKickOrCredentialExpiryNotInjected": true,
+    "longTermStabilityNotProven": true
+  },
+  "integrationLimits": [
+    "API and QQ worker must support the new internal policy operation together; mixed-version deployment is not accepted",
+    "New V2 routes/V3 workflow/contextClient still require explicit opt-in; production bootstrap was not enabled",
+    "Local lab tools require the audited images and this Windows workstation layout; not a production updater"
+  ],
+  "evidence": [
+    {
+      "name": "real-qq-acceptance.json",
+      "sha256": "8b8f21f69b0273429ac9604ad42515ffcedd33d948f25b233651e4cbcc516335"
+    },
+    {
+      "name": "native-quote-acceptance.json",
+      "sha256": "77d2c0bc2efe899d955c8ae67a3818cea04d2ec3989d18d4a663e6e1cbbe6388"
+    },
+    {
+      "name": "post-reconnect-message-acceptance.json",
+      "sha256": "1e53fb2e0c3aee63e06e4308b082701a6701c51a80bb72fd6b7c4db325edeb81"
+    },
+    {
+      "name": "post-reconnect-duplicate-proof.json",
+      "sha256": "785d9ae12705af52375447af4a8fd5e2ce52e9bc6fd595efac688cff69805358"
+    },
+    {
+      "name": "memory-isolation-current-policy-proof.json",
+      "sha256": "297e24205edc7b550b175496f665b0fdbed7114d25f3eb5d5436ab9b4513cc8b"
+    },
+    {
+      "name": "permissions-1795922166207.json",
+      "sha256": "abebe7e0cec33e7626a533b5055de075ccbacbc5223fe66c7fda404cfe234df6"
+    },
+    {
+      "name": "disconnect-1795922469180.json",
+      "sha256": "0749aa688c58a6f1caccee7ff47119d1a0a06a67604e206d5b733efdeb676f34"
+    },
+    {
+      "name": "stability-1795922575259.json",
+      "sha256": "dd23b8dbe277a62f52f7f44f11651564ddb566c0b133ef4828871d1e152df0ce"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "docs/qq-channel-real-local-progress-20261129.zh-CN.md",
+      "normalization": "lf",
+      "sha256": "604ec6439cac8ac1d2bcfdac94d9eae5fff9513c4f2533a73a9bd533cc0a18fa"
+    },
+    {
+      "path": "scripts/qq-context-live-api.mjs",
+      "normalization": "lf",
+      "sha256": "1cb956dd5e7c1c1bedbe1299baa9bc920363527894b2d0c295f6d4cb3a961588"
+    },
+    {
+      "path": "scripts/qq-context-live-check.mjs",
+      "normalization": "lf",
+      "sha256": "c8968565c97a2b0e6c2620662844fdd29f3113e55be8588490d5b837233ea97a"
+    },
+    {
+      "path": "scripts/qq-context-live-db-audit.mjs",
+      "normalization": "lf",
+      "sha256": "7f2f1627a01daa96a7541d3a3cf96f9bdf2b7ec9fc2a7f15293c1353a648942d"
+    },
+    {
+      "path": "scripts/qq-context-live-memory-isolation.mjs",
+      "normalization": "lf",
+      "sha256": "c2445ceff58d23dfc8c293f9754e4b387765842edb6ce879639f6999e32b420a"
+    },
+    {
+      "path": "scripts/qq-context-live-observer.mjs",
+      "normalization": "lf",
+      "sha256": "da77eb7b30aad02e324c9936984d257fb88b7308c0ffb2d02b7224ec316f7339"
+    },
+    {
+      "path": "scripts/qq-context-live-stability.mjs",
+      "normalization": "lf",
+      "sha256": "a55e0accb7247fc314085cf216f3ea8cb45f4b62dd2f3f072d799efb78bff734"
+    },
+    {
+      "path": "scripts/qq-context-live-worker.mjs",
+      "normalization": "lf",
+      "sha256": "55ca9dca843cab80c083be6dac909ff17668756755b987ef5034c7092c643b58"
+    },
+    {
+      "path": "scripts/reload-qq-context-local-policy.mjs",
+      "normalization": "lf",
+      "sha256": "4ec9477be02593bb8103ba776b428485d5362534efda4068840e037cb1224116"
+    },
+    {
+      "path": "scripts/start-qq-context-live-lab.mjs",
+      "normalization": "lf",
+      "sha256": "6f21b01a9cbfd41ae5faf900410de71404445b3fac9998b41d7360b20dcd0103"
+    },
+    {
+      "path": "scripts/verify-agent-context-real-model-local.mjs",
+      "normalization": "lf",
+      "sha256": "d51c5de2efe7936a6d15ce1dd93787acb9455c415021d6adee89ef1daa3a898f"
+    },
+    {
+      "path": "tests/platform/agent-channel-real-model.test.cjs",
+      "normalization": "lf",
+      "sha256": "94985266f326e7260f818e573734902b80bfbc5c73482fa356cbd82a7da25a4c"
+    },
+    {
+      "path": "tests/platform/qq-policy-read.test.mjs",
+      "normalization": "lf",
+      "sha256": "699bfa11dcc4650543d13b0e9ed89e2681ab0afc344450125cc168be106d5af5"
+    },
+    {
+      "path": "apps/api/src/agent-qq-admin-service.mjs",
+      "normalization": "lf",
+      "sha256": "49431fad3c9e2f0fcf03b1f58932b953a6f8dee9d9f9da2944f5b3639c1804c0"
+    },
+    {
+      "path": "apps/api/src/qq-admin-protocol.mjs",
+      "normalization": "lf",
+      "sha256": "8f89a0e3b21229dc236cf26151f1b3e39b1db4f5f51413f625694813c942e379"
+    },
+    {
+      "path": "apps/qq-channel/src/control-server.mjs",
+      "normalization": "lf",
+      "sha256": "232114d858590cd92ed7f92df9569d973f996f4b23fea37dcb861e99cf028d85"
+    },
+    {
+      "path": "apps/qq-channel/src/control-store.mjs",
+      "normalization": "lf",
+      "sha256": "4f703d8fe4a816b149719341e4586a1c8a330edd46826ed1bbf6776014d27237"
+    },
+    {
+      "path": "apps/qq-channel/src/plugins/qq/runtime.mjs",
+      "normalization": "lf",
+      "sha256": "5416e473a35669d0be12037552cec8a01064ac37874d54d820764b722eab7ad2"
+    },
+    {
+      "path": "scripts/verify-agent-context-local.mjs",
+      "normalization": "lf",
+      "sha256": "6cf216425088393eb88ac0de614eff7f5cdb79a5452415422494e34d68cd5f3f"
+    },
+    {
+      "path": "tests/platform/agent-qq-admin-db.test.cjs",
+      "normalization": "lf",
+      "sha256": "bf0bf50800b199fb2574e6fdcea95d0dfc2d4379acd1674c8041cd3384ec9032"
+    },
+    {
+      "path": "tests/platform/qq-channel-plugin.test.mjs",
+      "normalization": "lf",
+      "sha256": "573be75ec176d39374ff0ab0664f83d79a32d76f3d86a1567ac33c7d47aa7bc4"
+    }
+  ]
+}

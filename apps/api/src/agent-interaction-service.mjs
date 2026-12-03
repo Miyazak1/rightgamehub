@@ -3,15 +3,29 @@ import {normalizeInteractionInput,normalizeInteractionOrigin,
 import {createBuiltinAgentPluginHost} from './agent-plugin-catalog.mjs';
 import {renderAgentArticlePage} from './agent-article-images.mjs';
 import {refreshTaskReceipt,checkTaskReply,taskStateReply,taskReplyNeedsCheck} from './agent-interaction-task-receipts.mjs';
+import {AsyncLocalStorage} from 'node:async_hooks';
+import {stableHash} from './researcher-qa-protocol/stable-json.mjs';
 
 const replies={queued:'已收到消息，正在交给小墨鱼处理。',running:'小墨鱼正在处理这条请求。',waiting:'任务已保留，正在等待执行条件恢复。',failed:'这次请求未能完成，请在后台查看状态或稍后重试。','needs-review':'任务结果需要核对，已保留记录。'};
 export function createAgentInteractionService({repository,agentId,readQQPolicy,pluginHost=createBuiltinAgentPluginHost()}){
  if(!interactionUuid(agentId))interactionFail('AGENT_INTERACTION_CONFIG_REQUIRED',503);
+ const policyReads=new AsyncLocalStorage();
+ const fetchPolicy=async()=>{if(typeof readQQPolicy!=='function')interactionFail('AGENT_INTERACTION_QQ_UNAVAILABLE',503);try{return await readQQPolicy();}catch(error){interactionFail(error?.code==='QQ_CONTROL_RATE_LIMIT'?'AGENT_INTERACTION_QQ_POLICY_RATE_LIMITED':'AGENT_INTERACTION_QQ_UNAVAILABLE',503);}};
+ const currentPolicy=()=>{const scope=policyReads.getStore();if(!scope)return fetchPolicy();scope.policy??=fetchPolicy();return scope.policy;};
+ async function withAuthorizationSnapshot(action){
+  if(typeof action!=='function')interactionFail('AGENT_INTERACTION_INPUT');
+  if(policyReads.getStore())return action();
+  const scope={};const result=await policyReads.run(scope,action);
+  // Only one bounded validation phase shares the snapshot. Every completed
+  // phase reads the signed policy again; no TTL cache or new grants exist.
+  if(scope.policy&&stableHash(await scope.policy)!==stableHash(await fetchPolicy()))interactionFail('AGENT_CONTEXT_SOURCE_CHANGED',409);
+  return result;
+ }
  async function authorize(origin,{invoke=false}={}){
   const agent=await repository.agent(agentId),principal=await repository.principal(agent,origin);
   if(origin.channel==='qq'){
-   if(typeof readQQPolicy!=='function')interactionFail('AGENT_INTERACTION_QQ_UNAVAILABLE',503);
-   const policy=await readQQPolicy();
+   const policy=await currentPolicy();
+   if(!policy||!Array.isArray(policy.allowedUsers))interactionFail('AGENT_INTERACTION_QQ_UNAVAILABLE',503);
    if(policy.agentId!==agentId||policy.botId!==origin.botId||policy.groupId!==origin.groupId||!policy.enabled||!policy.allowedUsers.includes(origin.actorRef))interactionFail('AGENT_INTERACTION_CHANNEL_DENIED',403);
   }
   if(invoke&&!principal.canInvoke)interactionFail('AGENT_INTERACTION_INVOKE_DENIED',403);
@@ -24,7 +38,7 @@ export function createAgentInteractionService({repository,agentId,readQQPolicy,p
    ...(row.result_json??{}),...(children.length?{task:{id:children[0].id,state:children[0].state,kind:children[0].kind}}:{})};
  }
  return {
-  agentId,authorize,pluginHost,
+  agentId,authorize,pluginHost,withAuthorizationSnapshot,
   async historicalReceipt(row,requestId){await authorize(row.origin_json);return refreshTaskReceipt(repository,row,requestId);},
   async articleImageAccess(rawOrigin,id){
    const origin=normalizeInteractionOrigin(rawOrigin);
@@ -57,9 +71,15 @@ export function createAgentInteractionService({repository,agentId,readQQPolicy,p
   },
   async tools(row,{platformTools=null,actor=null}={}){
    await authorize(row.origin_json);
-   const descriptions=[...pluginHost.descriptions(),INTERACTION_GITHUB_TOOLS.find(t=>t.name==='get_agent_work'),...(row.channel==='web'&&platformTools?platformTools.descriptions:[])];
+   const descriptions=[...pluginHost.descriptions(),INTERACTION_GITHUB_TOOLS.find(t=>t.name==='get_agent_work'),...(row.channel==='web'&&platformTools?platformTools.descriptions.filter(t=>!row.input_json.messageV2?.sharedSession||t.name!=='get_my_learning_data'):[])];
    if(new Set(descriptions.map(d=>d.name)).size!==descriptions.length)interactionFail('AGENT_PLUGIN_EXPORT_COLLISION',503);
-   return {descriptions,async checkReply({reply,results}){if(!taskReplyNeedsCheck(reply))return {accepted:true};await authorize(row.origin_json);return checkTaskReply({reply,results,tasks:await repository.ownTasks(row)});},async execute(_ignored,name,args={}){
+   return {descriptions,async authorizeTool(name,args={}){
+    await authorize(row.origin_json);
+    // Admission is read-only. It rechecks plugin availability and the original
+    // participant permission before dispatch AND before returning an old receipt.
+    const admitted=await pluginHost.admit(name,args,{row,repository});
+    if(admitted?.task)await authorize(row.origin_json,{invoke:pluginHost.taskPolicy({...row,kind:admitted.task.kind,input_json:admitted.task}).requiresInvoke});
+   },async checkReply({reply,results}){if(!taskReplyNeedsCheck(reply))return {accepted:true};await authorize(row.origin_json);return checkTaskReply({reply,results,tasks:await repository.ownTasks(row)});},async execute(_ignored,name,args={}){
     const admitted=await pluginHost.admit(name,args,{row,repository});
     if(admitted){
      if(admitted.error)return admitted;

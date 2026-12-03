@@ -1,0 +1,30 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {spawnSync} from 'node:child_process';
+const dir=path.resolve(process.argv[2]??'');
+if(!dir.toLowerCase().startsWith('e:\\codexdata\\build\\right\\agent-server-preflight\\20261130\\'))throw Error('LOCAL_UNIFIED_LAB_REQUIRED');
+const s=JSON.parse(fs.readFileSync(path.join(dir,'private/observer.private.json'),'utf8'));
+const docker=args=>{const r=spawnSync('docker',args,{encoding:'utf8',timeout:30000,maxBuffer:4*1024*1024,windowsHide:true});if(r.status!==0)throw Error('LOCAL_DOCKER_COMMAND_FAILED');return r.stdout;};
+const identity=()=>Object.fromEntries(Object.entries(s.containers).map(([role,name])=>{
+ const c=JSON.parse(docker(['inspect',name]))[0];
+ if(role==='gateway'?c.Config.Labels?.['right.qq.context-live']!=='592466643a2e15555bd0b254907dbb5b':c.Config.Labels?.[s.label]!==s.id)throw Error('LOCAL_CONTAINER_OWNER_REQUIRED');
+ if(!c.State.Running)throw Error('LOCAL_CONTAINER_MUST_BE_RUNNING');
+ return[role,{id:c.Id,image:c.Image,startedAt:c.State.StartedAt,restarts:c.RestartCount,mounts:c.Mounts.map(x=>({source:x.Source,destination:x.Destination})).sort((a,b)=>a.destination.localeCompare(b.destination))}];
+}));
+const endpoint=(role,port)=>{const c=JSON.parse(docker(['inspect',s.containers[role]]))[0],b=c.NetworkSettings.Ports[port]?.[0];if(b?.HostIp!=='127.0.0.1')throw Error('LOCAL_LOOPBACK_REQUIRED');return'http://127.0.0.1:'+b.HostPort;};
+const request=async(role,port,route,token)=>{const r=await fetch(endpoint(role,port)+route,{headers:{authorization:'Bearer '+token},signal:AbortSignal.timeout(5000)});if(!r.ok)throw Error('LOCAL_ENDPOINT_UNAVAILABLE');return r.json();};
+const state=async()=>({api:await request('api','3090/tcp','/lab/state',s.browserToken),worker:await request('worker','6790/tcp','/test-state',s.testActionToken)});
+const audit=()=>JSON.parse(docker(['exec',s.containers.api,'node','/app/scripts/qq-unified-live-db-audit.mjs']));
+const before=await state();
+if(before.api.interactions.some(x=>['queued','running','waiting'].includes(x.state))||before.worker.states.some(x=>['queued','generating','ready','sending'].includes(x.status)))throw Error('LOCAL_LAB_MUST_BE_IDLE');
+const proof={at:new Date().toISOString(),beforeContainers:identity(),beforeAudit:audit(),productionTouched:false,oldTasksRetried:false};
+docker(['restart',s.containers.api]);
+let ready=false;for(let i=0;i<20;i++){try{await state();ready=true;break;}catch{await new Promise(r=>setTimeout(r,1000));}}
+if(!ready)throw Error('LOCAL_API_RELOAD_NOT_READY');
+proof.afterContainers=identity();proof.afterAudit=audit();
+proof.onlyApiRestarted=['database','worker','gateway'].every(role=>JSON.stringify(proof.beforeContainers[role])===JSON.stringify(proof.afterContainers[role]))&&proof.beforeContainers.api.id===proof.afterContainers.api.id&&proof.beforeContainers.api.image===proof.afterContainers.api.image&&JSON.stringify(proof.beforeContainers.api.mounts)===JSON.stringify(proof.afterContainers.api.mounts);
+proof.recordsUnchanged=JSON.stringify(proof.beforeAudit.api)===JSON.stringify(proof.afterAudit.api)&&JSON.stringify(proof.beforeAudit.qq.messages)===JSON.stringify(proof.afterAudit.qq.messages);
+proof.passed=proof.onlyApiRestarted&&proof.recordsUnchanged;
+const file='api-reload-'+Date.now()+'.json';fs.writeFileSync(path.join(dir,file),JSON.stringify(proof,null,2));
+console.log(JSON.stringify({file,passed:proof.passed,onlyApiRestarted:proof.onlyApiRestarted,recordsUnchanged:proof.recordsUnchanged,productionTouched:false,oldTasksRetried:false}));
+if(!proof.passed)process.exitCode=1;

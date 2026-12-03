@@ -4,6 +4,8 @@ import {loadAgentInteractionConfig} from './agent-interaction-config.mjs';
 import {PostgresAgentInteractionRepository} from './agent-interaction-repository.mjs';
 import {createAgentInteractionService} from './agent-interaction-service.mjs';
 import {createBuiltinAgentPluginHost} from './agent-plugin-catalog.mjs';
+import {createUnifiedAgentArchitecture} from './agent-unified-architecture.mjs';
+import {createAgentRuntimeServices} from './agent-runtime-services.mjs';
 import {createAgentPluginAdminService} from './agent-plugin-admin.mjs';
 import {createAgentWebAssistantAdapter} from './agent-interaction-routes.mjs';
 import {createAgentQQAdminService} from './agent-qq-admin-service.mjs';
@@ -330,16 +332,20 @@ export function createRuntime({ env = process.env, mailer, loadTrustedRules = tr
   const practiceEngine = createVerifiedMathEngine({enabled: env.PRACTICE_ENABLED !== 'false'});
   const practiceService = createPracticeService({repository: practiceRepository, engine: practiceEngine});
   const practiceWorker = createPracticeWorker({repository: practiceRepository, engine: practiceEngine});
-  const platformAgentTools=createPlatformAgentTools({practiceService,capabilityService:createAgentCapabilityService({catalogService,discoveryCampaignService,siteOrigin:config.gameShareSiteOrigin})});
+  const originalPlatformAgentTools=createPlatformAgentTools({practiceService,capabilityService:createAgentCapabilityService({catalogService,discoveryCampaignService,siteOrigin:config.gameShareSiteOrigin})});
   const interactionConfig=loadAgentInteractionConfig(env);
-  const agentInteractionService=interactionConfig.enabled?createAgentInteractionService({repository:new PostgresAgentInteractionRepository(database.pool),agentId:interactionConfig.agentId,pluginHost:createBuiltinAgentPluginHost({env}),
+  const agentInteractionBaseService=interactionConfig.enabled?createAgentInteractionService({repository:new PostgresAgentInteractionRepository(database.pool),agentId:interactionConfig.agentId,pluginHost:createBuiltinAgentPluginHost({env}),
     readQQPolicy:async()=>{const value=await agentQQAdminService.readBoundChannelPolicy();if(value.binding?.interactionProtocolVersion!==1)throw Object.assign(new Error('AGENT_INTERACTION_QQ_UPGRADE_REQUIRED'),{code:'AGENT_INTERACTION_QQ_UPGRADE_REQUIRED',statusCode:503});return {agentId:interactionConfig.agentId,botId:value.binding.botId,...value.settings};}}):null;
   const agentChannelSecret=interactionConfig.enabled&&env.QQ_ADMIN_ENABLED==='true'?readAgentChannelSecret(env.QQ_ADMIN_SECRET_FILE,'utf8').trim():null;
+  const agentUnifiedArchitecture=interactionConfig.unified?createUnifiedAgentArchitecture({pool:database.pool,repository:new PostgresAgentInteractionRepository(database.pool),service:agentInteractionBaseService,ports:createAgentRuntimeServices({pool:database.pool,env}),practiceService,platformTools:originalPlatformAgentTools,memoryControls:true,compatibility:interactionConfig.compatibility,sharedSessionsEnabled:interactionConfig.sharedSessions,summariesEnabled:interactionConfig.summaries,banterEnabled:interactionConfig.banter}):null;
+  const agentInteractionService=agentUnifiedArchitecture?.guardedInteractions??agentInteractionBaseService;
+  const platformAgentTools=agentUnifiedArchitecture?.platformTools??originalPlatformAgentTools;
   const agentPluginAdminService=createAgentPluginAdminService({pool:database.pool,interactionService:agentInteractionService,qqAdminService:agentQQAdminService});
   const platformAssistantService = agentInteractionService?createAgentWebAssistantAdapter(agentInteractionService):createPlatformAssistantService({practiceService,tools:platformAgentTools,
     provider: env.PLATFORM_ASSISTANT_ENABLED === 'true' ? createPlatformAssistantProvider({
       apiKey: config.deepSeekApiKey, modelId: env.PLATFORM_ASSISTANT_MODEL?.trim() || 'deepseek-chat' }) : null});
   const app = createApp({
+    agentUnifiedArchitecture,
     agentInteractionService,
     agentChannelSecret,
     platformAgentTools,
@@ -407,10 +413,20 @@ export function createRuntime({ env = process.env, mailer, loadTrustedRules = tr
     multiplayerRuleSubmissionService,
     logger: config.nodeEnv !== 'test',
   });
-  app.addHook('onReady', async () => { if (env.PRACTICE_ENABLED !== 'false') practiceWorker.start(); });
+  const assertAgentEntryMode=async()=>{
+    if(!interactionConfig.enabled||interactionConfig.unified)return;
+    if((await database.pool.query("SELECT to_regclass('public.agent_memory_entries') present")).rows[0].present&&
+      (await database.pool.query('SELECT EXISTS(SELECT 1 FROM agent_memory_entries WHERE agent_user_id=$1) present',[interactionConfig.agentId])).rows[0].present)
+      throw Object.assign(Error('AGENT_UNIFIED_GUARDED_FALLBACK_REQUIRED'),{code:'AGENT_UNIFIED_GUARDED_FALLBACK_REQUIRED'});
+  };
+  app.addHook('onReady', async () => { await assertAgentEntryMode();if (env.PRACTICE_ENABLED !== 'false') practiceWorker.start(); });
   const runtimeEdgeApp = createRuntimeEdgeApp({ repository: new PostgresRuntimeEdgeRepository(database.pool), objectStore: runtimeStore, runtimeDomain: config.runtimeDomain, logger: config.nodeEnv !== 'test' });
   app.addHook('onClose', async () => { await practiceWorker.stop(); agentBlogAutomation.stop(); changeRadarWorker.stop(); researchTopicWorker.stop(); await gameShareService.stop(); await saveMetrics?.close(); guessBaikeAutomation.stop(); storageCapacityService.stop(); await multiplayerMatchPublisher.close(); await multiplayerRoomPublisher.close(); await realtimeTicketStore.close(); await paperStudyRuntime?.close(); await database.close(); });
   return {
+    assertAgentEntryMode,
+    agentUnifiedArchitecture,
+    agentInteractionBaseService,
+    agentPlatformBaseTools:originalPlatformAgentTools,
     agentInteractionService,
     practiceService,
     platformAgentTools,

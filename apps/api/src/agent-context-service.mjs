@@ -9,7 +9,7 @@ const same = (a, b) => stableHash(a) === stableHash(b);
 const defaults = Object.freeze({ maxHistoryBytes: 24000, maxQuoteBytes: 4000, maxContextBytes: 64000,
   maxPromptBytes: 160000, quoteMaxAgeSeconds: 600 });
 
-export function createAgentContextService({ pool, interactionService, memoryService, repository, clock = () => new Date(), policy = {} }) {
+export function createAgentContextService({ pool, interactionService, memoryService, repository, clock = () => new Date(), policy = {},sharedQuoteResolver=null }) {
   if (memoryService?.agentId !== interactionService?.agentId || !interactionUuid(interactionService?.agentId)
     || !pool?.connect || !repository?.history || typeof clock !== 'function' || !memoryExact(policy, Object.keys(defaults))) memoryFail('AGENT_CONTEXT_CONFIG_REQUIRED', 503);
   const limits = Object.freeze({ ...defaults, ...policy }), agentId = interactionService.agentId;
@@ -42,7 +42,11 @@ export function createAgentContextService({ pool, interactionService, memoryServ
       const target = message.replyTo;
       quote = { state: 'forbidden', reason: 'scope-mismatch', reference: null };
       if (same(message.scope, { agentId: target.agentId, channel: target.channel, actorRef: target.actorRef, conversationRef: target.conversationRef })) {
-        const record = records.find(record => same(record.reference, target.reference));
+        let record = records.find(record => same(record.reference, target.reference));
+        // A shared topic intentionally has no default personal history. An
+        // explicit own-source quote uses the existing scoped reference read;
+        // the common projection additionally checks current topic eligibility.
+        if(!record&&message.sharedSession){const quoted=await memoryService.read(access,{kind:'conversation',reference:target.reference});record=quoted.records.find(item=>same(item.reference,target.reference));}
         quote = { state: 'missing', reason: 'outside-authorized-four-turn-window', reference: target.reference };
         if (record) {
           const age = Date.parse(capturedAt) - Date.parse(record.provenance.createdAt);
@@ -52,7 +56,7 @@ export function createAgentContextService({ pool, interactionService, memoryServ
           else quote = { state: 'resolved', reference: record.reference, content: record.content, provenance: record.provenance,
             contentSha256: record.contentSha256, authority: 'data-only' };
         }
-      }
+      }else if(message.sharedSession&&message.scope.channel==='qq'&&typeof sharedQuoteResolver==='function')quote=await sharedQuoteResolver(access,message,limits);
     }
     const sources = selected.map(({ reference, contentSha256, provenance }) => ({ reference, contentSha256, provenance }));
     const compatibility = { message: row.input_json.message, context: row.input_json.context ?? null, history };
