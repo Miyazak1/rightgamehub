@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "agent-restore-check-conjunction-diagnostic-v1",
+  "date": "2026-12-03",
+  "result": "LOCAL_CHECK_CONJUNCTION_REPRODUCED_SERVER_REVALIDATION_PENDING",
+  "productionObservation": {
+    "source": "user screenshot codex-clipboard-9fda9ad8-9e2d-4c48-9635-5b785320c6f7.png",
+    "originalTables": 308,
+    "restoredTables": 308,
+    "originalRows": 48442,
+    "restoredRows": 48442,
+    "tableDataEqual": true,
+    "differentTables": 0,
+    "sequencesEqual": true,
+    "originalSequences": 12,
+    "restoredSequences": 12,
+    "strictSchemaEqual": false,
+    "schemaBlocks": 2242,
+    "changedTableBlocks": 4,
+    "productionContainerIdentitiesUnchangedSinceRestoreStart": true
+  },
+  "localReproduction": {
+    "source": "Existing public table definitions in unchanged migrations; new isolated PG16 fixture only, no application",
+    "rawSchemaMismatchReproduced": true,
+    "normalizationVersion": "named-table-check-and-v1",
+    "normalizedSchemaEqual": true,
+    "originalCheckCount": 27,
+    "restoredCheckCount": 27,
+    "differentRawChecks": 4,
+    "everyChangedCheckCanonicalEqual": true,
+    "changedChecks": [
+      {
+        "checkLabelSha256": "0d6652517c55a1e22d102aa6cc16e9919b69d76fdea4813d724f18ead615b287",
+        "bothPresent": true,
+        "canonicalEqual": true
+      },
+      {
+        "checkLabelSha256": "85b797832628909285c8601234f13936d734e54189ea51dd2d013224a5c6ac60",
+        "bothPresent": true,
+        "canonicalEqual": true
+      },
+      {
+        "checkLabelSha256": "0e8dc012881e31862de4077af223b6304c16658772f58b3a959549141370ad77",
+        "bothPresent": true,
+        "canonicalEqual": true
+      },
+      {
+        "checkLabelSha256": "5d8b926b1dd46d242340c18ab1fb9c02e4209f2397d79aaf86982aee368e2563",
+        "bothPresent": true,
+        "canonicalEqual": true
+      }
+    ],
+    "acceptanceRuleChanged": false,
+    "existingRealPG16And17PairsUnchanged": 2
+  },
+  "pureTestsPassed": 5,
+  "comparisonScope": "Only named table CHECK Boolean AND associativity; preserve operand order, literals, operator precedence and everything outside CHECK expressions; unsupported grammar retains raw text.",
+  "delivery": {
+    "file": "server-restore-check-conjunction-readonly-20261203.sh",
+    "sha256": "1b149905673eb8e61958168bc16e52c342fb7ca9d218a8993c0000406820b7d1",
+    "bytes": 15975
+  },
+  "productionSchemaRuleChanged": false,
+  "restoreAccepted": false,
+  "targetsStarted": false,
+  "restoreRepeated": false,
+  "tasksRetried": false,
+  "paperServiceEnabled": false,
+  "sourceSha256": {
+    "scripts/agent-restore-check-normalization.mjs": "4268e991aafa787f1b265654d97b5156a0036c96791bf26f0279b4cc79515fed",
+    "scripts/agent-restore-mismatch-readonly.mjs": "effd0b8f1294fa1522ad6b1bdaaa60ecd0d20d3a16d8f43cdd7333920d9a1f3e",
+    "tests/platform/agent-restore-check-normalization.test.mjs": "228ad0e874f6a343965ef99b96cbe46775f5d5cd03a32c58ebce2391f0637bb0"
+  },
+  "rowCountCorrection": {
+    "date": "2026-12-03",
+    "source": "Final server receipt screenshot codex-clipboard-748e5f75-47c5-4026-9dcc-1c8036bbfb15.png",
+    "previousTranscription": 484442,
+    "correctRows": 48442,
+    "reason": "One extra digit was transcribed by the agent; runtime fingerprints always used the actual count.",
+    "sealedArtifactsRewritten": false
+  }
+}

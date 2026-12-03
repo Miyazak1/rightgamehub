@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "agent-restore-mismatch-readonly-v1",
+  "date": "2026-12-03",
+  "result": "LOCAL_DIAGNOSTIC_ACCEPTED_SERVER_DIFFERENCE_PENDING",
+  "productionObservation": {
+    "source": "user screenshot codex-clipboard-112cda6c-29a7-408d-8440-c60ba9609472.png",
+    "result": "DATABASE_RESTORE_DRILL_STOPPED",
+    "code": "FULL_RESTORE_CONTENT_MISMATCH",
+    "completedDatabases": 0,
+    "oldBackupsRetained": true,
+    "automaticRetry": false,
+    "restoreAcceptancePassed": false
+  },
+  "localValidation": {
+    "pureTestsPassed": 2,
+    "existingRealPostgresBackupPairsChecked": 2,
+    "postgresMajors": [
+      16,
+      17
+    ],
+    "generatedNodeSyntaxPassed": true,
+    "rawContentLeakTestPassed": true,
+    "blockOrderIsHeuristicOnly": true
+  },
+  "delivery": {
+    "file": "server-restore-mismatch-readonly-20261203.sh",
+    "sha256": "07c323804236d61e9624b788c41a564b66cfbe5d93d06c68afcfe80b37d78724",
+    "bytes": 6972
+  },
+  "targetStartRequested": false,
+  "restoreRepeated": false,
+  "acceptanceRuleChanged": false,
+  "sourceDatabaseModified": false,
+  "rawSQLOrDataOrCredentialsPrinted": false,
+  "pending": [
+    "Read-only server diagnostic result",
+    "No root cause or restore acceptance asserted before actual evidence"
+  ]
+}

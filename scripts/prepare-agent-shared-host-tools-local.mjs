@@ -1,0 +1,20 @@
+import fs from'node:fs';import path from'node:path';import crypto from'node:crypto';import assert from'node:assert/strict';import{spawnSync}from'node:child_process';
+const root=path.resolve(import.meta.dirname,'..'),args=process.argv.slice(2);if(args.length!==4||args[0]!=='--out-dir'||args[2]!=='--base-release')throw Error('HOST_TOOLS_ARGUMENTS_REQUIRED');
+const revision='r2',out=path.resolve(args[1]),baseRelease=path.resolve(args[3]);if(!out.replaceAll('\\','/').toLowerCase().startsWith('e:/codexdata/build/right/agent-server-preflight/20261201/')||fs.existsSync(out))throw Error('HOST_TOOLS_FRESH_OUTPUT_REQUIRED');
+const sha=b=>crypto.createHash('sha256').update(b).digest('hex'),read=f=>JSON.parse(fs.readFileSync(f,'utf8')),manifest=read(path.join(baseRelease,'release-manifest.json'));assert.equal(manifest.features.requiredSharedQuoteVersion,1);
+const files=['scripts/agent-shared-entry-release-plan.mjs','scripts/agent-server-cutover.mjs','scripts/agent-production-entry-window.mjs'];
+for(const file of files.slice(1))assert.equal(sha(fs.readFileSync(path.join(root,file))),manifest.files.find(f=>f.path===file)?.sha256,file);
+fs.mkdirSync(out,{recursive:true});for(const file of files){const dest=path.join(out,file);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(path.join(root,file),dest);}
+const tests=['tests/platform/agent-shared-release.test.mjs','tests/platform/agent-shared-release-compose-context.test.mjs'];
+const mounts=[...files,...tests].flatMap(file=>['--mount',`type=bind,source=${path.join(root,file)},target=/app/${file},readonly`]);
+const r=spawnSync('docker',['run','--rm','--network','none','--read-only','--tmpfs','/tmp:rw,exec,size=128m','--memory','512m','--workdir','/app',...mounts,'--entrypoint','node',manifest.images.api.id,'--test','--test-concurrency=1',...tests],{encoding:'utf8',windowsHide:true,timeout:90000,maxBuffer:4000000});
+fs.writeFileSync(path.join(out,'tests.tap'),r.stdout??'');if(r.status!==0){console.log((r.stdout??'').slice(-9000));throw Error('HOST_TOOL_TEST_FAILED');}
+assert(/^# pass 11$/m.test(r.stdout)&&/^# fail 0$/m.test(r.stdout)&&/^# skipped 0$/m.test(r.stdout));
+assert(r.stdout.includes('SHARED_HOST_COMPOSE_CONTEXT_ACCEPTED'));
+const proof={result:'SHARED_HOST_COMPOSE_CONTEXT_LOCAL_ACCEPTED',at:new Date().toISOString(),hostToolOnly:true,businessImagesRebuilt:false,baseReleaseImage:manifest.images.api.id,passedTests:11,failedTests:0,skippedTests:0,linuxPlannerFixture:true,composeEnvironmentFromReadonlyWebMounts:true,generatedScriptsRetainContext:true,composeContextVersion:2,apiComposeBindingsFromOriginalRuntime:true,generatedComposeUsesReviewedRunner:true,bindingsWrittenToShellScripts:false,hostToolHashesPinned:true,originalComposeDriftGateRetained:true,contextChangesRejected:true,oldTasksRetried:false,onlineChanged:false,sourceFiles:files.map(file=>({path:file,digestAlgorithm:'sha256',digest:sha(fs.readFileSync(path.join(root,file)))}))};
+fs.writeFileSync(path.join(out,'acceptance.json'),JSON.stringify(proof,null,2)+'\n');
+fs.writeFileSync(path.join(out,'README.zh-CN.txt'),'宿主发布计划工具补充包。补齐 Compose 下载目录和原 API 环境的完整上下文继承。\n下载目录只取现有 Web 的两个只读 bind mount；API 插值只取原 API 的运行环境快照。后续 Compose 操作经受限宿主执行器继承相同上下文，值不会写入 shell 命令。工具和挂载变化会阻挡后续检查。\n不包含或更新业务镜像；不覆盖 r2 包、原 Compose、旧私有计划或旧锁。仅调用 plan 生成新审阅记录，不执行升级、迁移或重启。\n');
+const deliver=[...files,'acceptance.json','README.zh-CN.txt'];fs.writeFileSync(path.join(out,'SHA256SUMS'),deliver.map(f=>sha(fs.readFileSync(path.join(out,f)))+'  '+f).join('\n')+'\n');
+const archive=path.join(path.dirname(out),'agent-shared-host-tools-20261201-'+revision+'.tar.gz');if(fs.existsSync(archive))throw Error('HOST_TOOLS_ARCHIVE_EXISTS');
+const tar=spawnSync('tar',['-czf',archive,'-C',out,'SHA256SUMS',...deliver],{encoding:'utf8',windowsHide:true,timeout:30000});assert.equal(tar.status,0);
+const digest=sha(fs.readFileSync(archive));fs.writeFileSync(archive+'.sha256',digest+'  '+path.basename(archive)+'\n');console.log(JSON.stringify({...proof,archive,archiveDigest:digest,archiveBytes:fs.statSync(archive).size}));

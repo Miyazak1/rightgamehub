@@ -1,0 +1,708 @@
+{
+  "schemaVersion": 1,
+  "result": "AGENT_SHARED_CONVERSATIONS_LOCAL_ACCEPTED",
+  "capturedAt": "2026-12-01T04:53:36.661Z",
+  "scope": [
+    "shared-topics",
+    "session-management",
+    "private-and-shared-extractive-summaries",
+    "derived-task-source-validation"
+  ],
+  "localOnly": true,
+  "committed": false,
+  "pushed": false,
+  "deployed": false,
+  "offline": {
+    "passed": 235,
+    "failed": 0,
+    "skipped": 0,
+    "isolatedDatabases": 2,
+    "sourceFiles": 108,
+    "frozenSourceFilesChecked": 388,
+    "sharedConversationProof": {
+      "result": "AGENT_SHARED_CONVERSATION_LOCAL_ACCEPTED",
+      "explicitParticipation": true,
+      "privateHistoryShared": false,
+      "summaryAlgorithm": "source-excerpts-v1",
+      "automaticProviderCalls": 0,
+      "grantsChanged": false,
+      "oldTasksRetried": false,
+      "existingServicesChanged": false,
+      "paperEnabled": false
+    },
+    "regressionProofs": [
+      {
+        "result": "AGENT_PRODUCTION_PERMISSION_COMPATIBILITY_ACCEPTED",
+        "existingGrantCount": 9,
+        "tools": 8,
+        "automaticGrants": false,
+        "syntheticOnly": true,
+        "onlineChanged": false,
+        "oldTasksRetried": false,
+        "paperEnabled": false
+      },
+      {
+        "result": "AGENT_UNIFIED_ARCHITECTURE_DB_ACCEPTED",
+        "toolNames": 8,
+        "automaticGrants": false,
+        "liveServicesTouched": false,
+        "paperEnabled": false
+      },
+      {
+        "result": "AGENT_MEMORY_LIFECYCLE_LOCAL_ACCEPTED",
+        "legacyTablesPreserved": 297,
+        "additionalStoresPreserved": 5,
+        "newTables": 3,
+        "providerCalls": 0,
+        "networkCalls": 0,
+        "onlineTouched": false,
+        "oldTasksRetried": false,
+        "paperEnabled": false
+      },
+      {
+        "result": "AGENT_CONTEXT_D2_DB_ACCEPTED",
+        "publicTables": 305,
+        "shadowReadOnly": true,
+        "syntheticProviderCalls": 3,
+        "realProviderCalls": 0,
+        "externalNetworkCalls": 0,
+        "qqMessagesSent": 0,
+        "oldLiveTasksRetried": false,
+        "liveServicesTouched": false,
+        "changedFixtureTables": [
+          "agent_budget_reservations",
+          "agent_interaction_events",
+          "agent_interactions",
+          "agent_provider_calls",
+          "agent_provider_circuits",
+          "agent_provider_input_artifacts",
+          "agent_provider_output_artifacts",
+          "agent_run_actions",
+          "agent_run_events",
+          "agent_run_stages",
+          "agent_runs",
+          "agent_runtime_outbox",
+          "agent_runtime_workers"
+        ]
+      },
+      {
+        "result": "AGENT_MEMORY_READONLY_DB_ACCEPTED",
+        "publicTablesUnchanged": 305,
+        "realMigrations": true,
+        "selectOnlyPrincipal": true,
+        "syntheticFixturesOnly": true,
+        "providerCalls": 0,
+        "networkCalls": 0,
+        "oldTasksRetried": false,
+        "liveServicesTouched": false,
+        "paperToolsRegisteredOrInvoked": false
+      },
+      {
+        "result": "AGENT_CHANNEL_CONTEXT_DB_ACCEPTED",
+        "syntheticProviderCalls": 22,
+        "channelFixtures": 9,
+        "realProviderCalls": 0,
+        "realQQLogins": 0,
+        "realQQSends": 0,
+        "schemaMigrationsAdded": false,
+        "nativeRecoveryChanged": false,
+        "protectedSettingsUnchanged": true,
+        "oldLiveTasksRetried": false,
+        "liveServicesTouched": false
+      }
+    ]
+  },
+  "migration": {
+    "version": "0168",
+    "newTables": 5,
+    "existingBusinessTablesUnchanged": true,
+    "existingDatabasesMigrated": false,
+    "onlyFreshTestDatabases": true
+  },
+  "model": {
+    "summaryAlgorithm": "source-excerpts-v1",
+    "automaticSummaryProviderCalls": 0,
+    "explicitSyntheticModelCallsInFormalCase": 4,
+    "realExternalModelCalls": 0
+  },
+  "client": {
+    "compiled": true,
+    "sourceFiles": 6,
+    "browserInteractiveVerified": false,
+    "browserPreviewFailure": "in-app browser initialization timed out",
+    "newTemporaryPreviewsStopped": 2
+  },
+  "preservation": {
+    "capabilityGrantsAdded": 0,
+    "budgetConfigurationChanged": false,
+    "schedulesAdded": 0,
+    "existingServicesRestarted": false,
+    "oldTasksRetried": false,
+    "loginDataChanged": false,
+    "oldLocksChanged": false,
+    "paperSystemsActivated": false,
+    "qqNativeAndWorkerSourceChangedThisPhase": false,
+    "previousReleaseArchiveOverwritten": false
+  },
+  "automaticApprovalReview": {
+    "rejectedAction": "alter exited-member re-entry condition",
+    "reason": "possible access expansion",
+    "rejectedChangeApplied": false,
+    "existingRestrictionRetained": true
+  },
+  "uncovered": [
+    "real QQ and external model with this phase",
+    "interactive visual and narrow-screen acceptance",
+    "new cross-member native quote adapter",
+    "long-running stability, native session kick or host failure",
+    "semantic model-generated summaries",
+    "production release for migration 0168"
+  ],
+  "evidence": {
+    "backend": "E:/CodexData/build/Right/agent-server-preflight/20261201/shared-conversation-full-r3/acceptance.json",
+    "client": "E:/CodexData/build/Right/agent-server-preflight/20261201/shared-session-ui-final-r3/build-acceptance.json",
+    "previewCleanup": "E:/CodexData/build/Right/agent-server-preflight/20261201/shared-session-preview-stop.json"
+  },
+  "sourceDigestRecords": [
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-context-service.mjs",
+      "digest": "3f0422b4151be0f4c1a5a0bcd8834727ac9b9062289adcf4dd2febe9810f37c4"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-context-conversation.mjs",
+      "digest": "d45b375321feec97a2d7b86bdb570a5a6dc92f939099f41dd8201f2835e61af8"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-message-envelope.mjs",
+      "digest": "85d2be33375bc162a44e4224b91d36361aa5f3da9dbb0fc397a2502520f439da"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-interaction-conversation.mjs",
+      "digest": "b22f5df21d7b08618ef7ebae147f63192831c08ae97f21e1d85bc27f69b59f1d"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/platform-assistant.mjs",
+      "digest": "b09b02f7d1106b3140f8e62a02af56525cc92a5c9e4fca794b872e96d3f16da5"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-memory-readonly.mjs",
+      "digest": "db5472d2da10382f0ad6490212d10d641a8ce77e094d08e5b730485babc544f4"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-memory-readonly-contracts.mjs",
+      "digest": "8beb16d3656a134238a0445c48464bda17ba999b5e1fcb8b93c04fb859d2112b"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-memory-readonly-adapters.mjs",
+      "digest": "c1ae2e375c94e1fd74868c044ce4abf271c5bc1202d1bddd1ebdad7e05b7396f"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-memory-readonly-transaction.mjs",
+      "digest": "3c39c19c445eae91d7dedef207e51bbdbef5574a014f6bb2285f79af282dba5e"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "scripts/verify-agent-unified-architecture-local.mjs",
+      "digest": "6ba2cd7fcf0747dd9acb7126faf472b87c82135770a8c055935897a3d093dade"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/agent-context-v2.test.mjs",
+      "digest": "d03008b0a01839e30c82b04dda4ff9edf5e3961834ce614b36da985ebde40307"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/agent-context-v2-db.test.cjs",
+      "digest": "c6713e926e64c4d00e9ff9f42477b12e73e19ae46261785475b8c1a8b05a46e9"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/agent-memory-readonly.test.mjs",
+      "digest": "9509a35829d847a5d084f59c75e71050ddd2ae5d74fbb2173489c2fff2407dd5"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/agent-memory-readonly-db.test.cjs",
+      "digest": "6a2a889e3542cd94a6e9534c49a0c9cba0317b417b07a614a2b50df585a16213"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/agent-interaction.test.mjs",
+      "digest": "de78fbc3de2d8dd2a27acd1ec79b5a02390b769d1cf24faacc111da45d533b7d"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/agent-interaction-db.test.cjs",
+      "digest": "572cc872b03eeb3d4ffb15bcfa5d991db54219e33a0d2e1a63dfeffd5aa73449"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/platform-assistant.test.cjs",
+      "digest": "906bfeed001aaff30801d705bd508a9628125d56d6f6bbd8fd0d667e980e7364"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/agent-editorial-memory.test.cjs",
+      "digest": "a8a82a10e3dfc469bccf4c7daf8a9bf0be74afe44741b73f2a9a82ddc07830cc"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/agent-research-evidence-contract.test.cjs",
+      "digest": "5ae73372b8e5951b84856188291515ec89940787a8e6f074191efa1dc694745d"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/agent-channel-context.test.mjs",
+      "digest": "dc2b06bd7739333990935e6e8413a1c838a5ff282e0d22f498c8a3e74878d197"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/agent-channel-context-db.test.cjs",
+      "digest": "efef857c6ce8db703829651d361631e862d21af1da58b8557ca079cf235e45db"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/qq-channel.test.mjs",
+      "digest": "7b0a1083c148ce1b01182c1938338b8330a7741b842e0ecf59e6427add2c7b99"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/agent-qq-channel-db.test.cjs",
+      "digest": "499c50078c8a8a761c59cfb5f7991688a6967cf7d5be6aaf0720bb0310a3321a"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/qq-channel-plugin.test.mjs",
+      "digest": "5fde735991188ada0237b579a9b521f59fcdc3227239d09beb48fac5a0e33a76"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/qq-policy-read.test.mjs",
+      "digest": "a1d73b6d08595f3e83d6ff15d516068bffa374b2ddabcdf1aab1b2a87ebd1902"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/agent-qq-admin-db.test.cjs",
+      "digest": "b265acd340f05e5c941ddee97395c9a574798d170b9a0048cd3ef4ee249606a7"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/qq-plugin-stability.test.mjs",
+      "digest": "0cb1c943cb6faa37d4a6fc6cc0bdaf6f78612e3b7ed8bc0c735c6c0581fa79a6"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/qq-password-login.test.cjs",
+      "digest": "cd892f0a9ab69d48e1e2d9094390ba95136c51786644cd53ef41afb17c7033b1"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-channel-message-contracts.mjs",
+      "digest": "05d25e95b59200a081338c7d0ba7b8c89477a9d605cc5c20f8b3b31e1addb2fd"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-channel-context-protocol.mjs",
+      "digest": "672579e31d9acfcde27a2923e45eaee7bd471d15a8fcaff363d3a34c51960acd"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-channel-message-service.mjs",
+      "digest": "f19fa0d571a3bed5c6353a26df21bd5bf7352c82fccc8ce1e4f96ac9657be2f9"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-channel-message-routes.mjs",
+      "digest": "8e799e1ab11c0a633d91fe9f09ba8070c2497b88630a2262e6f396b2bcfdf88a"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/qq-channel/src/message-context.mjs",
+      "digest": "d293ea5892dcdc24fb810f9a09fad5be31220668054a7663d6354d64d48a40d5"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/qq-channel/src/repository.mjs",
+      "digest": "02834a875eca2baf70f41e841e9f21c9eb4d22ab0a0d9fddc1d5a66e0aabd661"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/qq-channel/src/service.mjs",
+      "digest": "4cefe743fe78c4b979e76f0762c09b6a35ceaf8c73b1bfcd4a8660afa95b2168"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/qq-channel/src/agent-bridge.mjs",
+      "digest": "18e6d56d621246888c717c305a7b108c67f847380d36694b1fc26e2663e91e35"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/qq-channel/src/onebot.mjs",
+      "digest": "e4ada4477fdbe28ad8882e574a31d3e61e1814cf15da34ef82c6e68b2d837f0a"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/qq-channel/src/plugins/qq/runtime.mjs",
+      "digest": "267ee7e84c46bfede3da150b284c3fa5680ce8bee079bbd612e8f9b91465f99d"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/qq-channel/src/control-store.mjs",
+      "digest": "547f0fbf9f14b27080643a2d158dd52b4d54430b820588220cfe3a9c423a833f"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/qq-channel/src/control-server.mjs",
+      "digest": "f1a28576939500894e96e6c8f0c8afb86e0a04d365a54754be6025b8c3598346"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/qq-admin-protocol.mjs",
+      "digest": "2f6d26af1fca44cb86ec7d45ec95e5cc0ec399c23ce8131ac3efba4fbecf8d17"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-qq-admin-service.mjs",
+      "digest": "fd3f3f6d4df6139616ebde0b74c2e7d599a52e2f6c67a77c97baf0a47d6e30b9"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/migrations/0167_agent_memory_lifecycle.sql",
+      "digest": "42fda220135e7672efd8c2bea0f9853174d6654ff193c288c5cd10cc8f099666"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-memory-management-contracts.mjs",
+      "digest": "580a719e82818746cc33f34763d1d61e06ed083cf583acc47fe39819345a70b6"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-memory-management-service.mjs",
+      "digest": "f69787a5717efff89d6cbdecf3e81ed21e421809d61943a04be51500d2228836"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-memory-command-execution.mjs",
+      "digest": "aa47a474a8d5e803afe40d103f3143e6f9be42a3e6b0c95a013eb7c3b840c901"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-memory-management-routes.mjs",
+      "digest": "861cad5650c580e59e4b96853850c174aa0c475b41fefec9bcb4a0b6dd4ea893"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-memory-governed-context.mjs",
+      "digest": "a0b539ff259915ff2fe97d04e4fc1f2900d70149e35d2fe7a76687bbd2572f9a"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/agent-memory-lifecycle.test.mjs",
+      "digest": "bf9b63eacbaa3542e2f6edd9c4e34ef7147a6632cea143b0241a206a6f229d9c"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/agent-memory-lifecycle-db.test.cjs",
+      "digest": "3825d89f068b8e2f24c9b594d5efa75d816077ab4050163bc2b6a10508151637"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-memory-web-access.mjs",
+      "digest": "1f062c51bc32557435a87e12c4248600bebaa12107ab57a0413ca85fc81ab194"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-unified-tool-invocation.mjs",
+      "digest": "e2eff848b303cbd071c867be6d8a5199c1f925d5bc21ecb6be803a5d0a832624"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-unified-architecture.mjs",
+      "digest": "2febacf5d7aeeb02111f4b99a8cc14fa1aa6dd674b1fa38360e197d112fae50f"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/support/agent-unified-architecture-cases.cjs",
+      "digest": "bc9931b133589d875f8b5436b50a06a95f939b5d872f84bafd6001ece7588188"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "packages/platform-api-client/src/agent-memory.mjs",
+      "digest": "fff3f6a70a7612c5334c4d84d02ba41216719ce48d4fdab176996a3e5dda2fe1"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "packages/platform-api-client/src/index.mjs",
+      "digest": "a48198cffc264d38111b2b668cd51d393d1ef7916e810d4a101700a1313f62a6"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "packages/platform-api-client/src/practice.mjs",
+      "digest": "90d531f9c2c78f866991f8b6f278dfcabd091cff62e4a82f76f805e775736869"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "packages/platform-client/src/AgentMemoryManager.jsx",
+      "digest": "42750981f4a66823fd23ef84d4aa867d4b584bb2195fc1acd1e2aa3469f68121"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "packages/platform-client/src/AgentMemoryManager.css",
+      "digest": "2f3abf8a81bb81614d9ff6c544a938e24974132112b129523ff3a48b992f4037"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "packages/platform-client/src/PlatformAssistant.jsx",
+      "digest": "948248e447cf2dd6d891442cd0abeb8457549abd4766b2fa477d4801eee0c8c2"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "packages/platform-client/src/AgentAdmin.jsx",
+      "digest": "00946de76773504239424018e872b1b82cf1680fc04c9790c02e904d3ef98882"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/agent-unified-architecture.test.mjs",
+      "digest": "fa00415c7c6d9ed668c13f0a4290f5becd778ef914fd432e8a6f864c05ed6832"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "packages/platform-client/src/App.jsx",
+      "digest": "4abfaf473c5c71eb4fa136809cba988cdbee00a3533d391571ea4cf1f148c275"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/browser/agent-memory-management-harness.jsx",
+      "digest": "beee7707f2ed9a0a6be6757b2b8fdd70bf897207d1e7cda23a19761f77b9dc77"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "scripts/preview-agent-memory-management-local.mjs",
+      "digest": "e593b0757465d35533ed705db99d656b649c1f03aa44e3e7130bdc390cb9b221"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/agent-production-release.test.mjs",
+      "digest": "c29b69d99db341b469b797b50132ba38366546721a648abc88da5e40b1daf06f"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "scripts/agent-production-entry-window.mjs",
+      "digest": "0e66772dda1eb48551fe8d65482f84308c6fa7037d59f9d15233999487c757d3"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "scripts/migrate-agent-memory-only.mjs",
+      "digest": "bca6288a53f30ab02a56efcda692e66d5ed4012e5ccf142ccbcaf522a11c4a96"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "scripts/agent-production-entry-release-plan.mjs",
+      "digest": "8080ea3811d911e12674b0325ce928d8c58d7f03af1b1735d3e58d2062630b59"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/agent-memory-migration-db.test.cjs",
+      "digest": "44671eaad5c2a06b6f6e35d37ca582f560bf63fc4e8aa3e64cda8119bd21cd6a"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/agent-production-entry.test.mjs",
+      "digest": "3303625d7d3670abcb7569ea0ded0d8121b7a8722597de256878fc291a55e16f"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-memory-chat-control.mjs",
+      "digest": "2db6b5c8600600f4cc2d63a2766f5ce3616090892126d992ad3dd720966f6242"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-interaction-config.mjs",
+      "digest": "6c645c1356bad67d87d3518c5a7a1f1b2c513ea00308441e5e0b49d194d6a92c"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-interaction-bootstrap.mjs",
+      "digest": "e883e2d499eeebd11dc87211c59a65584d5503b130ef891795698c3ec3c60e88"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-interaction-bootstrap-cli.mjs",
+      "digest": "77ec387095b849743483d97216cc52a50f989e00b6f826dc5c5dbdeae38305ae"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-interaction-runtime.mjs",
+      "digest": "c6bffb6eb221cd95ec6b40fb62555ab9774aed2ac940417952e444aa5bd35412"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-interaction-worker-cli.mjs",
+      "digest": "3e42e9ad6ab8a22fd2d67e746d27ea1df81f384ee4cd01f05318798e41920165"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/runtime.mjs",
+      "digest": "e61f4a5f5d0a059dd0e1851da4627b29600064fdac75c310fc0d4a71a463864c"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/app.mjs",
+      "digest": "e59f218e168bd0c031a2cdab46966fc8217c710aa0631eae454cc1903abbf2e6"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-interaction-entry-authority.mjs",
+      "digest": "eb455eeeaca904d46867bd5b2658cb4cf4bdb669b86251eca70e4d480b53caae"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-interaction-tool-contracts.mjs",
+      "digest": "40ae1cbbdca785964184291edbbe5ba203b88d3390cfb1d84bf879896f42f918"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-runtime-repository.mjs",
+      "digest": "f0e42c920f759a46aca7ae862689b2da6646575cd72ecaf4e87e612083587dbb"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-runtime-policy-service.mjs",
+      "digest": "2ed564aca95910c92b90dde92ff63ea2cece805e492c4d8561df3154948ba904"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-interaction-service.mjs",
+      "digest": "ffc2b7b5c02ee414bddf110e51b458ad41428d304fd8797dd5c8c15c27249b8d"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/support/agent-production-permission-cases.cjs",
+      "digest": "c1fec936d13d3f6fde3100cea78f42cc77fc709e4100b5365ec26df0b980e499"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/migrations/0168_agent_shared_conversations.sql",
+      "digest": "da98c038695897e3c4bde6fde947cd6cc3c0fb6d6a6f917c2890300c6959b616"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-shared-session-contracts.mjs",
+      "digest": "b34cbb1dda687e278bd53a4f112fb466ec006e1b9e8a2d3dc29d66451b58e03b"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-shared-session-service.mjs",
+      "digest": "3bdb240b229c7ed28114268c73c89e395d47f5ee7039cac29739cb98c5de08a0"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-shared-session-control.mjs",
+      "digest": "9c3b335d218527e53c0f51c1478a75939d4d394f5841fe3d9e34cac5bd2568f1"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-shared-session-routes.mjs",
+      "digest": "62705faf8accf6cd7a350f2da8039b18b643e0cfeede783b2c75f0fe0e99684d"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-conversation-summary.mjs",
+      "digest": "899d5dd8908cb2240b52674c70c2b5d01260d9d1005b2e69985894a7359acce9"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-conversation-projection-service.mjs",
+      "digest": "39aceb6758ed58792633f480dfded6620b2dbfaf1698bd9c41ad9810f268ba9a"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-common-conversation-context.mjs",
+      "digest": "b674f8965d236c205b35241a8488bec0ec55852abd83e731258c81f11ff11b75"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-interaction-repository.mjs",
+      "digest": "fad032dacdd61a6ef3a6dfbdb83634d50ec57ce217ffbe722e53e343dc460131"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/support/agent-shared-conversation-cases.cjs",
+      "digest": "1d6db958f003175ff7637d54380ade2f726d3e56a513bcaff6886c4bf5a01870"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/agent-shared-conversation.test.mjs",
+      "digest": "e286d2b8b68d602799aefdf78cabf47e43f42396dbe15e543c56f7cc2ae05eb8"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "packages/platform-api-client/src/agent-sessions.mjs",
+      "digest": "b447efb19aeb58dc80f712d54b1754c479d211b13d5938a97e62db50d2eac9bf"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "packages/platform-client/src/AgentSessionManager.jsx",
+      "digest": "4ce0d8ee58f14230685d31625cc0e3c38e219a6d842bf5f170ee52c6b441a43c"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "packages/platform-client/src/AgentSessionManager.css",
+      "digest": "372534b06ca7399072360eaebf28281ff024a1b15dc54c701d5d2cdc96940039"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "apps/api/src/agent-conversation-task-context.mjs",
+      "digest": "1ebdfe3c2e4f557d40a75df5b5fe4deadbbaf8d37f090663614874813ab41c5e"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/browser/agent-session-management-harness.jsx",
+      "digest": "1edab0c63b40351699568a877489695bc588a809e8cc46d94b4807dff9e13874"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "scripts/preview-agent-session-management-local.mjs",
+      "digest": "217de3eb15a9f2a0085d17f8a3eef0800b596bdaec868f54ce77699a61cec449"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/agent-runtime-foundation.test.cjs",
+      "digest": "87cc99d84418ea5793fcfded24c3c1a6b6273c39029866793bd4a8d391c23a97"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/agent-runtime-foundation-db.test.cjs",
+      "digest": "9f2a061276c99c5a8906d7e07875a24483355c574f2a33faa5583d737498ae37"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/agent-tool-gateway.test.cjs",
+      "digest": "957956b303ea1a495c65d7415643e83488fa543ff80599d632376cf5c59fb172"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/agent-tool-gateway-db.test.cjs",
+      "digest": "589396fefa35b027a024c6ebfed050fbdbd77f70a8f8d8b69ce9b199ca3ea97a"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/agent-runtime-worker.test.cjs",
+      "digest": "8de495381729fa37855d9826f9717395d45a66b836132046501a3be6449c5786"
+    },
+    {
+      "algorithm": "sha256",
+      "path": "tests/platform/agent-provider-gateway.test.cjs",
+      "digest": "e9ea6b9b0e24fa02fc5b27210b669fc9907804d406f98f26ff38f2a738506d8b"
+    }
+  ]
+}

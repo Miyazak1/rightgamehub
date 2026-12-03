@@ -1,0 +1,14 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {spawnSync} from 'node:child_process';
+const dir=path.resolve(process.argv[2]??'');
+if(process.argv[3]!=='--user-approved-four-calls'||process.argv.length!==4||!dir.toLowerCase().startsWith('e:\\codexdata\\build\\right\\agent-server-preflight\\20261130\\'))throw Error('EXPLICIT_LOCAL_CALL_ALLOWANCE_REQUIRED');
+const s=JSON.parse(fs.readFileSync(path.join(dir,'private/observer.private.json'),'utf8'));
+const r=spawnSync('docker',['inspect',s.containers.api],{encoding:'utf8',windowsHide:true,timeout:15000});if(r.status!==0)throw Error('LOCAL_READ_FAILED');
+const c=JSON.parse(r.stdout)[0];if(c.Config.Labels?.[s.label]!==s.id||!c.State.Running)throw Error('LOCAL_OWNER_REQUIRED');
+const binding=c.NetworkSettings.Ports['3090/tcp']?.[0];if(binding?.HostIp!=='127.0.0.1')throw Error('LOCAL_LOOPBACK_REQUIRED');
+const response=await fetch('http://127.0.0.1:'+binding.HostPort+'/lab/state',{headers:{authorization:'Bearer '+s.browserToken},signal:AbortSignal.timeout(10000)});if(!response.ok)throw Error('LOCAL_READ_FAILED');
+const state=await response.json();if(state.labId!==s.labId||state.provider.calls!==16||state.provider.limit!==16||state.interactions.some(x=>['queued','running','waiting'].includes(x.state)))throw Error('IDLE_SIXTEEN_CALL_BASELINE_REQUIRED');
+const extension={schemaVersion:'local-unified-call-extension-v1',labId:s.labId,baselineCalls:16,additionalCalls:4,expiresAt:new Date(Date.now()+3600000).toISOString()};
+fs.writeFileSync(path.join(dir,'private/call-extension.private.json'),JSON.stringify(extension),{flag:'wx',mode:0o600});
+console.log(JSON.stringify({result:'LOCAL_FOUR_CALL_ALLOWANCE_PREPARED',baselineCalls:16,totalCap:20,expiresAt:extension.expiresAt,existingConfigAndLedgerUnchanged:true,productionTouched:false}));

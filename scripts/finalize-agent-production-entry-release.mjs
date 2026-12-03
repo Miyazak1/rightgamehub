@@ -1,0 +1,29 @@
+import{assertEntryPermissionCompatibility}from'./agent-production-entry-release-plan.mjs';
+import fs from 'node:fs';import path from 'node:path';import{createHash}from'node:crypto';import{spawnSync}from'node:child_process';
+const args=process.argv.slice(2),value=k=>args[args.indexOf(k)+1],dir=path.resolve(value('--release-dir')??''),root=path.resolve(import.meta.dirname,'..');
+if(!['--release-dir','--acceptance','--qq-proof','--ui-proof'].every(k=>args.includes(k))||!dir.toLowerCase().startsWith('e:\\codexdata\\build\\right\\agent-server-preflight\\20261201\\')||fs.existsSync(path.join(dir,'proofs')))throw Error('ENTRY_FINALIZATION_ARGUMENTS_REQUIRED');
+const sha=b=>createHash('sha256').update(b).digest('hex'),read=f=>JSON.parse(fs.readFileSync(f)),manifest=read(path.join(dir,'release-manifest.json')),acceptance=read(value('--acceptance')),qq=read(value('--qq-proof')),ui=read(value('--ui-proof'));
+if(acceptance.result!=='AGENT_UNIFIED_ARCHITECTURE_LOCAL_ACCEPTED'||qq.result!=='FORMAL_QQ_PROTOCOL_ACCEPTED'||!qq.packagedSources||qq.apiImage!==manifest.images.api.id||qq.qqImage!==manifest.images.qq.id||qq.nativeMode!=='synthetic'||qq.actualGroupMessagesSent!==false||qq.originalRealQQServicesTouched!==false||qq.audit.providerCalls!==0)throw Error('ENTRY_FINAL_IMAGE_PROTOCOL_REQUIRED');
+const uiBaseline=args.includes('--ui-baseline-release')?read(path.join(value('--ui-baseline-release'),'release-manifest.json')):null;
+assertEntryPermissionCompatibility(manifest);
+if(uiBaseline&&(JSON.stringify(Object.entries(uiBaseline.webInputs).sort())!==JSON.stringify(Object.entries(manifest.webInputs).sort())||sha(fs.readFileSync(path.join(value('--ui-baseline-release'),'proofs/management-ui-audit.json')))!==sha(fs.readFileSync(value('--ui-proof')))))throw Error('ENTRY_REUSED_UI_SOURCE_CHANGED');
+if(ui.result!=='FORMAL_ENTRY_READONLY_AUDIT'||ui.providerCalls!==0||ui.toolCalls!==0||ui.events!==6||ui.versions!==2||ui.cuaChecks.length<9)throw Error('ENTRY_MANAGEMENT_UI_PROOF_REQUIRED');
+for(const[file,hash]of Object.entries(acceptance.sourceSha256))if(sha(fs.readFileSync(path.join(root,file)))!==hash)throw Error('ENTRY_FINAL_ACCEPTANCE_SOURCE_CHANGED');
+const docker=(args,input)=>{const r=spawnSync('docker',args,{encoding:'utf8',input,timeout:90000,maxBuffer:20000000,windowsHide:true});if(r.status!==0)throw Error('ENTRY_FINAL_IMAGE_CHECK_FAILED');return r.stdout.trim();};
+const script="import fs from'node:fs';import{createHash}from'node:crypto';let s='';for await(const c of process.stdin)s+=c;console.log(JSON.stringify(JSON.parse(s).map(f=>({path:f.path,sha256:createHash('sha256').update(fs.readFileSync('/app/'+f.path)).digest('hex')}))));";
+for(const role of['api','qq']){const hashes=JSON.parse(docker(['run','--rm','-i','--network','none','--read-only','--entrypoint','node',manifest.images[role].id,'--input-type=module','-e',script],JSON.stringify(manifest.files)));if(JSON.stringify(hashes)!==JSON.stringify(manifest.files))throw Error('ENTRY_PACKAGED_SOURCE_MISMATCH');}
+const staticHashes=image=>new Map(docker(['run','--rm','--network','none','--read-only','--entrypoint','sh',image,'-c','find /srv/gamehub -type f -exec sha256sum {} +']).split('\n').map(line=>[line.slice(66),line.slice(0,64)]));
+const before=staticHashes(manifest.images.web.baseImageId),after=staticHashes(manifest.images.web.id);let preserved=0;
+for(const[file,hash]of before){if(file==='/srv/gamehub/index.html')continue;if(after.get(file)!==hash)throw Error('ENTRY_EXISTING_WEB_RESOURCE_CHANGED');preserved++;}
+if(![...after.keys()].some(x=>x.startsWith('/srv/gamehub/'+manifest.assets+'/'))||before.get('/srv/gamehub/index.html')===after.get('/srv/gamehub/index.html'))throw Error('ENTRY_NEW_WEB_ENTRY_REQUIRED');
+fs.mkdirSync(path.join(dir,'proofs'));
+for(const[name,file]of[['local-acceptance.json',value('--acceptance')],['packaged-qq-protocol.json',value('--qq-proof')],['management-ui-audit.json',value('--ui-proof')]])fs.copyFileSync(file,path.join(dir,'proofs',name));
+const final={result:'ENTRY_DELIVERY_ACCEPTED',capturedAt:new Date().toISOString(),passedTests:acceptance.passedTests,packagedSourceFilesVerified:manifest.files.length,images:manifest.images,existingWebResourcesPreserved:preserved,packagedQQProtocolAccepted:true,productionPermissions:manifest.acceptance.productionPermissions,managementUIEvidenceReused:Boolean(uiBaseline),managementUIReusedSourceMatched:Boolean(uiBaseline),realNativeQQTestedThisPhase:false,realProviderCalls:0,onlineChanged:false,oldTasksRetried:false,paperEnabled:false,serverInventoryVerified:false};
+fs.writeFileSync(path.join(dir,'proofs/delivery-acceptance.json'),JSON.stringify(final,null,2));
+const files=fs.readFileSync(path.join(dir,'SHA256SUMS'),'utf8').trim().split('\n').map(x=>x.slice(66)).concat(fs.readdirSync(path.join(dir,'proofs')).map(x=>'proofs/'+x));
+const sums=[];for(const file of files){const hash=createHash('sha256');for await(const b of fs.createReadStream(path.join(dir,file)))hash.update(b);sums.push(hash.digest('hex')+'  '+file);}fs.writeFileSync(path.join(dir,'SHA256SUMS'),sums.join('\n')+'\n');
+const revision=manifest.images.api.tag.split('-').at(-1);if(!/^r[1-9][0-9]*$/.test(revision)||!/^\d{4}-\d{2}-\d{2}$/.test(manifest.date))throw Error('ENTRY_ARCHIVE_IDENTITY_INVALID');
+const archive=path.join(path.dirname(dir),'agent-unified-entry-'+manifest.date.replaceAll('-','')+'-'+revision+'.tar.gz');if(fs.existsSync(archive))throw Error('ENTRY_FRESH_ARCHIVE_REQUIRED');
+const r=spawnSync('tar',['-czf',archive,'-C',dir,'SHA256SUMS',...files],{encoding:'utf8',windowsHide:true,timeout:300000});if(r.status!==0)throw Error('ENTRY_ARCHIVE_FAILED');
+const h=createHash('sha256');for await(const b of fs.createReadStream(archive))h.update(b);
+console.log(JSON.stringify({...final,directory:dir,archive,archiveSha256:h.digest('hex')}));

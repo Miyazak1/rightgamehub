@@ -1,0 +1,124 @@
+{
+  "result": "AGENT_SHARED_RELEASE_LOCAL_ACCEPTED",
+  "at": "2026-12-01T09:30:18.769Z",
+  "sourceHeadAtBuild": "d6e6ab44c9fba7fcb257feeb50749e2c1eaa9920",
+  "worktreeToolChangesIncluded": true,
+  "images": {
+    "api": {
+      "tag": "mooyu-agent-shared-api:20261201-r2",
+      "id": "sha256:113d2f24da57e50b27048b42932fcd4824f27e58b34dc68171437771dfeab490",
+      "baseImageId": "sha256:0bd01de2df9ebae386cd5636f2a2f4282e2250bb917ed88fda90c4ab65a89459"
+    },
+    "qq": {
+      "tag": "mooyu-agent-shared-qq:20261201-r2",
+      "id": "sha256:14152fb5b0af605ae591770355d5a8d10827d2c6faedb7f921220fb99bf4bc4d",
+      "baseImageId": "sha256:be0862d58bfc8a18fd697f364d61f262df173e41a92f8efa5da34062b4f46ca0"
+    },
+    "web": {
+      "tag": "mooyu-agent-shared-web:20261201-r2",
+      "id": "sha256:a2b56d26e5e3d0c312c42b3b2cd0cc738a5f994baff30c1759939606a8583e5f",
+      "baseImageId": "sha256:617e51376cc11595057f6ea73f82ae5520a9ad9360698d08769829798d726516"
+    }
+  },
+  "sourceFilesVerified": 118,
+  "existingWebResourcesPreserved": 516,
+  "coreRegressionPassed": 244,
+  "releasePureTestsPassed": 5,
+  "packagedImageRegressionPassed": 244,
+  "crossMemberQuotes": true,
+  "requiredSharedQuoteVersion": 1,
+  "migrationDatabases": 3,
+  "oldTableComparisons": 595,
+  "atomicMigrationFailureRolledBack": true,
+  "packagedSharedApiControls": true,
+  "packagedQQMessages": 7,
+  "packagedQQDuplicateNoSecondReply": true,
+  "packagedQQReconnect": true,
+  "realQQEvidenceReused": true,
+  "realProviderCallsThisPackagingPhase": 0,
+  "fullProductionBrowserRetested": false,
+  "serverInventoryVerified": false,
+  "onlineUpdated": false,
+  "oldTasksRetried": false,
+  "paperEnabled": false,
+  "updateScope": [
+    "api",
+    "interaction-executor",
+    "web",
+    "qq-worker"
+  ],
+  "protectedScope": [
+    "qq-gateway",
+    "databases",
+    "desktop",
+    "scheduler",
+    "paper-services"
+  ],
+  "archive": {
+    "result": "SHARED_ARCHIVE_STREAM_VERIFIED",
+    "at": "2026-12-01T09:32:00.699Z",
+    "archive": "E:\\CodexData\\build\\Right\\agent-server-preflight\\20261201\\agent-shared-entry-20261201-r2.tar.gz",
+    "archiveSha256": "98ef6ff79827f3eb81195f222c2e0835f974808f51c8684727f22cdc5277ba11",
+    "members": 24,
+    "bytes": 589961207,
+    "allMemberDigestsMatched": true,
+    "noLargeExtractionDirectory": true,
+    "onlineTouched": false
+  },
+  "originalQQPreservation": {
+    "result": "R2_PACKAGING_ORIGINAL_SCENE_PRESERVED",
+    "at": "2026-12-01T09:31:08.766Z",
+    "roles": [
+      "database",
+      "api",
+      "worker",
+      "gateway"
+    ],
+    "allRunning": true,
+    "noContainerStartedDuringPackaging": true,
+    "originalR1Archive": {
+      "digestAlgorithm": "sha256",
+      "digest": "249aad2ede7db79333e27fd1eef2964957fa4728bad0d88975ff783dc1ca39eb",
+      "bytes": 589934756,
+      "unchanged": true
+    }
+  },
+  "failedAttemptRetained": {
+    "directory": "E:/CodexData/build/Right/agent-server-preflight/20261201/agent-shared-package-tests-r2/image-regression",
+    "passed": 216,
+    "failed": 2,
+    "cause": "Two unchanged frontend support modules were missing from the image. They were added to the explicit package inputs; the corrected image passed all 244 tests without business source mounts."
+  },
+  "correctedPackageDirectory": "E:/CodexData/build/Right/agent-server-preflight/20261201/agent-shared-release-r2-corrected/",
+  "currentProductionBaseline": {
+    "result": "R2_PRODUCTION_BASELINE_READONLY_REVIEWED",
+    "record": "docs/releases/agent-shared-production-baseline-readonly-20261201-r2.json",
+    "schema166MatchesReleasePrefix": true,
+    "outboxBlocking": 0,
+    "domainGrantRows": 9,
+    "oldExecutionLocks": 3,
+    "explicitPaperFlagsAllFalse": true,
+    "mergedProductionComposeValidated": false,
+    "releaseWindowApproved": false
+  },
+  "sourceTestScope": {
+    "sourceRegression": 244,
+    "packagedImageRegression": 244,
+    "overlappingRunsNotSummed": true,
+    "stabilityEvidenceReusedFrom": "docs/releases/agent-cross-member-quotes-stability-acceptance-20261201.json",
+    "fullProductionBrowserRetested": false,
+    "longTermStabilityProven": false,
+    "actualNativeKickOrGatewayRestartTested": false
+  },
+  "gitGuardianAtSourceHead": {
+    "sha": "d6e6ab44c9fba7fcb257feeb50749e2c1eaa9920",
+    "checkId": 142525704729,
+    "status": "completed",
+    "conclusion": "failure",
+    "incident": 42449049,
+    "occurrence": 319672101,
+    "historicalCommit": "ee5ab4602c44ac4b1c4c2b7e9eb8adf0cbd09caa",
+    "finding": "Previously confirmed file-digest false positive remains reported against historical acceptance metadata; not a newly exposed credential.",
+    "finalPackagingCommitCheck": "must be queried after push"
+  }
+}

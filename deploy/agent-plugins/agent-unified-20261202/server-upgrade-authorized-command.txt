@@ -1,0 +1,37 @@
+(
+set -euo pipefail
+umask 077
+shopt -s nullglob
+
+reports=(/www/backup/gamehub/agent-unified-review-20261202-*/preparation-report.json)
+if (( ${#reports[@]} != 1 )); then
+  printf '%s\n' '评审目录不唯一或缺失，已停止。'
+  exit 2
+fi
+report=${reports[0]}
+review_dir=${report%/preparation-report.json}
+plan_dir=$review_dir/plan
+runtime=$(awk -F '"' '$2=="nodeRuntime" {print $4; exit}' "$report")
+node_hash=$(awk -F '"' '$2=="nodeSha256" {print $4; exit}' "$report")
+release_dir=$(awk -F '"' '$2=="releaseDirectory" {print $4; exit}' "$report")
+[[ "$node_hash" =~ ^[a-f0-9]{64}$ ]]
+[[ "$release_dir" =~ ^/www/backup/gamehub/agent-unified-20261202-r2-[A-Za-z0-9]{8}$ ]]
+printf '%s  %s\n' "$node_hash" "$runtime" | sha256sum --check --status -
+test -f "$plan_dir/upgrade.review-only.sh"
+
+# Fresh, versioned backup before any service is stopped. Old backup sets are retained.
+bash "$plan_dir/backup.review-only.sh"
+backup_dir=$(awk -F '"' '$2=="directory" {print $4; exit}' "$plan_dir/backup-current.private.json")
+case "$backup_dir" in "$plan_dir"/backup-????????) ;; *) printf '%s\n' '备份目录异常，已停止。'; exit 2;; esac
+(cd "$backup_dir" && sha256sum --check BACKUP-SHA256SUMS)
+docker exec -i gamehub-production-postgres-1 pg_restore --list < "$backup_dir/api.dump" > /dev/null
+docker exec -i mooyu-qq-postgres-1 pg_restore --list < "$backup_dir/qq.dump" > /dev/null
+"$runtime" "$release_dir/scripts/agent-shared-entry-release-plan.mjs" check "$plan_dir"
+
+# Authorized cutover: only the reviewed four roles. No implicit rollback/retry.
+bash "$plan_dir/upgrade.review-only.sh"
+
+docker inspect gamehub-production-api-1 gamehub-production-agent-interactions-1 gamehub-production-web-1 mooyu-qq-worker-1 \
+  --format '{{.Name}} running={{.State.Running}} health={{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}} image={{.Image}}'
+printf '%s\n' 'UNIFIED_UPGRADE_COMMANDS_COMPLETED acceptancePending=true'
+)

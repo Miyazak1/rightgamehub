@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "agent-recovery-window-readonly-v1",
+  "result": "DIAGNOSTIC_LOCAL_ACCEPTED_SERVER_RESULT_PENDING",
+  "date": "2026-12-03",
+  "productionObservation": {
+    "source": "user screenshot codex-clipboard-28aa809b-cfb1-4fa7-9e7b-8100a8115743.png",
+    "checksumsPassed": true,
+    "mode": "plan",
+    "code": "ACTIVE_OR_UNCERTAIN_WORK_NO_RETRY",
+    "blockingTableNotYetKnown": true,
+    "liveFaultInjected": false,
+    "restoreExecuted": false,
+    "oldTasksRetried": false
+  },
+  "pureTests": {
+    "passed": 4,
+    "failed": 0
+  },
+  "realSqlFixture": {
+    "result": "QQ_WINDOW_DIAGNOSTIC_LOCAL_ACCEPTED",
+    "capturedAt": "2026-12-03T04:44:45.540Z",
+    "realPostgresSQL": true,
+    "total": 4,
+    "retained": 1,
+    "blocking": 3,
+    "blockingGroups": 3,
+    "terminalV5StillBlocked": true,
+    "attemptedEventsStillBlocked": true,
+    "activeLeaseVisible": true,
+    "generatedNodeSyntaxPassed": true,
+    "productionConnected": false,
+    "gateChanged": false,
+    "liveFaultInjected": false,
+    "existingServicesRestarted": false,
+    "modelsInvoked": false,
+    "oldTasksRetried": false,
+    "sourceSha256": {
+      "scripts/agent-recovery-window-readonly.mjs": "cfce4b6bcb999415cf5e42badd05bc1cb3383c11a2e24319bf12466ecd963381",
+      "scripts/verify-agent-recovery-window-local.mjs": "fc80f61776581eec0b9ba6f7a40378fc10f28817a0c508f6b9c170dd13f3d763",
+      "scripts/agent-production-entry-window.mjs": "0e66772dda1eb48551fe8d65482f84308c6fa7037d59f9d15233999487c757d3"
+    }
+  },
+  "delivery": {
+    "file": "server-qq-window-diagnostic-readonly-20261203-r2.sh",
+    "sha256": "7301f570618b901dad06ac26844beaf4565cc7752c47e82614032d65a1b56f66",
+    "bytes": 7130
+  },
+  "preservedScope": {
+    "existingBundleChanged": false,
+    "gateChanged": false,
+    "sourceRecordsModified": false,
+    "oldLocksModified": false,
+    "servicesRestarted": false,
+    "credentialRotation": false
+  },
+  "next": "User runs standalone read-only diagnostic against existing verified bundle; no fault or task mutation is authorized by diagnostic result"
+}
