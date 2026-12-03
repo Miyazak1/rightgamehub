@@ -185,5 +185,6 @@ module.exports=async({t,fixture,db,repo,runtime,load})=>{
  });
  await require('./agent-shared-conversation-cases.cjs')({t,fixture,db,repo,runtime,load,configure});
  await require('./agent-production-permission-cases.cjs')({t,fixture,db,repo,runtime,load,configure});
+ await require('./agent-banter-cases.cjs')({t,fixture,db,repo,runtime,load,configure});
  console.log(JSON.stringify({result:'AGENT_UNIFIED_ARCHITECTURE_DB_ACCEPTED',toolNames:8,automaticGrants:false,liveServicesTouched:false,paperEnabled:false}));
 };

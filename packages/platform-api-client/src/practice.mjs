@@ -1,6 +1,7 @@
 // Independent practice transport; retains account refresh and cancellation semantics.
 import { ApiError } from './index.mjs';
 import{agentMemoryApi}from'./agent-memory.mjs';
+import{agentSessionsApi}from'./agent-sessions.mjs';
 async function readBoundedResponse(response,limit,signal) {
   if(!Number.isSafeInteger(limit)||limit<0||limit>1048576)throw new TypeError('Invalid save response limit.');
   const declared=response.headers.get('content-length');
@@ -107,6 +108,7 @@ export function createPracticeApiClient({ baseUrl = '', fetchImpl = globalThis.f
   }
   return {
     ...agentMemoryApi(request),
+    ...agentSessionsApi(request),
     getAssistantCapabilities: options => request('/v1/me/assistant/capabilities', { ...options, auth: true }),
     getAgentInteraction: (id, options) => request('/v1/me/agent/interactions/'+encodeURIComponent(id),{...options,auth:true}),
     sendAssistantMessage: (body, options) => request('/v1/me/assistant/messages', { requestTimeoutMs:80000,...options, method: 'POST', body, auth: true }),

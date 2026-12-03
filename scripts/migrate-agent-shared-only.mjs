@@ -2,7 +2,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import {loadMigrations} from '../apps/api/src/migrations.mjs';
 
 export function checkSharedMigrationCatalog(catalog,rows){
- if(catalog.length!==168||catalog[166]?.name!=='0167_agent_memory_lifecycle.sql'||catalog[167]?.name!=='0168_agent_shared_conversations.sql'||![166,167,168].includes(rows.length))throw Error('ENTRY_SHARED_SCHEMA_BASELINE_REQUIRED');
+ if(![168,169].includes(catalog.length)||catalog[166]?.name!=='0167_agent_memory_lifecycle.sql'||catalog[167]?.name!=='0168_agent_shared_conversations.sql'||catalog.length===169&&catalog[168]?.name!=='0169_agent_session_modes.sql'||rows.length<166||rows.length>catalog.length)throw Error('ENTRY_SHARED_SCHEMA_BASELINE_REQUIRED');
  for(let i=0;i<rows.length;i++)if(rows[i].version!==catalog[i].version||rows[i].checksum_sha256!==catalog[i].checksum)throw Error('ENTRY_SHARED_SCHEMA_CHECKSUM_MISMATCH');
  return catalog.slice(rows.length);
 }
@@ -15,11 +15,11 @@ export async function applySharedMigration(pool,directory){
   await c.query("SELECT pg_advisory_lock(hashtext('gamehub-schema-migrations'))");
   const rows=(await c.query('SELECT version,checksum_sha256 FROM schema_migrations ORDER BY version')).rows;
   const pending=checkSharedMigrationCatalog(catalog,rows);
-  if(!pending.length)return{applied:[],total:168};
+  if(!pending.length)return{applied:[],total:catalog.length};
   await c.query('BEGIN');
   try{
    for(const m of pending){await c.query(m.body);await c.query('INSERT INTO schema_migrations(version,checksum_sha256)VALUES($1,$2)',[m.version,m.checksum]);}
-   await c.query('COMMIT');return{applied:pending.map(m=>m.name),total:168};
+   await c.query('COMMIT');return{applied:pending.map(m=>m.name),total:catalog.length};
   }catch(error){await c.query('ROLLBACK');throw error;}
  }finally{try{await c.query("SELECT pg_advisory_unlock(hashtext('gamehub-schema-migrations'))");}finally{c.release();}}
 }

@@ -6,7 +6,7 @@ import {interactionUuid} from './agent-interaction-contracts.mjs';
 import {stableHash} from './researcher-qa-protocol/stable-json.mjs';
 import {sessionSpace,normalizeSessionCommand,normalizeSessionBinding,parseSessionControl,SESSION_LIMITS} from './agent-shared-session-contracts.mjs';
 const iso=v=>v?.toISOString?.()??v;
-export function createAgentSharedSessionService({pool,interactionService,memory,clock=()=>new Date()}={}){
+export function createAgentSharedSessionService({pool,interactionService,memory,clock=()=>new Date(),additionalControl=()=>false}={}){
  const agentId=interactionService?.agentId;
  if(!pool?.connect||!interactionUuid(agentId)||memory?.agentId!==agentId)memoryFail('AGENT_SESSION_CONFIG_REQUIRED',503);
  async function access(raw){
@@ -36,7 +36,7 @@ export function createAgentSharedSessionService({pool,interactionService,memory,
    await c.query("UPDATE agent_shared_sessions SET revision=revision+1,updated_at=$3 WHERE agent_user_id=$1 AND id=$2 AND state='open'",[agentId,r.session_id,now]);
   }
  }
- async function execute(rawAccess,rawCommand){
+ async function execute(rawAccess,rawCommand,{onApplied=null}={}){
   const command=normalizeSessionCommand(rawCommand),a=await access(rawAccess),now=clock();if(!Number.isFinite(now.getTime()))memoryFail('AGENT_SESSION_CLOCK_INVALID');
   if(['create','invite'].includes(command.operation))command.invitees=await invites(a,command.invitees);const digest=stableHash({command,sourceInteractionId:a.row.id});
   return withTransaction(pool,async c=>{
@@ -44,7 +44,7 @@ export function createAgentSharedSessionService({pool,interactionService,memory,
    const prior=(await c.query('SELECT request_sha256,receipt_json FROM agent_shared_session_events WHERE agent_user_id=$1 AND space_key=$2 AND actor_ref=$3 AND request_id=$4',[agentId,a.key,a.origin.actorRef,command.requestId])).rows[0];
    if(prior){if(prior.request_sha256!==digest)memoryFail('AGENT_SESSION_REQUEST_CONFLICT',409);await interactionService.authorize(a.origin);return{...prior.receipt_json,replayed:true};}
    const usage=(await c.query("SELECT count(*)FILTER(WHERE created_at>$4::timestamptz-interval '1 minute')::int AS recent_controls,count(*)::int AS day_controls FROM agent_shared_session_events WHERE agent_user_id=$1 AND space_key=$2 AND actor_ref=$3 AND created_at>$4::timestamptz-interval '1 day'",[agentId,a.key,a.origin.actorRef,now])).rows[0];
-   if(usage.recent_controls>=SESSION_LIMITS.commandsPerMinute||usage.day_controls>=SESSION_LIMITS.commandsPerDay)memoryFail('AGENT_SESSION_CONTROL_LIMIT',429);
+   if(!['close','leave'].includes(command.operation)&&(usage.recent_controls>=SESSION_LIMITS.commandsPerMinute||usage.day_controls>=SESSION_LIMITS.commandsPerDay))memoryFail('AGENT_SESSION_CONTROL_LIMIT',429);
    let session,id=command.sessionId;
    if(command.operation==='create'){
     if((await c.query("SELECT count(*)::int n FROM agent_shared_sessions WHERE agent_user_id=$1 AND space_key=$2 AND state='open' AND expires_at>$3",[agentId,a.key,now])).rows[0].n>=SESSION_LIMITS.openSessions)memoryFail('AGENT_SESSION_SPACE_LIMIT',409);
@@ -79,6 +79,7 @@ export function createAgentSharedSessionService({pool,interactionService,memory,
    }
    const receipt={schemaVersion:'agent-session-receipt-v1',sessionId:id,operation:command.operation,revision:session.revision,state:session.state,expiresAt:iso(session.expires_at),permissionsChanged:false,historyDeleted:false};
    await c.query('INSERT INTO agent_shared_session_events(agent_user_id,session_id,space_key,actor_ref,request_id,request_sha256,operation,receipt_json,source_interaction_id,created_at)VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)',[agentId,id,a.key,a.origin.actorRef,command.requestId,digest,command.operation,receipt,a.row.id,now]);
+   if(onApplied!==null){if(typeof onApplied!=='function')memoryFail('AGENT_SESSION_BINDING_INVALID');await onApplied(c,receipt,a);}
    await interactionService.authorize(a.origin);return{...receipt,replayed:false};
   });
  }
@@ -93,6 +94,7 @@ export function createAgentSharedSessionService({pool,interactionService,memory,
  async function prepareMessage(rawOrigin,input){
   const a=sessionSpace(rawOrigin);await interactionService.authorize(a.origin);
   if(parseSessionControl(input.message))return{sharedSessionControl:1};
+  if(a.origin.channel==='qq'&&additionalControl(input.message))return{sharedSessionControl:1};
   if(/^记忆(?:\s|$)/u.test(input.message))return{};
   const row=await withAgentMemoryReadOnly(pool,async c=>(await c.query("SELECT s.id,s.revision,m.revision AS member_revision FROM agent_shared_sessions s JOIN agent_shared_session_members m ON m.agent_user_id=s.agent_user_id AND m.session_id=s.id WHERE s.agent_user_id=$1 AND s.space_key=$2 AND m.actor_ref=$3 AND m.conversation_ref=$4 AND m.state='joined' AND s.state='open' AND s.expires_at>$5",[agentId,a.key,a.origin.actorRef,a.origin.conversationRef,clock()])).rows[0]);
   return row?{sharedSession:{schemaVersion:'agent-session-binding-v1',sessionId:row.id,sessionRevision:row.revision,memberRevision:row.member_revision}}:{};

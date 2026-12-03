@@ -16,6 +16,8 @@ export function createQQChannelRuntime({config,pool,managed=false,useAgent=false
  if(env.QQ_AGENT_CONTEXT_ENABLED==='true'&&(!managed||!useAgent))fail('QQ_AGENT_CONTEXT_MANAGED_AGENT_REQUIRED');
  if(env.QQ_AGENT_SHARED_QUOTES_ENABLED!=null&&!['true','false'].includes(env.QQ_AGENT_SHARED_QUOTES_ENABLED))fail('QQ_AGENT_SHARED_QUOTE_FLAG_INVALID');
  if(env.QQ_AGENT_SHARED_QUOTES_ENABLED==='true'&&env.QQ_AGENT_CONTEXT_ENABLED!=='true')fail('QQ_AGENT_SHARED_QUOTE_CONTEXT_REQUIRED');
+ if(env.QQ_AGENT_BANTER_ENABLED!==undefined&&!['true','false'].includes(env.QQ_AGENT_BANTER_ENABLED))fail('QQ_AGENT_MODE_FLAG_INVALID');
+ if(env.QQ_AGENT_BANTER_ENABLED==='true'&&(env.QQ_AGENT_CONTEXT_ENABLED!=='true'||env.QQ_AGENT_SHARED_QUOTES_ENABLED!=='true'))fail('QQ_AGENT_MODE_CONTEXT_REQUIRED');
  repository??=new QQRepository(pool,config,{messageContext:env.QQ_AGENT_CONTEXT_ENABLED==='true'?createQQMessageContextAdapter({agentId:env.QQ_ADMIN_AGENT_USER_ID,sharedQuotes:env.QQ_AGENT_SHARED_QUOTES_ENABLED==='true'}):null});
  if(env.QQ_AGENT_CONTEXT_ENABLED==='true'&&!repository.messageContext)fail('QQ_AGENT_CONTEXT_REPOSITORY_REQUIRED');
  if(env.QQ_AGENT_SHARED_QUOTES_ENABLED==='true'&&repository.messageContext?.sharedQuoteVersion!==1)fail('QQ_AGENT_SHARED_QUOTE_REPOSITORY_REQUIRED');
@@ -31,6 +33,10 @@ export function createQQChannelRuntime({config,pool,managed=false,useAgent=false
   starting=(async()=>{try{
    if(managed)await repository.enableControl();await repository.check();available();
    const secret=managed?(channelSecret??await readFile(env.QQ_ADMIN_SECRET_FILE,'utf8')).trim():null;
+   if(env.QQ_AGENT_BANTER_ENABLED==='true'){
+    const modeClient=contextClient??createQQContextAgentClient({url:env.QQ_AGENT_API_URL??'http://api:3090',secret,agentId:env.QQ_ADMIN_AGENT_USER_ID});
+    repository.naturalAdmission=(current,input)=>modeClient({operation:'mode-probe',origin:{channel:'qq',actorRef:input.userId,botId:current.botId,groupId:current.groupId,conversationRef:[current.botId,current.groupId,input.userId].join(':'),eventRef:input.messageId},input:{schemaVersion:'agent-banter-probe-v1',message:input.text,source:input.channelSource}},{signal:controller.signal});
+   }
    let bridge=null;if(useAgent){await repository.enableAgentBridge();bridge=new QQAgentBridge({repository,client:client??createQQAgentClient({url:env.QQ_AGENT_API_URL??'http://api:3090',secret,agentId:env.QQ_ADMIN_AGENT_USER_ID}),contextClient:contextClient??(env.QQ_AGENT_CONTEXT_ENABLED==='true'?createQQContextAgentClient({url:env.QQ_AGENT_API_URL??'http://api:3090',secret,agentId:env.QQ_ADMIN_AGENT_USER_ID}):null)});}
    service=new QQService({config,repository,bridge,provider:useAgent?null:provider??createQQProvider({apiKey:env.DEEPSEEK_API_KEY,model:config.model}),log});
    gateway=gatewayFactory(config,{receive,log});service.gateway=gateway;

@@ -39,7 +39,7 @@ export function createPlatformAssistantProvider({ apiKey, modelId = 'deepseek-ch
   };
 }
 
-export function createPlatformAssistantService({ practiceService, tools = null, provider = null, now = Date.now, agentIdentity = null, receiptResolver = null, quotedData = null, preferenceData = null, conversationData = null }) {
+export function createPlatformAssistantService({ practiceService, tools = null, provider = null, now = Date.now, agentIdentity = null, receiptResolver = null, quotedData = null, preferenceData = null, conversationData = null,presentationStyle=null }) {
   const cache = new Map(), active = new Set(), recent = new Map();
   const fail = (code, status, message) => rejectPractice(code, status, message);
   return {
@@ -98,7 +98,7 @@ export function createPlatformAssistantService({ practiceService, tools = null, 
             :'返回 JSON 对象，格式为 {"reply":"纯文本回答"}。')
           + '回答段落用换行分隔，数学公式使用 $...$ 或 $$...$$。JSON字符串中的反斜线必须双写转义。\n'
           + JSON.stringify(context);
-        const messages = [{role:'system', content:system}];
+        const messages = [{role:'system', content:system+(presentationStyle?'\n服务端核验的当前表达模式（不改变身份、工具、权限或预算）：\n'+presentationStyle.instruction:'')}];
         const references=new Set((input.history||[]).filter(m=>m.role==='assistant'&&m.requestId).slice(-3).map(m=>m.requestId));
         for(const item of input.history||[]) {
           const historical='[历史消息所属题目：'+(item.questionId||'平台')+']\n'+item.content;

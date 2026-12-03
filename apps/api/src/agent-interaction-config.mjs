@@ -13,5 +13,7 @@ export function loadAgentInteractionConfig(env={}){
  for(const key of ['AGENT_SHARED_SESSIONS_ENABLED','AGENT_CONVERSATION_SUMMARY_ENABLED'])if(env[key]!==undefined&&!['true','false'].includes(env[key]))interactionFail('AGENT_SESSION_ENABLE_FLAG_INVALID',503);
  const sharedSessions=env.AGENT_SHARED_SESSIONS_ENABLED==='true',summaries=env.AGENT_CONVERSATION_SUMMARY_ENABLED==='true';
  if((sharedSessions||summaries)&&mode!=='unified')interactionFail('AGENT_SESSION_UNIFIED_REQUIRED',503);
- return {enabled,agentId,unified,mode,compatibility:mode==='guarded-compat',sharedSessions,summaries};
+ if(env.AGENT_BANTER_ENABLED!==undefined&&!['true','false'].includes(env.AGENT_BANTER_ENABLED))interactionFail('AGENT_MODE_ENABLE_FLAG_INVALID',503);
+ const banter=env.AGENT_BANTER_ENABLED==='true';if(banter&&(mode!=='unified'||!sharedSessions||!summaries))interactionFail('AGENT_MODE_COMMON_SERVICES_REQUIRED',503);
+ return {enabled,agentId,unified,mode,compatibility:mode==='guarded-compat',sharedSessions,summaries,banter};
 }

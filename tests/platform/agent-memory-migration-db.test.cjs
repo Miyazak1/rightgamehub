@@ -16,8 +16,8 @@ test('memory-only migration adds 0167 once to an existing 0166 database and pres
   assert.deepEqual(await applyMemoryMigration(pool,catalog),{applied:[],total:167});
   assert.deepEqual((await pool.query('SELECT to_jsonb(t) value FROM users t ORDER BY id')).rows,before);
   assert.equal((await pool.query('SELECT count(*)::int n FROM agent_memory_entries')).rows[0].n,0);
-  assert.equal((await applyMigrations(pool,source)).total,168);assert.equal((await applyMigrations(pool,source)).applied.length,0);
+  assert.equal((await applyMigrations(pool,source)).total,169);assert.equal((await applyMigrations(pool,source)).applied.length,0);
   assert.deepEqual((await pool.query('SELECT to_jsonb(t) value FROM users t ORDER BY id')).rows,before);
-  for(const table of ['agent_shared_sessions','agent_shared_session_members','agent_shared_session_messages','agent_shared_session_events','agent_conversation_summaries'])assert.equal((await pool.query('SELECT count(*)::int n FROM '+table)).rows[0].n,0);
+  for(const table of ['agent_shared_sessions','agent_shared_session_members','agent_shared_session_messages','agent_shared_session_events','agent_conversation_summaries','agent_session_modes','agent_session_mode_turns','agent_session_mode_controls'])assert.equal((await pool.query('SELECT count(*)::int n FROM '+table)).rows[0].n,0);
  }finally{await pool?.end();if(created)await admin.query('DROP DATABASE '+name);await admin.end();}
 });

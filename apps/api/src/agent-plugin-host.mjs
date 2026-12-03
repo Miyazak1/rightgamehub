@@ -55,6 +55,11 @@ export function createAgentPluginHost({definitions=[],activePlugins=null}={}){
    catch(error){if(typeof runtime?.close==='function')await Promise.resolve().then(()=>runtime.close()).catch(()=>{});throw error;}
    const channel={...runtime};for(const name of ['start','run','receive','tick'])channel[name]=async(...args)=>{assertAvailable(binding);return runtime[name](...args);};return channel;
   },
+  bindPresentation(raw,context){
+   const binding=normalizePluginBinding(raw),entry=assertAvailable(binding);
+   if(entry.manifest.kind!=='presentation'||typeof entry.definition.createPresentation!=='function')pluginFail('AGENT_PLUGIN_KIND_MISMATCH');
+   return entry.definition.createPresentation({...context,assertAvailable:()=>assertAvailable(binding)});
+  },
   async admit(name,args,context){
    const id=owners.tools.get(name);if(!id)return null;const binding=selected.get(id),{definition,manifest}=assertAvailable(binding);
    const task=await definition.admit(name,args,context);if(task.error)return {name,...task};

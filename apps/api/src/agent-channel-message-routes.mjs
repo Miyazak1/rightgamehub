@@ -20,6 +20,7 @@ export function registerAgentChannelMessageRoutes(app, { service, requireAuth, c
     verifyAgentContextChannelSignature(channelSecret, request.headers, request.body);
     const body = request.body;
     if (!memoryExact(body, ['agentId', 'operation', 'origin', 'input', 'interactionId']) || body.agentId !== service.agentId || body.origin?.channel !== 'qq') memoryFail('AGENT_CHANNEL_INPUT');
+    if(body.operation==='mode-probe'){if(body.interactionId!==undefined||typeof service.modeProbe!=='function')memoryFail('AGENT_CHANNEL_INPUT');return service.modeProbe(body.origin,body.input);}
     if (body.operation === 'submit') {
       if (body.interactionId !== undefined) memoryFail('AGENT_CHANNEL_INPUT');
       return service.qqReceive(body.origin, body.input);

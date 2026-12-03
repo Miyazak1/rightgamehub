@@ -3,20 +3,23 @@ import { parseInbound, reject } from './config.mjs';
 import { nativeMessageId } from '../../api/src/agent-channel-message-contracts.mjs';
 import { interactionUuid } from '../../api/src/agent-interaction-contracts.mjs';
 import { stableHash } from '../../api/src/researcher-qa-protocol/stable-json.mjs';
+import {normalizeModeBinding} from '../../api/src/agent-plugins/banter/contracts.mjs';
 
-export function parseInboundWithContext(config, event) {
+export function parseInboundWithContext(config, event,{modeBinding=null,probe=false}={}) {
   if (!Array.isArray(event?.message) || event.message.length > 32) return null;
   const replies = event.message.filter(part => part?.type === 'reply');
   if (replies.length > 1 || event.message.some(part => !['text', 'at', 'reply'].includes(part?.type))) return null;
   const reply = replies[0]?.data;
   if (reply && (Object.keys(reply).some(key => key !== 'id') || !nativeMessageId(String(reply.id)))) return null;
   if (replies.length && !reply) return null;
-  const input = parseInbound(config, { ...event, message: event.message.filter(part => part.type !== 'reply') });
+  if(modeBinding)normalizeModeBinding(modeBinding);
+  const input = parseInbound(config, { ...event, message: event.message.filter(part => part.type !== 'reply') },{allowUnmentioned:Boolean(modeBinding)||probe});
   if (!input) return null;
   const mentions = [...new Set(event.message.filter(part => part.type === 'at').map(part => String(part.data?.qq)))];
   if (mentions.some(id => !/^[1-9][0-9]{4,15}$/.test(id) || !Number.isSafeInteger(Number(id)))) return null;
-  return { ...input, channelSource: { schemaVersion: 'qq-message-source-v2', botId: config.botId, groupId: config.groupId,
-    userId: input.userId, messageId: input.messageId, mentions, replyMessageId: reply ? String(reply.id) : null } };
+  if((modeBinding||probe)&&mentions.some(id=>id!==config.botId))return null;
+  return { ...input, channelSource: { schemaVersion:probe?'qq-message-probe-v1':modeBinding?'qq-message-source-v3':'qq-message-source-v2', botId: config.botId, groupId: config.groupId,
+    userId: input.userId, messageId: input.messageId, mentions, replyMessageId: reply ? String(reply.id) : null,...(modeBinding?{modeBinding}:{}) } };
 }
 
 // Only metadata is appended to the existing immutable event journal. The
@@ -28,7 +31,7 @@ export function createQQMessageContextAdapter({ agentId, clock = () => new Date(
     if (rows.length > 1) reject('QQ_CONTEXT_JOURNAL_AMBIGUOUS');
     return rows[0]?.details ?? null;
   }
-  return Object.freeze({ parseInbound: parseInboundWithContext,sharedQuoteVersion:sharedQuotes?1:0,
+  return Object.freeze({ parseInbound: parseInboundWithContext,parseNaturalCandidate:(config,event)=>parseInboundWithContext(config,event,{probe:true}),sharedQuoteVersion:sharedQuotes?1:0,
     async record(c, input, config) {
       if (!input.channelSource || input.channelSource.groupId !== config.groupId) reject('QQ_CONTEXT_SOURCE_REQUIRED');
       await c.query(`INSERT INTO mooyu_qq.events(channel_id,message_id,event_type,details) VALUES($1,$2,'message-context-v2',$3)`,

@@ -1,0 +1,10 @@
+import test from'node:test';import assert from'node:assert/strict';import{parseScheduleBackup,compareScheduleConfiguration}from'../../scripts/qq-login-live-observation-utils.mjs';
+test('schedule acceptance permits normal fire progression and lease heartbeat, retaining every configuration field',()=>{
+ const old={id:'fixture-id',agent_user_id:'fixture-agent',workflow_key:'blog.project.discovery-shadow',workflow_version:4,timezone:'Asia/Shanghai',schedule_spec_json:{kind:'daily',hour:8},enabled:true,next_fire_at:'2026-12-03T00:00:00Z',last_fire_at:'2026-12-02T00:00:00Z',misfire_policy:'skip',config_json:{worker:{lease:'before'},retained:'中文\\路径'},updated_by_user_id:'fixture-owner',created_at:'2026-11-01T00:00:00Z',updated_at:'2026-12-02T00:00:00Z'};
+ const current=structuredClone(old);current.next_fire_at='2026-12-04T00:00:00Z';current.last_fire_at='2026-12-03T00:00:00Z';current.updated_at='2026-12-03T00:01:00Z';current.config_json.worker.lease='after';
+ assert.equal(compareScheduleConfiguration([old],[current]).configurationUnchanged,true);
+ for(const mutate of[r=>r.enabled=false,r=>r.timezone='UTC',r=>r.schedule_spec_json.hour++,r=>r.workflow_version++,r=>r.misfire_policy='fire-once',r=>r.config_json.retained='changed',r=>r.updated_by_user_id='another-owner']){const changed=structuredClone(current);mutate(changed);assert.equal(compareScheduleConfiguration([old],[changed]).configurationUnchanged,false);}
+ assert.equal(compareScheduleConfiguration([old],[]).configurationUnchanged,false);
+ const keys=Object.keys(old),copy=v=>String(v).replaceAll('\\','\\\\').replaceAll('\t','\\t').replaceAll('\n','\\n'),values=keys.map(k=>copy(typeof old[k]==='object'?JSON.stringify(old[k]):typeof old[k]==='boolean'?old[k]?'t':'f':old[k]));
+ const parsed=parseScheduleBackup('COPY public.agent_schedules ('+keys.join(', ')+') FROM stdin;\n'+values.join('\t')+'\n\\.\n');assert.deepEqual(parsed[0].config_json,old.config_json);assert.equal(compareScheduleConfiguration(parsed,[current]).configurationUnchanged,true);
+});

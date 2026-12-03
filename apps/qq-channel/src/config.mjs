@@ -36,12 +36,12 @@ export function parseConfig(input,env={}){
     policyHash:createHash('sha256').update(JSON.stringify(config)).digest('hex')};
 }
 
-export function parseInbound(config,event){
+export function parseInbound(config,event,{allowUnmentioned=false}={}){
   if(!config.enabled||!event||event.post_type!=='message'||event.message_type!=='group'
     ||String(event.self_id)!==config.botId||String(event.group_id)!==config.groupId
     ||String(event.user_id)===config.botId||!config.allowedUsers.includes(String(event.user_id)))return null;
   if(!Number.isSafeInteger(event.message_id)||!Array.isArray(event.message)||event.message.length>32)return null;
-  if(!event.message.some(part=>part?.type==='at'&&String(part.data?.qq)===config.botId))return null;
+  if(!allowUnmentioned&&!event.message.some(part=>part?.type==='at'&&String(part.data?.qq)===config.botId))return null;
   if(event.message.some(part=>!['text','at'].includes(part?.type)))return null;
   const text=event.message.filter(part=>part.type==='text').map(part=>typeof part.data?.text==='string'?part.data.text:'').join('').trim();
   if(!text||Buffer.byteLength(text)>config.maxInputBytes||/[\x00-\x08\x0b\x0c\x0e-\x1f]/u.test(text))return null;

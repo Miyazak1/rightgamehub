@@ -25,7 +25,7 @@ export function createAgentInteractionRuntime({env=process.env,pool,service,prac
    return result;
   }});
  const repository=new PostgresAgentInteractionRepository(runtime.pool);
- const unified=config.unified?createUnifiedAgentArchitecture({pool:runtime.pool,repository,service,ports:{...runtime,conversationAttempts:true},practiceService,platformTools,memoryControls:true,compatibility:config.compatibility,sharedSessionsEnabled:config.sharedSessions,summariesEnabled:config.summaries}):null;
+ const unified=config.unified?createUnifiedAgentArchitecture({pool:runtime.pool,repository,service,ports:{...runtime,conversationAttempts:true},practiceService,platformTools,memoryControls:true,compatibility:config.compatibility,sharedSessionsEnabled:config.sharedSessions,summariesEnabled:config.summaries,banterEnabled:config.banter}):null;
  const conversation=unified?.conversation??createAgentConversationExecutor({repository,service,ports:{...runtime,conversationAttempts:true},practiceService,platformTools});
  const plugins=pluginHost.bindRuntime({core:runtime,env,repository,service});
  const sharedTaskContext=unified?.sharedTaskContext??createConversationTaskContextGuard({repository,agentId:config.agentId,enabled:false});

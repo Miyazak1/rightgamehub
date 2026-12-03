@@ -142,8 +142,8 @@ test('controlled memory lifecycle: real stores, permissions, irreversible suppre
   const f=await fixture(),m=await f.message();
   async function fingerprints(){const out={};for(const{tablename:n}of(await db.query("SELECT tablename FROM pg_tables WHERE schemaname='public' AND tablename NOT IN ('agent_memory_entries','agent_memory_preference_versions','agent_memory_control_events') ORDER BY tablename")).rows){const rs=(await db.query('SELECT row_to_json(t)::text AS value FROM "'+n+'" t')).rows.map(x=>x.value).sort();out[n]=stableHash(rs);}return out;}
   const before=await fingerprints(),p=await f.service.execute(m.access,f.proposal(m));await f.service.execute(m.access,f.command('confirm',p.memoryId,1));await f.service.execute(m.access,f.command('forget',p.memoryId,2));
-  assert.deepEqual(await fingerprints(),before);assert.equal(Object.keys(before).length,302);
-  for(const table of ['agent_shared_sessions','agent_shared_session_members','agent_shared_session_messages','agent_shared_session_events','agent_conversation_summaries'])assert(Object.hasOwn(before,table));
+  assert.deepEqual(await fingerprints(),before);assert.equal(Object.keys(before).length,305);
+  for(const table of ['agent_shared_sessions','agent_shared_session_members','agent_shared_session_messages','agent_shared_session_events','agent_conversation_summaries','agent_session_modes','agent_session_mode_turns','agent_session_mode_controls'])assert(Object.hasOwn(before,table));
  });
  await t.test('explicit HTTP management derives identity server-side and rejects body-supplied authority',async()=>{
   const f=await fixture(),m=await f.message(),other=await f.message('other',f.origin(f.other));
@@ -190,5 +190,5 @@ test('controlled memory lifecycle: real stores, permissions, irreversible suppre
   assert.equal((await db.query('SELECT count(*)::int AS n FROM agent_memory_entries WHERE agent_user_id=$1',[f.agentId])).rows[0].n,0);
  });
  await require('./support/agent-unified-architecture-cases.cjs')({t,fixture,db,repo,runtime,load});
- console.log(JSON.stringify({result:'AGENT_MEMORY_LIFECYCLE_LOCAL_ACCEPTED',legacyTablesPreserved:297,additionalStoresPreserved:5,newTables:3,providerCalls:0,networkCalls:0,onlineTouched:false,oldTasksRetried:false,paperEnabled:false}));
+ console.log(JSON.stringify({result:'AGENT_MEMORY_LIFECYCLE_LOCAL_ACCEPTED',legacyTablesPreserved:297,additionalStoresPreserved:8,newTables:3,providerCalls:0,networkCalls:0,onlineTouched:false,oldTasksRetried:false,paperEnabled:false}));
 });

@@ -6,13 +6,15 @@ import { spawnSync } from 'node:child_process';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), argv = process.argv.slice(2);
 const focused=argv[2]==='--focus'&&argv[3]==='lifecycle';
-if ((argv.length!==(focused?4:2)) || argv[0] !== '--out-dir') throw Error('EXPLICIT_OUT_DIR_REQUIRED');
+const channelFocused=argv[2]==='--focus'&&argv[3]==='banter-channel';
+const packaged=argv[2]==='--image'&&/^sha256:[a-f0-9]{64}$/.test(argv[3]??'');
+if ((argv.length!==(focused||channelFocused||packaged?4:2)) || argv[0] !== '--out-dir') throw Error('EXPLICIT_OUT_DIR_REQUIRED');
 const channelSuite=true;
 const out = path.resolve(argv[1]); if (fs.existsSync(out)) throw Error('FRESH_OUTPUT_DIRECTORY_REQUIRED');
 fs.mkdirSync(out, { recursive: true });
 const owner = 'agent-memory-lifecycle-' + randomBytes(16).toString('hex'), database = 'qa_ledger_test_' + randomBytes(16).toString('hex'), password = randomBytes(20).toString('hex');
 const pgImage = 'sha256:b8faeff7712663c2773a190181e1246e37e364b887611c04658c28b44e2408fe';
-const nodeImage = 'sha256:0bd01de2df9ebae386cd5636f2a2f4282e2250bb917ed88fda90c4ab65a89459';
+const nodeImage = packaged?argv[3]:'sha256:0bd01de2df9ebae386cd5636f2a2f4282e2250bb917ed88fda90c4ab65a89459';
 const tests = ['tests/platform/agent-context-v2.test.mjs', 'tests/platform/agent-context-v2-db.test.cjs',
   'tests/platform/agent-memory-readonly.test.mjs', 'tests/platform/agent-memory-readonly-db.test.cjs',
   'tests/platform/agent-interaction.test.mjs', 'tests/platform/agent-interaction-db.test.cjs',
@@ -38,7 +40,12 @@ sources.push('apps/api/src/agent-interaction-entry-authority.mjs','apps/api/src/
 tests.push('tests/platform/agent-shared-conversation.test.mjs');sources.push(...["apps/api/migrations/0168_agent_shared_conversations.sql","apps/api/src/agent-shared-session-contracts.mjs","apps/api/src/agent-shared-session-service.mjs","apps/api/src/agent-shared-session-control.mjs","apps/api/src/agent-shared-session-routes.mjs","apps/api/src/agent-conversation-summary.mjs","apps/api/src/agent-conversation-projection-service.mjs","apps/api/src/agent-common-conversation-context.mjs","apps/api/src/agent-memory-governed-context.mjs","apps/api/src/agent-interaction-repository.mjs","tests/platform/support/agent-shared-conversation-cases.cjs","tests/platform/agent-shared-conversation.test.mjs"]);
 sources.push('packages/platform-api-client/src/agent-sessions.mjs','packages/platform-client/src/AgentSessionManager.jsx','packages/platform-client/src/AgentSessionManager.css');
 sources.push('apps/api/src/agent-conversation-task-context.mjs','tests/browser/agent-session-management-harness.jsx','scripts/preview-agent-session-management-local.mjs');
-const coreTests=focused?[]:['tests/platform/agent-runtime-foundation.test.cjs','tests/platform/agent-runtime-foundation-db.test.cjs','tests/platform/agent-tool-gateway.test.cjs','tests/platform/agent-tool-gateway-db.test.cjs','tests/platform/agent-runtime-worker.test.cjs','tests/platform/agent-provider-gateway.test.cjs'];sources.push(...coreTests);
+const coreTests=focused||channelFocused?[]:['tests/platform/agent-runtime-foundation.test.cjs','tests/platform/agent-runtime-foundation-db.test.cjs','tests/platform/agent-tool-gateway.test.cjs','tests/platform/agent-tool-gateway-db.test.cjs','tests/platform/agent-runtime-worker.test.cjs','tests/platform/agent-provider-gateway.test.cjs'];sources.push(...coreTests);
+tests.push('tests/platform/agent-banter-contracts.test.mjs','tests/platform/agent-plugin-host.test.mjs','tests/platform/qq-banter-admission.test.mjs');
+sources.push('tests/platform/agent-banter-contracts.test.mjs','tests/platform/agent-plugin-host.test.mjs','tests/platform/support/agent-banter-cases.cjs','apps/api/migrations/0169_agent_session_modes.sql','apps/api/src/agent-presentation-context.mjs','apps/api/src/agent-plugins/banter/contracts.mjs','apps/api/src/agent-plugins/banter/service.mjs','apps/api/src/agent-plugins/banter/index.mjs','apps/api/src/agent-plugin-catalog.mjs','apps/api/src/agent-plugin-config.mjs','apps/api/src/agent-plugin-host.mjs');
+sources.push('tests/platform/qq-banter-admission.test.mjs','apps/api/src/agent-plugin-admin.mjs','packages/platform-client/src/AgentPluginAdmin.jsx');
+tests.push('tests/platform/qq-banter-pipeline-db.test.cjs');sources.push('tests/platform/qq-banter-pipeline-db.test.cjs');
+if(channelFocused)tests.splice(0,tests.length,'tests/platform/qq-banter-pipeline-db.test.cjs');
 const sha = value => createHash('sha256').update(value).digest('hex');
 const hashes = () => Object.fromEntries(sources.map(file => [file, sha(fs.readFileSync(path.join(root, file)))]));
 const before = hashes(); let created = false;
@@ -62,7 +69,7 @@ try {
   // Preserve image-provided workspace dependency links. Binding the complete
   // packages root hides creator-tools/node_modules and breaks full API imports.
   const packageSources=fs.readdirSync(path.join(root,'packages'),{withFileTypes:true}).filter(d=>d.isDirectory()).flatMap(d=>fs.readdirSync(path.join(root,'packages',d.name)).filter(n=>!['node_modules','.runtime'].includes(n)).map(n=>'packages/'+d.name+'/'+n));
-  const mounts = ['apps/api/src', 'apps/api/migrations', 'apps/qq-channel/src', 'tests', 'scripts', 'shared', 'config',...packageSources].flatMap(relative =>
+  const mounts = (packaged?['tests','scripts','shared','config']:['apps/api/src','apps/api/migrations','apps/qq-channel/src','tests','scripts','shared','config',...packageSources]).flatMap(relative =>
     ['--mount', `type=bind,source=${path.join(root, relative)},target=/app/${relative},readonly`]);
   // Recovery tests intentionally scan the whole database. Keep their fixture
   // database separate from conversation suites instead of weakening assertions
@@ -81,7 +88,7 @@ try {
   }
   fs.writeFileSync(path.join(out, 'tests.tap'), run.stdout ?? ''); fs.writeFileSync(path.join(out, 'tests.stderr.txt'), run.stderr ?? '');
   if (run.error || run.status !== 0) { process.stdout.write((run.stdout ?? '').slice(-17000)); throw Error('LOCAL_CONTEXT_ACCEPTANCE_FAILED'); }
-  const proofs = (focused?['AGENT_SHARED_CONVERSATION_LOCAL_ACCEPTED','AGENT_PRODUCTION_PERMISSION_COMPATIBILITY_ACCEPTED','AGENT_UNIFIED_ARCHITECTURE_DB_ACCEPTED','AGENT_MEMORY_LIFECYCLE_LOCAL_ACCEPTED']:['AGENT_PRODUCTION_PERMISSION_COMPATIBILITY_ACCEPTED','AGENT_UNIFIED_ARCHITECTURE_DB_ACCEPTED','AGENT_MEMORY_LIFECYCLE_LOCAL_ACCEPTED','AGENT_CONTEXT_D2_DB_ACCEPTED','AGENT_MEMORY_READONLY_DB_ACCEPTED','AGENT_CHANNEL_CONTEXT_DB_ACCEPTED']).map(result => {
+  const proofs = (channelFocused?['AGENT_BANTER_CHANNEL_PIPELINE_ACCEPTED']:focused?['AGENT_BANTER_DB_ACCEPTED','AGENT_SHARED_CONVERSATION_LOCAL_ACCEPTED','AGENT_PRODUCTION_PERMISSION_COMPATIBILITY_ACCEPTED','AGENT_UNIFIED_ARCHITECTURE_DB_ACCEPTED','AGENT_MEMORY_LIFECYCLE_LOCAL_ACCEPTED']:['AGENT_BANTER_CHANNEL_PIPELINE_ACCEPTED','AGENT_BANTER_DB_ACCEPTED','AGENT_PRODUCTION_PERMISSION_COMPATIBILITY_ACCEPTED','AGENT_UNIFIED_ARCHITECTURE_DB_ACCEPTED','AGENT_MEMORY_LIFECYCLE_LOCAL_ACCEPTED','AGENT_CONTEXT_D2_DB_ACCEPTED','AGENT_MEMORY_READONLY_DB_ACCEPTED','AGENT_CHANNEL_CONTEXT_DB_ACCEPTED']).map(result => {
     const line = run.stdout.split('\n').find(line => line.startsWith('# {"result":"' + result + '"'));
     if (!line) throw Error('DATABASE_ACCEPTANCE_PROOF_REQUIRED'); return JSON.parse(line.slice(2));
   });
@@ -93,6 +100,9 @@ try {
   if(channelSuite)for(const file of ['apps/qq-channel/src/repository.mjs','apps/qq-channel/src/service.mjs','apps/qq-channel/src/agent-bridge.mjs','apps/qq-channel/src/plugins/qq/runtime.mjs','tests/platform/qq-channel-plugin.test.mjs','apps/qq-channel/src/control-store.mjs','apps/qq-channel/src/control-server.mjs','apps/api/src/qq-admin-protocol.mjs','apps/api/src/agent-qq-admin-service.mjs','tests/platform/agent-qq-admin-db.test.cjs'])allowed.add(file);
   for(const file of ['apps/api/src/agent-runtime-repository.mjs','apps/api/src/agent-runtime-policy-service.mjs','apps/api/src/agent-interaction-service.mjs'])allowed.add(file);
   for(const file of ['apps/api/src/agent-interaction-repository.mjs','apps/api/src/agent-memory-readonly-adapters.mjs'])allowed.add(file);
+  // D5 adds a bundled opt-in presentation adapter and a versioned unmentioned
+  // intake path; default parsing and native login/recovery stay unchanged.
+  for(const file of ['apps/api/src/agent-plugin-catalog.mjs','apps/api/src/agent-plugin-config.mjs','apps/api/src/agent-plugin-host.mjs','apps/api/src/agent-plugin-admin.mjs','packages/platform-client/src/AgentPluginAdmin.jsx','apps/qq-channel/src/config.mjs'])allowed.add(file);
   const delta = [];
   for(const file of ['apps/api/src/runtime.mjs','apps/api/src/app.mjs','apps/api/src/agent-interaction-config.mjs','apps/api/src/agent-interaction-bootstrap.mjs','apps/api/src/agent-interaction-bootstrap-cli.mjs','apps/api/src/agent-interaction-runtime.mjs','apps/api/src/agent-interaction-worker-cli.mjs'])allowed.add(file);
   for (const entry of ledger.sourceFiles) {
@@ -100,10 +110,10 @@ try {
     const current = sha(entry.normalization === 'lf' ? Buffer.from(bytes.toString('utf8').replace(/\r\n/g, '\n')) : bytes);
     if (current !== entry.sha256) { if (!allowed.has(entry.path)) throw Error('UNEXPECTED_FROZEN_SOURCE_CHANGE:' + entry.path); delta.push({ path: entry.path, before: entry.sha256, after: current }); }
   }
-  const result = { result: focused?'AGENT_UNIFIED_ARCHITECTURE_FOCUSED_ACCEPTED':'AGENT_UNIFIED_ARCHITECTURE_LOCAL_ACCEPTED', stage:'unified-management-tools-preferences',capturedAt: new Date().toISOString(), sourceSha256: before,
+  const result = { result: focused||channelFocused?'AGENT_UNIFIED_ARCHITECTURE_FOCUSED_ACCEPTED':'AGENT_UNIFIED_ARCHITECTURE_LOCAL_ACCEPTED', stage:channelFocused?'banter-channel-pipeline':'unified-management-tools-preferences',capturedAt: new Date().toISOString(), sourceSha256: before,
     passedTests: [...run.stdout.matchAll(/^# pass (\d+)$/gm)].reduce((n,m)=>n+Number(m[1]),0), proofs, tests:[...tests,...coreTests], isolatedTestDatabases:groups.length, pgImage, nodeImage,
     frozenSourcesChecked: ledger.sourceFiles.length, intentionalIntegrationDelta: delta, liveServicesTouched: false,
-    onlineUpdated: false, oldLiveTasksRetried: false, realProviderCalls: 0, paperSystemsActivated: false };
+    onlineUpdated: false, oldLiveTasksRetried: false, realProviderCalls: 0, paperSystemsActivated: false,businessSourcesMounted:!packaged };
   fs.writeFileSync(path.join(out, 'acceptance.json'), JSON.stringify(result, null, 2) + '\n');
   console.log(JSON.stringify({ result: result.result, passedTests: result.passedTests, frozenSourcesChecked: result.frozenSourcesChecked, intentionalIntegrationDelta: delta.map(d => d.path), outputDirectory: out }));
 } catch (error) {

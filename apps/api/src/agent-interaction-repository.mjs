@@ -1,6 +1,7 @@
 import {randomUUID} from 'node:crypto';
 import {withTransaction} from './database.mjs';
 import {interactionFail,interactionHash,interactionId} from './agent-interaction-contracts.mjs';
+import {parseBanterControl} from './agent-plugins/banter/contracts.mjs';
 
 export class PostgresAgentInteractionRepository{
  constructor(pool){this.pool=pool;}
@@ -63,7 +64,8 @@ export class PostgresAgentInteractionRepository{
    const limits=(await c.query(`SELECT count(*) FILTER(WHERE created_at>now()-interval '1 minute')::int AS recent,
     count(*) FILTER(WHERE state IN ('queued','running','waiting'))::int AS pending
     FROM agent_interactions WHERE agent_user_id=$1 AND channel=$2 AND actor_ref=$3 AND kind=$4`,[agentId,origin.channel,origin.actorRef,kind])).rows[0];
-   if(limits.recent>=10||limits.pending>=10)interactionFail('AGENT_INTERACTION_RATE_LIMITED',429);
+   const modeStop=kind==='message'&&input.messageV2?.banterControl===1&&input.messageV2.channelSource?.schemaVersion==='qq-message-source-v3'&&parseBanterControl(input.message)?.operation==='stop';
+   if(!modeStop&&(limits.recent>=10||limits.pending>=10))interactionFail('AGENT_INTERACTION_RATE_LIMITED',429);
    const row=(await c.query(`INSERT INTO agent_interactions(id,agent_user_id,parent_id,kind,channel,actor_ref,conversation_ref,event_ref,origin_json,input_json,input_sha256)
     VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING *`,[id,agentId,parentId,kind,origin.channel,origin.actorRef,origin.conversationRef,origin.eventRef,JSON.stringify(origin),JSON.stringify(input),hash])).rows[0];
    if(onAccepted!==null){if(typeof onAccepted!=='function')interactionFail('AGENT_SESSION_BINDING_INVALID');await onAccepted(c,row);}

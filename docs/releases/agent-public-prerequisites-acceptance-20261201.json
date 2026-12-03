@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "agent-local-prerequisites-v1",
+  "result": "PUBLIC_ARCHITECTURE_PREREQUISITES_ACCEPTED",
+  "at": "2026-12-01T14:26:54.620Z",
+  "status": "accepted-local-before-d5",
+  "fullApp": {
+    "checks": {
+      "restoredExistingAuthorizedConversation": true,
+      "realSessionBootstrap": true,
+      "preferenceConfirmedAndTraceable": true,
+      "preferenceRevoked": true,
+      "topicCreated": true,
+      "topicRenamed": true,
+      "reloadRetainedAnchorAndTopic": true,
+      "mobile390": true,
+      "topicClosed": true,
+      "otherAccountDenied": [
+        {
+          "path": "/v1/me/agent/sessions",
+          "status": 404
+        },
+        {
+          "path": "/v1/me/agent/memory/workspace",
+          "status": 404
+        },
+        {
+          "path": "/v1/me/agent/conversation-projection",
+          "status": 404
+        }
+      ],
+      "logoutClearedBrowserSession": true
+    },
+    "apiResponsesMocked": false,
+    "restoredConversationFromRealApi": true,
+    "externalLoginProviderFlowTested": false,
+    "composerModelGenerationTested": false
+  },
+  "ledger": {
+    "providerCalls": 0,
+    "toolCalls": 0,
+    "schedules": 0,
+    "runs": 0
+  },
+  "regression": {
+    "passedTests": 244,
+    "frozenSourcesChecked": 388
+  },
+  "clientRegression": {
+    "passedTests": 10,
+    "failed": 0,
+    "skipped": 0
+  },
+  "soak": {
+    "result": "QQ_SOCKET_SOAK_ACCEPTED",
+    "elapsedMilliseconds": 899999,
+    "reconnectCycles": 60,
+    "nativeSamples": 180,
+    "statusReads": 60000,
+    "uniqueSyntheticMessages": 60,
+    "duplicateFrames": 9,
+    "wrongGroupIgnored": 4,
+    "acknowledgedSends": 59,
+    "uncertainSends": 1,
+    "pendingActions": 0,
+    "peakSocketClients": 1,
+    "backendTaskStayedBlocked": true,
+    "nativeBackend": "synthetic; real sampling timers",
+    "realQQLoginUsed": false,
+    "realModelCalls": 0,
+    "oldTasksRetried": false
+  },
+  "sourceDigests": [
+    {
+      "path": "packages/platform-api-client/src/practice.mjs",
+      "digest": "b2c844e1b8b8bf5260869dfe08d023e9a026f6bbc5c7e66aa2bca56c25a12c50"
+    },
+    {
+      "path": "packages/platform-api-client/src/agent-sessions.mjs",
+      "digest": "b447efb19aeb58dc80f712d54b1754c479d211b13d5938a97e62db50d2eac9bf"
+    },
+    {
+      "path": "scripts/verify-agent-full-app-local.mjs",
+      "digest": "569ec2544600dc75527558738309f7ac0040978ae3724225cfeec146e2d388d1"
+    },
+    {
+      "path": "scripts/build-agent-full-app-local.mjs",
+      "digest": "e6a1c264ab86111c0693dd85c7df39762de735ccf1d0ea05825abd7c1041536f"
+    },
+    {
+      "path": "tests/client/agent-session-transports.test.cjs",
+      "digest": "41e54f9031849502c159d3682d71d765a5fea0ea5bb44374307b7700ec5e8b79"
+    },
+    {
+      "path": "tests/platform/qq-transport-soak.test.mjs",
+      "digest": "1204cb9d0e48ae1164f254b4262397e3465acf61787db2ef8b4dde2995dc0b9c"
+    }
+  ],
+  "evidenceFiles": [
+    {
+      "localPath": "E:\\CodexData\\build\\Right\\agent-server-preflight\\20261201\\full-app-management-check-r7\\acceptance.json",
+      "sha256": "680a5341cd54f835d610b9aba4591bf62aabe390bde400a46ff5ba9733912361"
+    },
+    {
+      "localPath": "E:\\CodexData\\build\\Right\\agent-server-preflight\\20261201\\full-app-management-check-r7\\ledger-audit.json",
+      "sha256": "fafee824b761e8e0c430d61eaefa6183c8870103af5cae612b379c56fa2c655e"
+    },
+    {
+      "localPath": "E:\\CodexData\\build\\Right\\agent-server-preflight\\20261201\\public-full-app-regression-r1\\acceptance.json",
+      "sha256": "7df049ede2f021778b45607f1d2b57d7732d7fdd90b94260f9a552c126c975b9"
+    },
+    {
+      "localPath": "E:\\CodexData\\build\\Right\\agent-server-preflight\\20261201\\public-architecture-soak-15min-r1\\soak.log",
+      "sha256": "d390f857bb0748e3b30160672c49dd7e027589bee9b2e9d251556f98511a6605"
+    }
+  ],
+  "notCovered": [
+    "24-hour or real native QQ endurance",
+    "real native kick or host failure",
+    "external OAuth/email/OTP login",
+    "production mixed versions and rollout",
+    "D5, implemented after this checkpoint"
+  ],
+  "oldTasksRetried": false,
+  "onlineTouched": false,
+  "existingServicesRestarted": false,
+  "paperEnabled": false,
+  "releaseNote": "Sealed r2 package is retained unchanged and does not include this client fix. A later release must be rebuilt and reverified."
+}
