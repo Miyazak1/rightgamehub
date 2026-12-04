@@ -13,7 +13,9 @@ export async function verifyCandidate(root,planFile,out){
  const plan=JSON.parse(fs.readFileSync(planFile)),git=(...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8',maxBuffer:32*1024*1024,windowsHide:true});
  const index=new Map(git('ls-files','--stage','-z').split('\0').filter(Boolean).map(x=>{const m=x.match(/^(\d+) ([a-f0-9]+) 0\t([\s\S]+)$/);assert(m);return[m[3],m[2]];}));
  const base=new Map(git('ls-tree','-r','-z',plan.main).split('\0').filter(Boolean).map(x=>{const m=x.match(/^\d+ \w+ ([a-f0-9]+)\t([\s\S]+)$/);assert(m);return[m[2],m[1]];}));
- const chosen=new Set(plan.selected.map(x=>x.path)),reviewFiles=new Set(['scripts/verify-agent-main-nonpaper-candidate.mjs','tests/platform/agent-main-nonpaper-boundary.test.mjs','docs/agent-main-nonpaper-split-20261203.zh-CN.md','docs/releases/agent-main-nonpaper-split-20261203.json']);
+ // Explicit planning/test artifacts only; no migration or application source
+ // is exempted by adding the independent-lineage design to this candidate.
+ const chosen=new Set(plan.selected.map(x=>x.path)),reviewFiles=new Set(['scripts/verify-agent-main-nonpaper-candidate.mjs','tests/platform/agent-main-nonpaper-boundary.test.mjs','docs/agent-main-nonpaper-split-20261203.zh-CN.md','docs/releases/agent-main-nonpaper-split-20261203.json','scripts/agent-common-lineage-plan.mjs','tests/platform/agent-common-lineage-plan.test.mjs','docs/agent-common-lineage-design-20261204.zh-CN.md','docs/releases/agent-common-lineage-design-20261204.json','docs/releases/agent-common-lineage-design-acceptance-20261204.json']);
  const delta=git('diff','--cached','--name-only','-z',plan.main).split('\0').filter(Boolean);
  for(const p of delta)assert(chosen.has(p)||reviewFiles.has(p),'UNREVIEWED_CANDIDATE_FILE:'+p);
  assert(plan.selected.every(x=>!/[\r\n]/.test(x.path)),'UNSUPPORTED_REVIEW_PATH');

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "agent-common-lineage-design-local-acceptance-v1",
+  "date": "2026-12-04",
+  "result": "COMMON_LINEAGE_DESIGN_PREVIEW_ACCEPTED_NOT_EXECUTABLE",
+  "candidateBaseline": "d39017f5982437a54d63e66fa12b1e0fc2211d58",
+  "legacySource": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "designOnly": true,
+  "executable": false,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "legacyRecognitionDigests": 169,
+  "commonUnitsPlanned": 90,
+  "unchangedNonpaperPayloadsVerified": 89,
+  "unchangedMainBaselinePayloadsVerified": 69,
+  "unresolvedCommonUnits": [
+    "common-0076"
+  ],
+  "tests": {
+    "newDesignTestsPassed": 10,
+    "existingBoundaryTestsPassed": 2,
+    "failures": 0,
+    "skipped": 0,
+    "command": "node --test tests/platform/agent-common-lineage-plan.test.mjs tests/platform/agent-main-nonpaper-boundary.test.mjs"
+  },
+  "profiles": [
+    {
+      "profile": "empty",
+      "legacyRowsVerified": 0,
+      "commonContractVerified": false,
+      "sqlStatements": 0,
+      "legacyLedgerWrites": 0,
+      "streamLedgerWrites": 0,
+      "executable": false
+    },
+    {
+      "profile": "main69",
+      "legacyRowsVerified": 69,
+      "commonContractVerified": false,
+      "sqlStatements": 0,
+      "legacyLedgerWrites": 0,
+      "streamLedgerWrites": 0,
+      "executable": false
+    },
+    {
+      "profile": "legacy169",
+      "legacyRowsVerified": 169,
+      "commonContractVerified": false,
+      "sqlStatements": 0,
+      "legacyLedgerWrites": 0,
+      "streamLedgerWrites": 0,
+      "executable": false
+    }
+  ],
+  "lfSourceSha256": {
+    "scripts/agent-common-lineage-plan.mjs": "ddf5ec3b8a42a7a22e532b14ca5d4a54197ca289dcb36364781f07df9226f28a",
+    "tests/platform/agent-common-lineage-plan.test.mjs": "60a2fec889c4c1ce33245553c6a0e9a8836394bfc19df983df28d971e9ebf218",
+    "docs/releases/agent-common-lineage-design-20261204.json": "e6bc7813e16c0bd5263c0026e45fd2e6d22ea62bd98786a0af3630c024b2e925",
+    "docs/agent-common-lineage-design-20261204.zh-CN.md": "e648a9dfe5e7e731b2b74759e39a1d11e5026bdf0734e58cad7a3c9465274227"
+  },
+  "evidenceDirectory": "E:/CodexData/build/Right/agent-common-lineage-design-20261204-r1",
+  "preservation": {
+    "legacyRunnerChanged": false,
+    "migrationSqlChanged": false,
+    "oldChecksumsChanged": false,
+    "applicationEntrypointsChanged": false,
+    "realDatabaseConnected": false,
+    "migrationsExecuted": false,
+    "adoptionRecordsWritten": false,
+    "permissionsOrBudgetsChanged": false,
+    "plansOrLoginHistoryChanged": false,
+    "oldLocksModified": false,
+    "oldTasksRetried": false,
+    "servicesRestarted": false,
+    "onlineChanged": false,
+    "modelsInvoked": false,
+    "dependenciesInstalled": false,
+    "paperEnabled": false
+  },
+  "notCovered": [
+    "Fresh/0069/0169 database execution or schema contract validation",
+    "New stream execution/adoption ledger implementation",
+    "API and worker migration-provider integration",
+    "Common-only operator audit SQL implementation",
+    "Product integration, release and rollback acceptance"
+  ]
+}

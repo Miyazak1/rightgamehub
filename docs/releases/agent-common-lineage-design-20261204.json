@@ -1,0 +1,1656 @@
+{
+  "schemaVersion": "agent-common-lineage-design-v1",
+  "date": "2026-12-04",
+  "status": "design-only-not-executable",
+  "sourceCommit": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "mainCommit": "7bbbbd1a1342789ba34d53f781228b3730a0fcd7",
+  "defaultLegacyRunnerChanged": false,
+  "profileRecognition": {
+    "empty": {
+      "rows": 0,
+      "mode": "fresh-bootstrap"
+    },
+    "main69": {
+      "rows": 69,
+      "mode": "common-bootstrap",
+      "expected": [
+        {
+          "version": "0001",
+          "checksum_sha256": "0acbf039685dd40edf009e80ccab2850c026108d64a0c23a66dea15f769ee2e3"
+        },
+        {
+          "version": "0002",
+          "checksum_sha256": "9c67a88ce8a8b5fe946a0bd0b61144d6b8adb423fa5d9402bde8f182f3524021"
+        },
+        {
+          "version": "0003",
+          "checksum_sha256": "80478071bc564558cf732d637690e42d59f60e757dcfcc20d4115644071d8f9f"
+        },
+        {
+          "version": "0004",
+          "checksum_sha256": "2d38965c7a727f8f5e4902a58157565127b080e8dfe792ff1c2b98519ec40989"
+        },
+        {
+          "version": "0005",
+          "checksum_sha256": "7e3c244489d6056b2cf394b7b06d48519ec1943059b97f1cc8b9dcd221ab95eb"
+        },
+        {
+          "version": "0006",
+          "checksum_sha256": "2534eb1a590fade4b348c36402b26758617212af10e86597ba07df943a637cec"
+        },
+        {
+          "version": "0007",
+          "checksum_sha256": "02ac9180faab46092f44304a9371b5e72e09378d378d4825ba2e684571330c41"
+        },
+        {
+          "version": "0008",
+          "checksum_sha256": "25467b402cfb17840ddfd05d24024ba57dc1ede3ecfd30c2c797cef7d16e8b18"
+        },
+        {
+          "version": "0009",
+          "checksum_sha256": "b79255da33b6e1ea9735f20b02c9b87b23a508a8e0b7b911f6aef35c7fdbf780"
+        },
+        {
+          "version": "0010",
+          "checksum_sha256": "eba73eb3ad63dd6eaccf6d6ece61049043dd05b5a0fe26c0c22b974d56dd5201"
+        },
+        {
+          "version": "0011",
+          "checksum_sha256": "510836e815c947f0ef53ddab47824d674b869613499721e816530723446cc838"
+        },
+        {
+          "version": "0012",
+          "checksum_sha256": "f3a0ec66410da9155cc58decef6dac2dff5c58a00c5a263d256d1d93dd877e0b"
+        },
+        {
+          "version": "0013",
+          "checksum_sha256": "ed119901d74b6b4c88e2dd5fd546dc411b88475d95724350810d4fc364e45036"
+        },
+        {
+          "version": "0014",
+          "checksum_sha256": "fdc073f34a92ee18831c35511923dcd49c9debad21a99643ceed85ec6d55891a"
+        },
+        {
+          "version": "0015",
+          "checksum_sha256": "b2b943be8d241e9fb000ac376dfdddd06c9ef8af68161a1e41ea158c37fa920f"
+        },
+        {
+          "version": "0016",
+          "checksum_sha256": "d8f277a02cd02706ad5ca6945f05ca40355c33a050ee9afb1964ba189d2a55dc"
+        },
+        {
+          "version": "0017",
+          "checksum_sha256": "d7acc0ec6fe1e3dc7a3f3eee5df3824af7994e0edcf9c0b35ec4b853ffd43c3c"
+        },
+        {
+          "version": "0018",
+          "checksum_sha256": "710921ba102170e8319c3696501101cde5c42857cd78351a02ee2f365cb9d6ec"
+        },
+        {
+          "version": "0019",
+          "checksum_sha256": "502b1eb79922fc31e07699aa6fb29e95e56ac41f1f82ccf5c9aa5440fac2e9d9"
+        },
+        {
+          "version": "0020",
+          "checksum_sha256": "d2e1e8f6d4a79fc3d1a836a12e3fbd74ca6580ae9172160ea63a39398e4e00e1"
+        },
+        {
+          "version": "0021",
+          "checksum_sha256": "6b3e00c15e9d11328874d286d8bb308c96e88a2a1564f234f60bfeb7f334afd6"
+        },
+        {
+          "version": "0022",
+          "checksum_sha256": "8ad8d83ba8d55e398405a58496359caa45c06e69a6f45661d53403d3e4077c4c"
+        },
+        {
+          "version": "0023",
+          "checksum_sha256": "66ed7f6e0b6662a0d86f1e230b7be911cdc5e63b9fa574127347b0e34ff0802f"
+        },
+        {
+          "version": "0024",
+          "checksum_sha256": "15e5de27165c33b458a3fe4ba13267c1767bb5a6277ad7459e222f79f833c757"
+        },
+        {
+          "version": "0025",
+          "checksum_sha256": "a64c06b839a79ebdc193e4c710f44d70424f09974a36f1287d9e8ba63ceb5f96"
+        },
+        {
+          "version": "0026",
+          "checksum_sha256": "f3db3637bdf5a5a3ccf45446c5f80c9826cc3011b69de3ea9c24289fb18a3572"
+        },
+        {
+          "version": "0027",
+          "checksum_sha256": "46838df2fe961d53b698b9d00fc93d2659c061605995bc2c11f8dd041b363684"
+        },
+        {
+          "version": "0028",
+          "checksum_sha256": "78d57aa3a2398157c4924a7e0e6fb1e38a989baac97138de9a3dfe3c1e0e1304"
+        },
+        {
+          "version": "0029",
+          "checksum_sha256": "907c307120654c876bc84dca759413b8f1a5e77a2761399806ed3ad51358c055"
+        },
+        {
+          "version": "0030",
+          "checksum_sha256": "8235e814042c37c80dc648fef970b8848405afa44506d395aecfbac411217ef7"
+        },
+        {
+          "version": "0031",
+          "checksum_sha256": "2f57e783e75dd228f309ff188d70da253bd83dfd6d62a67d78f6df7cb6eb43d8"
+        },
+        {
+          "version": "0032",
+          "checksum_sha256": "6d53965456f573706fe8331c7b43940104881626f32960b5e8d04f17c11e06e7"
+        },
+        {
+          "version": "0033",
+          "checksum_sha256": "90bf5f42c84362f7cafdb7b0bc91218722b67eb790757f6b06fc4247153cf4c7"
+        },
+        {
+          "version": "0034",
+          "checksum_sha256": "4206c1476e7b7c6fe5964d569957e20fb54fc81aafe02b698185f2b10fee2482"
+        },
+        {
+          "version": "0035",
+          "checksum_sha256": "9b2a409afb5595e3afc8e9b5e7b8481e87043bfb9dc85fc0107872855097d7a3"
+        },
+        {
+          "version": "0036",
+          "checksum_sha256": "e45e1a1ef93681f3bb7d21a7e6b6170cfdc53a0469b80549f1c910695e91b091"
+        },
+        {
+          "version": "0037",
+          "checksum_sha256": "83d7f446ee6b24053ddcc8ab1c64336d60e9298754b91f99aa830772846dd192"
+        },
+        {
+          "version": "0038",
+          "checksum_sha256": "2c279cb7e843dfd24acc94eb51a0bf77e81b391dafdf8b08c665de2244676ce1"
+        },
+        {
+          "version": "0039",
+          "checksum_sha256": "2262e4635805756938e3b1b447872158b6fba0e7ffdbb753559812b5fd42220d"
+        },
+        {
+          "version": "0040",
+          "checksum_sha256": "88572af89f59b111fdbadeea79de785d558557a33c7ba6b289cf1b90b5f17375"
+        },
+        {
+          "version": "0041",
+          "checksum_sha256": "43a25bcd289323f3e05b2c90534ef214b15567bf231db330770aad09d68643b8"
+        },
+        {
+          "version": "0042",
+          "checksum_sha256": "a9f7c7bada8acc9f16a0851b858c0c5eed6b8e7fe8ad2ace83ced5efaff87879"
+        },
+        {
+          "version": "0043",
+          "checksum_sha256": "a947d2c3c9b8989545cf8a050c0edcc8e9d7c351260ce381655069be81bb1758"
+        },
+        {
+          "version": "0044",
+          "checksum_sha256": "33fd3cbaea78a9adbd4909436767c807a0ebffdddd25fa583f7ffd1fa2b07730"
+        },
+        {
+          "version": "0045",
+          "checksum_sha256": "4a9701878a67815978b03f3689e750182764908d9ce45009405b5c2395772853"
+        },
+        {
+          "version": "0046",
+          "checksum_sha256": "9ae3d97a3455a6ce3b084d38984578f82fa0eb653dc4a9c22dc80cd6c5a363a6"
+        },
+        {
+          "version": "0047",
+          "checksum_sha256": "197d88e9c67e25aaee8224edbd5fe9338d0f4e683f7b0525787dc1dc30ef81df"
+        },
+        {
+          "version": "0048",
+          "checksum_sha256": "1674908171eb28d34f1f8d3937b916cdeee88213b3f9c1b5f347801bbb4702f8"
+        },
+        {
+          "version": "0049",
+          "checksum_sha256": "a26d9107d4174d45ce1c34ad9b4f66ef09586741381264023f4a2096908c0536"
+        },
+        {
+          "version": "0050",
+          "checksum_sha256": "b1c933b57cddbb9ed1866c6f5eff48c649601645669999e78d0eb1e7a53e3ab0"
+        },
+        {
+          "version": "0051",
+          "checksum_sha256": "903773cf2adc731ed0d9bfe48fca69a201324077936c1b2f1eda0013f4c01fc5"
+        },
+        {
+          "version": "0052",
+          "checksum_sha256": "12e691d67db70d91f354cdad5c9e232fdfa1c0849da55ba0cf5438e92e761106"
+        },
+        {
+          "version": "0053",
+          "checksum_sha256": "c014c090adcaf370083b78011ae4e4de65b52a37a4f1bf9edc7cbdcf17e7df77"
+        },
+        {
+          "version": "0054",
+          "checksum_sha256": "3b1adc8172b97c78c123f57de8291eca9223cb0799ff01f2c57cc2b3deedbf96"
+        },
+        {
+          "version": "0055",
+          "checksum_sha256": "fda86c6fb15868e8258ed5cb6a3558c4cfc08586c2a0d230d8ada3262816b673"
+        },
+        {
+          "version": "0056",
+          "checksum_sha256": "970fce82374bf2951733ef502ec573ebf00ffd5afe875d265e32a4ee781c0dd9"
+        },
+        {
+          "version": "0057",
+          "checksum_sha256": "33c4c69c5a72672bd7dec42b0d172c428cb0490ecd439271d1b2a554fb3da385"
+        },
+        {
+          "version": "0058",
+          "checksum_sha256": "ba3242472d8073f8dd5a3ac8847c4788e6224c5be5768a6c4d290e6584298091"
+        },
+        {
+          "version": "0059",
+          "checksum_sha256": "62d1e67ccdcc35429d78cd3306ea2bb642749a5e71d73e27b01ce83e50f5698e"
+        },
+        {
+          "version": "0060",
+          "checksum_sha256": "4d66b51161b137fda6e02f1e755bc3a0c6be22f391954ee9b960a0d23cb30cfb"
+        },
+        {
+          "version": "0061",
+          "checksum_sha256": "9ad1346b57dab1c24696007e9f426b5ed6b3224cf90cc40de3e2d7367f2066b6"
+        },
+        {
+          "version": "0062",
+          "checksum_sha256": "2e41496ddc8d8b992ff54746e362ddbd48f1f8e420f6349e7ac5105133ad7d36"
+        },
+        {
+          "version": "0063",
+          "checksum_sha256": "dbf2b45b3cef20765d5e3d858e06935c833a053c8733b5a4b39d93cbabc5294a"
+        },
+        {
+          "version": "0064",
+          "checksum_sha256": "9b3d7a1b5d129f7c7774fcc32282753b8bf682f42fd80b07030d25a2939f1ece"
+        },
+        {
+          "version": "0065",
+          "checksum_sha256": "61c87d9dbd06be7b7165872fe7c4c19d9eac3249b594eb03c9251def47f824ee"
+        },
+        {
+          "version": "0066",
+          "checksum_sha256": "28022eee47d5e9160157c13e871c14d946f836d183e6f1dbedf91f1ca9ead379"
+        },
+        {
+          "version": "0067",
+          "checksum_sha256": "9d00fe2faf111ef50dbb27f6a54d79f4ee554297c8155437646c7cd968de9ad9"
+        },
+        {
+          "version": "0068",
+          "checksum_sha256": "503454fff8f58abdf9a2b588ab4ec73d56d0b2865f218ad98e1a3c91ec7d43c3"
+        },
+        {
+          "version": "0069",
+          "checksum_sha256": "ad73469d11688490feab719d529566b9f959e51920d91969afa48b45ef8b3f0d"
+        }
+      ]
+    },
+    "legacy169": {
+      "rows": 169,
+      "mode": "readonly-common-contract-review",
+      "expected": [
+        {
+          "version": "0001",
+          "checksum_sha256": "0acbf039685dd40edf009e80ccab2850c026108d64a0c23a66dea15f769ee2e3"
+        },
+        {
+          "version": "0002",
+          "checksum_sha256": "9c67a88ce8a8b5fe946a0bd0b61144d6b8adb423fa5d9402bde8f182f3524021"
+        },
+        {
+          "version": "0003",
+          "checksum_sha256": "80478071bc564558cf732d637690e42d59f60e757dcfcc20d4115644071d8f9f"
+        },
+        {
+          "version": "0004",
+          "checksum_sha256": "2d38965c7a727f8f5e4902a58157565127b080e8dfe792ff1c2b98519ec40989"
+        },
+        {
+          "version": "0005",
+          "checksum_sha256": "7e3c244489d6056b2cf394b7b06d48519ec1943059b97f1cc8b9dcd221ab95eb"
+        },
+        {
+          "version": "0006",
+          "checksum_sha256": "2534eb1a590fade4b348c36402b26758617212af10e86597ba07df943a637cec"
+        },
+        {
+          "version": "0007",
+          "checksum_sha256": "02ac9180faab46092f44304a9371b5e72e09378d378d4825ba2e684571330c41"
+        },
+        {
+          "version": "0008",
+          "checksum_sha256": "25467b402cfb17840ddfd05d24024ba57dc1ede3ecfd30c2c797cef7d16e8b18"
+        },
+        {
+          "version": "0009",
+          "checksum_sha256": "b79255da33b6e1ea9735f20b02c9b87b23a508a8e0b7b911f6aef35c7fdbf780"
+        },
+        {
+          "version": "0010",
+          "checksum_sha256": "eba73eb3ad63dd6eaccf6d6ece61049043dd05b5a0fe26c0c22b974d56dd5201"
+        },
+        {
+          "version": "0011",
+          "checksum_sha256": "510836e815c947f0ef53ddab47824d674b869613499721e816530723446cc838"
+        },
+        {
+          "version": "0012",
+          "checksum_sha256": "f3a0ec66410da9155cc58decef6dac2dff5c58a00c5a263d256d1d93dd877e0b"
+        },
+        {
+          "version": "0013",
+          "checksum_sha256": "ed119901d74b6b4c88e2dd5fd546dc411b88475d95724350810d4fc364e45036"
+        },
+        {
+          "version": "0014",
+          "checksum_sha256": "fdc073f34a92ee18831c35511923dcd49c9debad21a99643ceed85ec6d55891a"
+        },
+        {
+          "version": "0015",
+          "checksum_sha256": "b2b943be8d241e9fb000ac376dfdddd06c9ef8af68161a1e41ea158c37fa920f"
+        },
+        {
+          "version": "0016",
+          "checksum_sha256": "d8f277a02cd02706ad5ca6945f05ca40355c33a050ee9afb1964ba189d2a55dc"
+        },
+        {
+          "version": "0017",
+          "checksum_sha256": "d7acc0ec6fe1e3dc7a3f3eee5df3824af7994e0edcf9c0b35ec4b853ffd43c3c"
+        },
+        {
+          "version": "0018",
+          "checksum_sha256": "710921ba102170e8319c3696501101cde5c42857cd78351a02ee2f365cb9d6ec"
+        },
+        {
+          "version": "0019",
+          "checksum_sha256": "502b1eb79922fc31e07699aa6fb29e95e56ac41f1f82ccf5c9aa5440fac2e9d9"
+        },
+        {
+          "version": "0020",
+          "checksum_sha256": "d2e1e8f6d4a79fc3d1a836a12e3fbd74ca6580ae9172160ea63a39398e4e00e1"
+        },
+        {
+          "version": "0021",
+          "checksum_sha256": "6b3e00c15e9d11328874d286d8bb308c96e88a2a1564f234f60bfeb7f334afd6"
+        },
+        {
+          "version": "0022",
+          "checksum_sha256": "8ad8d83ba8d55e398405a58496359caa45c06e69a6f45661d53403d3e4077c4c"
+        },
+        {
+          "version": "0023",
+          "checksum_sha256": "66ed7f6e0b6662a0d86f1e230b7be911cdc5e63b9fa574127347b0e34ff0802f"
+        },
+        {
+          "version": "0024",
+          "checksum_sha256": "15e5de27165c33b458a3fe4ba13267c1767bb5a6277ad7459e222f79f833c757"
+        },
+        {
+          "version": "0025",
+          "checksum_sha256": "a64c06b839a79ebdc193e4c710f44d70424f09974a36f1287d9e8ba63ceb5f96"
+        },
+        {
+          "version": "0026",
+          "checksum_sha256": "f3db3637bdf5a5a3ccf45446c5f80c9826cc3011b69de3ea9c24289fb18a3572"
+        },
+        {
+          "version": "0027",
+          "checksum_sha256": "46838df2fe961d53b698b9d00fc93d2659c061605995bc2c11f8dd041b363684"
+        },
+        {
+          "version": "0028",
+          "checksum_sha256": "78d57aa3a2398157c4924a7e0e6fb1e38a989baac97138de9a3dfe3c1e0e1304"
+        },
+        {
+          "version": "0029",
+          "checksum_sha256": "907c307120654c876bc84dca759413b8f1a5e77a2761399806ed3ad51358c055"
+        },
+        {
+          "version": "0030",
+          "checksum_sha256": "8235e814042c37c80dc648fef970b8848405afa44506d395aecfbac411217ef7"
+        },
+        {
+          "version": "0031",
+          "checksum_sha256": "2f57e783e75dd228f309ff188d70da253bd83dfd6d62a67d78f6df7cb6eb43d8"
+        },
+        {
+          "version": "0032",
+          "checksum_sha256": "6d53965456f573706fe8331c7b43940104881626f32960b5e8d04f17c11e06e7"
+        },
+        {
+          "version": "0033",
+          "checksum_sha256": "90bf5f42c84362f7cafdb7b0bc91218722b67eb790757f6b06fc4247153cf4c7"
+        },
+        {
+          "version": "0034",
+          "checksum_sha256": "4206c1476e7b7c6fe5964d569957e20fb54fc81aafe02b698185f2b10fee2482"
+        },
+        {
+          "version": "0035",
+          "checksum_sha256": "9b2a409afb5595e3afc8e9b5e7b8481e87043bfb9dc85fc0107872855097d7a3"
+        },
+        {
+          "version": "0036",
+          "checksum_sha256": "e45e1a1ef93681f3bb7d21a7e6b6170cfdc53a0469b80549f1c910695e91b091"
+        },
+        {
+          "version": "0037",
+          "checksum_sha256": "83d7f446ee6b24053ddcc8ab1c64336d60e9298754b91f99aa830772846dd192"
+        },
+        {
+          "version": "0038",
+          "checksum_sha256": "2c279cb7e843dfd24acc94eb51a0bf77e81b391dafdf8b08c665de2244676ce1"
+        },
+        {
+          "version": "0039",
+          "checksum_sha256": "2262e4635805756938e3b1b447872158b6fba0e7ffdbb753559812b5fd42220d"
+        },
+        {
+          "version": "0040",
+          "checksum_sha256": "88572af89f59b111fdbadeea79de785d558557a33c7ba6b289cf1b90b5f17375"
+        },
+        {
+          "version": "0041",
+          "checksum_sha256": "43a25bcd289323f3e05b2c90534ef214b15567bf231db330770aad09d68643b8"
+        },
+        {
+          "version": "0042",
+          "checksum_sha256": "a9f7c7bada8acc9f16a0851b858c0c5eed6b8e7fe8ad2ace83ced5efaff87879"
+        },
+        {
+          "version": "0043",
+          "checksum_sha256": "a947d2c3c9b8989545cf8a050c0edcc8e9d7c351260ce381655069be81bb1758"
+        },
+        {
+          "version": "0044",
+          "checksum_sha256": "33fd3cbaea78a9adbd4909436767c807a0ebffdddd25fa583f7ffd1fa2b07730"
+        },
+        {
+          "version": "0045",
+          "checksum_sha256": "4a9701878a67815978b03f3689e750182764908d9ce45009405b5c2395772853"
+        },
+        {
+          "version": "0046",
+          "checksum_sha256": "9ae3d97a3455a6ce3b084d38984578f82fa0eb653dc4a9c22dc80cd6c5a363a6"
+        },
+        {
+          "version": "0047",
+          "checksum_sha256": "197d88e9c67e25aaee8224edbd5fe9338d0f4e683f7b0525787dc1dc30ef81df"
+        },
+        {
+          "version": "0048",
+          "checksum_sha256": "1674908171eb28d34f1f8d3937b916cdeee88213b3f9c1b5f347801bbb4702f8"
+        },
+        {
+          "version": "0049",
+          "checksum_sha256": "a26d9107d4174d45ce1c34ad9b4f66ef09586741381264023f4a2096908c0536"
+        },
+        {
+          "version": "0050",
+          "checksum_sha256": "b1c933b57cddbb9ed1866c6f5eff48c649601645669999e78d0eb1e7a53e3ab0"
+        },
+        {
+          "version": "0051",
+          "checksum_sha256": "903773cf2adc731ed0d9bfe48fca69a201324077936c1b2f1eda0013f4c01fc5"
+        },
+        {
+          "version": "0052",
+          "checksum_sha256": "12e691d67db70d91f354cdad5c9e232fdfa1c0849da55ba0cf5438e92e761106"
+        },
+        {
+          "version": "0053",
+          "checksum_sha256": "c014c090adcaf370083b78011ae4e4de65b52a37a4f1bf9edc7cbdcf17e7df77"
+        },
+        {
+          "version": "0054",
+          "checksum_sha256": "3b1adc8172b97c78c123f57de8291eca9223cb0799ff01f2c57cc2b3deedbf96"
+        },
+        {
+          "version": "0055",
+          "checksum_sha256": "fda86c6fb15868e8258ed5cb6a3558c4cfc08586c2a0d230d8ada3262816b673"
+        },
+        {
+          "version": "0056",
+          "checksum_sha256": "970fce82374bf2951733ef502ec573ebf00ffd5afe875d265e32a4ee781c0dd9"
+        },
+        {
+          "version": "0057",
+          "checksum_sha256": "33c4c69c5a72672bd7dec42b0d172c428cb0490ecd439271d1b2a554fb3da385"
+        },
+        {
+          "version": "0058",
+          "checksum_sha256": "ba3242472d8073f8dd5a3ac8847c4788e6224c5be5768a6c4d290e6584298091"
+        },
+        {
+          "version": "0059",
+          "checksum_sha256": "62d1e67ccdcc35429d78cd3306ea2bb642749a5e71d73e27b01ce83e50f5698e"
+        },
+        {
+          "version": "0060",
+          "checksum_sha256": "4d66b51161b137fda6e02f1e755bc3a0c6be22f391954ee9b960a0d23cb30cfb"
+        },
+        {
+          "version": "0061",
+          "checksum_sha256": "9ad1346b57dab1c24696007e9f426b5ed6b3224cf90cc40de3e2d7367f2066b6"
+        },
+        {
+          "version": "0062",
+          "checksum_sha256": "2e41496ddc8d8b992ff54746e362ddbd48f1f8e420f6349e7ac5105133ad7d36"
+        },
+        {
+          "version": "0063",
+          "checksum_sha256": "dbf2b45b3cef20765d5e3d858e06935c833a053c8733b5a4b39d93cbabc5294a"
+        },
+        {
+          "version": "0064",
+          "checksum_sha256": "9b3d7a1b5d129f7c7774fcc32282753b8bf682f42fd80b07030d25a2939f1ece"
+        },
+        {
+          "version": "0065",
+          "checksum_sha256": "61c87d9dbd06be7b7165872fe7c4c19d9eac3249b594eb03c9251def47f824ee"
+        },
+        {
+          "version": "0066",
+          "checksum_sha256": "28022eee47d5e9160157c13e871c14d946f836d183e6f1dbedf91f1ca9ead379"
+        },
+        {
+          "version": "0067",
+          "checksum_sha256": "9d00fe2faf111ef50dbb27f6a54d79f4ee554297c8155437646c7cd968de9ad9"
+        },
+        {
+          "version": "0068",
+          "checksum_sha256": "503454fff8f58abdf9a2b588ab4ec73d56d0b2865f218ad98e1a3c91ec7d43c3"
+        },
+        {
+          "version": "0069",
+          "checksum_sha256": "ad73469d11688490feab719d529566b9f959e51920d91969afa48b45ef8b3f0d"
+        },
+        {
+          "version": "0070",
+          "checksum_sha256": "8ba4a61305dfc5b3da4bbf98a50406378bea04f13dd7a1ddae8d06843f297cef"
+        },
+        {
+          "version": "0071",
+          "checksum_sha256": "a6167205e29e6ade716a767e7b9ce79466c178debf62eddc8bb27230477354c2"
+        },
+        {
+          "version": "0072",
+          "checksum_sha256": "8e30fa588023b8c7098e5c94be37926e500163f1cef5f882d243342c4e194795"
+        },
+        {
+          "version": "0073",
+          "checksum_sha256": "7fd6aa9628c28b766fe223a3782d65a5b3fe8740c5776f974bd0c4656ad6236e"
+        },
+        {
+          "version": "0074",
+          "checksum_sha256": "c41a05a4077acf4dbe43f5c1596b66a1174e6880743bbc811967d5d19b6acb74"
+        },
+        {
+          "version": "0075",
+          "checksum_sha256": "5c5b921e5535bd9a33f945c4b2b884038f651f17e46e3aad71bbb8fde3aa01fc"
+        },
+        {
+          "version": "0076",
+          "checksum_sha256": "ef97d84bdf447f4b910effb30766b7ae119e1f15d6316171b40434a48de391e8"
+        },
+        {
+          "version": "0077",
+          "checksum_sha256": "347e25665c2daee21992a9ee898ca15d766850e6995c42195af41c93e1bea206"
+        },
+        {
+          "version": "0078",
+          "checksum_sha256": "50aacd080499336b9fbf090efca2fc3f77f6a8b6da0b06edfb2557f2e1ada8c8"
+        },
+        {
+          "version": "0079",
+          "checksum_sha256": "e29b6fb5124971d6cf47f3e02490f4bdb24617aff3dc62e7330c6c3acc4cfcc0"
+        },
+        {
+          "version": "0080",
+          "checksum_sha256": "c7e4870337c2ea9220866393cdeab1d3baa82cb87c7266308fb0f63167437134"
+        },
+        {
+          "version": "0081",
+          "checksum_sha256": "8dadddb0897e7fad9f1f26c219137125605e399bcc00dc9198c5e3c8f693a9ee"
+        },
+        {
+          "version": "0082",
+          "checksum_sha256": "13a6af0b973a63cf68f9b964e87a45d6eeacb9d721ea723759ce9d9fb14540cc"
+        },
+        {
+          "version": "0083",
+          "checksum_sha256": "6ae9fa4c394a6bc18b306749b657b9b2fda5e68e3598f152f50e753b263c6d5c"
+        },
+        {
+          "version": "0084",
+          "checksum_sha256": "f86b00a920869622131a5bfa19d0ed00f88d7c0dfe990e4d42a4d87143963a95"
+        },
+        {
+          "version": "0085",
+          "checksum_sha256": "e4222f01ea8fc3f943b359444a0d027881a8872263ee6491df0b709daf67e6e7"
+        },
+        {
+          "version": "0086",
+          "checksum_sha256": "f2b511f45ff8ecc1cec3bb3445bf1fdbb9acea02afacbef1312bc46c57f7484e"
+        },
+        {
+          "version": "0087",
+          "checksum_sha256": "a65b66e3019c32b6a524486686d1651bf5b8df8c3a78e62531d78db9fcbd2833"
+        },
+        {
+          "version": "0088",
+          "checksum_sha256": "a7c905027278f89c598b5b5f2cda28566836d94990aa23ab198d455da7bbf11a"
+        },
+        {
+          "version": "0089",
+          "checksum_sha256": "0d536407c3d799c4b47eca3125c8556a4d580d3efbf9f7ec69a23c41ddbf2834"
+        },
+        {
+          "version": "0090",
+          "checksum_sha256": "52833e02ade2f4ae7b42e24c6c6794197361a1678ee0260292b94a07a9906856"
+        },
+        {
+          "version": "0091",
+          "checksum_sha256": "e6f19cd643d8969c06559b4a5f9ddfb612d81f34c39b7a8798b8732f42f63402"
+        },
+        {
+          "version": "0092",
+          "checksum_sha256": "0ae5b5ed6577ebf432298969276cd658eac7ad1abbc4a1d67e71c761155f2b56"
+        },
+        {
+          "version": "0093",
+          "checksum_sha256": "3aeb7c8925a5ed4302c0e5c6ef249c69076d387d5ca229e144c2fdbeba89b631"
+        },
+        {
+          "version": "0094",
+          "checksum_sha256": "3139dc1d982e4ccaf4776368f893e46dd2b0da797d1a1a1c06c12266a3e3ccd3"
+        },
+        {
+          "version": "0095",
+          "checksum_sha256": "2bb291b82b7e2c6e7eb396a383d4e5218f0732c9d405da3566a00d824645790a"
+        },
+        {
+          "version": "0096",
+          "checksum_sha256": "d1ab97ef4a662dc4bb82b167a353326cc7956329bdb48b687c24db26a7b76b5c"
+        },
+        {
+          "version": "0097",
+          "checksum_sha256": "ac689bdec79fbd84140281b7e079bc1f76393abb3888cc7f070371e9328e0f23"
+        },
+        {
+          "version": "0098",
+          "checksum_sha256": "028028b573411ed2119ea87d91ffba43aaf6d30d9c9eb423d8d8acfea6143215"
+        },
+        {
+          "version": "0099",
+          "checksum_sha256": "404251c8f1b3d921191c61578ecb16c729ad905734e25459c7a4cb1088342208"
+        },
+        {
+          "version": "0100",
+          "checksum_sha256": "e0271198ef161bd7e49c23fbc4b9a0caf8976a85f291d64aaceb39f01a3d0b48"
+        },
+        {
+          "version": "0101",
+          "checksum_sha256": "8375a3ffc747aed0604372e384165827670b0f951b6104660ed43be40a6f451f"
+        },
+        {
+          "version": "0102",
+          "checksum_sha256": "7c08bbc56fcdb6f280b898c8ef92ef140e559e66d2d62be8a151fad1c5d2435a"
+        },
+        {
+          "version": "0103",
+          "checksum_sha256": "e3d8618ae949e9ee8e0d245b635dcc8424adfa6210260aa37fa68eac7d619bc0"
+        },
+        {
+          "version": "0104",
+          "checksum_sha256": "43f2c21d89780a78617d2aeff91a98ac3e9247677a27230a451a5b5d654ec7fd"
+        },
+        {
+          "version": "0105",
+          "checksum_sha256": "727bfd37b84d5924d99843d78339b2a659eae946f1f959dd30ad2555437e8ea7"
+        },
+        {
+          "version": "0106",
+          "checksum_sha256": "f5a11c648905fd66c2541a90040fe11b29e6d5383524f43c3440a0101dae51ae"
+        },
+        {
+          "version": "0107",
+          "checksum_sha256": "d1700da9b75b764b070b0316b857618b1d838021c4c01b815b6e4079ae711702"
+        },
+        {
+          "version": "0108",
+          "checksum_sha256": "f8a536086cba11241eda53185d24cf7a9a3dcab6adb543def98df245ca4dda83"
+        },
+        {
+          "version": "0109",
+          "checksum_sha256": "3df6904a96740a0d1d8c14c6e6cbc733b46b184b8330530f935ab1f53ffc43eb"
+        },
+        {
+          "version": "0110",
+          "checksum_sha256": "5bcd62a4123a17d6173f6740dfc6f31584ab80bfb6f833b5da2a16407bb23496"
+        },
+        {
+          "version": "0111",
+          "checksum_sha256": "f4d7fcd7da8e181378d39ad39ed551cdd4fb8f39672dc68843a217aa266cb994"
+        },
+        {
+          "version": "0112",
+          "checksum_sha256": "f874f12894118bc102185f99f8d1e10673890c81d6233aafd21cd8dd7d1db871"
+        },
+        {
+          "version": "0113",
+          "checksum_sha256": "3b14ff1da2f6298077aa1480b9052f79af3ec3128fb3d0f9e1c62847fce63943"
+        },
+        {
+          "version": "0114",
+          "checksum_sha256": "9fc767810d87fa7851aa98f167327902aa0f3715dababfd0173aeec54a00dce7"
+        },
+        {
+          "version": "0115",
+          "checksum_sha256": "671ad2c8a61f41acb4a96abce4bd73730fc7df757e892d5b3fcade72ed8debc6"
+        },
+        {
+          "version": "0116",
+          "checksum_sha256": "5685952dc73b10b4921a86b7ea42ccff30c2c15b508df3da64c5786a657a3132"
+        },
+        {
+          "version": "0117",
+          "checksum_sha256": "6ea6d1ba3b054c134a795f0bff1f3cbfb6fb31ac7d8f92ba33f2e643effeeecd"
+        },
+        {
+          "version": "0118",
+          "checksum_sha256": "3105775d2f21eb27ec31e66614d8be10c6ac17d5e5fcaf52f2ace8244357eb8f"
+        },
+        {
+          "version": "0119",
+          "checksum_sha256": "7cdda7d166e637c916525fe90a9235f97c3ceff6255985f659f1202ecbc03afc"
+        },
+        {
+          "version": "0120",
+          "checksum_sha256": "c1123df7222d01bc0bfe5709312f721bcb237a282c36de391f23652c9b9712df"
+        },
+        {
+          "version": "0121",
+          "checksum_sha256": "87ae6f02f13afd16cec1987bacd8ba469f85262724b1120664557385e499a484"
+        },
+        {
+          "version": "0122",
+          "checksum_sha256": "6bd1346f7140712d8064882bff272cf7bfaa947372a9f35b0fc3b879e7b900a7"
+        },
+        {
+          "version": "0123",
+          "checksum_sha256": "25121b2ceb1f1684bd525a9fce1a624694403c5a19d7708c8d678ed23efb6622"
+        },
+        {
+          "version": "0124",
+          "checksum_sha256": "40e492003b53f20229c0448e9fffaac1b3bb7ae3584f92170b8b6453d56794ef"
+        },
+        {
+          "version": "0125",
+          "checksum_sha256": "d887c375133b1911e6f788a5aa62567e0086dbc7b490d3fbbf30fa0b275d18c6"
+        },
+        {
+          "version": "0126",
+          "checksum_sha256": "a7b6332f4f60838dcc74e83cbac320677a2a9b3260ba49039b0dd30c8b6d139c"
+        },
+        {
+          "version": "0127",
+          "checksum_sha256": "f294616dffdb00fe03ea4518c0944eb5a173fce6c90058c3ee66105937eb220a"
+        },
+        {
+          "version": "0128",
+          "checksum_sha256": "f3206f516769de01338586de9ae4f8be2b068bff367769ada94cbde4df517615"
+        },
+        {
+          "version": "0129",
+          "checksum_sha256": "c7363662e4d4f6f59884c57ee98ca3f756e86ceeed74f4728f3f12d958a7b8a6"
+        },
+        {
+          "version": "0130",
+          "checksum_sha256": "a4d007910389535c8baff502c1ac16920333fe7c0d969b3234c4da6be1b8fd3f"
+        },
+        {
+          "version": "0131",
+          "checksum_sha256": "994142c00ea6a1686e6fe96791896788f7f75962e492c3eac7cabfd22f849aa3"
+        },
+        {
+          "version": "0132",
+          "checksum_sha256": "db15cfdf7b132dd24d7b0231a5d8c53c3aad5d2427b5367c15e6c85ffea74a94"
+        },
+        {
+          "version": "0133",
+          "checksum_sha256": "8091db2a204a5032cbfb927621a7663265f23057bb1d332a1a9642f5a93f3c4c"
+        },
+        {
+          "version": "0134",
+          "checksum_sha256": "512c7410981dd81e52641c37319e255fe25ebe125eb6c3a4b14d5ed0b0964edd"
+        },
+        {
+          "version": "0135",
+          "checksum_sha256": "6738f1c645e61de688ae19e8403872036d35e649e1a9e10a8342ee459a3ab130"
+        },
+        {
+          "version": "0136",
+          "checksum_sha256": "71dc2ce4779fba0a9fcf70e08bd41fa7ae0c31654199359ad3fe9bbe6785c4ec"
+        },
+        {
+          "version": "0137",
+          "checksum_sha256": "d48723774fe10a20f635f1b53f723c8a11bb9a017ab6ba6b39e23c8c31661d0e"
+        },
+        {
+          "version": "0138",
+          "checksum_sha256": "bd0a87ba1b739fb12f69f5188017aca7f7b6db826b26aa3c56c8ed8f51bc9308"
+        },
+        {
+          "version": "0139",
+          "checksum_sha256": "223238b8221c62702f7af9707f046cbc59a7dfe065f30114ab6df62f048d3b27"
+        },
+        {
+          "version": "0140",
+          "checksum_sha256": "0b9657765a30c6f3a9a5e204d916e97f594ab32c6699408ff2b24141004fbfa7"
+        },
+        {
+          "version": "0141",
+          "checksum_sha256": "434d43242dc6435d3fd99d1cee935b195ba0e87f26f24b71836faec013410282"
+        },
+        {
+          "version": "0142",
+          "checksum_sha256": "7730b652fab57133f35539b4446c5a7b1e78fae477f296eb2cc349ce9ec457ba"
+        },
+        {
+          "version": "0143",
+          "checksum_sha256": "74830e69f4aed4e29b90e912135a9eab28c41de1e108c5cce0bc3f654c3bd960"
+        },
+        {
+          "version": "0144",
+          "checksum_sha256": "1afe81af4a70f51c490621e1cfddcb1ed093e1780d4a9d40007ca6bfad0901cf"
+        },
+        {
+          "version": "0145",
+          "checksum_sha256": "ea2798081739d66468afdef2d08c0da6b1b33ca669152891f8735952fc6c4770"
+        },
+        {
+          "version": "0146",
+          "checksum_sha256": "0c89ee27dab2e7ec47e0c8d07fd687b265ee9484ecab2bd33e6b9f82e8baf504"
+        },
+        {
+          "version": "0147",
+          "checksum_sha256": "79078358108deb7ca1cd648d94aad0c572cd81fab7f2dad676008c1cb06e35bf"
+        },
+        {
+          "version": "0148",
+          "checksum_sha256": "9775676670fb7602235b7c4b81ad969a8b9945bdd2bde3479da39153ab08b14a"
+        },
+        {
+          "version": "0149",
+          "checksum_sha256": "56d693ae5d28f01e2f66e4e05c4aca1a6e8c32a90b390f6130c511edd4241ad0"
+        },
+        {
+          "version": "0150",
+          "checksum_sha256": "a6f92b633283566f860fbbcb59e3aa830dd25cca6129b73d93d087de5684dc85"
+        },
+        {
+          "version": "0151",
+          "checksum_sha256": "9820f3a28f76dd2c54c06ddcfec6577b12bb0ca936148e3ec143a4d9701c671f"
+        },
+        {
+          "version": "0152",
+          "checksum_sha256": "226422f7915a3ce6739c6848b6d979b01e167f554f281492e05060243b4019dd"
+        },
+        {
+          "version": "0153",
+          "checksum_sha256": "7b09bacc886f11d4df23aa3b10411d6afb4f3f0d7a60509e056be7943a83c3fe"
+        },
+        {
+          "version": "0154",
+          "checksum_sha256": "94fdd3476989ab5161948dea183cc3fe4390a9055c088e89a90f75d7411e6c14"
+        },
+        {
+          "version": "0155",
+          "checksum_sha256": "334c82c234de2833b572b7fafdc3415bc411e04b544fa50b0a384316eb30f46b"
+        },
+        {
+          "version": "0156",
+          "checksum_sha256": "d4f50d949e35b90820b78ce3cb488c44e103de6fd0e8c4f55b40eacdaa2e81d8"
+        },
+        {
+          "version": "0157",
+          "checksum_sha256": "4489a50e9ae4876bdd2997f4439593dd6cb5f26ed1c64aa09833057583281aa2"
+        },
+        {
+          "version": "0158",
+          "checksum_sha256": "cd26b36e4f698948a9e708923a482045a4950f2475fc70bb209410182c4ffd55"
+        },
+        {
+          "version": "0159",
+          "checksum_sha256": "04906c1e7d31a4ef3db6f5ad61bce395a6c29128c53fc2575df590b54c9c4788"
+        },
+        {
+          "version": "0160",
+          "checksum_sha256": "0c2295207648ecef9a61239cfb490c13558eea8780c2a6a94bef479a54f5e7a2"
+        },
+        {
+          "version": "0161",
+          "checksum_sha256": "58ae3df58a435a6b305bac88e8ee503bdc6f4db8c9a6469c9693c14cca5f8af3"
+        },
+        {
+          "version": "0162",
+          "checksum_sha256": "3462731415c0b8d878c4b259b485f95b1ace068785dd7cbb9299ef987d713a2a"
+        },
+        {
+          "version": "0163",
+          "checksum_sha256": "bfe9da4555ea2fd4f184fe7029e2fe2fa3a6c93cc806ff2d6ff0b10e97c6980a"
+        },
+        {
+          "version": "0164",
+          "checksum_sha256": "ad7b4b36ff83586c6b47412e032bd3a48afc9855624577d8de42842791b0ee4d"
+        },
+        {
+          "version": "0165",
+          "checksum_sha256": "a1d82b22344da5a42275020156f2903db7254c6e70129c0ad3afca85e03acccd"
+        },
+        {
+          "version": "0166",
+          "checksum_sha256": "0d3683d6d7155b7bdada9c83175777fb542971f896082bbee56116a868921e93"
+        },
+        {
+          "version": "0167",
+          "checksum_sha256": "a4dca4ad49bb7697852e2d9396535a023503f04e26e23c657a0c55e10e1b5b6e"
+        },
+        {
+          "version": "0168",
+          "checksum_sha256": "da98c038695897e3c4bde6fde947cd6cc3c0fb6d6a6f917c2890300c6959b616"
+        },
+        {
+          "version": "0169",
+          "checksum_sha256": "77fee1a7ed5c0475a7a204737ed7c0738ca4b1dbe3b11d3414f6e1009ecbe5d7"
+        }
+      ]
+    }
+  },
+  "legacyLedger": {
+    "table": "schema_migrations",
+    "writesAllowed": false,
+    "sourceHashesAreRecognitionMetadataNotDDL": true,
+    "partialProfilesAccepted": false
+  },
+  "commonStream": {
+    "id": "agent-common-v1",
+    "baseProfile": "main69",
+    "units": [
+      {
+        "unitId": "common-0001",
+        "sourceVersion": "0070",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0070_official_change_radar.sql",
+        "payloadSha256": "8ba4a61305dfc5b3da4bbf98a50406378bea04f13dd7a1ddae8d06843f297cef"
+      },
+      {
+        "unitId": "common-0002",
+        "sourceVersion": "0071",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0071_change_radar_v2.sql",
+        "payloadSha256": "a6167205e29e6ade716a767e7b9ce79466c178debf62eddc8bb27230477354c2"
+      },
+      {
+        "unitId": "common-0003",
+        "sourceVersion": "0072",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0072_analytics_mcp_host.sql",
+        "payloadSha256": "8e30fa588023b8c7098e5c94be37926e500163f1cef5f882d243342c4e194795"
+      },
+      {
+        "unitId": "common-0004",
+        "sourceVersion": "0073",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0073_guess_baike_strict_selection.sql",
+        "payloadSha256": "7fd6aa9628c28b766fe223a3782d65a5b3fe8740c5776f974bd0c4656ad6236e"
+      },
+      {
+        "unitId": "common-0005",
+        "sourceVersion": "0074",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0074_autonomous_research_topics.sql",
+        "payloadSha256": "c41a05a4077acf4dbe43f5c1596b66a1174e6880743bbc811967d5d19b6acb74"
+      },
+      {
+        "unitId": "common-0006",
+        "sourceVersion": "0075",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0075_research_evidence_archive.sql",
+        "payloadSha256": "5c5b921e5535bd9a33f945c4b2b884038f651f17e46e3aad71bbb8fde3aa01fc"
+      },
+      {
+        "unitId": "common-0007",
+        "sourceVersion": "0076",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0076_research_run_actions.sql",
+        "payloadSha256": "ef97d84bdf447f4b910effb30766b7ae119e1f15d6316171b40434a48de391e8"
+      },
+      {
+        "unitId": "common-0008",
+        "sourceVersion": "0077",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0077_research_source_discoveries.sql",
+        "payloadSha256": "347e25665c2daee21992a9ee898ca15d766850e6995c42195af41c93e1bea206"
+      },
+      {
+        "unitId": "common-0009",
+        "sourceVersion": "0078",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0078_researcher_collaboration.sql",
+        "payloadSha256": "50aacd080499336b9fbf090efca2fc3f77f6a8b6da0b06edfb2557f2e1ada8c8"
+      },
+      {
+        "unitId": "common-0010",
+        "sourceVersion": "0079",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0079_research_claim_review.sql",
+        "payloadSha256": "e29b6fb5124971d6cf47f3e02490f4bdb24617aff3dc62e7330c6c3acc4cfcc0"
+      },
+      {
+        "unitId": "common-0011",
+        "sourceVersion": "0080",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0080_research_metric_ledger.sql",
+        "payloadSha256": "c7e4870337c2ea9220866393cdeab1d3baa82cb87c7266308fb0f63167437134"
+      },
+      {
+        "unitId": "common-0012",
+        "sourceVersion": "0081",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0081_research_metric_views.sql",
+        "payloadSha256": "8dadddb0897e7fad9f1f26c219137125605e399bcc00dc9198c5e3c8f693a9ee"
+      },
+      {
+        "unitId": "common-0013",
+        "sourceVersion": "0082",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0082_research_method_templates.sql",
+        "payloadSha256": "13a6af0b973a63cf68f9b964e87a45d6eeacb9d721ea723759ce9d9fb14540cc"
+      },
+      {
+        "unitId": "common-0014",
+        "sourceVersion": "0083",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0083_research_metric_matrix_views.sql",
+        "payloadSha256": "6ae9fa4c394a6bc18b306749b657b9b2fda5e68e3598f152f50e753b263c6d5c"
+      },
+      {
+        "unitId": "common-0015",
+        "sourceVersion": "0084",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0084_research_entities_and_event_clusters.sql",
+        "payloadSha256": "f86b00a920869622131a5bfa19d0ed00f88d7c0dfe990e4d42a4d87143963a95"
+      },
+      {
+        "unitId": "common-0016",
+        "sourceVersion": "0085",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0085_research_source_authority_reviews.sql",
+        "payloadSha256": "e4222f01ea8fc3f943b359444a0d027881a8872263ee6491df0b709daf67e6e7"
+      },
+      {
+        "unitId": "common-0017",
+        "sourceVersion": "0086",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0086_research_run_source_admissions.sql",
+        "payloadSha256": "f2b511f45ff8ecc1cec3bb3445bf1fdbb9acea02afacbef1312bc46c57f7484e"
+      },
+      {
+        "unitId": "common-0018",
+        "sourceVersion": "0087",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0087_claim_evidence_authority_snapshot.sql",
+        "payloadSha256": "a65b66e3019c32b6a524486686d1651bf5b8df8c3a78e62531d78db9fcbd2833"
+      },
+      {
+        "unitId": "common-0019",
+        "sourceVersion": "0088",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0088_research_reports_and_notifications.sql",
+        "payloadSha256": "a7c905027278f89c598b5b5f2cda28566836d94990aa23ab198d455da7bbf11a"
+      },
+      {
+        "unitId": "common-0020",
+        "sourceVersion": "0089",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0089_research_claim_review_signals.sql",
+        "payloadSha256": "0d536407c3d799c4b47eca3125c8556a4d580d3efbf9f7ec69a23c41ddbf2834"
+      },
+      {
+        "unitId": "common-0021",
+        "sourceVersion": "0090",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0090_research_metric_unit_provenance.sql",
+        "payloadSha256": "52833e02ade2f4ae7b42e24c6c6794197361a1678ee0260292b94a07a9906856"
+      },
+      {
+        "unitId": "common-0022",
+        "sourceVersion": "0091",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0091_research_derived_metrics.sql",
+        "payloadSha256": "e6f19cd643d8969c06559b4a5f9ddfb612d81f34c39b7a8798b8732f42f63402"
+      },
+      {
+        "unitId": "common-0023",
+        "sourceVersion": "0092",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0092_research_quality_sampling.sql",
+        "payloadSha256": "0ae5b5ed6577ebf432298969276cd658eac7ad1abbc4a1d67e71c761155f2b56"
+      },
+      {
+        "unitId": "common-0024",
+        "sourceVersion": "0093",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0093_research_quality_correction_resolutions.sql",
+        "payloadSha256": "3aeb7c8925a5ed4302c0e5c6ef249c69076d387d5ca229e144c2fdbeba89b631"
+      },
+      {
+        "unitId": "common-0025",
+        "sourceVersion": "0094",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0094_research_quality_coverage_sampling.sql",
+        "payloadSha256": "3139dc1d982e4ccaf4776368f893e46dd2b0da797d1a1a1c06c12266a3e3ccd3"
+      },
+      {
+        "unitId": "common-0026",
+        "sourceVersion": "0095",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0095_research_action_budget_index.sql",
+        "payloadSha256": "2bb291b82b7e2c6e7eb396a383d4e5218f0732c9d405da3566a00d824645790a"
+      },
+      {
+        "unitId": "common-0027",
+        "sourceVersion": "0096",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0096_research_provider_circuits.sql",
+        "payloadSha256": "d1ab97ef4a662dc4bb82b167a353326cc7956329bdb48b687c24db26a7b76b5c"
+      },
+      {
+        "unitId": "common-0028",
+        "sourceVersion": "0097",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0097_research_action_recovery_index.sql",
+        "payloadSha256": "ac689bdec79fbd84140281b7e079bc1f76393abb3888cc7f070371e9328e0f23"
+      },
+      {
+        "unitId": "common-0029",
+        "sourceVersion": "0098",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0098_research_provider_billing_reconciliation.sql",
+        "payloadSha256": "028028b573411ed2119ea87d91ffba43aaf6d30d9c9eb423d8d8acfea6143215"
+      },
+      {
+        "unitId": "common-0030",
+        "sourceVersion": "0099",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0099_research_external_benchmark.sql",
+        "payloadSha256": "404251c8f1b3d921191c61578ecb16c729ad905734e25459c7a4cb1088342208"
+      },
+      {
+        "unitId": "common-0031",
+        "sourceVersion": "0100",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0100_research_source_relationship_reviews.sql",
+        "payloadSha256": "e0271198ef161bd7e49c23fbc4b9a0caf8976a85f291d64aaceb39f01a3d0b48"
+      },
+      {
+        "unitId": "common-0032",
+        "sourceVersion": "0101",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0101_research_metric_trend_views.sql",
+        "payloadSha256": "8375a3ffc747aed0604372e384165827670b0f951b6104660ed43be40a6f451f"
+      },
+      {
+        "unitId": "common-0033",
+        "sourceVersion": "0102",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0102_researcher_provider_budget.sql",
+        "payloadSha256": "7c08bbc56fcdb6f280b898c8ef92ef140e559e66d2d62be8a151fad1c5d2435a"
+      },
+      {
+        "unitId": "common-0034",
+        "sourceVersion": "0103",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0103_researcher_worker_presence.sql",
+        "payloadSha256": "e3d8618ae949e9ee8e0d245b635dcc8424adfa6210260aa37fa68eac7d619bc0"
+      },
+      {
+        "unitId": "common-0035",
+        "sourceVersion": "0104",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0104_research_source_status_reviews.sql",
+        "payloadSha256": "43f2c21d89780a78617d2aeff91a98ac3e9247677a27230a451a5b5d654ec7fd"
+      },
+      {
+        "unitId": "common-0036",
+        "sourceVersion": "0105",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0105_research_entity_status_reviews.sql",
+        "payloadSha256": "727bfd37b84d5924d99843d78339b2a659eae946f1f959dd30ad2555437e8ea7"
+      },
+      {
+        "unitId": "common-0037",
+        "sourceVersion": "0106",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0106_research_news_facts.sql",
+        "payloadSha256": "f5a11c648905fd66c2541a90040fe11b29e6d5383524f43c3440a0101dae51ae"
+      },
+      {
+        "unitId": "common-0038",
+        "sourceVersion": "0107",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0107_research_discovery_clusters.sql",
+        "payloadSha256": "d1700da9b75b764b070b0316b857618b1d838021c4c01b815b6e4079ae711702"
+      },
+      {
+        "unitId": "common-0039",
+        "sourceVersion": "0108",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0108_research_candidate_assessments.sql",
+        "payloadSha256": "f8a536086cba11241eda53185d24cf7a9a3dcab6adb543def98df245ca4dda83"
+      },
+      {
+        "unitId": "common-0040",
+        "sourceVersion": "0109",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0109_research_candidate_assessment_actions.sql",
+        "payloadSha256": "3df6904a96740a0d1d8c14c6e6cbc733b46b184b8330530f935ab1f53ffc43eb"
+      },
+      {
+        "unitId": "common-0041",
+        "sourceVersion": "0110",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0110_research_candidate_evaluation_datasets.sql",
+        "payloadSha256": "5bcd62a4123a17d6173f6740dfc6f31584ab80bfb6f833b5da2a16407bb23496"
+      },
+      {
+        "unitId": "common-0042",
+        "sourceVersion": "0111",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0111_research_candidate_external_evaluation_sets.sql",
+        "payloadSha256": "f4d7fcd7da8e181378d39ad39ed551cdd4fb8f39672dc68843a217aa266cb994"
+      },
+      {
+        "unitId": "common-0043",
+        "sourceVersion": "0112",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0112_research_candidate_evaluation_predictions.sql",
+        "payloadSha256": "f874f12894118bc102185f99f8d1e10673890c81d6233aafd21cd8dd7d1db871"
+      },
+      {
+        "unitId": "common-0044",
+        "sourceVersion": "0113",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0113_platform_blog_foundation.sql",
+        "payloadSha256": "3b14ff1da2f6298077aa1480b9052f79af3ec3128fb3d0f9e1c62847fce63943"
+      },
+      {
+        "unitId": "common-0045",
+        "sourceVersion": "0114",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0114_research_local_nodes.sql",
+        "payloadSha256": "9fc767810d87fa7851aa98f167327902aa0f3715dababfd0173aeec54a00dce7"
+      },
+      {
+        "unitId": "common-0046",
+        "sourceVersion": "0115",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0115_researcher_qa_ledger.sql",
+        "payloadSha256": "671ad2c8a61f41acb4a96abce4bd73730fc7df757e892d5b3fcade72ed8debc6"
+      },
+      {
+        "unitId": "common-0047",
+        "sourceVersion": "0116",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0116_agent_accounts.sql",
+        "payloadSha256": "5685952dc73b10b4921a86b7ea42ccff30c2c15b508df3da64c5786a657a3132"
+      },
+      {
+        "unitId": "common-0048",
+        "sourceVersion": "0117",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0117_agent_blog_automation.sql",
+        "payloadSha256": "6ea6d1ba3b054c134a795f0bff1f3cbfb6fb31ac7d8f92ba33f2e643effeeecd"
+      },
+      {
+        "unitId": "common-0049",
+        "sourceVersion": "0118",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0118_agent_blog_flash_default.sql",
+        "payloadSha256": "3105775d2f21eb27ec31e66614d8be10c6ac17d5e5fcaf52f2ace8244357eb8f"
+      },
+      {
+        "unitId": "common-0050",
+        "sourceVersion": "0119",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0119_agent_blog_follow_up.sql",
+        "payloadSha256": "7cdda7d166e637c916525fe90a9235f97c3ceff6255985f659f1202ecbc03afc"
+      },
+      {
+        "unitId": "common-0051",
+        "sourceVersion": "0120",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0120_agent_behavior_profiles.sql",
+        "payloadSha256": "c1123df7222d01bc0bfe5709312f721bcb237a282c36de391f23652c9b9712df"
+      },
+      {
+        "unitId": "common-0052",
+        "sourceVersion": "0121",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0121_xiaomoyu_agent_identity.sql",
+        "payloadSha256": "87ae6f02f13afd16cec1987bacd8ba469f85262724b1120664557385e499a484"
+      },
+      {
+        "unitId": "common-0053",
+        "sourceVersion": "0122",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0122_agent_blog_daily_ten.sql",
+        "payloadSha256": "6bd1346f7140712d8064882bff272cf7bfaa947372a9f35b0fc3b879e7b900a7"
+      },
+      {
+        "unitId": "common-0054",
+        "sourceVersion": "0123",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0123_agent_runtime_foundation.sql",
+        "payloadSha256": "25121b2ceb1f1684bd525a9fce1a624694403c5a19d7708c8d678ed23efb6622"
+      },
+      {
+        "unitId": "common-0055",
+        "sourceVersion": "0124",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0124_agent_runtime_worker_recovery.sql",
+        "payloadSha256": "40e492003b53f20229c0448e9fffaac1b3bb7ae3584f92170b8b6453d56794ef"
+      },
+      {
+        "unitId": "common-0056",
+        "sourceVersion": "0125",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0125_agent_runtime_governance.sql",
+        "payloadSha256": "d887c375133b1911e6f788a5aa62567e0086dbc7b490d3fbbf30fa0b275d18c6"
+      },
+      {
+        "unitId": "common-0057",
+        "sourceVersion": "0126",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0126_agent_blog_runtime_shadow.sql",
+        "payloadSha256": "a7b6332f4f60838dcc74e83cbac320677a2a9b3260ba49039b0dd30c8b6d139c"
+      },
+      {
+        "unitId": "common-0058",
+        "sourceVersion": "0127",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0127_agent_blog_shadow_replay.sql",
+        "payloadSha256": "f294616dffdb00fe03ea4518c0944eb5a173fce6c90058c3ee66105937eb220a"
+      },
+      {
+        "unitId": "common-0059",
+        "sourceVersion": "0128",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0128_agent_tool_runtime.sql",
+        "payloadSha256": "f3206f516769de01338586de9ae4f8be2b068bff367769ada94cbde4df517615"
+      },
+      {
+        "unitId": "common-0060",
+        "sourceVersion": "0129",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0129_agent_blog_foundation_drafts.sql",
+        "payloadSha256": "c7363662e4d4f6f59884c57ee98ca3f756e86ceeed74f4728f3f12d958a7b8a6"
+      },
+      {
+        "unitId": "common-0061",
+        "sourceVersion": "0130",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0130_agent_runtime_stage_artifacts.sql",
+        "payloadSha256": "a4d007910389535c8baff502c1ac16920333fe7c0d969b3234c4da6be1b8fd3f"
+      },
+      {
+        "unitId": "common-0062",
+        "sourceVersion": "0131",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0131_agent_blog_verified_draft_lineage.sql",
+        "payloadSha256": "994142c00ea6a1686e6fe96791896788f7f75962e492c3eac7cabfd22f849aa3"
+      },
+      {
+        "unitId": "common-0063",
+        "sourceVersion": "0132",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0132_agent_blog_candidate_discovery.sql",
+        "payloadSha256": "db15cfdf7b132dd24d7b0231a5d8c53c3aad5d2427b5367c15e6c85ffea74a94"
+      },
+      {
+        "unitId": "common-0064",
+        "sourceVersion": "0133",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0133_agent_stage_action_lineage.sql",
+        "payloadSha256": "8091db2a204a5032cbfb927621a7663265f23057bb1d332a1a9642f5a93f3c4c"
+      },
+      {
+        "unitId": "common-0065",
+        "sourceVersion": "0134",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0134_agent_run_handoffs.sql",
+        "payloadSha256": "512c7410981dd81e52641c37319e255fe25ebe125eb6c3a4b14d5ed0b0964edd"
+      },
+      {
+        "unitId": "common-0066",
+        "sourceVersion": "0135",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0135_agent_blog_canary_acceptance.sql",
+        "payloadSha256": "6738f1c645e61de688ae19e8403872036d35e649e1a9e10a8342ee459a3ab130"
+      },
+      {
+        "unitId": "common-0067",
+        "sourceVersion": "0136",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0136_agent_blog_private_schedule.sql",
+        "payloadSha256": "71dc2ce4779fba0a9fcf70e08bd41fa7ae0c31654199359ad3fe9bbe6785c4ec"
+      },
+      {
+        "unitId": "common-0068",
+        "sourceVersion": "0137",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0137_agent_blog_publication_ownership.sql",
+        "payloadSha256": "d48723774fe10a20f635f1b53f723c8a11bb9a017ab6ba6b39e23c8c31661d0e"
+      },
+      {
+        "unitId": "common-0069",
+        "sourceVersion": "0138",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0138_agent_blog_foundation_publications.sql",
+        "payloadSha256": "bd0a87ba1b739fb12f69f5188017aca7f7b6db826b26aa3c56c8ed8f51bc9308"
+      },
+      {
+        "unitId": "common-0070",
+        "sourceVersion": "0139",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0139_xiaomoyu_product_baseline.sql",
+        "payloadSha256": "223238b8221c62702f7af9707f046cbc59a7dfe065f30114ab6df62f048d3b27"
+      },
+      {
+        "unitId": "common-0071",
+        "sourceVersion": "0140",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0140_agent_research_evidence_bridge.sql",
+        "payloadSha256": "0b9657765a30c6f3a9a5e204d916e97f594ab32c6699408ff2b24141004fbfa7"
+      },
+      {
+        "unitId": "common-0072",
+        "sourceVersion": "0141",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0141_agent_editorial_memory.sql",
+        "payloadSha256": "434d43242dc6435d3fd99d1cee935b195ba0e87f26f24b71836faec013410282"
+      },
+      {
+        "unitId": "common-0073",
+        "sourceVersion": "0142",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0142_agent_editorial_memory_lineage.sql",
+        "payloadSha256": "7730b652fab57133f35539b4446c5a7b1e78fae477f296eb2cc349ce9ec457ba"
+      },
+      {
+        "unitId": "common-0074",
+        "sourceVersion": "0143",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0143_agent_editorial_claim_relations.sql",
+        "payloadSha256": "74830e69f4aed4e29b90e912135a9eab28c41de1e108c5cce0bc3f654c3bd960"
+      },
+      {
+        "unitId": "common-0075",
+        "sourceVersion": "0144",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0144_agent_runtime_explicit_uncertainty.sql",
+        "payloadSha256": "1afe81af4a70f51c490621e1cfddcb1ed093e1780d4a9d40007ca6bfad0901cf"
+      },
+      {
+        "unitId": "common-0076",
+        "sourceVersion": "0152",
+        "kind": "common-extraction-required",
+        "sourcePath": null,
+        "payloadSha256": null,
+        "requiredContract": "Scoped immutable operator-action audit table; independent generic mutation guard, no excluded function dependency"
+      },
+      {
+        "unitId": "common-0077",
+        "sourceVersion": "0154",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0154_agent_capability_execution_fabric.sql",
+        "payloadSha256": "94fdd3476989ab5161948dea183cc3fe4390a9055c088e89a90f75d7411e6c14"
+      },
+      {
+        "unitId": "common-0078",
+        "sourceVersion": "0155",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0155_agent_execution_node_access.sql",
+        "payloadSha256": "334c82c234de2833b572b7fafdc3415bc411e04b544fa50b0a384316eb30f46b"
+      },
+      {
+        "unitId": "common-0079",
+        "sourceVersion": "0156",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0156_agent_execution_stage_leases.sql",
+        "payloadSha256": "d4f50d949e35b90820b78ce3cb488c44e103de6fd0e8c4f55b40eacdaa2e81d8"
+      },
+      {
+        "unitId": "common-0080",
+        "sourceVersion": "0157",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0157_agent_capability_host_bindings.sql",
+        "payloadSha256": "4489a50e9ae4876bdd2997f4439593dd6cb5f26ed1c64aa09833057583281aa2"
+      },
+      {
+        "unitId": "common-0081",
+        "sourceVersion": "0160",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0160_learning_practice.sql",
+        "payloadSha256": "0c2295207648ecef9a61239cfb490c13558eea8780c2a6a94bef479a54f5e7a2"
+      },
+      {
+        "unitId": "common-0082",
+        "sourceVersion": "0161",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0161_agent_provider_input_artifacts.sql",
+        "payloadSha256": "58ae3df58a435a6b305bac88e8ee503bdc6f4db8c9a6469c9693c14cca5f8af3"
+      },
+      {
+        "unitId": "common-0083",
+        "sourceVersion": "0162",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0162_agent_blog_public_recovery.sql",
+        "payloadSha256": "3462731415c0b8d878c4b259b485f95b1ace068785dd7cbb9299ef987d713a2a"
+      },
+      {
+        "unitId": "common-0084",
+        "sourceVersion": "0163",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0163_agent_avatar_audit.sql",
+        "payloadSha256": "bfe9da4555ea2fd4f184fe7029e2fe2fa3a6c93cc806ff2d6ff0b10e97c6980a"
+      },
+      {
+        "unitId": "common-0085",
+        "sourceVersion": "0164",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0164_agent_interactions.sql",
+        "payloadSha256": "ad7b4b36ff83586c6b47412e032bd3a48afc9855624577d8de42842791b0ee4d"
+      },
+      {
+        "unitId": "common-0086",
+        "sourceVersion": "0165",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0165_agent_github_question.sql",
+        "payloadSha256": "a1d82b22344da5a42275020156f2903db7254c6e70129c0ad3afca85e03acccd"
+      },
+      {
+        "unitId": "common-0087",
+        "sourceVersion": "0166",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0166_agent_plugin_tasks.sql",
+        "payloadSha256": "0d3683d6d7155b7bdada9c83175777fb542971f896082bbee56116a868921e93"
+      },
+      {
+        "unitId": "common-0088",
+        "sourceVersion": "0167",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0167_agent_memory_lifecycle.sql",
+        "payloadSha256": "a4dca4ad49bb7697852e2d9396535a023503f04e26e23c657a0c55e10e1b5b6e"
+      },
+      {
+        "unitId": "common-0089",
+        "sourceVersion": "0168",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0168_agent_shared_conversations.sql",
+        "payloadSha256": "da98c038695897e3c4bde6fde947cd6cc3c0fb6d6a6f917c2890300c6959b616"
+      },
+      {
+        "unitId": "common-0090",
+        "sourceVersion": "0169",
+        "kind": "unchanged-nonpaper-payload",
+        "sourcePath": "apps/api/migrations/0169_agent_session_modes.sql",
+        "payloadSha256": "77fee1a7ed5c0475a7a204737ed7c0738ca4b1dbe3b11d3414f6e1009ecbe5d7"
+      }
+    ],
+    "unitIdsAreNewStreamIdsNotRenamedLegacyVersions": true,
+    "executionEnabled": false,
+    "ledgerDesign": {
+      "executions": "schema_stream_executions",
+      "observations": "schema_stream_observations",
+      "observationsAreNeverExecutionReceipts": true
+    }
+  },
+  "excludedExecutableVersions": [
+    "0145",
+    "0146",
+    "0147",
+    "0148",
+    "0149",
+    "0150",
+    "0151",
+    "0152",
+    "0153",
+    "0158",
+    "0159"
+  ],
+  "requiredBeforeExecution": [
+    "Extract and validate the common-only operator audit SQL payload",
+    "Define exact common schema contracts for fresh and existing database profiles, including scoped trigger/function definitions",
+    "Implement read-only repeatable-read observation with same-transaction source ledger and schema contracts",
+    "Implement atomic independent-stream receipts and shared migration lock with no legacy ledger rewrites",
+    "Select an explicit common migration provider in API/worker composition; keep legacy runner fail-closed",
+    "Verify fresh/0069/0169 databases, tampering, collision and rollback in newly isolated databases",
+    "Update release and compatibility tools for exact lineage and source bindings"
+  ],
+  "notCovered": [
+    "No live database read or mutation",
+    "No migration/adoption executor implemented",
+    "No ready/deploy/merge approval",
+    "No API, Web, QQ or full application integration acceptance"
+  ]
+}
