@@ -5,7 +5,7 @@
   "main": "7bbbbd1a1342789ba34d53f781228b3730a0fcd7",
   "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
   "implementationAndVerificationLfSha256": {
-    "scripts/verify-agent-main-nonpaper-candidate.mjs": "d6c1841d693ee03350477686f5da499939156a487a3ab90ad4c5bf8aaff7b1db",
+    "scripts/verify-agent-main-nonpaper-candidate.mjs": "2c033f3fe2f3ca795ba68636a6fe39888a2d9b58f2bf92df7cf11dffd6220c3a",
     "scripts/agent-public-source-revision-registry.mjs": "e487e0cdbcc87fc468a331cb056104130613c5b2db6c0fc31fbaedc1c1aa2cb2",
     "scripts/agent-public-historical-source-revisions.mjs": "19d3cd3413896e2d0d3d6ca1f3e64e1a31b12de06b08a64d99a193f949cca214",
     "scripts/verify-agent-public-historical-source-revisions-local.mjs": "3401f8b81b687ea96b707b4a966d0a66cc0fc2e840c7061c2f3a191e25b91845",
@@ -24,9 +24,9 @@
     "tests/platform/agent-public-local-regression-tools.test.mjs": "8e8a1699aa9030f8aa41d8e29eebae9db826259ad899d76fc202cc73b20989ae",
     "docs/releases/agent-public-local-regression-tools-acceptance-20261208.json": "c69f45dc499fba9ae2fb5b5b2f5e1ede2095ba5181a3be2904ef58d50ea7f898",
     "docs/releases/agent-public-source-revision-audit-r8-20261208.json": "83e77752b4f13ba0279234fca528061db3b7ebe12492297e30e4715cf02a162c",
-    "scripts/agent-public-component-admissions.mjs": "3294824f3e63bf1f8d7ff146b18a7f190c36390bb68aad114b5d49dac2c5bb55",
-    "tests/platform/agent-public-component-admissions.test.mjs": "ce259fd1219035a676fb3a131a82fcb32b9330ab41e26870a58bd3ed92a4400d",
-    "docs/releases/agent-public-component-admissions-20261208.json": "2085138a7ec929045a607de5e95f12d175a826b26baa650c96027416e16e021c",
+    "scripts/agent-public-component-admissions.mjs": "5d1f40404a69216eb18ee0ccc185fed5ea6e18bb9616287f34b93da5766f5e40",
+    "tests/platform/agent-public-component-admissions.test.mjs": "40fcfb00098a59a261fbc5d4fe75efe763f3a1a78bd1ce59dcdd124d7f7b6d8b",
+    "docs/releases/agent-public-component-admissions-20261208.json": "b8d5c8866dd9a640545ba295513925c5d763c173ec4ac66ee60af8947f170090",
     "docs/releases/agent-public-component-admissions-acceptance-20261208.json": "09101687fc8e9368e59c81a1676b2ab48a2c5ffc22f0cec2763f979b50c3c070",
     "scripts/agent-public-selected-revisions.mjs": "517f76d1d6c8875952a38bf834f227dee1e0e9e22f0e59f0539d74da2cbe4b59",
     "tests/platform/agent-public-selected-revisions.test.mjs": "6d8a153fcfa5d1a38c97aff606118f35721b7c4f2063841b0fa61391d19f7d63",
@@ -193,13 +193,14 @@
     "tests/platform/cloud-save-disabled.test.cjs": "26fdc3abeab3f7408139ffc15d052e8ae798632360f265dfe22014be84fdac26",
     "tests/platform/community-contract.test.cjs": "1733b7aaf7d90b12ecf953831e604b730bd348b2054c936f1fcb1f08ef17d31f",
     "docs/releases/agent-public-default-test-compatibility-20261211.json": "c04056086384bec03997a0d16b520dee10a03dcf239d7e07f4ce927ba7af916f",
-    "docs/releases/agent-public-inventory-environment-revision-20261211.json": "8afc90636c11bcabf934a4f83c82c66c17ee7760ac841a2a2713df4213e131c3"
+    "docs/releases/agent-public-inventory-environment-revision-20261211.json": "8afc90636c11bcabf934a4f83c82c66c17ee7760ac841a2a2713df4213e131c3",
+    "docs/releases/agent-public-host-barrier-concurrency-revision-20261211.json": "f1fef0d4623a6c6830a4e39c925f4ef11a64bc6e513a35b33462e46be0d84cc5"
   },
   "verifierRevision": {
     "path": "scripts/verify-agent-main-nonpaper-candidate.mjs",
     "previousGitBlob": "08e097fbac2751809224ac5419a87ed5c1a35f38",
     "previousLfSha256": "12f9388f40638dc2581d88c1b36284647e3ce6a5ffa1df3e573d20440917ccca",
-    "lfSha256": "d6c1841d693ee03350477686f5da499939156a487a3ab90ad4c5bf8aaff7b1db",
+    "lfSha256": "2c033f3fe2f3ca795ba68636a6fe39888a2d9b58f2bf92df7cf11dffd6220c3a",
     "change": "Resolve only the reviewed exact LF revision chains, retain original source-commit and held-file checks, bind registry/receipt/current source bytes to index, preserve the original disposition approval and chain its prior verifier hash explicitly. Recognize nonpaper control naming; only the exactly pinned classifier and its negative fixture are checked by source hash and boundary tests rather than treating classifier strings as live imports."
   },
   "units": {
@@ -4564,5 +4565,21 @@
       "real SQL COMMIT network reply loss",
       "remote CI/GitGuardian on a final uncommitted candidate"
     ]
+  },
+  "hostBarrierConcurrencyFollowup": {
+    "date": "2026-12-11",
+    "sourceOnly": true,
+    "baselineCommit": "bd548979e139264b8a20abfb5a7a23e60549b3b6",
+    "revisionRecord": "docs/releases/agent-public-host-barrier-concurrency-revision-20261211.json",
+    "priorApprovalRetained": {
+      "path": "E:/CodexData/build/Right/agent-pr12-host-concurrency-bindings-20261211-t1/agent-public-source-registry-integration-acceptance-20261208.json.before",
+      "sha256": "368959f3354a75391f0904c8f84ad6079ef0c3be7b4bee5f79816b5cc23c8cea"
+    },
+    "previousBehavioralResultsApplyToPriorSource": true,
+    "currentAffectedAcceptancePending": true,
+    "committed": false,
+    "pushed": false,
+    "readyToMerge": false,
+    "readyToDeploy": false
   }
 }

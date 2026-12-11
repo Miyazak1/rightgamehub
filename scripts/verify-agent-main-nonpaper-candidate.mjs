@@ -52,6 +52,7 @@ export async function verifyCandidate(root,planFile,out){
  sourceReviewFiles.push("tests/platform/api-foundation.test.cjs","tests/platform/guess-baike-automation.test.cjs","tests/platform/storage-capacity-service.test.cjs","tests/client/embedded-component-css.test.cjs","tests/client/harness-adapter.test.cjs","tests/client/official-tools.test.cjs","tests/client/platform-client.test.cjs","docs/releases/agent-public-default-test-source-restoration-20261211.json");
  sourceReviewFiles.push("tests/helpers/docker-copy-contract.cjs","tests/platform/docker-copy-contract.test.cjs","tests/platform/creator-doctor.test.cjs","tests/platform/isolated-web-validator.test.cjs","tests/platform/cloud-save-disabled.test.cjs","tests/platform/community-contract.test.cjs","docs/releases/agent-public-default-test-compatibility-20261211.json");
  sourceReviewFiles.push("docs/releases/agent-public-inventory-environment-revision-20261211.json");
+ sourceReviewFiles.push('docs/releases/agent-public-host-barrier-concurrency-revision-20261211.json');
  assert.deepEqual(Object.keys(sourceApproval.implementationAndVerificationLfSha256).sort(),sourceReviewFiles.sort());
  assert.equal(git('show',':'+sourceApprovalFile).replace(/\r\n?/g,'\n'),fs.readFileSync(path.join(root,sourceApprovalFile),'utf8').replace(/\r\n?/g,'\n'),'SOURCE_REGISTRY_APPROVAL_INDEX_CHANGED');
  // The exact pinned classifier and its negative-case fixture contain rejection

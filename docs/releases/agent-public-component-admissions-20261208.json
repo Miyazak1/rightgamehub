@@ -2555,5 +2555,10 @@
   "componentRevision": {
     "path": "docs/releases/agent-public-inventory-environment-revision-20261211.json",
     "lfSha256": "8afc90636c11bcabf934a4f83c82c66c17ee7760ac841a2a2713df4213e131c3"
+  },
+  "hostBarrierRevision": {
+    "path": "docs/releases/agent-public-host-barrier-concurrency-revision-20261211.json",
+    "lfSha256": "f1fef0d4623a6c6830a4e39c925f4ef11a64bc6e513a35b33462e46be0d84cc5",
+    "scope": "source-bytes-only"
   }
 }

@@ -91,7 +91,7 @@ export function createHostWriterBarrier({roles,retainedWriters,protectedContaine
  if(!Array.isArray(roles)||roles.length!==4||roles.map(r=>r.role).sort().join(',')!==names.join(',')||!Array.isArray(retainedWriters)||!Array.isArray(protectedContainers)||!lease?.assertHeld||!fence?.assertHeld)fail('PUBLIC_HOST_SCOPE_REQUIRED');
  const entries=[...roles.map(r=>({...r.original,role:r.role,kind:'role'})),...retainedWriters.map(r=>({...r,role:'retained-writer',kind:'retained'})),...protectedContainers.map(r=>({...r,role:'protected',kind:'protected'}))];
  if(entries.some(r=>!id(r.id)||typeof r.fingerprint!=='string')||new Set(entries.map(r=>r.id)).size!==entries.length||entries.filter(r=>r.kind!=='protected').some(r=>!r.running||r.paused))fail('PUBLIC_HOST_SCOPE_INVALID');
- const expected=new Map(entries.map(r=>[r.id,{running:r.running,paused:r.paused}]));let state='new';
+ const expected=new Map(entries.map(r=>[r.id,{running:r.running,paused:r.paused}]));let state='new',busy=false;
  const check=async()=>{
   lease.assertHeld();await fence.assertHeld();for(const file of inputFiles)verifyFileReceipt(file);
   const ids=(await run(['ps','-aq','--no-trunc'])).trim().split(/\s+/).filter(Boolean).sort();
@@ -111,7 +111,15 @@ export function createHostWriterBarrier({roles,retainedWriters,protectedContaine
   if(action==='stop'&&now.State.ExitCode!==0)fail('PUBLIC_HOST_UNCLEAN_STOP_REVIEW_REQUIRED');
   lease.append('OPERATION_OBSERVED',{action,role:entry.role,targetId:entry.id});
  };
- const guard=async fn=>{try{return await fn();}catch(error){state='review';lease.review(/^[A-Z][A-Z0-9_]{0,99}$/.test(error.code??'')?error.code:'PUBLIC_HOST_BARRIER_REVIEW_REQUIRED');throw error;}};
+ const guard=async fn=>{
+  // Reserve this barrier before the first await. A second caller must neither
+  // repeat a lifecycle command nor consume the same one-way ownership transfer.
+  // Refusing that caller does not poison the operation already in progress.
+  if(busy)fail('PUBLIC_HOST_CONCURRENT_OPERATION_REFUSED');busy=true;
+  try{return await fn();}
+  catch(error){state='review';lease.review(/^[A-Z][A-Z0-9_]{0,99}$/.test(error.code??'')?error.code:'PUBLIC_HOST_BARRIER_REVIEW_REQUIRED');throw error;}
+  finally{busy=false;}
+ };
  return Object.freeze({
   establish:()=>guard(async()=>{
    if(state!=='new')fail('PUBLIC_HOST_NO_AUTOMATIC_RETRY');await check();

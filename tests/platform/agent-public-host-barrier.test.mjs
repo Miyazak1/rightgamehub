@@ -64,3 +64,30 @@ test('scope overlaps and arbitrary Docker actions are rejected before invoking a
  const f=fixture();assert.throws(()=>createHostWriterBarrier({...f,protectedContainers:[...f.protectedContainers,f.retainedWriters[0]]}),/SCOPE_INVALID/);f.lease.finish();
  for(const args of [['start',digest('a')],['unpause',digest('a')],['restart',digest('a')],['stop','fixture-api'],['exec',digest('a'),'node'],['pause','--all'],['compose','up','-d']])assert.throws(()=>hostBarrierDocker(args),/OPERATION_REFUSED/);
 });
+
+test('concurrent establishment is refused before a second lifecycle command and does not poison the active publisher',async()=>{
+ const f=fixture();let enter,release,blocked=false;
+ const entered=new Promise(resolve=>enter=resolve),hold=new Promise(resolve=>release=resolve);
+ const barrier=createHostWriterBarrier({...f,run:async args=>{
+  if(args[0]==='stop'&&!blocked){blocked=true;enter();await hold;}
+  return f.run(args);
+ }}),first=barrier.establish();first.catch(()=>{});
+ await entered;
+ try{await assert.rejects(barrier.establish(),{code:'PUBLIC_HOST_CONCURRENT_OPERATION_REFUSED'});}
+ finally{release();await first;f.lease.abandon();}
+ assert.equal(barrier.state,'established');
+ assert.equal(f.calls.filter(a=>['stop','pause'].includes(a[0])).length,5);
+ assert.equal(verifyHostJournal(f.lease.events).entries,12);
+});
+
+test('barrier ownership can be transferred to only one concurrent handover controller',async()=>{
+ const f=fixture(),barrier=createHostWriterBarrier(f);await barrier.establish();
+ const first=barrier.transfer();first.catch(()=>{});
+ try{
+  await assert.rejects(barrier.transfer(),{code:'PUBLIC_HOST_CONCURRENT_OPERATION_REFUSED'});
+  const scope=await first;assert.equal(scope.roles.length,4);assert.equal(barrier.state,'transferred');
+  const events=fs.readFileSync(f.lease.events,'utf8').trim().split('\n').map(line=>JSON.parse(line));
+  assert.equal(events.filter(row=>row.event==='HOST_BARRIER_TRANSFERRED').length,1);
+  assert(!events.some(row=>row.event==='MANUAL_REVIEW_REQUIRED'));
+ }finally{await first.catch(()=>{});f.lease.abandon();}
+});

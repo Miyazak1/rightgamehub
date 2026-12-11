@@ -33,6 +33,17 @@ export function validateComponentAdmissions({manifest,plan,readFile,readIndex,re
    ensure(hash(r.lfSha256)&&r.lfSha256!==r.previousLfSha256&&/^[a-f0-9]{40}$/.test(r.indexBlob),'COMPONENT_REVISION_TARGET_INVALID');revised.set(r.path,r);
   }
  }
+ // This successor has a separate, fixed scope. It cannot rewrite the frozen
+ // cohort or replace the earlier environment-inventory revision.
+ ensure(manifest.hostBarrierRevision?.path==='docs/releases/agent-public-host-barrier-concurrency-revision-20261211.json','COMPONENT_HOST_BARRIER_REVISION_REQUIRED');
+ const hostRevision=document(manifest.hostBarrierRevision);
+ ensure(hostRevision.schemaVersion==='agent-public-host-barrier-concurrency-revision-v1'&&hostRevision.behavioralAcceptanceGranted===false&&hostRevision.readyToMerge===false&&hostRevision.readyToDeploy===false,'COMPONENT_HOST_REVISION_CANNOT_GRANT_RELEASE');
+ const hostScope=['scripts/agent-public-host-barrier.mjs','tests/platform/agent-public-host-barrier.test.mjs'];
+ ensure(Array.isArray(hostRevision.files)&&JSON.stringify(hostRevision.files.map(r=>r.path))===JSON.stringify(hostScope),'COMPONENT_HOST_REVISION_SCOPE_CHANGED');
+ for(const r of hostRevision.files){const prior=manifest.files.find(f=>f.path===r.path);
+  ensure(prior&&!revised.has(r.path)&&typeof r.previousBody==='string'&&sourceLfSha256(r.previousBody)===prior.lfSha256&&r.previousLfSha256===prior.lfSha256&&blob(Buffer.from(r.previousBody))===prior.indexBlob&&r.previousBlob===prior.indexBlob&&prior.indexBlob===expected.get(r.path),'COMPONENT_HOST_REVISION_PRIOR_CHANGED');
+  ensure(hash(r.lfSha256)&&r.lfSha256!==r.previousLfSha256&&/^[a-f0-9]{40}$/.test(r.indexBlob),'COMPONENT_HOST_REVISION_TARGET_INVALID');revised.set(r.path,r);
+ }
  ensure(Array.isArray(manifest.files)&&manifest.files.length===expected.size,'COMPONENT_FILE_SCOPE_CHANGED');
  for(const f of manifest.files){
   ensure(expected.has(f.path)&&!files.has(f.path)&&componentFileRole(f.path)===f.role&&f.role!==null,'COMPONENT_FILE_UNKNOWN_OR_DUPLICATE');
