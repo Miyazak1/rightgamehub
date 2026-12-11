@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "agent-public-historical-receipt-query-acceptance-v1",
+  "date": "2026-12-09",
+  "result": "PUBLIC_HISTORICAL_RECEIPT_QUERIES_SCOPED_ACCEPTED",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "implementationAndVerificationLfSha256": {
+    "scripts/agent-public-historical-receipt-queries.mjs": "bfbaad0d99372651f495af4d943255982b297618e6198c4b458644c668a40007",
+    "docs/releases/agent-public-historical-receipt-query-extraction-20261209.json": "47245b0c26a2cc62c98da88fc17adf49a42b0c153b18cb083bf4e4d2ca1dfe3f",
+    "tests/platform/github-search-online-sql-db.test.cjs": "9f0fd535322a4050248a827ec7af06a6762325d9274b5b949f295425ce055891",
+    "tests/platform/qq-independent-release-db.test.cjs": "8f73fb6c447496b4497e37631bbd40dca4dda7ed6e00f0b4d8966179e990db53",
+    "tests/platform/qq-observation-release-db.test.cjs": "64d474bf504732d72a6460312491c4ab0f0ffc1da42424a5c7334daf302a2ed5"
+  },
+  "fixedGitOriginsVerified": 3,
+  "exactDeclarations": 4,
+  "historicalTestBodiesUnchanged": true,
+  "importOnlyRevisions": true,
+  "selectContracts": 7,
+  "receiptQueries": 2,
+  "invalidTimestampsRefused": true,
+  "image": "sha256:3b1df110bc8f4d13c33549956885a6dd532995066a9340170227d5b59d5de2bd",
+  "records": [
+    {
+      "path": "tests/platform/github-search-online-sql-db.test.cjs",
+      "proof": {
+        "path": "E:\\CodexData\\build\\Right\\agent-public-receipt-query-db-20261209-t1\\probe.json",
+        "sha256": "5971774ed8a9976cb5497b95f8060679e96fdeeb405b0f14934cccaf82f04307"
+      },
+      "result": "PUBLIC_DATABASE_PROBE_PASSED_REMAINING_SCOPE_PENDING",
+      "records": [
+        {
+          "file": "tests/platform/github-search-online-sql-db.test.cjs",
+          "exitCode": 0,
+          "error": null,
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      ],
+      "existingServicesChanged": false
+    },
+    {
+      "path": "tests/platform/qq-independent-release-db.test.cjs",
+      "proof": {
+        "path": "E:\\CodexData\\build\\Right\\agent-public-receipt-query-db-20261209-t2\\probe.json",
+        "sha256": "8c4e007554dbfd65af83b394c2ac58afd5576545c7e9331638eaf32be88a6705"
+      },
+      "result": "PUBLIC_DATABASE_PROBE_PASSED_REMAINING_SCOPE_PENDING",
+      "records": [
+        {
+          "file": "tests/platform/qq-independent-release-db.test.cjs",
+          "exitCode": 0,
+          "error": null,
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      ],
+      "existingServicesChanged": false
+    },
+    {
+      "path": "tests/platform/qq-observation-release-db.test.cjs",
+      "proof": {
+        "path": "E:\\CodexData\\build\\Right\\agent-public-receipt-query-db-20261209-t3\\probe.json",
+        "sha256": "c9cb6d1e830ad00e5dc18fd91ae152adcc2a21c6949d4cec29d0e25eb8649d14"
+      },
+      "result": "PUBLIC_DATABASE_PROBE_PASSED_REMAINING_SCOPE_PENDING",
+      "records": [
+        {
+          "file": "tests/platform/qq-observation-release-db.test.cjs",
+          "exitCode": 0,
+          "error": null,
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      ],
+      "existingServicesChanged": false
+    }
+  ],
+  "postgresVariant": "17",
+  "existingServicesChanged": false,
+  "network": "none",
+  "privateHostEntrypointsRestored": false,
+  "onlineTouched": false,
+  "modelsInvoked": false,
+  "oldTasksRetried": false,
+  "fullRegressionAccepted": false,
+  "candidateGateIntegrationPending": false,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "sourceBoundaryObservation": {
+    "proof": {
+      "path": "E:/CodexData/temp/agent-public-candidate-operator-contracts-20261209-t1/acceptance.json",
+      "sha256": "258b5aab6884e5cdb7c852ad787b5f2883524fb51f7f351897f90d3b3873065e"
+    },
+    "sourceBoundaryPhasePassed": true,
+    "fullCandidateAccepted": false,
+    "exitCode": 2
+  }
+}

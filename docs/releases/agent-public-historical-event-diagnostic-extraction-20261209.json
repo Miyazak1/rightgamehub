@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "agent-public-historical-event-diagnostic-extraction-v1",
+  "date": "2026-12-09",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "origins": [
+    {
+      "path": "scripts/diagnose-final-audit-readonly.mjs",
+      "sourceBlob": "d47f31e8aba8b76ac543c048af348c8a8977fe91",
+      "sourceLfSha256": "547b94f03db948c9586b08c81c4365785b1a8209abc2a1e5a17d7c63a5b98dd7"
+    }
+  ],
+  "parts": [
+    {
+      "name": "classifyPendingEvent",
+      "sourcePath": "scripts/diagnose-final-audit-readonly.mjs",
+      "sourceFragment": "export function classifyPendingEvent(e){return e.aggregate_type==='stage'&&e.event_type==='stage.available'&&e.status==='pending'&&e.attempts===0&&!e.lease_until&&e.stage_id&&e.run_id&&e.payload_binding_matches===true&&['succeeded','skipped','failed','cancelled'].includes(e.stage_status)&&['succeeded','rejected','failed','cancelled'].includes(e.run_status)?'PENDING_NOTIFICATION_FOR_TERMINAL_STAGE':'REQUIRES_EVENT_SPECIFIC_REVIEW';}",
+      "prefix": "",
+      "suffix": "",
+      "sourceFragmentLfSha256": "4be39e8532dc12cb2a1dc2bed8a64b2bc0fa23562c312e12eb948d91a86aa87f"
+    },
+    {
+      "name": "summarizePendingEvents",
+      "sourcePath": "scripts/diagnose-final-audit-readonly.mjs",
+      "sourceFragment": "export function summarizePendingEvents(events){const map=new Map();for(const e of events){const group={event:e.event_type,status:e.status,attempts:e.attempts,workflow:e.workflow_key,runStatus:e.run_status,stageStatus:e.stage_status,bindingMatches:e.payload_binding_matches===true,classification:classifyPendingEvent(e)},key=JSON.stringify(group);if(!map.has(key))map.set(key,{...group,count:0});map.get(key).count++;}return{eventsInspected:events.length,runCount:new Set(events.map(e=>e.run_id).filter(Boolean)).size,groups:[...map.values()],eventStatusesModified:false};}",
+      "prefix": "",
+      "suffix": "",
+      "sourceFragmentLfSha256": "f21e73db9a75841264c1ef17efa804c884d4696d3c0c0f94b59c43c0b92e353e"
+    }
+  ],
+  "header": "// Pure terminal-event classification contracts from the fixed historical source.\n// Importing or calling performs no host operation, query or ledger mutation.\n",
+  "modulePath": "scripts/agent-public-historical-event-diagnostic-contracts.mjs",
+  "moduleLfSha256": "a23872b0da5c0c0e0c1b9c4b0dbe4c70d0a361bb1a6d0d1f56d37cefe6ab6ca0",
+  "testRevision": {
+    "path": "tests/platform/final-audit-diagnostic.test.mjs",
+    "sourceBlob": "11dfeeb0ede4198110bf27a9edba03637bb509f2",
+    "previousLfSha256": "861067251738c1df6af795f360aa47cb9667f1be2c82db9522dc3ca3b9b74fa1",
+    "lfSha256": "491573874e86d9b2410ba143cdb89385f8ffeee3417b095336db43bee11fb129",
+    "previousImport": "../../scripts/diagnose-final-audit-readonly.mjs",
+    "change": "Only the import path changes. Original test names, bodies, malformed/uncertain evidence, drift refusal, rollback injection and isolated context assertions remain byte-identical. No legacy deployment/diagnostic entrypoint is restored or executed."
+  },
+  "privateHostEntrypointsRestored": false,
+  "wholeHistoricalModulesCopied": false,
+  "executionAuthorized": false,
+  "fullRegressionAccepted": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

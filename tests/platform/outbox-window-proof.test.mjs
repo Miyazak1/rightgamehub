@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {assessOutboxWindow,legacyQQParticipantStatements} from '../../scripts/agent-server-cutover.mjs';
+import {assessOutboxWindow,legacyQQParticipantStatements} from '../../scripts/agent-public-historical-window-proof-contracts.mjs';
 test('missing, malformed or inconsistent outbox proof is never an idle window',()=>{
  for(const proof of [null,{}, {total:'11',retainedCompleted:11},{total:11,retainedCompleted:12},{total:-1,retainedCompleted:0},{total:1,retainedCompleted:0.5},{total:Infinity,retainedCompleted:0}])assert.throws(()=>assessOutboxWindow(proof),/INVALID_OUTBOX_WINDOW_PROOF/);
  assert.equal(assessOutboxWindow({total:12,retainedCompleted:11}).blocking,1);

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "agent-public-release-review-acceptance-v1",
+  "date": "2026-12-04",
+  "result": "LOCAL_PUBLIC_RELEASE_METADATA_COMPONENT_ACCEPTED",
+  "revisionManifest": {
+    "path": "docs/releases/agent-public-operational-compatibility-revisions-20261204.json",
+    "sha256": "1db4a252923c3a9e22c350557d83b155e0fd8d9cfd7f3e6256b0aae6a266c33d"
+  },
+  "publicReadonlySubsets": [
+    {
+      "path": "scripts/agent-production-baseline-readonly.cjs",
+      "lfSha256": "2348416ef1da0c88223c4e856437c4d0d871309766fff16a3e4efca44d02b237"
+    },
+    {
+      "path": "scripts/agent-server-readonly-probe.cjs",
+      "lfSha256": "9cfaf7ee9d05cef1e54ac18cdf0d31d00978990013f4101164cc30bbf3b69c67"
+    }
+  ],
+  "implementationLfSha256": {
+    "scripts/agent-public-release-common.mjs": "a5fbc8d5191a57de06c03e6f86468cf7d421935fc0fc8612ad1ff9fc0dc1d029",
+    "scripts/agent-public-release-review.mjs": "f1cc5b97058b5458104fb74bb82cd737b4d86c42bab3598df9cff8ccf9410fb1"
+  },
+  "verificationLfSha256": {
+    "tests/platform/agent-public-release-common.test.mjs": "7fbd52b1f991f7141043801d138eb33932b576313731503be8ae35adc191794e",
+    "tests/platform/agent-public-release-review.test.mjs": "fe303c4f5de02b387885aaffb88d4d59002a3c820100880242c32b7c12b1c6b3",
+    "scripts/verify-agent-public-release-review-local.mjs": "4ac816cfbae5373866f226d535be9dca04962d91bc8231fd1537ad0def9225a2"
+  },
+  "dataLfSha256": {
+    "docs/releases/agent-public-production-spec.example.json": "f260a93bec575f569ccb814004bcd4b9c1f1a5a7ece21f575ce4192523dd07bd"
+  },
+  "unit": {
+    "tests": 17,
+    "pass": 17,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "realMetadata": {
+    "dockerAndCompose": true,
+    "simulatedApplicationProcesses": true,
+    "privateRecordRetained": true,
+    "executionLocked": true,
+    "commandsGenerated": false,
+    "databaseReadsPending": true,
+    "writerBarrierPending": true,
+    "oldLocksRetained": 3,
+    "retainedWriterCount": 1,
+    "fixturesRemoved": true,
+    "existingServicesChanged": false
+  },
+  "proofs": [
+    {
+      "path": "E:/CodexData/temp/agent-public-release-review-20261204-t4/acceptance.json",
+      "sha256": "4a05607d52985cb4cd16f459e9664794b6b2fdcc936976faf219e824a6313767"
+    },
+    {
+      "path": "E:/CodexData/temp/agent-public-release-review-20261204-t4/tests.tap",
+      "sha256": "6df256554af4b00a4f95f018c09d1c565cdc9ec3d85b668ea9e1bac59c2ab49e"
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-release-review-20261204-t3/acceptance.json",
+      "sha256": "94e45c1022823a0c7f0ba8868348188361b8c16d578ab3f73f92990d895123d6"
+    }
+  ],
+  "limits": {
+    "fullFinalRegressionPending": true,
+    "legacyExecutionContractsPending": true,
+    "releaseAndRollbackExecutionPending": true,
+    "realQQLoginUsed": false,
+    "realDatabaseUsed": false,
+    "realModelCalls": 0,
+    "onlineTouched": false,
+    "oldTasksRetried": false,
+    "readyToMerge": false,
+    "readyToDeploy": false
+  }
+}

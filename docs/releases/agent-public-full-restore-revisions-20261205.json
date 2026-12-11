@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "agent-public-full-restore-revisions-v1",
+  "status": "api-full-application-logical-restore-accepted-remaining-integration-pending",
+  "revisions": [
+    {
+      "path": "scripts/agent-database-restore-drill.mjs",
+      "previousGitBlob": "8e1eab044b9d11976751c7c84f00ca6e000ddc69",
+      "previousLfSha256": "ae93cfd6463ccc5681867f0d0f161bbfe9864b06b15d2c69e9e05a6b339a6250",
+      "reason": "Separate new isolated cluster bootstrap administrator from the restored ordinary application role; default logical-only restore behavior retained"
+    }
+  ],
+  "newImplementationFiles": [],
+  "newVerificationFiles": [
+    "tests/platform/agent-public-restore-fixture.mjs",
+    "scripts/verify-agent-public-full-restore-local.mjs"
+  ],
+  "existingRestoreLibraryReused": "scripts/agent-database-restore-drill.mjs",
+  "businessSourceChanges": false,
+  "freshSourceDatabasesOnly": true,
+  "retainedIsolatedTargetsOnly": true,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "apiProof": "E:/CodexData/build/Right/agent-public-full-restore-20261205-t5/acceptance.json",
+  "apiProofSha256": "c5609cd1ed4b404caebc3e5721805843172d009b15d7ff8e0f3a671c551ad6ac",
+  "fullApplicationLogicalRestoreAccepted": true,
+  "ordinaryDatabaseRole": true,
+  "applicationAfterRestoreHttpTested": true,
+  "crossDatabaseAtomic": false,
+  "externalVolumesCovered": false,
+  "clusterRoleCredentialsRestored": false,
+  "actualApplicationFailoverTested": false
+}

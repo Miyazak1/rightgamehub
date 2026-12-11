@@ -1,12 +1,14 @@
+import {parseArgs} from 'node:util';
 import { mkdir, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadCoursewareInventory } from '../packages/creator-tools/src/courseware-toolkit.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const templateRoot = path.join(root, 'templates', 'courseware');
-const targetRoot = path.join(root, 'apps', 'web', 'public', 'learning', 'courseware');
-const generatedFile = path.join(root, 'packages', 'platform-client', 'src', 'generated-learning-items.mjs');
+const {values:options}=parseArgs({options:{'template-root':{type:'string'},'public-root':{type:'string'},'generated-file':{type:'string'}}});
+const templateRoot = options['template-root']?path.resolve(options['template-root']):path.join(root, 'templates', 'courseware');
+const targetRoot = options['public-root']?path.join(path.resolve(options['public-root']),'learning/courseware'):path.join(root, 'apps', 'web', 'public', 'learning', 'courseware');
+const generatedFile = options['generated-file']?path.resolve(options['generated-file']):path.join(root, 'packages', 'platform-client', 'src', 'generated-learning-items.mjs');
 const subjectLabels = {
   mathematics:{ 'zh-CN':'数学',en:'Mathematics' }, physics:{ 'zh-CN':'物理',en:'Physics' }, chemistry:{ 'zh-CN':'化学',en:'Chemistry' },
 };

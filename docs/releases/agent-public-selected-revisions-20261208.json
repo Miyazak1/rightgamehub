@@ -1,0 +1,1601 @@
+{
+  "schemaVersion": "agent-public-selected-revisions-v1",
+  "date": "2026-12-08",
+  "main": "7bbbbd1a1342789ba34d53f781228b3730a0fcd7",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "files": [
+    {
+      "path": "apps/qq-channel/src/cli.mjs",
+      "sourceBlob": "18e57fcd0ef120cdd0ac1bc939b82fc8c6dd67b0",
+      "sourceLfSha256": "8d7276e6c11b921df057560381312a5a8d892db0f3a0d3ef135c693dcf57808d",
+      "indexBlob": "53dee1136ca2c8b9e33be33e76a61dfe7527f70e",
+      "lfSha256": "40e58e55837f274d2d4c2616cd15a91c4b763da9e06022d509883c932ddebd5a",
+      "deltaSha256": "ab5212b202b7a68f4c623861eb585edb87d00815d282a4ee1edb2277b0ebd4a0",
+      "review": "Add the shared QQ startup-window guard before binding the channel runtime. Existing pool, login management, shutdown handling and all other commands remain unchanged.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-publication-fence-acceptance-20261204.json",
+        "lookup": [
+          "revisionLfSha256",
+          "apps/qq-channel/src/cli.mjs"
+        ],
+        "lfSha256": "382603f9ff5500c0606421cef327b8f7ebb79292eda0c8a0bc06f17b96e5c432",
+        "scope": "source-bytes-only"
+      }
+    },
+    {
+      "path": "apps/qq-channel/src/repository.mjs",
+      "sourceBlob": "1d29df1daa9fb9067c1948c9e4dc76de0de9ce44",
+      "sourceLfSha256": "550d0c17b39b0a5f40c97e12a71ffa3d376affca62c27b23d7ee78b0e8c7702c",
+      "indexBlob": "8b960e2c8b06c2323dc480146b9df8513ea98874",
+      "lfSha256": "ea6b0f01b17c7c3e4471e531cc3af605296b389fff52c0c5bb471115e9399cfb",
+      "deltaSha256": "715c99c6ef9898572936c6bbc40af1555aa21c7393cc404cf6bd0b7e33e5dc42",
+      "review": "Acquire the shared publication session around the existing QQ advisory lock, release both locks in finally, and reject admission during publication. Destroy uncertain connections; retain existing policy and transaction checks.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-publication-fence-acceptance-20261204.json",
+        "lookup": [
+          "revisionLfSha256",
+          "apps/qq-channel/src/repository.mjs"
+        ],
+        "lfSha256": "382603f9ff5500c0606421cef327b8f7ebb79292eda0c8a0bc06f17b96e5c432",
+        "scope": "source-bytes-only"
+      }
+    },
+    {
+      "path": "scripts/agent-database-restore-drill.mjs",
+      "sourceBlob": "8e1eab044b9d11976751c7c84f00ca6e000ddc69",
+      "sourceLfSha256": "ae93cfd6463ccc5681867f0d0f161bbfe9864b06b15d2c69e9e05a6b339a6250",
+      "indexBlob": "c0e32e69fbfbda9175cd7dc0785b37eb8841970d",
+      "lfSha256": "72ac3fc9745c6b3fbf1404d71bfbdc3ed24767db5f01dfd4e19335d343acb6d6",
+      "deltaSha256": "f55364d60641ae7f458f0f32928211c1cb0698a8f93fb46b4bd773d45b257705",
+      "review": "Expose bounded restore timeouts and a new-target bootstrap owner for ordinary-owner tests; validate fresh isolated target identity before starting it and record failure phase. Existing source backup and full fingerprint comparisons remain; this mixed host entry is not authorized for execution.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-compatibility-qa-revisions-acceptance-20261208.json",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/agent-database-restore-drill.mjs"
+        ],
+        "lfSha256": "e0823e5d8af801a1f0feb3b299c4c777b22d5d833069dcbb448e8d857aeaa87e",
+        "scope": "source-bytes-only"
+      }
+    },
+    {
+      "path": "scripts/agent-recovery-drill-common.mjs",
+      "sourceBlob": "880ae78e3a49ecaf5d96c2655d1171ae26a119b1",
+      "sourceLfSha256": "cbbc91f0c51e325fafa127c847088436de38e6ffd82aad056d9b97196de4ad8a",
+      "indexBlob": "5850ab4f4f4cfb193a94945f5edce327f9033a48",
+      "lfSha256": "38fc089987bb179c0d4d1b82490d820e5463699ad051469d67b694d0e8a7acad",
+      "deltaSha256": "f89e197251d396a9257f05717d342083953189cc7186422e42144fc419076f08",
+      "review": "Retain the existing command error metadata and every pinned old file, lock, role fingerprint, closed-feature flag, authority and schedule check. Replace the two executable imports from a historical release directory with reviewed local fingerprint, closed-feature keys, twelve public read-only window rows and the same local outbox rules; no old release code executes.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-historical-release-review-acceptance-20261209.json",
+        "lookup": [
+          "recoveryHostContext",
+          "implementationAndVerificationLfSha256",
+          "scripts/agent-recovery-drill-common.mjs"
+        ],
+        "lfSha256": "f358ab256907da0ad96555ff33ae88c1a0d5ad7bd184e8bef00a55a8a07f7a89",
+        "scope": "source-bytes-only"
+      }
+    },
+    {
+      "path": "scripts/generate-agent-cutover-files.mjs",
+      "sourceBlob": "82ded0f82acba54dfdf00e502436fd106d9dbeb8",
+      "sourceLfSha256": "2ef932036bf608a8279318939df25b6dee0c56fd07f71afae19e8ffd4f75cfc7",
+      "indexBlob": "ef7ec5553d83d014d44922458fd6cd069111737e",
+      "lfSha256": "dbf3ba62499ad981c9721b259d56006cc3721f7f17c7184211f41b80987dd8e2",
+      "deltaSha256": "3d84eb6185f0347cf786682da9f4f31f2e28c29c03ce788bb165d266c450f608",
+      "review": "Retain all original assertions and host protections. Use the complete reviewed public 24-method historical cutover controller instead of a held monolith, callback-only diagnostic readers remain readonly. Generated records package all 19 runtime entries and remain execution-locked for generation-only mode; nested regular-file checks reject traversal/symlinks/tampering. Full real default CLI plus generated upgrade/rollback Bash run only with synthetic host replies under real locks. Actual separately owned dual PostgreSQL databases back up, fully decode, restore and compare sentinels/history; existing services remain unchanged. Staging archive bytes read back and both root entries independently imported. No online command or current modern-release approval.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-cutover-acceptance-20261211.json",
+        "lfSha256": "4971c6108def81edaf719854f6e7aaa9af05b012a8d06497feb97fcaf0d1f5c8",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/generate-agent-cutover-files.mjs"
+        ]
+      }
+    },
+    {
+      "path": "scripts/verify-agent-database-restore-local.mjs",
+      "sourceBlob": "bd9d8e8f3c6dec02d531a240f87228eeb49720ec",
+      "sourceLfSha256": "8e3d162bd5d116b9c3fa0d5c003b46fc4579f441c12fd90c9bfdd0a333b1b587",
+      "indexBlob": "1a16d2c56c8a049f875420cf9fec62215d118c06",
+      "lfSha256": "9cb8c8f1e67aff380bc761d095105ec215bcdd91e878efd462e92f537d225620",
+      "deltaSha256": "a369afd70c7d8f89e1d622f07a91decc6c2ccbe9ba309841988202b3ef9ec60b",
+      "review": "Use public restore/IO contracts, pinned cached PG images and a minimum E-drive reserve. Track exact owned fixtures and verify all pre-existing container metadata after the synthetic restore; retain backups and stop only owned targets.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-general-restore-acceptance-20261207.json",
+        "lookup": [
+          "sourceLfSha256",
+          "scripts/verify-agent-database-restore-local.mjs"
+        ],
+        "lfSha256": "534ec9e39c9d7d4177e529be0e18e7943432b2b76a498e08923a4e58f1d3d634",
+        "scope": "source-bytes-only"
+      }
+    },
+    {
+      "path": "scripts/verify-napcat-mode-compose-local.mjs",
+      "sourceBlob": "c8afa72939cff45c5ae5d9e454721ddaed71bec3",
+      "sourceLfSha256": "694144ccce2fd3f7f09292243dc30907aca944401653249d1f064eacd04b3d78",
+      "indexBlob": "c1d4a1edfda4a5f192d188c636afff7466e74d5e",
+      "lfSha256": "4c5dfae1f55e6a746cb9aa644e0cd96331e0b8369b32c8566f33aefc3f6756b0",
+      "deltaSha256": "390f61a42cb0f29694d97bb5ab64f5c49d30fb6d448ddb9a9bbf6d64bfcc204c",
+      "review": "Use the extracted native gateway contract and a pinned cached Node fixture, with no network or native login. Bound fixture resources and stop timeout, verify existing container inventory, and retain process flag, volume and protected-service assertions.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-operational-dependency-audit-r11-20261208.json",
+        "lookup": [
+          "sources",
+          "321",
+          "lfSha256"
+        ],
+        "lfSha256": "7919a25cc3138fae57e1416190c6699db8f432a2b5f58462299d6134bc06d227",
+        "scope": "source-bytes-only",
+        "sourcePathLookup": [
+          "sources",
+          "321",
+          "path"
+        ]
+      }
+    },
+    {
+      "path": "scripts/verify-qq-native-recovery-isolated.mjs",
+      "sourceBlob": "3b9ca66afba6a0c302cfa271dcfce329d42ebcab",
+      "sourceLfSha256": "389d436559e471e1f4aa5013d28203b4239f17334f12fccd87963dcce9939cd1",
+      "indexBlob": "759b90df3e0e5554a9b6576f1060284553384ef5",
+      "lfSha256": "8eb574e18fb6ceb73b4991ebabffa5b5382aac6e3730bf4744fe9fb343e40bc3",
+      "deltaSha256": "07d0814b9cb93769f1e5376d0b02e3f3f20d3faa28285ea513c76f2f0d0c4bf5",
+      "review": "Use the public manual recovery contract and an explicitly provided cached image identity. Verify unrelated container inventory and exact owned-resource identity; warm/cold archive and stop/start assertions remain synthetic and do not claim real native login recovery.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-manual-receive-recovery-acceptance-20261208.json",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/verify-qq-native-recovery-isolated.mjs"
+        ],
+        "lfSha256": "3400cfbac93a647895130748f359bd25b2868f24b987b39587fa87258a21283b",
+        "scope": "source-bytes-only"
+      }
+    },
+    {
+      "path": "tests/platform/agent-context-v2-db.test.cjs",
+      "sourceBlob": "95ad3ba7e780b36d09f5081a1b92f0c1fa5bcab4",
+      "sourceLfSha256": "7413d0f480b461c807142e3a660f6a5281b1f983d20099a22fb7242d0d3ac84e",
+      "indexBlob": "3fae7d25b64cf0740f3634eb1d7f60abf2040bcf",
+      "lfSha256": "e43c275ff7ffc05debb73643958f169467d5969307535e095e95343beb803851",
+      "deltaSha256": "2696d06f1c9787525037205052a30a89a3f61c0fac106e9b44d295f6b8ff2ab4",
+      "review": "Replace the obsolete constant table count with exact names from the verified public migration fixture, preserving before/after hashes and mandatory lifecycle/session-table assertions.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-compatibility-qa-revisions-acceptance-20261208.json",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/agent-context-v2-db.test.cjs"
+        ],
+        "lfSha256": "e0823e5d8af801a1f0feb3b299c4c777b22d5d833069dcbb448e8d857aeaa87e",
+        "scope": "source-bytes-only"
+      }
+    },
+    {
+      "path": "tests/platform/agent-memory-lifecycle-db.test.cjs",
+      "sourceBlob": "27d4fe3821060f630d0b02b0cc035192b15b6324",
+      "sourceLfSha256": "89ab6852a3a5c63fc3a6a2306ed444fa0bdf3277ce6d7e64ce5c4063842bfbea",
+      "indexBlob": "80441193cc5bd4dd7635bfcac3a499d46d782877",
+      "lfSha256": "7eca3b5bf39f38d3907066b3c72584944e2e77df7e58731f0a87d33706572e6f",
+      "deltaSha256": "4a1632caf6cd3b6b967c2a93e7aeed27afbb27b7dffc9258feb1b286da971df4",
+      "review": "Compare the full verified public table-name set and preserve every before/after fingerprint. Adjust only the reported inventory size; lifecycle, scope, HTTP authority and irreversible suppression cases remain.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-compatibility-qa-revisions-acceptance-20261208.json",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/agent-memory-lifecycle-db.test.cjs"
+        ],
+        "lfSha256": "e0823e5d8af801a1f0feb3b299c4c777b22d5d833069dcbb448e8d857aeaa87e",
+        "scope": "source-bytes-only"
+      }
+    },
+    {
+      "path": "tests/platform/agent-memory-migration-db.test.cjs",
+      "sourceBlob": "6b0ca896ca1c26b3478b9b4343e419e8c9f04ba4",
+      "sourceLfSha256": "64eeb5b869e260bcbb379a96dc61a1c00a3146f2ec0c3aa1c0a379c348536cd3",
+      "indexBlob": "71b4e8f8a30cc5a5605a405d9fe9c4b4e7ede586",
+      "lfSha256": "6bb1befd9aa10bc5c04939cebba7829e1f0e8b10a40cfe5e137498bd45895f2e",
+      "deltaSha256": "25ad1655fc2d90df9b92242b46d064478b27845cc317d6d128bd07c7f30b0fba",
+      "review": "Load immutable historical sequential DDL from an explicit read-only /legacy-fixture mount. Preserve the original migration-only compatibility family and its history/data checks; do not add that DDL to the public runtime stream.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-compatibility-qa-revisions-acceptance-20261208.json",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/agent-memory-migration-db.test.cjs"
+        ],
+        "lfSha256": "e0823e5d8af801a1f0feb3b299c4c777b22d5d833069dcbb448e8d857aeaa87e",
+        "scope": "source-bytes-only"
+      }
+    },
+    {
+      "path": "tests/platform/agent-original-image-export.test.mjs",
+      "sourceBlob": "b68639842c00e4566e7602da6a940e2b8c9886fc",
+      "sourceLfSha256": "71db840a2611112e7d8412a04fd0bc124799a7cfdbc1c40e59714d20080c47ed",
+      "indexBlob": "b2846580a54076f536247b85a367d4137b419872",
+      "lfSha256": "e79ace8a75282c74494330ef0df9ac26e9506c9a333ddc92996e499522a9ad97",
+      "deltaSha256": "62172d7abbd2e80cb36e876222fa43b143e97dec26d9db0eb1ba5eae5b7234f8",
+      "review": "Make both success and low-space image-export fixtures use explicit synthetic df results, so the success test is independent of QA tmpfs capacity. Production capacity checks and archive tests remain unchanged.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-operational-dependency-audit-r11-20261208.json",
+        "lookup": [
+          "sources",
+          "454",
+          "lfSha256"
+        ],
+        "lfSha256": "7919a25cc3138fae57e1416190c6699db8f432a2b5f58462299d6134bc06d227",
+        "scope": "source-bytes-only",
+        "sourcePathLookup": [
+          "sources",
+          "454",
+          "path"
+        ]
+      }
+    },
+    {
+      "path": "tests/platform/agent-plugin-runtime.test.mjs",
+      "sourceBlob": "e46680ea632cd7cf0fa2ba03b80133aafcae0d8c",
+      "sourceLfSha256": "c2e78fc3eff3db2dcf5f398b39ce685eba46a67ad82abcf4476109a51acbd2da",
+      "indexBlob": "1ace96161badb578f4530d1a0df8018164bcca3a",
+      "lfSha256": "6fd48d98f819b60f47982d6b8141a2d0e09043b3b802a6d70dc108aab974fc4e",
+      "deltaSha256": "8794172e10aa2423fbb8d1c703f5528e4cf95b65e36ae88e4aec387814ada1b9",
+      "review": "Assert the exact retained public runtime ports instead of requiring the excluded domain adapter. Scheduler runner, shared preflight port, pool ownership, close behavior and disabled-plugin rejection remain.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-compatibility-qa-revisions-acceptance-20261208.json",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/agent-plugin-runtime.test.mjs"
+        ],
+        "lfSha256": "e0823e5d8af801a1f0feb3b299c4c777b22d5d833069dcbb448e8d857aeaa87e",
+        "scope": "source-bytes-only"
+      }
+    },
+    {
+      "path": "tests/platform/agent-production-entry.test.mjs",
+      "sourceBlob": "b9c7e8434ad0b31e04f2126f1fadbbc785cfeb0a",
+      "sourceLfSha256": "3303625d7d3670abcb7569ea0ded0d8121b7a8722597de256878fc291a55e16f",
+      "indexBlob": "1cea4461929a087da122389b0273699c54c51a92",
+      "lfSha256": "89699891bfa69e25187e021d2450c29839327bc352783d9b4245e1938385ae5b",
+      "deltaSha256": "483097784c7621a73479a65bf9e2cbb34359c39bd3a560a411d6c8a99283e772",
+      "review": "Move the real application factory route/authentication case to the actual-database suite agent-production-entry-db.test.cjs rather than skipping it. Keep startup opt-in and memory grammar cases; the separate scoped PG16/17 acceptance records the moved case.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-compatibility-qa-revisions-acceptance-20261208.json",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/agent-production-entry.test.mjs"
+        ],
+        "lfSha256": "e0823e5d8af801a1f0feb3b299c4c777b22d5d833069dcbb448e8d857aeaa87e",
+        "scope": "source-bytes-only"
+      }
+    },
+    {
+      "path": "tests/platform/agent-recovery-drill.test.mjs",
+      "sourceBlob": "a933b40dde75485082222f48a12b85239a3faf1b",
+      "sourceLfSha256": "ecae0eab8ca6c7b790f45b6cc1cff3aeecabf059b5b2c6960c9ce916eacb253e",
+      "indexBlob": "65f9b0aea5c584adb3133aaac84768312b3d906d",
+      "lfSha256": "b0bd89f943fc353c581249b30e5e64757e4b509f47ffa0f7e5b8bafdc8ba7852",
+      "deltaSha256": "a656a1ec6be15b60c997ed8049e096256a3b68daf9ff9004d0d4360e1ffb4ac1",
+      "review": "Preserve the three complete existing regression bodies and assertions. Add an explicit isolated-Linux-root opt-in case that executes the actual recovery context against private synthetic records and a mock Docker executable; verify legacy canary modules are never imported, original files remain pinned, and authority, service identity, locks, active work, outbox, schedule and closed-feature refusals still hold.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-historical-release-review-acceptance-20261209.json",
+        "lookup": [
+          "recoveryHostContext",
+          "implementationAndVerificationLfSha256",
+          "tests/platform/agent-recovery-drill.test.mjs"
+        ],
+        "lfSha256": "f358ab256907da0ad96555ff33ae88c1a0d5ad7bd184e8bef00a55a8a07f7a89",
+        "scope": "source-bytes-only"
+      }
+    },
+    {
+      "path": "tests/platform/agent-release-backup.test.mjs",
+      "sourceBlob": "4c9077730c94b34d2a99a8d25ee8bdaa45b25592",
+      "sourceLfSha256": "d43ceda8c89b3f7d4cd2ad0b6fc6deeb0e19aadbf36234dbcd40421f04f0e6d7",
+      "indexBlob": "3b724ce68ee28d9e4759015c908dd24341921d19",
+      "lfSha256": "b4d23eb9cbef828bb31fec0f0440427ce36b5c666059aebe6bf11863afcadf84",
+      "deltaSha256": "702e43d22b3697274028c8fb864a088da227e7e986080578d59b82ab35c73757",
+      "review": "Exercise the public versioned-backup protocol with pinned start/end times, receipt and content hashes. Preserve prior sets, reject stale/substituted/escaped evidence and altered content on Windows too; synthetic archives do not prove a real restore.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-legacy-backup-test-revisions-20261208.json",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/agent-release-backup.test.mjs"
+        ],
+        "lfSha256": "1791f15b2b9b84238ecd3b7a2c58985d635c8ffc24b4aa3aca0c1a28f60cf0a8",
+        "scope": "source-bytes-only"
+      }
+    },
+    {
+      "path": "tests/platform/agent-restore-completion.test.mjs",
+      "sourceBlob": "c8f9c0dc6c71a24331a6d9784ef07168b95abeda",
+      "sourceLfSha256": "9df01d0667faef171423ab3570b7eea7696994dea18ada57be82b632963c91f7",
+      "indexBlob": "6416c6d7535a3754301b865f6c1d60e6078b542a",
+      "lfSha256": "1a704d9658a04162be625d392c6f945539a86353627c239dcbb0be8e64ee7a46",
+      "deltaSha256": "cf3b414a2fdfd16937f2b0398bb5a4f82dfc47afbd2d2971656c2f9c8bb769f4",
+      "review": "Change only the logical restore import and safe ownership checks before temporary-directory deletion. Preserve strict default comparison, explicit named-CHECK equivalence, backup pinning and saved-evidence tamper rejection.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-operational-dependency-audit-r11-20261208.json",
+        "lookup": [
+          "sources",
+          "522",
+          "lfSha256"
+        ],
+        "lfSha256": "7919a25cc3138fae57e1416190c6699db8f432a2b5f58462299d6134bc06d227",
+        "scope": "source-bytes-only",
+        "sourcePathLookup": [
+          "sources",
+          "522",
+          "path"
+        ]
+      }
+    },
+    {
+      "path": "tests/platform/agent-restore-mismatch-readonly.test.mjs",
+      "sourceBlob": "a13747ea1b3e71543a3e64a35170599dd4dfb789",
+      "sourceLfSha256": "bdddf4abc137c73f74c0ed5e0f417ffffd0cbb71f0cd78aa2d9feb2849a4098f",
+      "indexBlob": "22f48de0f953abd7b9481f33b553bc5bb41f4e2f",
+      "lfSha256": "6148159918df88587a6ad8c3f7ca2ede19b32571d4878f974bd8e83b0d48832a",
+      "deltaSha256": "5264a6ed1dce54ac0d9276b49cac54c811296bd08d6aad3831a03eccb8504a9a",
+      "review": "Use extracted public logical restore/evidence/diagnostic modules. Preserve row/sequence/schema/order tests and add generated diagnostic checksum/syntax checks; no restore execution or service start is authorized.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-restore-diagnostic-acceptance-20261208.json",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/agent-restore-mismatch-readonly.test.mjs"
+        ],
+        "lfSha256": "e08e43e589bcaf4927023e0f24eca8d2e72802100a349d27e15cf43cb50c582b",
+        "scope": "source-bytes-only"
+      }
+    },
+    {
+      "path": "tests/platform/agent-shared-release-db.test.cjs",
+      "sourceBlob": "8e6515f1ad1078fb0fa6a1e9e3c0dc3223ff2b2c",
+      "sourceLfSha256": "04793756f3068cbe2141721a1410b8778fd3e488d683c262a541ccd3c409bda0",
+      "indexBlob": "1b9e442562b4f2127eebfd29a9efa9e7f6d9e101",
+      "lfSha256": "8e8b5d33814c9f3adb85f71d7b7a03468e2cd9ecdb641f5db766a22b94137da6",
+      "deltaSha256": "5b62177097cf83aa629c7eba7a75f63d70378bb0befd01359f3b4ceb2da49419",
+      "review": "Load the original 166/167/168/169 compatibility catalog solely from the explicit /legacy-fixture QA mount. Keep all four baselines, row snapshots and shared-migration rollback/history assertions.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-compatibility-qa-revisions-acceptance-20261208.json",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/agent-shared-release-db.test.cjs"
+        ],
+        "lfSha256": "e0823e5d8af801a1f0feb3b299c4c777b22d5d833069dcbb448e8d857aeaa87e",
+        "scope": "source-bytes-only"
+      }
+    },
+    {
+      "path": "tests/platform/napcat-process-mode.test.mjs",
+      "sourceBlob": "461421c327a174b5e07ebf7ddefced39985b83c1",
+      "sourceLfSha256": "9018c6d72faf864bd37caa1e4103defd5b962f93d4a00ff382e98b35d1079cdc",
+      "indexBlob": "6556000e65999fc19f8f8b91bdcc3d5304efc68e",
+      "lfSha256": "f904ac68756698b1699bb6d31b0d19618e1f5e3516fb3dede0afb1103eb7cdd2",
+      "deltaSha256": "b7832e7d128f26dc7bce689e0338947b81e945447628427b9aa2176f5de9c052",
+      "review": "Switch to the pure public native gateway contract and add image, duplicate environment and malformed flag rejection. Existing backup ordering, recreation failure, ports, ulimits and login-volume assertions remain.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-operational-dependency-audit-r11-20261208.json",
+        "lookup": [
+          "sources",
+          "616",
+          "lfSha256"
+        ],
+        "lfSha256": "7919a25cc3138fae57e1416190c6699db8f432a2b5f58462299d6134bc06d227",
+        "scope": "source-bytes-only",
+        "sourcePathLookup": [
+          "sources",
+          "616",
+          "path"
+        ]
+      }
+    },
+    {
+      "path": "tests/platform/qq-native-reception-recovery.test.mjs",
+      "sourceBlob": "e51bf8ea42ddb5734b6d59750bf30b5f22928d2b",
+      "sourceLfSha256": "f31bfb3721a692e3b54c7b0fe16d141d59cbea005462aa1cc4946e237192cc92",
+      "indexBlob": "44c7ba2bb20dd9942d2438c03ff483e59f49d23f",
+      "lfSha256": "c0042a2f0051526d58a0a5a953623deeccbd5963b3df15ab1bf26827c33a0293",
+      "deltaSha256": "f044c3c7bfd6c5ba39360917d14eebf07a5ef0912343a23fc54794e4fac096eb",
+      "review": "Change only the import to the public manual receive recovery contract. All five historical test bodies, limits, retained attempt history, backup ordering and uncertain stop/start rejection remain unchanged.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-manual-receive-recovery-acceptance-20261208.json",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/qq-native-reception-recovery.test.mjs"
+        ],
+        "lfSha256": "3400cfbac93a647895130748f359bd25b2868f24b987b39587fa87258a21283b",
+        "scope": "source-bytes-only"
+      }
+    },
+    {
+      "path": "tests/platform/qq-observation-deadline.test.mjs",
+      "sourceBlob": "55726f351f5f8e42787b51a23d25c54a0e0ca080",
+      "sourceLfSha256": "df345734fbe0eef0242ff105a81f95c285bfdcf26c430b91b9ca2b5dbcc9a920",
+      "indexBlob": "f8e7f34950e7c058d6d89fe294aaf04e98d5b839",
+      "lfSha256": "eb820c26f6cd061e52650e85c6a9b21c3c6f1486a7690143615df39010ee7d14",
+      "deltaSha256": "b3344fb9a11d47663a5da644c4dd94120db2794fe655d9aae14a301b5cdcadbc",
+      "review": "Increase only the synthetic observation fixture budget to tolerate cold Response initialization, and keep its event-loop hold through that budget. The explicit total-deadline case and production timeout are unchanged.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-operational-dependency-audit-r11-20261208.json",
+        "lookup": [
+          "sources",
+          "646",
+          "lfSha256"
+        ],
+        "lfSha256": "7919a25cc3138fae57e1416190c6699db8f432a2b5f58462299d6134bc06d227",
+        "scope": "source-bytes-only",
+        "sourcePathLookup": [
+          "sources",
+          "646",
+          "path"
+        ]
+      }
+    },
+    {
+      "path": "tests/platform/support/researcher-qa-db.cjs",
+      "sourceBlob": "a03dda3e6aeb02feca0ed1176b0c661e6a29f4ed",
+      "sourceLfSha256": "f133bcbb6b967c0c701b5bf5a0a95030de782989b1f6164b027f6f89c284f6a7",
+      "indexBlob": "c05328bdad50d780db0945fa555c74a4ddbeb872",
+      "lfSha256": "5e9199c0c3088d078f2d7eff190f9039e03002c338db4dc6bec2b4fbea73f66a",
+      "deltaSha256": "78456ccd3b9a5c376470645e2f0c47078044f0c4600b8a8d18f3eadc8d0215fa",
+      "review": "Initialize isolated QA databases through the verified public migration service. Await both concurrent migration outcomes, allow only the exact busy code, require a winner and exactly-once units/history, then expose the verified full table inventory. Close the pool on setup failure.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-compatibility-qa-revisions-acceptance-20261208.json",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/support/researcher-qa-db.cjs"
+        ],
+        "lfSha256": "e0823e5d8af801a1f0feb3b299c4c777b22d5d833069dcbb448e8d857aeaa87e",
+        "scope": "source-bytes-only"
+      }
+    },
+    {
+      "path": "tests/platform/three-live-backups.test.mjs",
+      "sourceBlob": "d9dc526bf50ac0a897ad3b164f9ed646766a5e80",
+      "sourceLfSha256": "85d6a2244fce2eba07a65a574bf2de62a1ff32d6c073420ef0f85d881eb62b09",
+      "indexBlob": "1813c54a2603dc51dac8297be7267f35eba70d42",
+      "lfSha256": "a37a8ca68aaab8861f772ecef84485d47ab628c2131d7477e35936858fd12b1f",
+      "deltaSha256": "a8aad65581897cc166d0d69507102d083e6c0be3ffe296a8d162c98826054254",
+      "review": "Switch snapshot and backup boundary imports to the public pure contract and add option-injection/identity negative cases. Preserve all original read-only dump/restore-list/decode-to-null and snapshot mutation assertions.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-operational-dependency-audit-r11-20261208.json",
+        "lookup": [
+          "sources",
+          "684",
+          "lfSha256"
+        ],
+        "lfSha256": "7919a25cc3138fae57e1416190c6699db8f432a2b5f58462299d6134bc06d227",
+        "scope": "source-bytes-only",
+        "sourcePathLookup": [
+          "sources",
+          "684",
+          "path"
+        ]
+      }
+    },
+    {
+      "path": "tests/platform/authorized-agent-upgrade.test.mjs",
+      "sourceBlob": "5a6a9fadbc467e4a2e35b7978295d709bce69e42",
+      "sourceLfSha256": "559ff4c80f68e138d3672fae5b1fbc6d3e8a2251dc3cd9e0607c7bc178b83f05",
+      "indexBlob": "ac8ac718881cf7e7df6ca2f3deeab9e004541a3a",
+      "lfSha256": "09e5fc6ecd32d738d26018a976052df9755d33b4c448d3c83405bb7e9eed096d",
+      "deltaSha256": "bad9e98bec1c1d9194d7db1c56f0c760f30832c617b43966cb54747323bfccac",
+      "review": "Preserve the full fixed historical authorization workflow and original three test bodies. Reuse exact public sequence contracts and pinned readonly closed-state metadata/probe. Original locked sources are checked against the same SHA and never imported; default execution uses the complete reviewed public Cutover controller. Build a source-complete 25-file/26-entry archive and root entry, verify every module and generated Bash, and retain original outer flock, secondary lock, same five-role scope, plan window, QQ denial/allowlist, usage and protected container checks. Actual generated handoff runs only in network-none/no-socket synthetic host fixture; import hook actively rejects every old locked module. Corrupt historical data/archive, unknown lock, active work, near plan, changed policy, bad desktop health and failed backup refuse; no autoretry or database restore. Full archive readback and repeated handoff refusal verified. No current application-release or online execution approval.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-authorized-acceptance-20261211.json",
+        "lfSha256": "b4b924b99150ec752b3e25fa608b223373db3438082fd07073df0b18160b5495",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/authorized-agent-upgrade.test.mjs"
+        ]
+      }
+    },
+    {
+      "path": "tests/platform/github-search-online-update.test.mjs",
+      "sourceBlob": "770516c2f4f63d076838a904f497e7b788f2400d",
+      "sourceLfSha256": "eacbbf71cfd5260e97a379e774540eb57cf013c1becff287c6ef840e051dcfda",
+      "indexBlob": "08db6271722c19aa08639ce1f9a467ca20e109fe",
+      "lfSha256": "7368a78d69565ee4b6a7caa534c282ce73a6b998ba4069102c0f013ac3284ea8",
+      "deltaSha256": "cf73b13add7485e1314e0fef4e9aaaf79f8b5da8ef384c9fdf1301d1858a3f6d",
+      "review": "Change only the exact import path to independently verified pure declarations extracted from the fixed original Git source. Historical test names, bodies, SQL fixtures and assertions are byte-identical; scoped Windows/Linux units or actual PostgreSQL receipt checks pass. No historical host entrypoint is restored.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-operator-contract-acceptance-20261209.json",
+        "lfSha256": "d4a3eb6b2c5243db8d93fcb1c1e9c619fd7dda4dc0f85dadc51d52c16323515f",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/github-search-online-update.test.mjs"
+        ]
+      }
+    },
+    {
+      "path": "tests/platform/qq-auth-recovery-sequence.test.mjs",
+      "sourceBlob": "a21c8ee36d61fb85a975e18ead5fbfa82a64ef09",
+      "sourceLfSha256": "addbbed3822e4683ec9e7e4739efa3380f7b58a4c9d7a60c5b3227559ddd3153",
+      "indexBlob": "a6ee58d4fe4d7c36e34e2c6a0fc5923b88e4f39e",
+      "lfSha256": "af65bdd7014d037d1b1b9e6df404d2150b413c530e661489a6b89b9a400ef62c",
+      "deltaSha256": "891fb175883fe821d4de5e469071ab9e3d8f8bcbfd5ea3332c144531ff6022dc",
+      "review": "Change only the exact import path to independently verified pure declarations extracted from the fixed original Git source. Historical test names, bodies, SQL fixtures and assertions are byte-identical; scoped Windows/Linux units or actual PostgreSQL receipt checks pass. No historical host entrypoint is restored.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-operator-contract-acceptance-20261209.json",
+        "lfSha256": "d4a3eb6b2c5243db8d93fcb1c1e9c619fd7dda4dc0f85dadc51d52c16323515f",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/qq-auth-recovery-sequence.test.mjs"
+        ]
+      }
+    },
+    {
+      "path": "tests/platform/github-search-online-sql-db.test.cjs",
+      "sourceBlob": "ed6e2d7b6d9161e02a19e47b094e60f58b9bcb10",
+      "sourceLfSha256": "a9c4eb1a0e3fce67ca63fdaae8951e1aff67f4647f0a6fc9ce3dd4738a7963c2",
+      "indexBlob": "7aa6a6b630c26064d63e38e091af4bf24080d5f3",
+      "lfSha256": "9f0fd535322a4050248a827ec7af06a6762325d9274b5b949f295425ce055891",
+      "deltaSha256": "f5e2d8950fc0c120ce28e289dc1e4f0fdbe725bb2991967b85d001ee449d106b",
+      "review": "Change only the exact import path to independently verified pure declarations extracted from the fixed original Git source. Historical test names, bodies, SQL fixtures and assertions are byte-identical; scoped Windows/Linux units or actual PostgreSQL receipt checks pass. No historical host entrypoint is restored.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-historical-receipt-query-acceptance-20261209.json",
+        "lfSha256": "6d312396e62df0917f41da5b402cfbdce0cecc9a8d1e5620164107a54a086ec1",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/github-search-online-sql-db.test.cjs"
+        ]
+      }
+    },
+    {
+      "path": "tests/platform/qq-independent-release-db.test.cjs",
+      "sourceBlob": "aa9585ea78744e8fb7cd2f590178098951bbbdda",
+      "sourceLfSha256": "2bb702440a554249f7db9b91f9946f439141b909640b4efa9156a7244e451e11",
+      "indexBlob": "e82548b3d400e1221689cec08b667a6c6b9a6da2",
+      "lfSha256": "8f73fb6c447496b4497e37631bbd40dca4dda7ed6e00f0b4d8966179e990db53",
+      "deltaSha256": "6678641e761d1dc6b8b99249095ec3e8470f19208c536d31744f405cefb277cf",
+      "review": "Change only the exact import path to independently verified pure declarations extracted from the fixed original Git source. Historical test names, bodies, SQL fixtures and assertions are byte-identical; scoped Windows/Linux units or actual PostgreSQL receipt checks pass. No historical host entrypoint is restored.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-historical-receipt-query-acceptance-20261209.json",
+        "lfSha256": "6d312396e62df0917f41da5b402cfbdce0cecc9a8d1e5620164107a54a086ec1",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/qq-independent-release-db.test.cjs"
+        ]
+      }
+    },
+    {
+      "path": "tests/platform/qq-observation-release-db.test.cjs",
+      "sourceBlob": "379d946dfa18d1574efe7ae8d59cebaaec8de4f3",
+      "sourceLfSha256": "8090c63c6747c7e52af50b38368e86fc0f33c8434ed9097bb8b33f69179c1665",
+      "indexBlob": "a78db4f630261bad054dc1cd05bdb893fc43f6fb",
+      "lfSha256": "64d474bf504732d72a6460312491c4ab0f0ffc1da42424a5c7334daf302a2ed5",
+      "deltaSha256": "2b15723e16e9ab45980d604725063fc51c0346c7db0da99508ab7c28db18b0f3",
+      "review": "Change only the exact import path to independently verified pure declarations extracted from the fixed original Git source. Historical test names, bodies, SQL fixtures and assertions are byte-identical; scoped Windows/Linux units or actual PostgreSQL receipt checks pass. No historical host entrypoint is restored.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-historical-receipt-query-acceptance-20261209.json",
+        "lfSha256": "6d312396e62df0917f41da5b402cfbdce0cecc9a8d1e5620164107a54a086ec1",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/qq-observation-release-db.test.cjs"
+        ]
+      }
+    },
+    {
+      "path": "tests/platform/qq-banter-pipeline-db.test.cjs",
+      "sourceBlob": "dd0c4837302be64da73d8debaee556a44dfb1301",
+      "sourceLfSha256": "78364d2a1158e80d74b709163bf4330fd43bff7aa6744bc8c8856e3518d28e75",
+      "indexBlob": "caa5bb2ea3e85ba96181a17ab682f5aad6bb6a6e",
+      "lfSha256": "355fc15c32e247af214becf03d955ec517a7619984a0b670a05160d89653c7ed",
+      "deltaSha256": "0244989ed0f452c15e81a9085309b0d8e4dce6db35d28cbd4930d19bac71dd1f",
+      "review": "Preserve every signed HTTP, quote, deduplication, stop and reconnect assertion. Only fixture cleanup changes: await zero owned QQ database backends before a non-forced DROP. The full pipeline including cleanup passes in a fresh isolated PostgreSQL fixture; application source is unchanged.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-qq-pipeline-cleanup-acceptance-20261209.json",
+        "lfSha256": "3bc18e4ebd0965e915a371ffe7dd7e4b97a1ec610221b9c09213736fef93066e",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/qq-banter-pipeline-db.test.cjs"
+        ]
+      }
+    },
+    {
+      "path": "tests/platform/qq-websocket-outbox-db.test.mjs",
+      "sourceBlob": "8d7d9b388d3450d7559747bea6f62225312fff7c",
+      "sourceLfSha256": "ee84af36723669ce1543bcf2ac43aacb6c41465ba69b588863fb8eb95c3bd635",
+      "lfSha256": "33080b4ab6b624f02cb5c53495e2795115186f4db8bad1dfd492044515c0c26d",
+      "indexBlob": "5a5357c42bc00c632ff0b767dac8ddab2c81b3c7",
+      "deltaSha256": "22e29b26c3828037ad784216f85320ed6746e755f1199b6485c043dfdb927141",
+      "review": "Retain the exact event generator and all twenty-four original classification, rejection, truncation and data-fingerprint assertions. Replace the historical host-class import with exact pure SQL/classifier declarations, add the existing isolated-database executor mode and retain pinned owned Docker mode. Both actual PostgreSQL modes pass without a Docker socket in the provided-database mode; no application source or release policy changes.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-historical-outbox-acceptance-20261209.json",
+        "lfSha256": "ce1447be4a41836bbd27a04d3f14e2286083f3dce8dd4ff353b707098f07a43f",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/qq-websocket-outbox-db.test.mjs"
+        ]
+      }
+    },
+    {
+      "path": "tests/platform/scheduler-compat-switch.test.mjs",
+      "sourceBlob": "0a958cd0a9ad95ac828ae582546cfe35964de3a3",
+      "sourceLfSha256": "77dfb2c1bb19f90e80caba77b6d24d8f69bbf97f62dd39f2de0d5c7ae1b95cfe",
+      "indexBlob": "b3be857291cec1a4b39309bd80f8ddac0a089fee",
+      "lfSha256": "909d848db5560dddfc6a0cc3b674eff04b8a914e4971e9d9e003777a42ce893a",
+      "deltaSha256": "1575e1b64f79466fd2cc83c6c621fa737b2bea485de09828e2432af4405667c6",
+      "review": "Change only the import path to seven exact pure scheduler declarations independently verified against fixed Git source. All five historical test names, bodies and assertions remain unchanged and pass on Windows and Linux. No host scheduler entrypoint, service restart, schedule change or execution authority is introduced.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-historical-scheduler-acceptance-20261209.json",
+        "lfSha256": "d95fc35e0eaf19fd7b23e614649a74c1d679793d42f852fe44913051d3e8169c",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/scheduler-compat-switch.test.mjs"
+        ]
+      }
+    },
+    {
+      "path": "tests/platform/outbox-window-proof.test.mjs",
+      "sourceBlob": "a3d95a90672e40a373066bb66cfd0a49b7c26a38",
+      "sourceLfSha256": "4d75ae7c3d24ab9df9922b78eac6b2fe28edd85f0330c72cbb924aa9e6da8ce6",
+      "indexBlob": "1f2ea4ebfc3bcfd6a0b4b557efeb7aefddae39ea",
+      "lfSha256": "e3ddf78d83f5034bebe3ede73bef800a1efe20082368d48655db4632e15d3ea7",
+      "deltaSha256": "c3e0eb158a0105e66328adfe6b2538978f60a33b7cf990209ce02fae927ed6b6",
+      "review": "Only the exact import path changes to four independently reviewed declarations from fixed original Git source. Both historical test bodies and all malformed evidence, original allowlist, duplicate actor, denial/revision preservation and no-extra-capability assertions remain byte-identical; Windows and Linux pass. No SQL, service operation, legacy host entrypoint or permission expansion is introduced.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-historical-window-proof-acceptance-20261209.json",
+        "lfSha256": "5aeae800ee274dd463e58ed53564b8e74d791f4a6867a889836230586d226214",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/outbox-window-proof.test.mjs"
+        ]
+      }
+    },
+    {
+      "path": "tests/platform/qq-observation-release.test.mjs",
+      "sourceBlob": "30a5bfa0192dda1d2c604c420aac33261ee62054",
+      "sourceLfSha256": "699bec5a1a241d4321f5636db4a9b873794c37ffae9e8af4b990983593da2aad",
+      "indexBlob": "c336c60cd9965cc4bf61522557974703ab64ae6b",
+      "lfSha256": "768f5e7106622172aa28dca20a53430c2352c5990b60b34b815e9daffe80065a",
+      "deltaSha256": "c9e163e3f2376a2ae3ce6b7ebe52542e312593500ce41df0080f85dfdefbe666",
+      "review": "Change only the import path to exact reviewed fixed-Git declarations. All original test names, bodies, malformed evidence, configuration drift, rollback injection, no-ledger-write and private build-context exclusion assertions remain unchanged and pass on Windows and Linux. The full historical host entrypoint stays excluded; no deployment, SQL or permission change is authorized.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-historical-observation-acceptance-20261209.json",
+        "lfSha256": "1be5c3e72e3c65d5aba81c6162f016908b172b3fd9c58b524116bb36bf3f357e",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/qq-observation-release.test.mjs"
+        ]
+      }
+    },
+    {
+      "path": "tests/platform/final-audit-diagnostic.test.mjs",
+      "sourceBlob": "11dfeeb0ede4198110bf27a9edba03637bb509f2",
+      "sourceLfSha256": "861067251738c1df6af795f360aa47cb9667f1be2c82db9522dc3ca3b9b74fa1",
+      "indexBlob": "17c762d792da1291919a250d8bab0432daa514a1",
+      "lfSha256": "491573874e86d9b2410ba143cdb89385f8ffeee3417b095336db43bee11fb129",
+      "deltaSha256": "b4ba54b1652b64fb1ea8a4d31eb250eb687f11980a446f455d8e014f514d4ba4",
+      "review": "Change only the import path to exact reviewed fixed-Git declarations. All original test names, bodies, malformed evidence, configuration drift, rollback injection, no-ledger-write and private build-context exclusion assertions remain unchanged and pass on Windows and Linux. The full historical host entrypoint stays excluded; no deployment, SQL or permission change is authorized.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-historical-event-diagnostic-acceptance-20261209.json",
+        "lfSha256": "e088ec2999ace61ded11e8c1b68865f78aeeee3ae878af1281971b8c3e91af77",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/final-audit-diagnostic.test.mjs"
+        ]
+      }
+    },
+    {
+      "path": "tests/platform/agent-production-release.test.mjs",
+      "sourceBlob": "8abe95085adc20e512f8ba396b17d69f3753581b",
+      "sourceLfSha256": "c29b69d99db341b469b797b50132ba38366546721a648abc88da5e40b1daf06f",
+      "indexBlob": "1cdc36faf02619228c8fca0f522d37da0820ca30",
+      "lfSha256": "8928b200d8a3d84c179b8ee4bd2aed0e0ef4e19826cd6271ae3678e883319c13",
+      "deltaSha256": "dcdc823aa7781d48dd59be43b0620eed6749423f6fedb53b4e83befe965100ca",
+      "review": "Keep every original assertion and test body; bind the actual migrated standalone planner module instead of a frozen historical function copy. The full Linux context case only updates its dependency-pin expectation from seven historical files to the actual ten-source current host graph, and still mutates every pin individually to prove refusal. All sixteen original cases pass in Linux together with four new adapter/default-CLI cases; Windows retains the genuine Linux-only skip. No original tests or boundary predicates are removed.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-entry-planners-acceptance-20261210.json",
+        "lfSha256": "e9f546b46f5d61cf3477c86c6ee21f199a13f8e5f4dceeecbf78596030f21e36",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/agent-production-release.test.mjs"
+        ]
+      }
+    },
+    {
+      "path": "tests/platform/agent-shared-release.test.mjs",
+      "sourceBlob": "868e6c808519bf717818779712c22ed5352385f0",
+      "sourceLfSha256": "636c59ee81ac87a281b41fbe313e9a520efde8cf43e1ba173269b02c02f4a850",
+      "indexBlob": "99efbce32dd84c51222734d8fccef442e1d0e806",
+      "lfSha256": "58bb15354cb11d853a48a035d8e197cfc68ce8b536238c5397c6301e849a8ef2",
+      "deltaSha256": "9b9641eaf1dc348ecf7d2ba5ae67ebb0463ee75add773f3b1cc9d9ec5b6aff4d",
+      "review": "Keep every original assertion and test body; bind the actual migrated standalone planner module instead of a frozen historical function copy. The full Linux context case only updates its dependency-pin expectation from seven historical files to the actual ten-source current host graph, and still mutates every pin individually to prove refusal. All sixteen original cases pass in Linux together with four new adapter/default-CLI cases; Windows retains the genuine Linux-only skip. No original tests or boundary predicates are removed.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-entry-planners-acceptance-20261210.json",
+        "lfSha256": "e9f546b46f5d61cf3477c86c6ee21f199a13f8e5f4dceeecbf78596030f21e36",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/agent-shared-release.test.mjs"
+        ]
+      }
+    },
+    {
+      "path": "tests/platform/qq-websocket-window-readonly.test.mjs",
+      "sourceBlob": "175fe382d373268d7ae0b56c616ed50123267520",
+      "sourceLfSha256": "ed02d28c4cc5c2ab66462d838f1eb6bf832e300e5e273c38ff24310b73ed3781",
+      "indexBlob": "c80a67e92a2b5952c5b69201eb1e011908924a83",
+      "lfSha256": "296a355632ef165ac881f432024b82f4c8bf98037477028199d964b3d710c992",
+      "deltaSha256": "dc26e06fc9d30a1e3a66cc051944d4867f1b6ac5c20b7d879c08ec67f190d31d",
+      "review": "Preserve the three complete original historical window tests and every assertion. Add current command export/SQL identity and source pin checks, invalid-option rejection, and an explicit isolated-Linux fixture that executes generated Bash against private synthetic metadata and mock Docker, testing fail-closed source, reference and SQL boundaries. The registered shared fixed-view loader now supplies the same six-file QQ closure. Generated Bash and negative source/SQL cases pass again on Linux; original three historical test bodies remain byte-identical.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-historical-release-review-acceptance-20261209.json",
+        "lookup": [
+          "currentWebsocketReadonly",
+          "implementationAndVerificationLfSha256",
+          "tests/platform/qq-websocket-window-readonly.test.mjs"
+        ],
+        "lfSha256": "f358ab256907da0ad96555ff33ae88c1a0d5ad7bd184e8bef00a55a8a07f7a89",
+        "scope": "source-bytes-only"
+      }
+    },
+    {
+      "path": "tests/platform/qq-websocket-outbox-readonly.test.mjs",
+      "sourceBlob": "804528eff245805d96184810d9dd1f498c15d030",
+      "sourceLfSha256": "1e12b0a9a67114a4613311c9473fd8469b9c64eeef5538c4197249665d612e1d",
+      "indexBlob": "1601ce490ca26efea495456eb2712fd210ce0d59",
+      "lfSha256": "d9a7e183bf549dc3ac1a596c481ee604d88b04612b018e5096c2737319dfb16f",
+      "deltaSha256": "ecca9301f07149df0d9373e0e54caf912040c78faa0767452c08ed928cb4fc98",
+      "review": "Change only import paths; all original test names, bodies, read-only command refusal, closed-worker inventory, exact outbox predicate, malformed-evidence rejection and shell/Node syntax assertions remain unchanged and pass on Windows and Linux. The collector retains twelve exact public ledger rows through a separately reviewed fixed subset, with three private rows excluded. Historical command strings are inert review data, never current deployment commands or execution authority.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-historical-readonly-window-acceptance-20261209.json",
+        "lfSha256": "8a5ba18978db1989697348f2e21919cf88e36dfd02477b06eec6ce4a44ebd33b",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/qq-websocket-outbox-readonly.test.mjs"
+        ]
+      }
+    },
+    {
+      "path": "tests/platform/agent-shared-release-compose-context.test.mjs",
+      "sourceBlob": "7cccac0355843e75297248e071d0fa6cb1fff399",
+      "sourceLfSha256": "f2e75d5049851e1a0ef967a642ea704cff243d074fb96fc3dccf5620060bb02d",
+      "indexBlob": "506f6e00715689931fa154c6be8103b2f87a4765",
+      "lfSha256": "57b5497df46a89caaee6f13b997aa97677179d31a9876cb2b77a5bd1f415ed4a",
+      "deltaSha256": "e83e8167531140abee9ef065092c0eac08c6f52e4b354d753144a87f40c16677",
+      "review": "Keep every original assertion and test body; bind the actual migrated standalone planner module instead of a frozen historical function copy. The full Linux context case only updates its dependency-pin expectation from seven historical files to the actual ten-source current host graph, and still mutates every pin individually to prove refusal. All sixteen original cases pass in Linux together with four new adapter/default-CLI cases; Windows retains the genuine Linux-only skip. No original tests or boundary predicates are removed.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-entry-planners-acceptance-20261210.json",
+        "lfSha256": "e9f546b46f5d61cf3477c86c6ee21f199a13f8e5f4dceeecbf78596030f21e36",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/agent-shared-release-compose-context.test.mjs"
+        ]
+      }
+    },
+    {
+      "path": "tests/platform/github-search-scopes-release.test.mjs",
+      "sourceBlob": "16929986da4a7f42c4be30f2b0cf90703e45544a",
+      "sourceLfSha256": "0c02bc1fc11750ae02c9667afe6aea77eee99e7a79fd1ed5fe1f10d09ec2d016",
+      "indexBlob": "560c71029ee5621091412ad6337f6d0624653808",
+      "lfSha256": "351a9a6e9a6a64dd08438c73876edc49d4e29c3f0cb7511562c118700a232fe8",
+      "deltaSha256": "f8c05219e0105eed00e0ef9defb12198a3aada6bd76b9877f0f71e1e6618b8f4",
+      "review": "Retarget only historical source reads to fixed inert data and, for the independent release, import seven exact pure declarations. Reversing these read/import changes reproduces the entire original Git test text, preserving every assertion, syntax check, mutation case and callback body. Historical acceptance does not approve current legacy builder entrypoints, which remain separately blocked. The two source-format tests now directly import the exact pure formatter module instead of their builder facade; reversing that import still reproduces the complete original Git test body.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-historical-release-review-acceptance-20261209.json",
+        "lfSha256": "f358ab256907da0ad96555ff33ae88c1a0d5ad7bd184e8bef00a55a8a07f7a89",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/github-search-scopes-release.test.mjs"
+        ]
+      }
+    },
+    {
+      "path": "tests/platform/qq-group-worker-release.test.mjs",
+      "sourceBlob": "02f2d8c0baf2440d4dcb121a2d5542805aed45e8",
+      "sourceLfSha256": "62515f9e0497ae8b97641c65743380c48b5f82a3f39369b5a45d7615369fa67f",
+      "indexBlob": "3a32d96d0d5cc8b67b82c0a4f8e1891c036d612e",
+      "lfSha256": "107ca9a61681fe5bd14425f637fc423f20826a301172f64d82f5e8a644170799",
+      "deltaSha256": "74eb79d92792dd4e7d0a3f4e0a7d96ad45214d60261aad1cdc24154696a6b14f",
+      "review": "Retarget only historical source reads to fixed inert data and, for the independent release, import seven exact pure declarations. Reversing these read/import changes reproduces the entire original Git test text, preserving every assertion, syntax check, mutation case and callback body. Historical acceptance does not approve current legacy builder entrypoints, which remain separately blocked. The two source-format tests now directly import the exact pure formatter module instead of their builder facade; reversing that import still reproduces the complete original Git test body.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-historical-release-review-acceptance-20261209.json",
+        "lfSha256": "f358ab256907da0ad96555ff33ae88c1a0d5ad7bd184e8bef00a55a8a07f7a89",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/qq-group-worker-release.test.mjs"
+        ]
+      }
+    },
+    {
+      "path": "tests/platform/qq-plugin-stability.test.mjs",
+      "sourceBlob": "e36f118e574a3b249a44a6a78522e2f1bc38676f",
+      "sourceLfSha256": "8e1b1efafacfbdcb000c3424c8f3c69f0d910919695a888689237f3d9446e47d",
+      "indexBlob": "da1180d2e533403e3ad5f2c809b36c2a3860ced6",
+      "lfSha256": "c32a985b3751cf890750fba9bf3fc278b801d74fce11372b39f0870f7a42c76f",
+      "deltaSha256": "89ae9ed3d1505337841c0f2beb92bbaecb77dda00c049a37502b53f618f06bbe",
+      "review": "Retarget only historical source reads to fixed inert data and, for the independent release, import seven exact pure declarations. Reversing these read/import changes reproduces the entire original Git test text, preserving every assertion, syntax check, mutation case and callback body. Historical acceptance does not approve current legacy builder entrypoints, which remain separately blocked. The two source-format tests now directly import the exact pure formatter module instead of their builder facade; reversing that import still reproduces the complete original Git test body.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-historical-release-review-acceptance-20261209.json",
+        "lfSha256": "f358ab256907da0ad96555ff33ae88c1a0d5ad7bd184e8bef00a55a8a07f7a89",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/qq-plugin-stability.test.mjs"
+        ]
+      }
+    },
+    {
+      "path": "tests/platform/qq-independent-release.test.mjs",
+      "sourceBlob": "993db09fb7e056a4c0679fe8fc60258cac40f358",
+      "sourceLfSha256": "e899dd8a42d66fa19ff13a4df25a9cdb6dec81b565d7f8383b0ec3755cfa6390",
+      "indexBlob": "dd70e9f98da19ba4349b5d11dd194d26fdfd6b06",
+      "lfSha256": "db1f32925b906aebbec7f7341c7d2a9b08937186fecff5355639c60cc38c76d7",
+      "deltaSha256": "aad0475679baf7a672ad9cb225775031fb22e9ba1b032d154051fd0a5eb633a9",
+      "review": "Retarget only historical source reads to fixed inert data and, for the independent release, import seven exact pure declarations. Reversing these read/import changes reproduces the entire original Git test text, preserving every assertion, syntax check, mutation case and callback body. Historical acceptance does not approve current legacy builder entrypoints, which remain separately blocked. The two source-format tests now directly import the exact pure formatter module instead of their builder facade; reversing that import still reproduces the complete original Git test body.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-historical-release-review-acceptance-20261209.json",
+        "lfSha256": "f358ab256907da0ad96555ff33ae88c1a0d5ad7bd184e8bef00a55a8a07f7a89",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/qq-independent-release.test.mjs"
+        ]
+      }
+    },
+    {
+      "path": "scripts/build-github-plan-format-release.mjs",
+      "sourceBlob": "9d7d1b4e04715f2f02279d3fa614fd296c2a3c51",
+      "sourceLfSha256": "c76fcd72ab65371176c851eb9dd14cdc38f48536047642ba96ef9b76adeac0ad",
+      "indexBlob": "2696c632209114b535ff670e03852bcc6cb4cb38",
+      "lfSha256": "9a51e143957a3b580044286bc8521026a4d936100b72e403f107148885cd9e65",
+      "deltaSha256": "c52fd052625cff949a77ee2ef3ab66446afc2d78295e983ba5b0c6dd8a1b6a67",
+      "review": "Use the complete twenty-four-source public GitHub maintenance bundle plus root launcher, retaining the pure historical formatter contract and existing original build/refuse semantics. Add an explicit retained-tooling mode that checks actual immutable image config, layer prefix, original application file hashes and fresh six-variant host fixture before hardlinking an old export. Reuse all six original image views without rebuild or source substitution. Retained application acceptance is explicitly historical, never current candidate release approval. Original actual test inputs must be ordinary files.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-github-updater-acceptance-20261210.json",
+        "lfSha256": "99cedc2abe96d98fb762f3b72ba7312d2df58e2a821d149ec12da622ce899b8d",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/build-github-plan-format-release.mjs"
+        ]
+      }
+    },
+    {
+      "path": "scripts/build-qq-group-ready-release.mjs",
+      "sourceBlob": "b5ea7907fd7f93bba979209c6ba691f4ffa3ed03",
+      "sourceLfSha256": "f9331d7b4b0d319471ac87e172f88b92dcb5ab80007a946d996bf4526c96ba66",
+      "indexBlob": "bf743351c490179e8bdb2a1cc0e48fc7962903aa",
+      "lfSha256": "309e9182f4a0bf232fef0d1e9fb8b17453102b0136a134e2a03841a7cc369a79",
+      "deltaSha256": "f60ae1f7f3451fe383824c71930b49a4d8ed6ae873114a26afed388c866c9980",
+      "review": "Build or explicitly reuse a unique local tag only after every existing source, base layer, runtime config, original source and nonroot mode444 check. Retain all four original image test files; load their exact current indexed bytes and reject worktree drift, instead of letting missing bind paths become directories. Add the two original nonpaper tests unchanged. Full twenty-source bundle plus root launcher replaces the missing held source. Actual image twenty-case acceptance passes; existing image reuse avoids repeated builds. Qualify old mode600 failure evidence separately from current actual mode444.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-qq-auth-group-acceptance-20261210.json",
+        "lfSha256": "628581e88d7886891cd799e3bc1c6a86413541076e11bbda73a0fd1d7c565136",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/build-qq-group-ready-release.mjs"
+        ]
+      }
+    },
+    {
+      "path": "scripts/qq-websocket-window-readonly.mjs",
+      "sourceBlob": "318767c4673a399c6e74f3dc35f07b57f294ece2",
+      "sourceLfSha256": "9baa2ea199576f5c32d3332915ff875873cc6f78205670446880e256f4dbb4e9",
+      "lfSha256": "49f2ce53098cf970d241bf3d2f0b5062213c0da98a245822296d2024b30a84f5",
+      "indexBlob": "b4c197b129231d91e8bda24afe41dcb9ac25ce3b",
+      "deltaSha256": "4a066d9a12929225fdb5cd008597a1f17184da397f4493ba6204bde3f3ce9cd7",
+      "review": "Replace the missing old Cutover dependency and fixed incident command directory with the reviewed public read-only reader and unchanged pure public collection/classification contracts. Generated commands require an explicit release root, verify six exact normalized source hashes before imports, reject symlinks and writable sources, keep Node 22 and package checksum verification, and never mutate services, data, locks or tasks. The registered shared fixed-view loader now supplies the same six-file QQ closure. Generated Bash and negative source/SQL cases pass again on Linux; original three historical test bodies remain byte-identical.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-historical-release-review-acceptance-20261209.json",
+        "lookup": [
+          "currentWebsocketReadonly",
+          "implementationAndVerificationLfSha256",
+          "scripts/qq-websocket-window-readonly.mjs"
+        ],
+        "lfSha256": "f358ab256907da0ad96555ff33ae88c1a0d5ad7bd184e8bef00a55a8a07f7a89",
+        "scope": "source-bytes-only"
+      }
+    },
+    {
+      "path": "scripts/qq-websocket-outbox-readonly.mjs",
+      "sourceBlob": "b7ef82de08a5294e7d320da50c8642d898d7ed94",
+      "sourceLfSha256": "b1cdd0f911309982f40324ee0368177dafa8e87d17e709054455427cf311faff",
+      "lfSha256": "de71896fa06733ad2845ba12a24eb8bcf93c61d8b9bdac3f54d7ff305dd9afed",
+      "indexBlob": "ccdc24b9cd380eac26c950c71bacf59bf05d121b",
+      "deltaSha256": "7a5ac75e79e588be22bc7d3c0320ef48222c4dedafbb097343a10906a1766952",
+      "review": "Replace the missing old Cutover dependency and fixed incident command directory with the reviewed public read-only reader and unchanged pure public collection/classification contracts. Generated commands require an explicit release root, verify six exact normalized source hashes before imports, reject symlinks and writable sources, keep Node 22 and package checksum verification, and never mutate services, data, locks or tasks.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-historical-release-review-acceptance-20261209.json",
+        "lookup": [
+          "currentWebsocketReadonly",
+          "implementationAndVerificationLfSha256",
+          "scripts/qq-websocket-outbox-readonly.mjs"
+        ],
+        "lfSha256": "f358ab256907da0ad96555ff33ae88c1a0d5ad7bd184e8bef00a55a8a07f7a89",
+        "scope": "source-bytes-only"
+      }
+    },
+    {
+      "path": "scripts/build-napcat-mode-readonly-command.mjs",
+      "sourceBlob": "0c62f592c96f2db57859b4766ca8d253ef06dd32",
+      "sourceLfSha256": "44908fc009e0a1cf55035f721e77130edefbad8293116292a252c69a6862f45c",
+      "indexBlob": "c873d4a537a51e72d303070355f5c398d50deda1",
+      "lfSha256": "22244751c18cc93a1b06340367d973790c7d6e1d7c2ab61159fa76964774ec66",
+      "deltaSha256": "41da843f14d778cc4fe0c0739b108f54ec1de26fc104cdd818151a5cb9e5c878",
+      "review": "Replace the missing mixed historical host import and source-file read with the current fixed-view public read-only loader. Generation has an explicit CLI guard, requires a fresh output directory, checks the exact process probe syntax and creates the two compatibility-named outputs. Actual CLI output and generated Linux Bash are verified; no host audit runs during generation.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-historical-release-review-acceptance-20261209.json",
+        "lfSha256": "f358ab256907da0ad96555ff33ae88c1a0d5ad7bd184e8bef00a55a8a07f7a89",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "nativeObservationAndSharedLoader",
+          "implementationAndVerificationLfSha256",
+          "scripts/build-napcat-mode-readonly-command.mjs"
+        ]
+      }
+    },
+    {
+      "path": "scripts/verify-napcat-multiprocess-isolated.mjs",
+      "sourceBlob": "99834353b3ca69826489bcd5748aee31c077eb41",
+      "sourceLfSha256": "389d10f125c822707aa83ad92068cb55c255fb8c2e6436ab9da91c2681aed3eb",
+      "indexBlob": "c5cbec98d4f61cdb7de6bf32fb5e3263f2d43739",
+      "lfSha256": "6c52c31379250329176bdbf03637253449464aee73709df0fa919f33ba79a667",
+      "deltaSha256": "1632ec895238605b563d9e42bac0ffbce0895fce53abc9df54044cc9a07ee11d",
+      "review": "Retarget only the processProbeCode import to the reviewed public native observation module. Independent comparison proves the complete remaining isolated-smoke body equals fixed Git source, and the probe string is byte-identical to the original. This source-only revision does not claim that the full original gateway image smoke was rerun or grant host execution authority.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-historical-release-review-acceptance-20261209.json",
+        "lfSha256": "f358ab256907da0ad96555ff33ae88c1a0d5ad7bd184e8bef00a55a8a07f7a89",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "nativeObservationAndSharedLoader",
+          "implementationAndVerificationLfSha256",
+          "scripts/verify-napcat-multiprocess-isolated.mjs"
+        ]
+      }
+    },
+    {
+      "path": "scripts/diagnose-final-audit-readonly.mjs",
+      "sourceBlob": "d47f31e8aba8b76ac543c048af348c8a8977fe91",
+      "sourceLfSha256": "547b94f03db948c9586b08c81c4365785b1a8209abc2a1e5a17d7c63a5b98dd7",
+      "indexBlob": "2390bd98827c60e129aff60be2eef79911551e77",
+      "lfSha256": "d1a263bad03445a48ecc39c7a4ee049c673250c8e8dc5e9375751272075f70fc",
+      "deltaSha256": "5bf4b3914937895ba8a400a2bea121efd7dfa344fda2df83cb22bd17644af185",
+      "review": "Replace only the held Cutover import and reader construction with the shared eight-query read-only domain adapter. Every diagnostic section, status-only source probe, compact output, SQLSTATE error redaction, event classification, old lock observation and no-dispatch behavior is unchanged. Actual Linux synthetic-record runs cover normal, compact and failure outputs.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-domain-diagnostic-readers-acceptance-20261210.json",
+        "lfSha256": "096eb93e4c1ece47c65235c467979b2ea2dbe27c6ec6198d27206e0724d497a4",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/diagnose-final-audit-readonly.mjs"
+        ]
+      }
+    },
+    {
+      "path": "scripts/verify-final-audit-sql-local.mjs",
+      "sourceBlob": "a5ea862f844e203eb7d84a3a7e7da3d8f931e153",
+      "sourceLfSha256": "51e9381760618ea2a9b24627827f3d67b0d5eb1773df9d00cc93fc8071f41d70",
+      "indexBlob": "9f32206a522b93ad9a76b707ceeff26037e13c86",
+      "lfSha256": "d4534e630bba84a8acc3ed58bd8a93411802385cd87c325e9d654295242064ec",
+      "deltaSha256": "bac6def07559810937d0101fb9af6e969db64000d8fc1a857e74992ffb8c0af4",
+      "review": "Replace only the held host import with the exact public outbox and participant adoption contracts. Every SQL fixture, original assertion, malformed evidence and revocation test remains unchanged. Actual psql against a fresh networkless PostgreSQL 16 reproduced the original failure and passed all existing checks; no online data or authority changed.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-domain-diagnostic-readers-acceptance-20261210.json",
+        "lfSha256": "096eb93e4c1ece47c65235c467979b2ea2dbe27c6ec6198d27206e0724d497a4",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/verify-final-audit-sql-local.mjs"
+        ]
+      }
+    },
+    {
+      "path": "scripts/verify-scheduler-switch-sql-local.mjs",
+      "sourceBlob": "ae9d1a51aacf4c41bd507840f543dab898be8c88",
+      "sourceLfSha256": "15ee6bd12356e7dc79f0ecbf24a4e3139ac76ff77e2e18e96bd3680bfbae4b2b",
+      "indexBlob": "aff9504eb6db3d6bb199d11e1b06487cbfc45fca",
+      "lfSha256": "5efe95d9cb199958a5cd248928b68aea7d7115a5bde0630721c0bbab2c05f0a3",
+      "deltaSha256": "cc40e265f0c381bfb5ed59b8a0351ddeb4e0d225a54995d1058f8e27813b5181",
+      "review": "Replace held Cutover and scheduler host imports with the public read-only SQL adapter, exact fixed query declarations and unchanged pure heartbeat contracts. The remaining body is unchanged except waiting for the final TCP PostgreSQL server to avoid temporary init-socket readiness. The actual fresh disconnected PostgreSQL verifier passes and preserves rows.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-domain-diagnostic-readers-acceptance-20261210.json",
+        "lfSha256": "096eb93e4c1ece47c65235c467979b2ea2dbe27c6ec6198d27206e0724d497a4",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/verify-scheduler-switch-sql-local.mjs"
+        ]
+      }
+    },
+    {
+      "path": "scripts/verify-qq-ws-compose-local.mjs",
+      "sourceBlob": "452974102723e481904f5e378cfd0c1ab9ad6216",
+      "sourceLfSha256": "6515143f76f3d7e97ade6a26f23f28fde13422384a52f07587589aea5151fbb3",
+      "indexBlob": "95b87a54fcfa7289c19f3dd4dc26dc8542a83daa",
+      "lfSha256": "6ba540310c6822a6fea1d760ea347da824d1d3c2fb478eb878c328388e74274e",
+      "deltaSha256": "214ffacb03f113ef73a845966ebc480142955dc2ceba1c45ff9ee1ba63cc2652",
+      "review": "Retain every real Compose, image, worker identity, login-volume, host-runtime and rollback assertion. Replace only the unused physical updater digest with explicit fixed Git provenance and a clear nonexecution qualifier. Add bounded non-overlapping internal-subnet preparation after the retained-environment default address pool was exhausted; no network pruning or daemon changes. Actual cached-image switching and rollback pass with new synthetic resources, and all eight allocator boundary cases pass.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-operational-inputs-acceptance-20261210.json",
+        "lfSha256": "97abe31d7a74c3a309c41a0c80efe7c4032edf04b2a9b11e7927839bd0b20b3e",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/verify-qq-ws-compose-local.mjs"
+        ]
+      }
+    },
+    {
+      "path": "scripts/package-qq-observation-release.mjs",
+      "sourceBlob": "831b392de09834abbd6b8eb987926d8f160181ae",
+      "sourceLfSha256": "b4c544e3d0aa76a762de9d99523f0b06f79e221b7c8ea6f96361fe183a54c352",
+      "indexBlob": "0299db91c2fabb458fc20ef14b90e2b3a8235be4",
+      "lfSha256": "499d52fbe2d1fe44eb69b3c990c6858d5994602ef7bbf9e88ece4be01adfea39",
+      "deltaSha256": "f2f957fe6a48412c11dbfc35ab2eddbb81115ec6bbd8fcfc9f832aa4b76c631a",
+      "review": "Use the public worker projection and its full exact 18-file module/data closure, retaining the original update filename in payload. Require the current public source digest in the original proof gate. Retain all original command, archive, checksum, path, lock, auth and rollback guards; syntax-check every packaged module. Mechanical acceptance uses explicit synthetic proofs and a DO_NOT_DEPLOY marker, and is not real image/database/current deployment acceptance. Full worker flow is separately tested with synthetic host replies; real Compose model behavior is separately verified against cached images.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-worker-observation-acceptance-20261210.json",
+        "lfSha256": "cc36fca3f1b3bc087dad84917167f33a8d0bf646f6ef3933c7e1c98b245840a5",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/package-qq-observation-release.mjs"
+        ]
+      }
+    },
+    {
+      "path": "scripts/build-napcat-mode-repair-command.mjs",
+      "sourceBlob": "0565465c30b9ba1b42067008375c40bd75d7697d",
+      "sourceLfSha256": "0d2b5121167ce8710d0aacdcf15f7ec24729a5200389297a46b370568ebb48d8",
+      "indexBlob": "b10f7583836c66ca59ddd887d323927179078f08",
+      "lfSha256": "6ffba9534f5817dcde3d6a06da276807185e87c8965bc13c24505583dc2505b2",
+      "deltaSha256": "09c351917188bd1ac9b2a43e3102bfb69700b8ba7eb959899f123e7179d49c57",
+      "review": "Keep the original proof gates, runtime hashing/private-copy/free-space rules, release lock, authorization and shell framing. Embed the exact 17-file public gateway-mode repair closure instead of the held script and legacy archive module; preserve the old executable filename in its scripts subdirectory and create parent directories. Validate every JS module plus the unchanged native probe. Actual generated embedded body executes in network-none synthetic Docker fixture with warm/cold tar readback, apply/rollback and guarded failures. Outer runtime provisioning is not executed; mechanical builder proof inputs are synthetic and not deployment approval.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-native-mode-repair-acceptance-20261210.json",
+        "lfSha256": "d264d58e0ea08c345c752eaaaf9e449639ac8688d9777cd6b2cff01a83016bd8",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/build-napcat-mode-repair-command.mjs"
+        ]
+      }
+    },
+    {
+      "path": "scripts/verify-qq-ws-operations-local.mjs",
+      "sourceBlob": "6b5ef6992a4b731242b6441c970e24ffe97d49d2",
+      "sourceLfSha256": "69d799b9bb8ee91fd04b35129760edbfdd66a24c74164c81128cd72a3ad30b24",
+      "indexBlob": "511b5ad25e232255afee45b0420afe6122fb61ef",
+      "lfSha256": "9f91883abc2e4b865cbba51623e7244a5b94bf361d4adc18a9fa4512cc56e65e",
+      "deltaSha256": "a2376f5c61761ed34482d8adf41a889207123f95f56bb93250add6a3abf4bf65",
+      "review": "Run the complete original ten-case Linux, pure-contract, new-reply SQL and foundation scope against the public host projection plus two portable capability/entry tests. Add an independent real-PG terminal-window check. Keep isolated-only PostgreSQL/host doubles, exact source hashes and cleanup; use pinned cached QA image, final TCP readiness and explicit file mounts instead of sparse whole-directory overlays. Actual CLI produced twelve operations plus one policy pass with unchanged existing inventory.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-websocket-operator-acceptance-20261210.json",
+        "lfSha256": "43bea6e3576280a65b2fef464124ea713cc0f1ceda4efcd40fdfa285c13dcc90",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/verify-qq-ws-operations-local.mjs"
+        ]
+      }
+    },
+    {
+      "path": "scripts/package-qq-websocket-release.mjs",
+      "sourceBlob": "a633efbd0fea6374cace0aa629be235570ac7470",
+      "sourceLfSha256": "96ae694196cd16a1a46f6dcd79de3589b32f5b1edb53d8a3fd8f6575ca952689",
+      "indexBlob": "90999941e1d5ab52281a32c97f07031586d4fafd",
+      "lfSha256": "54f30c1ad84daf69442ee899a86f7f9c7553bbd9d6b00815c4cd0509021c41a8",
+      "deltaSha256": "034b300b8d59a49b66799278dd4b4477a17cfb778b6916794db96147b88b926d",
+      "review": "Package the exact public 23-file module/data closure under the old updater filename. Keep every real Compose/image/volume/worker assertion, terminal policy and historical native QQ gate, archive/checksum, six server command, lock/auth and runtime guard. Replace the misleading shared updater digest check with separate current operation hashes and exact nonexecuted fixed-Git Compose provenance; require all 31 current code/test digests. Add literal review notes qualifying schema166-only, synthetic host actions and historical native evidence. Actual package and three negative proof gates pass without server command execution.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-websocket-operator-acceptance-20261210.json",
+        "lfSha256": "43bea6e3576280a65b2fef464124ea713cc0f1ceda4efcd40fdfa285c13dcc90",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/package-qq-websocket-release.mjs"
+        ]
+      }
+    },
+    {
+      "path": "scripts/build-corrected-scheduler-command.mjs",
+      "sourceBlob": "47df18409f50d9a04e7de972ef13ea916a1a5ebc",
+      "sourceLfSha256": "83c0814177137e57d8a16e6abd6c5e46f2adf1b8b761dccfbf019e2d691d4306",
+      "indexBlob": "b61871cc07cecf62b5ad89a4cec7fafab21f2ab4",
+      "lfSha256": "6bed993497d80e0615d0cebcc959fc64a45a26fdc01b5aee84c4f1c838c22bc6",
+      "deltaSha256": "3126518b24e2652cbe6911efaecec6ce0126884095762587ead38b4a6b2e739b",
+      "review": "Replace the missing held single-script input with the exact public fifteen-source bundle and root launcher. Preserve the old staged SHA guard, real SQL proof requirements, lock/auth/runtime checks and refusal behavior. Validate every module and embedded byte digest. The generated Bash bootstrap actually rejects changed old source before writes, then completes switch with exact historical bytes retained; record rollback Bash loads its complete closure. No server execution.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-scheduler-compat-acceptance-20261210.json",
+        "lfSha256": "768abadf2d291257a62762f08f436cfb27abba644d5afb2d65c14f5e8ef76973",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/build-corrected-scheduler-command.mjs"
+        ]
+      }
+    },
+    {
+      "path": "scripts/package-scheduler-switch-handoff.mjs",
+      "sourceBlob": "8c7b842f8bc978bd2f8dac6df9812c0ade8e2f87",
+      "sourceLfSha256": "71430908c74e410b665227afa1d772efdae773631991d67f9b543e677c3004fd",
+      "indexBlob": "e88344d331d9825606ed6469926541819a7e0d0c",
+      "lfSha256": "dc5b0ad80285635f99568aa50272993bf65c4a01af43b9c1e8fc41e03c41ea38",
+      "deltaSha256": "972c0db87da3805dd5a33f32590243796e312194bf147c8d3deececed575b240",
+      "review": "Package the public fifteen-source closure and root compatibility launcher under the retained filename while streaming the existing historical image export. Preserve real Compose, image identity/tag, server lock/auth/runtime and checksum guards. Add explicit E-disk reserve and fresh E-build output; recursive exact file inventory checks all nested modules. Actual archive readback and an invalid Compose proof refusal pass. Schema166 and historical-only publication limitations remain explicit.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-scheduler-compat-acceptance-20261210.json",
+        "lfSha256": "768abadf2d291257a62762f08f436cfb27abba644d5afb2d65c14f5e8ef76973",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/package-scheduler-switch-handoff.mjs"
+        ]
+      }
+    },
+    {
+      "path": "scripts/verify-scheduler-compat-switch-local.mjs",
+      "sourceBlob": "8c13a6aa0f9b3feeb61a93b9e946bd7fc492c9f1",
+      "sourceLfSha256": "da561d4b48e31e6d77cda68df8419e50d708a6f419051f167d369e412815165f",
+      "indexBlob": "f30055067f96733da6965483441f808853754889",
+      "lfSha256": "657a4eb784cb9301a6681829af54be40accf2f2d4078168dd2893f73b2f83054",
+      "deltaSha256": "27e266f5012cc08b7b0aaf3c76396492381fcd8001c9f31ae7170baef69887c1",
+      "review": "Import the exact public scheduler comparator instead of the held mutating operator. Retain all eleven original assertions, real cached image switch, original-image rollback and volume/other-service checks. Use the already-reviewed bounded nonoverlapping internal subnet selector and add whole-container inventory plus rollback volume readback. Raise captured output bound for the existing inventory and emit sanitized subprocess failure metadata. Actual isolated Compose flow passes without changing existing containers.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-scheduler-compat-acceptance-20261210.json",
+        "lfSha256": "768abadf2d291257a62762f08f436cfb27abba644d5afb2d65c14f5e8ef76973",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/verify-scheduler-compat-switch-local.mjs"
+        ]
+      }
+    },
+    {
+      "path": "scripts/build-qq-auth-recovery-command.mjs",
+      "sourceBlob": "ab0fb20b39e3c8b80492bd4090a4a4017c27ea0e",
+      "sourceLfSha256": "23bd6cf61a0f7a2128e45b34aa42e7bac0fa57e53c44631955809a4330ec7c16",
+      "indexBlob": "24a97dc6eb809a01306e13f184c5eab87094fef7",
+      "lfSha256": "81aa54b8792f0fe54c25b4a979adad4c15449fef7c374e4f65614b66f8719aee",
+      "deltaSha256": "817a2503ea6edbf1addf968b8162ad71dae48ba53f97df04a3ae27d55e7a7116",
+      "review": "Assemble all twenty public modules/control files, a root compatibility launcher and two explicitly tested patch/proof assets. Preserve source/proof, optional private permission, stage checksums, runtime, lock and separate approval guards. Nested files keep private modes. Optional patch input is an explicitly qualified historical asset, bounded by the original real source/permission proof; current application bytes are not changed. Actual generated command and executable rollback pass in a network-none synthetic host. Bad permission/source proof and changed patch refuse before output.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-qq-auth-group-acceptance-20261210.json",
+        "lfSha256": "628581e88d7886891cd799e3bc1c6a86413541076e11bbda73a0fd1d7c565136",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/build-qq-auth-recovery-command.mjs"
+        ]
+      }
+    },
+    {
+      "path": "scripts/package-qq-group-ready-release.mjs",
+      "sourceBlob": "696ea698f50496e149341dcffc44eb8f27f721c4",
+      "sourceLfSha256": "e9ab5578b65b9160490a03c83a71b6a4cc46dc6aae86afb2d8cd34d3917f475b",
+      "indexBlob": "4ecd1575b3a0d8947c06992efd8f6d3b5ca6a6ae",
+      "lfSha256": "81f219205c9949ebb3fd947b5064ef8cf97286c9d4523037f48cddf516947347",
+      "deltaSha256": "d5b61c17ff27f5b52cbdfc41ccdb7a6bfc6dfa8f38cfc2bb84e82c1877e394de",
+      "review": "Package the exact public group bundle and verify it equals the actually tested builder output. Preserve real image, exact patch, host/Compose and fixed-base guards, server lock/auth/runtime commands and checksum checks. Require the retained private-copy EACCES/nonroot permission proof with matching original source and local base. Walk nested regular files for manifest and archive. Include explicit historical-only review notes; server image construction is correctly reported as pending. Actual archive and negative proof refusals pass without uploading or executing server commands.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-qq-auth-group-acceptance-20261210.json",
+        "lfSha256": "628581e88d7886891cd799e3bc1c6a86413541076e11bbda73a0fd1d7c565136",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/package-qq-group-ready-release.mjs"
+        ]
+      }
+    },
+    {
+      "path": "scripts/verify-qq-group-worker-switch-local.mjs",
+      "sourceBlob": "cf8071062a2a9d8c6199d181f2a59e188c2a4bc3",
+      "sourceLfSha256": "b16d79d1527f976e9953e822f7b2bb9218f7961405bba70ee132973bee90d77e",
+      "indexBlob": "4329544258b445785f8a339dee3c691b3c532d23",
+      "lfSha256": "82575ddfb8913dfa310d41dc8cc14ef19edede7d73d58442057043a03bc8f6d3",
+      "deltaSha256": "5af5886b6a96da4f47ed0f74fb4cfe7711451004da1bcaffa3e64f2dad11036f",
+      "review": "Use the exact public pure comparator instead of importing the held online updater. Preserve all eight original assertions, actual declared runtime validation, image switch and rollback, unchanged protected container and both volume histories. Reuse the already-reviewed bounded nonoverlapping internal subnet allocator; add whole-existing-container inventory verification and a larger bounded capture buffer. Actual isolated Compose rehearsal passes and only owned test resources are cleaned.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-qq-auth-group-acceptance-20261210.json",
+        "lfSha256": "628581e88d7886891cd799e3bc1c6a86413541076e11bbda73a0fd1d7c565136",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/verify-qq-group-worker-switch-local.mjs"
+        ]
+      }
+    },
+    {
+      "path": "scripts/verify-qq-group-readiness-local.mjs",
+      "sourceBlob": "9dd8fdc11b14da64a6d9bc37bfc6e8c56cc83974",
+      "sourceLfSha256": "085a984171445b4a9ea76aa8737ae37478ad3a7a3bd45bf12f179667db692f2e",
+      "indexBlob": "e195e8dd5c328be3fec171c56d3f78df61dad92a",
+      "lfSha256": "3ca9be319cab46ac140ee339e2ec5b24877f531273a81d5905260d445b6ab231",
+      "deltaSha256": "d6ef89129bc6a54e9142df92288367dd731bc277b9000b43cfe7c62de8aeed42",
+      "review": "Retain all four original protocol/readiness/plugin/runtime test files and local loopback socket behavior. Require every input to be a regular nonsymlink file before starting Node, preventing empty Docker-created directories from silently losing a case. Record their exact byte hashes and explicit four-file verification. Actual CLI using existing external dependencies through an isolated loader passes twenty-nine cases, zero failures/skips, without installing dependencies or contacting QQ/model services.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-qq-auth-group-acceptance-20261210.json",
+        "lfSha256": "628581e88d7886891cd799e3bc1c6a86413541076e11bbda73a0fd1d7c565136",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/verify-qq-group-readiness-local.mjs"
+        ]
+      }
+    },
+    {
+      "path": "scripts/package-github-search-update.mjs",
+      "sourceBlob": "76f32470ea139699cde7bbca73a65d4641d57fdf",
+      "sourceLfSha256": "145f9219c460c6a9169fdbfebea0d5301127e07fe7879596c0502adeb7d0e1f4",
+      "indexBlob": "24e9b21e8779759951112ab9a6a719e360be56c6",
+      "lfSha256": "f1621384df78b5e73f38d406d8b57fd44d962ea880f9482fb536863fda877e17",
+      "deltaSha256": "7134167b0a2f1e4f94d74e84ec90b0b3577ffee47119f0b8dae40d6c6fe42754",
+      "review": "Package the complete public updater closure and root compatibility launcher, checking every tested host-tool byte and nested regular member before output. Keep original actual image/database and Compose proofs, source/config/image hash guards, fixed historical base and separately reviewed server commands. Reuse the verified export by hardlink; stream archive readback and verify manifest/checksums. Bad image or missing closure fails before payload. Explicitly qualify original catalog bootstrap and retained application evidence; no current rollout authorization.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-github-updater-acceptance-20261210.json",
+        "lfSha256": "99cedc2abe96d98fb762f3b72ba7312d2df58e2a821d149ec12da622ce899b8d",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/package-github-search-update.mjs"
+        ]
+      }
+    },
+    {
+      "path": "scripts/package-github-plan-format-release.mjs",
+      "sourceBlob": "23556a45c99f041ff9d0a55fd315ee5e4694bb87",
+      "sourceLfSha256": "b75e08661e71e83d88c1f65c564ba6fc8017311d5d3e6ad7309d3e091cdec7fc",
+      "indexBlob": "c913c472b6290fac7acdf1a199c9bbc3ab517367",
+      "lfSha256": "f899e5d60a4b00f0da54cc3f273d6dcdce750ce5b2e77f01e3416d1c44d95f9e",
+      "deltaSha256": "72df73a6fc9719a1de5e8fd50598d915593c542b23cf12f9153e1f2f5482da2a",
+      "review": "Assemble the full public twenty-four-source GitHub updater closure for all five formatted variants, preserving each original image/database/Compose/runtime proof gate and registration-free command behavior. Require exact tested bundle bytes, nested regular member hashing and sufficient E-disk reserve, then hardlink the export. Actual generic and modern-runtime archives are streamed and read back with all modules/manifests/checksums matched. Bad database or changed closure refuses output. Historical application proofs are qualified and grant no current full release approval.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-github-updater-acceptance-20261210.json",
+        "lfSha256": "99cedc2abe96d98fb762f3b72ba7312d2df58e2a821d149ec12da622ce899b8d",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/package-github-plan-format-release.mjs"
+        ]
+      }
+    },
+    {
+      "path": "scripts/verify-github-search-image-switch-local.mjs",
+      "sourceBlob": "5e55d71411337bab926ace2cbde0f712217d5bc4",
+      "sourceLfSha256": "b4c300cfdbd77a312649c975ca931be571559ec16ee4d04ea1d128557c1a3ec2",
+      "indexBlob": "5e8a9c73acfef9ae85486c1e0135eaccba474c96",
+      "lfSha256": "fafc4fb5ac3702a7a6103d95e916c53fae9cc4698dcc85aba02162a21e68c9fe",
+      "deltaSha256": "454af8cdc3e990c9966f14504933c7634f3011b8aa2041c1f7e105e61dbbc775",
+      "review": "Import the exact public pure comparator instead of the held online updater. Retain every original assert call, immutable image and declared runtime checks, actual two-role image switch and rollback, role environment/mount/network preservation and history volume. Reuse the already-reviewed bounded nonoverlapping local subnet allocator and verify complete existing-container inventory unchanged. Increase bounded capture buffer only; clean owned new resources. Actual isolated Compose rehearsal passes without contacting production.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-github-updater-acceptance-20261210.json",
+        "lfSha256": "99cedc2abe96d98fb762f3b72ba7312d2df58e2a821d149ec12da622ce899b8d",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/verify-github-search-image-switch-local.mjs"
+        ]
+      }
+    },
+    {
+      "path": "scripts/verify-github-search-local.mjs",
+      "sourceBlob": "607525d56fd0dfccd736f64a275cc9e1c73d3e28",
+      "sourceLfSha256": "6b6f25fc879128cdbc117d0788a00e50ef831f1ab1fc753dcea2b1da8399173b",
+      "indexBlob": "6fa9a2e39a7e7ddb2499e9e88615ef9cec46dd1d",
+      "lfSha256": "0c7b571a58ff20a31e8bea9834955851d0669384a5df16f984b2c485c5e51baa",
+      "deltaSha256": "ccb7247c3f5a200863fa1f4da780d74b1814e93d57deaa133e4994f6411aba2f",
+      "review": "Keep all four original database test files and optional fifth receipts test. Materialize complete ordinary current Git-indexed inputs once under a fresh E path, verify worktree text/binary identity, and use bounded directory mounts to avoid Windows command-length overflow. Explicit image mode retains immutable application sources; default mode overlays indexed API/QQ/SDK/schema plus actually imported pure normalizer and shared publication fence. New network-none PostgreSQL uses deterministic callbacks and paper flags closed; require final TCP readiness, all tests passing with no skips, unchanged index/inventory and owned cleanup. Both real modes pass; current public schema tests do not claim legacy166 application approval.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-github-updater-acceptance-20261210.json",
+        "lfSha256": "99cedc2abe96d98fb762f3b72ba7312d2df58e2a821d149ec12da622ce899b8d",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/verify-github-search-local.mjs"
+        ]
+      }
+    },
+    {
+      "path": "scripts/agent-production-entry-release-plan.mjs",
+      "sourceBlob": "b20c8e701395af749c9cd497ddeebb7cb59da9ba",
+      "sourceLfSha256": "8080ea3811d911e12674b0325ce928d8c58d7f03af1b1735d3e58d2062630b59",
+      "indexBlob": "358a44d7c5c5f14238da8cffbbff25f13b156dad",
+      "lfSha256": "ff016a803eb68b2e34e6b42cd7403c20dbc6109889f5643de09c8d395593cf37",
+      "deltaSha256": "82a7a84f4a2abc465899602a02080e2e17620a7f2a1befdddb450d0340798f7c",
+      "review": "Keep the complete original production entry planner and generated commands unchanged apart from the public reader binding. The shared reader gains no default runner or lifecycle method; a local adapter supplies the existing standalone CLI with a metadata/SELECT-only default and preserves caller callbacks. All schema, four-role environment, private signature source, nine-grant compatibility, protected containers, plans, history, old locks and backup gates remain. Actual copied CLI plan/window/check runs through synthetic subprocess replies, and real local sha256sum rejects corrupted synthetic dumps. No online service, model or application is invoked.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-entry-planners-acceptance-20261210.json",
+        "lfSha256": "e9f546b46f5d61cf3477c86c6ee21f199a13f8e5f4dceeecbf78596030f21e36",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/agent-production-entry-release-plan.mjs"
+        ]
+      }
+    },
+    {
+      "path": "scripts/agent-shared-entry-release-plan.mjs",
+      "sourceBlob": "4cde19bfe32082d59617eeed9c4fa21435a5fff6",
+      "sourceLfSha256": "dd7989cde96f76cad3e7f818e4c03161298e088c8585e14ff283194387c79a15",
+      "indexBlob": "f11f9f42054b4ab7e67274850cca910bc2fa4e32",
+      "lfSha256": "31ee66b2c7412f07829af680bf5aa765d7f0e7f1f9abe0b799231fe55dd39c4d",
+      "deltaSha256": "7203d67f3fc05c303ae6664c2759fa1225c1da2ff2da777567d4389af4cc9887",
+      "review": "Preserve the complete original shared entry planner, readonly record checks, versioned backups, exact reviewed Compose action allowlist and all authority/schema/role/secret/history/old-lock guards. Replace the held Cutover import with a local public entry reader reusing exact frozen contracts. Pin every actual transitive host dependency instead of the obsolete three-file set and verify all ten hashes on check/pin/compose. Both actual copied standalone CLIs and original full-context case pass in a socket-free Linux fixture; each source-pin drift, active work, changed old lock, altered governance and corrupt backup rejects. Host and database replies are synthetic, not current application or production acceptance.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-entry-planners-acceptance-20261210.json",
+        "lfSha256": "e9f546b46f5d61cf3477c86c6ee21f199a13f8e5f4dceeecbf78596030f21e36",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/agent-shared-entry-release-plan.mjs"
+        ]
+      }
+    },
+    {
+      "path": "scripts/package-qq-independent-release.mjs",
+      "sourceBlob": "d12c4f914f6e77cd1bcf5a4ebf1e49b3ff23d2c5",
+      "sourceLfSha256": "e90023333977ea1af77bfca07d35f44fab78723e90c18fc4ac2621135c5afd2f",
+      "indexBlob": "b3c8132785b4c139ce04552550af5e9e747d9ebc",
+      "lfSha256": "9c2f053a20cdf694a78504b9d7824de05c65a8cf3d28f9c257a232c012cd57e0",
+      "deltaSha256": "e75a71e52a0e34e63579c217055f4ecba74e13a4fdd1ec52b1ae1d793cdcd877",
+      "review": "Keep the original actual API/Web/worker image, Compose, browser and operations proof gates, current-source guards, immutable fixed bases, separate server approval and exact role/guardian/login/old-lock protections. Package all twenty-three public runtime modules/control files plus root compatibility entry, requiring a fresh full host-flow proof bound to every source byte. Retained-tooling mode is explicit, uses a separately verified unchanged historical image/export/worker asset view, and is labeled historical rather than current application acceptance. Two small unchanged source templates are exposed at new public paths while original held paths/decisions remain untouched. Actual archive, four OCI root/config chains, every manifest/checksum and template/module byte read back; six bad proofs refuse before payload. No image rebuild/reexport, online update or model call. Normal current-source guards remain enforced and reject the old historical application when presented as current.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-independent-qq-acceptance-20261210.json",
+        "lfSha256": "a40909037c1a3b8d8ddb47497bd2bbfd45af8360ce0a998f4d2058c928547213",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/package-qq-independent-release.mjs"
+        ]
+      }
+    },
+    {
+      "path": "scripts/audit-generated-agent-files.mjs",
+      "sourceBlob": "12b8bdb9342e3693ec0c146b3714a783ba3926a4",
+      "sourceLfSha256": "0222c156d1ff6f612cf07f254a95af1ee9561a2bcff554b20a337610377b4f4c",
+      "indexBlob": "35a67ecb4dccadf62d5cbcfa6ff94ffec394884c",
+      "lfSha256": "02b2cd3471c798d4f73dff10888393e5fb338c57df50ced10271f68665266c68",
+      "deltaSha256": "3954ccd8ca9f284a572d6099b4ed9b306712b53d300e66d2b8b5dd61d9f47b50",
+      "review": "Retain all original assertions and host protections. Use the complete reviewed public 24-method historical cutover controller instead of a held monolith, callback-only diagnostic readers remain readonly. Generated records package all 19 runtime entries and remain execution-locked for generation-only mode; nested regular-file checks reject traversal/symlinks/tampering. Full real default CLI plus generated upgrade/rollback Bash run only with synthetic host replies under real locks. Actual separately owned dual PostgreSQL databases back up, fully decode, restore and compare sentinels/history; existing services remain unchanged. Staging archive bytes read back and both root entries independently imported. No online command or current modern-release approval.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-cutover-acceptance-20261211.json",
+        "lfSha256": "4971c6108def81edaf719854f6e7aaa9af05b012a8d06497feb97fcaf0d1f5c8",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/audit-generated-agent-files.mjs"
+        ]
+      }
+    },
+    {
+      "path": "scripts/build-agent-staging-bundle.mjs",
+      "sourceBlob": "17c56678b695b048096cf3c68fda2c73907f7060",
+      "sourceLfSha256": "5717a6f87c6683e58ccb968a97c6fd58aa9db2099dfc9913f0af932a26e35fcb",
+      "indexBlob": "f2f04ec3c14205779e1b2acf11b667fb9c76e646",
+      "lfSha256": "5ba8ff7059895b6d98564b188c12fe9d125a9dcc9d718f4117d669615774a84a",
+      "deltaSha256": "786ac052b900c9f2f827c9234929bb3b264bc45b1ea14dc6fe02d6e648774e0e",
+      "review": "Retain all original assertions and host protections. Use the complete reviewed public 24-method historical cutover controller instead of a held monolith, callback-only diagnostic readers remain readonly. Generated records package all 19 runtime entries and remain execution-locked for generation-only mode; nested regular-file checks reject traversal/symlinks/tampering. Full real default CLI plus generated upgrade/rollback Bash run only with synthetic host replies under real locks. Actual separately owned dual PostgreSQL databases back up, fully decode, restore and compare sentinels/history; existing services remain unchanged. Staging archive bytes read back and both root entries independently imported. No online command or current modern-release approval.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-cutover-acceptance-20261211.json",
+        "lfSha256": "4971c6108def81edaf719854f6e7aaa9af05b012a8d06497feb97fcaf0d1f5c8",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/build-agent-staging-bundle.mjs"
+        ]
+      }
+    },
+    {
+      "path": "scripts/stage-agent-release.mjs",
+      "sourceBlob": "e17c60905f31a7bef0823da9408ac9af2aa9416f",
+      "sourceLfSha256": "2ab04a12318f9be205be5d01d54cc0cb470cd4ac0044ec428f9e3079e68685e1",
+      "indexBlob": "15870902e71d2ac2ca8e2148997584f5b31438f4",
+      "lfSha256": "c49860103a62184c9ff79caf51cc79e9c28c9729696400a5a7691b365fdb3d74",
+      "deltaSha256": "394af43d1c219953b3c27bb5d938eabfcd42e70864b0f9cfbf193c31387d66e6",
+      "review": "Retain all original assertions and host protections. Use the complete reviewed public 24-method historical cutover controller instead of a held monolith, callback-only diagnostic readers remain readonly. Generated records package all 19 runtime entries and remain execution-locked for generation-only mode; nested regular-file checks reject traversal/symlinks/tampering. Full real default CLI plus generated upgrade/rollback Bash run only with synthetic host replies under real locks. Actual separately owned dual PostgreSQL databases back up, fully decode, restore and compare sentinels/history; existing services remain unchanged. Staging archive bytes read back and both root entries independently imported. No online command or current modern-release approval.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-cutover-acceptance-20261211.json",
+        "lfSha256": "4971c6108def81edaf719854f6e7aaa9af05b012a8d06497feb97fcaf0d1f5c8",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/stage-agent-release.mjs"
+        ]
+      }
+    },
+    {
+      "path": "scripts/verify-agent-cutover-local.mjs",
+      "sourceBlob": "74f5fe10be7b160c4cf138b1e9b9138c14dcbb31",
+      "sourceLfSha256": "73f88a52166a005ce050b216224f6c66ac603d28d5c52b10849b45c98428acef",
+      "indexBlob": "e5c487f39737687aebc5cc2fac462d2b63ea2eca",
+      "lfSha256": "400f1dde9db652719b13c39bb2bbdee4d5d70d822b38d66e1c6b0d97448195a7",
+      "deltaSha256": "df39ed12d5c92e7ba7c18da1c2b04c794f525ebcbd966d90119e4c4bf852095e",
+      "review": "Retain all original assertions and host protections. Use the complete reviewed public 24-method historical cutover controller instead of a held monolith, callback-only diagnostic readers remain readonly. Generated records package all 19 runtime entries and remain execution-locked for generation-only mode; nested regular-file checks reject traversal/symlinks/tampering. Full real default CLI plus generated upgrade/rollback Bash run only with synthetic host replies under real locks. Actual separately owned dual PostgreSQL databases back up, fully decode, restore and compare sentinels/history; existing services remain unchanged. Staging archive bytes read back and both root entries independently imported. No online command or current modern-release approval.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-cutover-acceptance-20261211.json",
+        "lfSha256": "4971c6108def81edaf719854f6e7aaa9af05b012a8d06497feb97fcaf0d1f5c8",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/verify-agent-cutover-local.mjs"
+        ]
+      }
+    },
+    {
+      "path": "scripts/build-authorized-upgrade-command.mjs",
+      "sourceBlob": "6ff89869c56b388877745022be4ce377b56968c7",
+      "sourceLfSha256": "87be536899fb1da69f121c93ebe76f973fdfd4bb4968c1bb210a6c564d66de46",
+      "indexBlob": "2a6a68ae835c6b5049c5703e6236d40c28c0c9ea",
+      "lfSha256": "95f6155d87f7aa0e70c336cc089b1ca716c9a163e8a1857716b27fa6a8357c96",
+      "deltaSha256": "39c9c825dc1e786c273e33664ceea101c90f2cdaf97720dc066bf5a93a2055d3",
+      "review": "Preserve the full fixed historical authorization workflow and original three test bodies. Reuse exact public sequence contracts and pinned readonly closed-state metadata/probe. Original locked sources are checked against the same SHA and never imported; default execution uses the complete reviewed public Cutover controller. Build a source-complete 25-file/26-entry archive and root entry, verify every module and generated Bash, and retain original outer flock, secondary lock, same five-role scope, plan window, QQ denial/allowlist, usage and protected container checks. Actual generated handoff runs only in network-none/no-socket synthetic host fixture; import hook actively rejects every old locked module. Corrupt historical data/archive, unknown lock, active work, near plan, changed policy, bad desktop health and failed backup refuse; no autoretry or database restore. Full archive readback and repeated handoff refusal verified. No current application-release or online execution approval.",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-authorized-acceptance-20261211.json",
+        "lfSha256": "b4b924b99150ec752b3e25fa608b223373db3438082fd07073df0b18160b5495",
+        "scope": "source-bytes-only",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/build-authorized-upgrade-command.mjs"
+        ]
+      }
+    }
+  ],
+  "originalSelectionRetained": true,
+  "executionAuthorized": false,
+  "fullRegressionAccepted": false,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "previousScopes": [
+    {
+      "date": "2026-12-08",
+      "files": 24,
+      "lfSha256": "9e195adafe30323e986e50289e37e3c561f9d09335fe7db246a2717bbdeeae10",
+      "previousSourceBoundaryProof": "E:/CodexData/temp/agent-public-candidate-selected-revisions-20261208-t3/acceptance.json"
+    },
+    {
+      "date": "2026-12-09",
+      "files": 31,
+      "lfSha256": "1f84f9ae1a7a65a54591311e008a73c5547f3eb10b6bfa9508b3662c8bdacb85",
+      "previousSourceBoundaryProof": "E:/CodexData/temp/agent-public-candidate-operator-contracts-20261209-t2/acceptance.json"
+    },
+    {
+      "date": "2026-12-09",
+      "files": 32,
+      "lfSha256": "5ce4f4d5d36083c8aa3737280175b15432852478eb40ffd7080337627f835587",
+      "previousSourceBoundaryProof": "E:/CodexData/temp/agent-public-candidate-outbox-contracts-20261209-t1/acceptance.json"
+    },
+    {
+      "date": "2026-12-09",
+      "files": 33,
+      "lfSha256": "065bee6230ae10734f4fad992f1a8845f0340ece195337b3896853bd37bf3ab0",
+      "previousSourceBoundaryProof": "E:/CodexData/temp/agent-public-candidate-scheduler-contracts-20261209-t1/acceptance.json"
+    },
+    {
+      "date": "2026-12-09",
+      "files": 34,
+      "lfSha256": "bb279107143d630a255fafa9cc63018fb0e030a560291ad3af11138b91d9b0d4",
+      "previousSourceBoundaryProof": "E:/CodexData/temp/agent-public-candidate-window-proof-contracts-20261209-t2/acceptance.json"
+    },
+    {
+      "date": "2026-12-09",
+      "files": 36,
+      "lfSha256": "3b20c85e3e5630f9ba97a4f12d60a9d8f7e1436d1a2feff759f34cb766840636",
+      "previousSourceBoundaryProof": "E:/CodexData/temp/agent-public-candidate-observation-diagnostic-20261209-t1/acceptance.json"
+    },
+    {
+      "date": "2026-12-09",
+      "files": 38,
+      "lfSha256": "5e90d1f45e16288cb8da1014943045c536fcc13090df7564519de093b6c41754",
+      "previousSourceBoundaryProof": "E:/CodexData/temp/agent-public-candidate-entry-release-20261209-t2/acceptance.json"
+    },
+    {
+      "date": "2026-12-09",
+      "files": 42,
+      "lfSha256": "c3b56960af4665b437cd181b37d3e8819b5b905255ca00f9e93327b2d285b417",
+      "previousSourceBoundaryProof": "E:/CodexData/temp/agent-public-candidate-readonly-review-20261209-t2/acceptance.json"
+    },
+    {
+      "date": "2026-12-09",
+      "files": 43,
+      "lfSha256": "7c123827df909c34d9cc32b93e67f80c84f571f2be64c1dcd323c8b21d84f539",
+      "previousSourceBoundaryProof": "E:/CodexData/temp/agent-public-candidate-compose-context-20261209-t4/acceptance.json"
+    },
+    {
+      "date": "2026-12-09",
+      "files": 47,
+      "lfSha256": "5ad8e126fe3dac270e2d4c4bf1e714119c0cbcb82426f3ec2942fc035161a2af",
+      "previousSourceBoundaryProof": "not-yet-run; source format split is an explicit follow-up before candidate gate"
+    },
+    {
+      "date": "2026-12-10",
+      "files": 51,
+      "lfSha256": "b14836e3ebebda7738a9aefec01be645f91e58d8f2c14a54ce706030c633a6a8",
+      "sourceBoundaryProof": "E:/CodexData/temp/agent-public-candidate-historical-release-20261209-t6/acceptance.json"
+    },
+    {
+      "date": "2026-12-10",
+      "files": 53,
+      "lfSha256": "0b2cf922287dbba4c5e6e66a26579cd55abe77f4d66fbce0ecc4768272838675",
+      "sourceBoundaryProof": "E:/CodexData/temp/agent-public-candidate-native-shared-20261210-t2/acceptance.json"
+    },
+    {
+      "date": "2026-12-10",
+      "files": 56,
+      "lfSha256": "a3e6b5db9f3d09749cc4d85f979f769349c0b11ba3cea112df2091940405ceaf",
+      "sourceBoundaryProof": "E:/CodexData/temp/agent-public-candidate-domain-diagnostics-20261210-t1/acceptance.json"
+    },
+    {
+      "date": "2026-12-10",
+      "files": 57,
+      "lfSha256": "b3aa3a1a65d86daa5fd8e4defd18e7591509363876509c1e3c4d0aebd19b2d8f",
+      "sourceBoundaryProof": "E:/CodexData/temp/agent-public-candidate-operational-inputs-20261210-t1/acceptance.json"
+    },
+    {
+      "date": "2026-12-10",
+      "files": 58,
+      "lfSha256": "da00a8a82196b3be4b77f71c327240788ecb2e9bbb9f9d1e897006295928175d",
+      "sourceBoundaryProof": "E:/CodexData/temp/agent-public-candidate-worker-observation-20261210-t1/acceptance.json"
+    },
+    {
+      "date": "2026-12-10",
+      "files": 59,
+      "lfSha256": "7001176a7d17dfda1ce9ef961b3612438ed7f71c6b96baf129f852209eea0c02",
+      "sourceBoundaryProof": "E:/CodexData/temp/agent-public-candidate-native-mode-repair-20261210-t1/acceptance.json"
+    },
+    {
+      "date": "2026-12-10",
+      "files": 61,
+      "lfSha256": "a4fd9ec8a776a90ea7361221e2c7b4a53398a3b5835e397947304a70dc25e51c",
+      "sourceBoundaryProof": "E:/CodexData/temp/agent-public-candidate-websocket-operator-20261210-t1/acceptance.json"
+    },
+    {
+      "date": "2026-12-10",
+      "files": 64,
+      "lfSha256": "aaf671056dc373563c0742de79ef34f803da8876bf636acda3d82bc9f3ec605d",
+      "sourceBoundaryProof": "E:/CodexData/temp/agent-public-candidate-scheduler-compat-20261210-t1/acceptance.json"
+    },
+    {
+      "date": "2026-12-10",
+      "files": 68,
+      "lfSha256": "143dc2ada95e87fd22588694712b93e3660969a196714bb3a2573d0d4e7bdb7d",
+      "sourceBoundaryProof": "E:/CodexData/temp/agent-public-candidate-qq-auth-group-20261210-t1/acceptance.json"
+    },
+    {
+      "date": "2026-12-10",
+      "files": 72,
+      "lfSha256": "b144b27aa336cea03e85a90cbbbdc901185434ffae55294505d1d28e63cc464c",
+      "sourceBoundaryProof": "E:/CodexData/temp/agent-public-candidate-github-updater-20261210-t1/acceptance.json"
+    },
+    {
+      "date": "2026-12-10",
+      "files": 74,
+      "lfSha256": "8dc4ec00d2991c52258bf38451b1065b8c024d36ff4e394b3fdb8680d2a8bdca",
+      "sourceBoundaryProof": "E:/CodexData/temp/agent-public-candidate-entry-planners-20261210-t1/acceptance.json"
+    },
+    {
+      "date": "2026-12-11",
+      "files": 75,
+      "lfSha256": "a6b31e467e116c1985d4d135768fe2b19f733af4582939f7c1e071876a6b385a",
+      "sourceBoundaryProof": "E:/CodexData/temp/agent-public-candidate-independent-qq-20261210-t1/acceptance.json"
+    },
+    {
+      "date": "2026-12-11",
+      "files": 77,
+      "lfSha256": "7c9c125845f0558d27386d041f7a8503003651685b6be438b6334b04e0e8d4b1",
+      "sourceBoundaryProof": "E:/CodexData/temp/agent-public-candidate-cutover-20261211-t2/acceptance.json"
+    }
+  ],
+  "updatedAt": "2026-12-09"
+}

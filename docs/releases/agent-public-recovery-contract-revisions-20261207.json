@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-07",
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "onlineTouched": false,
+  "oldTasksRetried": false,
+  "existingServicesRestarted": false,
+  "schemaVersion": "agent-public-recovery-contract-revisions-v1",
+  "status": "public-recovery-units-accepted-operator-boundary-pending",
+  "revisions": [
+    {
+      "path": "tests/platform/agent-recovery-drill.test.mjs",
+      "previousGitBlob": "a933b40dde75485082222f48a12b85239a3faf1b",
+      "previousLfSha256": "ecae0eab8ca6c7b790f45b6cc1cff3aeecabf059b5b2c6960c9ce916eacb253e",
+      "lfSha256": "475c87345628237e45383a49f2bd9a0a24ade8a57a7fb77304c419642488b47a"
+    },
+    {
+      "path": "tests/platform/agent-restore-completion.test.mjs",
+      "previousGitBlob": "c8f9c0dc6c71a24331a6d9784ef07168b95abeda",
+      "previousLfSha256": "9df01d0667faef171423ab3570b7eea7696994dea18ada57be82b632963c91f7",
+      "lfSha256": "1a704d9658a04162be625d392c6f945539a86353627c239dcbb0be8e64ee7a46"
+    }
+  ],
+  "implementationLfSha256": {
+    "scripts/agent-public-transport-observation.mjs": "8ad0d6a5d03739da822126276db6a1827dcbe7609dbbe3b29fcd44e71b6920b4"
+  },
+  "verificationLfSha256": {
+    "tests/platform/agent-public-transport-observation.test.mjs": "ee273bd32bfa86f69c4881cc80059628010f3ba6145173def919eadf47641b10"
+  },
+  "sourceContracts": [
+    {
+      "path": "scripts/agent-qq-transport-drill.mjs",
+      "lfSha256": "bddd18138f53aab1e99a66f55f8532fd180213c0f02a1a92065a9c6115cafbd7"
+    },
+    {
+      "path": "scripts/agent-recovery-drill-common.mjs",
+      "lfSha256": "537af3dea501d6baaef096cf1f722b5b773b0c381d1ac16a88a20019f9d36795"
+    }
+  ],
+  "unitProof": {
+    "path": "E:\\CodexData\\temp\\agent-public-recovery-contract-units-20261207-t1\\tests.tap",
+    "sha256": "545ff80b5901ed2e8b1ed61512cf150a34a0b7220984584dcb828d44e737fed0",
+    "tests": 8,
+    "pass": 8,
+    "fail": 0,
+    "skipped": 0
+  },
+  "originalFiveTestCasesRetained": true,
+  "explicitBindingReplacesHardcodedAccount": true,
+  "exactSocketSelectorRetained": true,
+  "wrongBindingAndStaleSnapshotsRefused": true,
+  "faultExecutorExposed": false,
+  "legacyEntrypointsExecuted": false,
+  "liveQQRecoveryTested": false,
+  "filesRemoved": false,
+  "selectionChanged": false
+}

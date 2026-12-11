@@ -1,3 +1,4 @@
+import {practiceSchemas,practiceRoutes} from './practice-schema.mjs';
 import {competitionSchemas,competitionRoutes} from './competition-schema.mjs';
 import {saveOperationsSchemas,saveOperationsRoutes} from './save-operations-schema.mjs';
 import {communitySchemas,communityRoutes} from './community-schema.mjs';
@@ -20,6 +21,10 @@ export const enums = Object.freeze({
   CreatorStudio: ['bingo', 'puzzle', 'story', 'world'],
   CreatorDraftStatus: ['active', 'archived', 'published'],
   ProjectClaimStatus: ['publisher','unclaimed','pending','verified','rejected','cancelled','disputed','suspended','revoked'],
+  AnalyticsEventType: ['page_view','session_ping','work_view','download_start','download_complete','game_start','game_end'],
+  AnalyticsHostKind: ['browser','mcp-app','cursor','vscode','code','harness','codex','claude','opencode','unknown'],
+  AnalyticsRoute: ['discover','blog','learning','tools','library','social','creator','admin','work','play','auth','settings','profile','unknown'],
+  AnalyticsAttributionSource: ['share_copy','share_system','readme','external','campaign'],
 });
 
 const id = { type: 'string', format: 'uuid' };
@@ -279,6 +284,12 @@ export const schemas = Object.freeze({
     tokens: { oneOf: [{ $ref: '#/components/schemas/AuthTokens' }, { type: 'null' }] },
   }),
   RefreshRequest: object({ refreshToken: { type: 'string', minLength: 32 } }),
+  SessionBootstrapRequest: object({ refreshToken: { type: 'string', minLength: 32 } }, []),
+  SessionBootstrapResponse: object({
+    authenticated: { type: 'boolean' },
+    profile: { oneOf: [{ $ref: '#/components/schemas/AccountProfile' }, { type: 'null' }] },
+    tokens: { oneOf: [{ $ref: '#/components/schemas/AuthTokens' }, { type: 'null' }] },
+  }),
   DeviceSession: object({
     id,
     deviceLabel: { type: 'string', minLength: 1, maxLength: 120 },
@@ -546,7 +557,7 @@ export const schemas = Object.freeze({
   GuessBaikeDaily: object({ date: { type: 'string', pattern: '^\\d{4}-\\d{2}-\\d{2}$' }, schemaVersion: { type: 'integer', minimum: 1 }, generatedAt: dateTime, puzzle: { $ref: '#/components/schemas/GuessBaikePuzzle' } }),
   GuessBaikeAdminPuzzle: object({
     id: { type: 'string' }, title: { type: 'string' }, aliases: { type: 'array', items: { type: 'string' } }, category: { type: 'string' }, sourceKind: { type: 'string' }, sourceTitle: { type: 'string' }, sourceUrl: { type: 'string' }, sourceRevision: { type: 'integer' }, sourceUpdatedAt: dateTime, license: { type: 'string' }, introHanCount: { type: 'integer' }, content: { type: 'string' },
-    status: stringEnum(['ready','disabled']), qualityReason: { oneOf: [{ type: 'string' }, { type: 'null' }] }, scheduledDates: { type: 'array', items: { type: 'string', pattern: '^\\d{4}-\\d{2}-\\d{2}$' } },
+    status: stringEnum(['ready','disabled','rejected']), qualityReason: { oneOf: [{ type: 'string' }, { type: 'null' }] }, scheduledDates: { type: 'array', items: { type: 'string', pattern: '^\\d{4}-\\d{2}-\\d{2}$' } },
   }),
   GuessBaikePuzzleStatusRequest: object({ status: stringEnum(['ready','disabled']) }),
   GuessBaikeScheduleRequest: object({ date: { type: 'string', pattern: '^\\d{4}-\\d{2}-\\d{2}$' }, puzzleId: { type: 'string' } }),
@@ -791,11 +802,11 @@ export const schemas = Object.freeze({
   }),
   AnalyticsEventsRequest: object({
     events: { type: 'array', minItems: 1, maxItems: 20, items: object({
-      type: stringEnum(['page_view','session_ping','work_view','download_start','download_complete','game_start','game_end']),
+      type: stringEnum(enums.AnalyticsEventType),
       anonymousId: id, sessionId: id,
-      hostKind: stringEnum(['browser','cursor','vscode','code','harness','codex','claude','opencode','unknown']),
-      route: stringEnum(['discover','library','social','creator','admin','work','play','auth','settings','unknown']),
-        workId: workKey, releaseId: id, attributionSource: stringEnum(['share_copy','share_system','readme','external','campaign']),
+      hostKind: stringEnum(enums.AnalyticsHostKind),
+      route: stringEnum(enums.AnalyticsRoute),
+        workId: workKey, releaseId: id, attributionSource: stringEnum(enums.AnalyticsAttributionSource),
         campaignKey: { type: 'string', minLength: 1, maxLength: 64, pattern: '^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$' },
         durationMs: { type: 'integer', minimum: 0, maximum: 600000 }, occurredAt: dateTime,
     }, ['type','anonymousId','sessionId','hostKind','occurredAt']) },
@@ -837,6 +848,7 @@ export const schemas = Object.freeze({
     } },
     lastCleanup: object({ at: nullableDateTime, filesRemoved: { type: 'integer', minimum: 0 }, bytesReclaimed: { type: 'integer', minimum: 0 } }),
   }),
+  ...practiceSchemas,
 });
 
 const json = schema => ({ 'application/json': { schema } });
@@ -880,6 +892,7 @@ export const operations = Object.freeze([
   { method: 'post', path: '/v1/auth/github/web', operationId: 'startGitHubWeb', auth: 'anonymous', request: 'GitHubWebStartRequest', response: 'GitHubWebChallenge' },
   { method: 'post', path: '/v1/auth/github/web/{challengeId}/poll', operationId: 'pollGitHubWeb', auth: 'anonymous', response: 'GitHubWebPoll', pathId: 'challengeId' },
   { method: 'post', path: '/v1/auth/refresh', operationId: 'refreshDeviceGrant', auth: 'anonymous', request: 'RefreshRequest', response: 'AuthTokens' },
+  { method: 'post', path: '/v1/auth/session', operationId: 'bootstrapSession', auth: 'optional', request: 'SessionBootstrapRequest', response: 'SessionBootstrapResponse' },
   { method: 'post', path: '/v1/realtime/tickets', operationId: 'createRealtimeTicket', auth: 'bearer', response: 'RealtimeTicket' },
   { method: 'get', path: '/v1/works/{workId}/multiplayer-modes', operationId: 'listMultiplayerModes', auth: 'anonymous', response: 'MultiplayerMode', responseArray: true, pathWorkKey: true },
   { method: 'post', path: '/v1/admin/multiplayer/modes', operationId: 'createMultiplayerMode', auth: 'bearer', request: 'CreateMultiplayerModeRequest', response: 'MultiplayerMode' },
@@ -1034,6 +1047,7 @@ export const operations = Object.freeze([
   { method: 'post', path: '/v1/creator/uploads/{uploadId}/complete', operationId: 'completeUpload', auth: 'bearer', response: 'UploadJob', pathId: 'uploadId', idempotent: true },
   { method: 'get', path: '/v1/creator/uploads/{uploadId}', operationId: 'getUpload', auth: 'bearer', response: 'UploadJob', pathId: 'uploadId' },
   { method: 'get', path: '/v1/works/{workId}/cover', operationId: 'getWorkCover', auth: 'anonymous', pathId: 'workId', binaryResponse: true },
+  ...practiceRoutes,
 ]);
 
 export function createOpenApiDocument() {

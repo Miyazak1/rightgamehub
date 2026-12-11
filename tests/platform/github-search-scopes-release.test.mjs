@@ -1,8 +1,9 @@
+import {readHistoricalReleaseSource} from '../helpers/agent-historical-release-sources.mjs';
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import vm from 'node:vm';import {spawnSync} from 'node:child_process';
-import {formatUpdater} from '../../scripts/build-github-plan-format-release.mjs';
+import {formatUpdater} from '../../scripts/agent-public-historical-release-format-contracts.mjs';
 import {SCOPES_BASE,RECOVERY_BASE,SCOPES_PREFIX,SCOPES_PRIVATE_RUNTIME,scopesUpdater} from '../../scripts/github-search-scopes-release.mjs';
 const bash=process.platform==='win32'?'C:\\Program Files\\Git\\bin\\bash.exe':'bash';
-const source=()=>scopesUpdater(formatUpdater(fs.readFileSync(new URL('../../scripts/update-github-search-online.mjs',import.meta.url),'utf8'),{base:SCOPES_BASE,operationPrefix:SCOPES_PREFIX}));
+const source=()=>scopesUpdater(formatUpdater(readHistoricalReleaseSource('scripts/update-github-search-online.mjs'),{base:SCOPES_BASE,operationPrefix:SCOPES_PREFIX}));
 test('scopes release pins current base, two-role updater and new records without registration, old runtime or retries',()=>{
  const s=source();assert.match(s,new RegExp(SCOPES_BASE));assert.match(s,/MOOYU_GITHUB_SEARCH_AUTH!=='20261124'/);assert.match(s,/verify-existing-search-workflow-no-registration/);
  assert.doesNotMatch(s,/agent-interaction-bootstrap-cli|agent-plugins-stage-20261122-r3\/node|register-additive-search-contract/);
@@ -23,7 +24,7 @@ test('private runtime bootstrap syntax is valid and only reads API, checks hash/
  assert.doesNotMatch(SCOPES_PRIVATE_RUNTIME,/docker (?:restart|stop|start|compose)|chmod[^\n]*candidate/);
 });
 test('recovery release pins the live scopes base and cannot roll back through an earlier release directory',()=>{
- const s=scopesUpdater(formatUpdater(fs.readFileSync(new URL('../../scripts/update-github-search-online.mjs',import.meta.url),'utf8'),{base:RECOVERY_BASE,operationPrefix:'github-search-recovery-operation-20261124-'}),{variant:'recovery'});
+ const s=scopesUpdater(formatUpdater(readHistoricalReleaseSource('scripts/update-github-search-online.mjs'),{base:RECOVERY_BASE,operationPrefix:'github-search-recovery-operation-20261124-'}),{variant:'recovery'});
  assert(s.includes("const BASE='"+RECOVERY_BASE+"'"));assert.doesNotMatch(s,/github-search-scopes-operation|release-20261124-scopes-r1/);
  assert.equal(spawnSync(process.execPath,['--input-type=module','--check'],{input:s,encoding:'utf8'}).status,0);
  const context=vm.createContext({});vm.runInContext(s.slice(s.indexOf('export function scopesRollbackCommand')).replace('export function','function'),context);

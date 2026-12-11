@@ -1,5 +1,6 @@
 import {readFile} from 'node:fs/promises';
 import pg from 'pg';
+import {assertQQStartupWindow} from './startup-window.mjs';
 import {parseConfig} from './config.mjs';
 import {QQRepository} from './repository.mjs';
 import {createQQChannelPluginHost} from './plugin-catalog.mjs';
@@ -19,6 +20,7 @@ try{
   pool=new pg.Pool({connectionString:config.databaseUrl,max:5,connectionTimeoutMillis:3000,query_timeout:10000,application_name:'mooyu-qq-local'});
   pool.on('error',()=>log({event:'database-error',code:'QQ_DATABASE_UNAVAILABLE'}));
   if(command==='--run'){
+   await assertQQStartupWindow({pool});
    runtime=await host.bindChannel({id:'mooyu.qq',version:'1.0.0'},{config,pool,managed,useAgent,env:process.env,log});
    const stop=()=>runtime.stop();process.once('SIGINT',stop);process.once('SIGTERM',stop);
    try{await runtime.start();await runtime.run();}finally{process.removeListener('SIGINT',stop);process.removeListener('SIGTERM',stop);}

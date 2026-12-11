@@ -1,3 +1,4 @@
+import {parseArgs} from 'node:util';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -5,8 +6,9 @@ import { createRequire } from 'node:module';
 import { makeZip } from './zip-fixture.cjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-const templateRoot = path.join(root,'templates/multiplayer-turn-based');
-const outputRoots = [path.join(root,'artifacts'),path.join(root,'apps/web/public/downloads')];
+const {values:options}=parseArgs({options:{'template-root':{type:'string'},'out-dir':{type:'string'},'esbuild-module':{type:'string'}}});
+const templateRoot = options['template-root']?path.resolve(options['template-root']):path.join(root,'templates/multiplayer-turn-based');
+const outputRoots = options['out-dir']?[path.resolve(options['out-dir'])]:[path.join(root,'artifacts'),path.join(root,'apps/web/public/downloads')];
 const read = relative => fs.readFile(path.join(templateRoot,relative));
 async function walk(directory,prefix='') {
   const output=[];
@@ -19,7 +21,7 @@ async function walk(directory,prefix='') {
 const sdkRoot=path.join(root,'packages/web-game-sdk/src');
 const gameSource=(await read('game.js')).toString('utf8');
 const requireFromHarness=createRequire(path.join(root,'extensions/harness/package.json'));
-const {build}=await import(pathToFileURL(requireFromHarness.resolve('esbuild')).href);
+const {build}=await import(pathToFileURL(options['esbuild-module']?path.resolve(options['esbuild-module']):requireFromHarness.resolve('esbuild')).href);
 // Bundle the real module graph; regex concatenation loses transitive imports.
 const bundled=await build({
   absWorkingDir:root,stdin:{contents:gameSource,sourcefile:'game.js',resolveDir:templateRoot},

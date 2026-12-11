@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "agent-public-scheduler-compat-acceptance-v1",
+  "date": "2026-12-10",
+  "result": "PUBLIC_SCHEDULER_COMPAT_CLOSURE_BOOTSTRAP_ROLLBACK_AND_LEGACY_PACKAGE_LOCAL_ACCEPTED",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "implementationAndVerificationLfSha256": {
+    "scripts/agent-public-retained-domain-reader.mjs": "a749ad0b290b0fdf90697ebfebfaeafa64066f1e19ac1166053fdfacaeb9903b",
+    "scripts/agent-public-tool-bundle.mjs": "bd2c081bb0aa1e035072c631384872147d94b732e21171bb333c58c62548956c",
+    "scripts/agent-public-scheduler-compat.mjs": "6f915f3f26838604d3430d34b76a905425421b6cb9438049e1c7bc653ed86385",
+    "tests/platform/agent-public-scheduler-compat.test.mjs": "41e8662140609d4ac837bca02b60ebda8d3e78b6b00c40e9203a7a250dcbebf7",
+    "tests/platform/fixtures/public-scheduler-compat-driver.cjs": "ecc8ebb5639d36911b167eb5d6cc2189c8469acc8c3dd5aa3e44db20a59423e0",
+    "scripts/build-corrected-scheduler-command.mjs": "6bed993497d80e0615d0cebcc959fc64a45a26fdc01b5aee84c4f1c838c22bc6",
+    "scripts/package-scheduler-switch-handoff.mjs": "dc5b0ad80285635f99568aa50272993bf65c4a01af43b9c1e8fc41e03c41ea38",
+    "scripts/verify-scheduler-compat-switch-local.mjs": "657a4eb784cb9301a6681829af54be40accf2f2d4078168dd2893f73b2f83054",
+    "scripts/verify-agent-main-nonpaper-candidate.mjs": "44ccb46af9656294b500508580a79cfc01f2fb1a66d730e20b7ca7de98e744c5",
+    "scripts/agent-public-selected-revisions.mjs": "10bd99c89ddf5756736a3c8cc76532051200e78f46d52a594d9b2a2328b880ba",
+    "tests/platform/agent-public-selected-revisions.test.mjs": "ed27b751353da00e3ba2c05fb892d2432b2958c0ab370f2d91221d3370a74ac9"
+  },
+  "sourceReview": {
+    "path": "E:/CodexData/temp/agent-public-scheduler-delivery-review-v3-20261210.json",
+    "sha256": "7f9c219c1c85455fe0ce5d9997f7961378573019263cd0812119291f7f152638"
+  },
+  "actualHostFixture": {
+    "path": "E:/CodexData/temp/agent-public-scheduler-compat-fixture-20261210-t2.json",
+    "sha256": "1aae40ed0b8ca34df69401f2caf675c687ba51a65dc6a337174a1891f47c4510"
+  },
+  "actualCompose": {
+    "path": "E:/CodexData/build/Right/agent-server-preflight/20261210-public-scheduler-compose-t2/result.json",
+    "sha256": "66e4fd36ed0081b5b5120fb73d3c41f2bb7def8a7a428073520dedf97643b057"
+  },
+  "retainedRealSql": {
+    "path": "E:/CodexData/build/Right/agent-server-preflight/20261210-public-domain-sql-t1/scheduler/result.json",
+    "sha256": "a59a54e2b4e68b5697b97893fcaf7a7f0578b173cc0fe149b2750f02d1a09598"
+  },
+  "generatedHotfix": {
+    "path": "E:/CodexData/build/Right/agent-server-preflight/20261210-public-scheduler-hotfix-t1/local-validation.json",
+    "sha256": "ad29516f869c8c8114682618c8b359995d7b653814a6ec28781bc46570719dd9"
+  },
+  "legacyReviewPackage": {
+    "path": "E:/CodexData/build/Right/agent-server-preflight/20261210-public-scheduler-handoff-t3/local-validation.json",
+    "sha256": "81e5679018ded3d07fd7aba365362840fb261579f17853a4e6a6288cd1630b00"
+  },
+  "fullOriginalOperatorFlowEqualsReviewedProjection": true,
+  "fiveHistoricalFunctionsAndTwoReadonlySqlDeclarationsUnchanged": true,
+  "retainedReaderHasNoWriteOrDefaultHostCapabilities": true,
+  "originalDeploymentLockGuardRetained": true,
+  "sourceClosure": 15,
+  "bundleEntries": 16,
+  "windows": {
+    "tests": 7,
+    "pass": 6,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 1
+  },
+  "linux": {
+    "tests": 7,
+    "pass": 7,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "generatedBootstrapAndRecordRollbackShellActuallyExecuted": true,
+  "changedOldStageRefusedBeforeFileWritesOrLifecycle": true,
+  "originalStageHashGuardUnchanged": true,
+  "completeRecordClosureAndRootLauncherPreserved": true,
+  "originalComposeAssertionCallsRetained": 11,
+  "realComposeSwitchAndRollbackWithRetainedHistoryVolume": true,
+  "existingContainerInventoryUnchanged": true,
+  "realSqlTupleHeartbeatAndReadonlyProofRetained": true,
+  "publicWindowRows": 12,
+  "privateLedgerRowsNotRestored": true,
+  "allClosedFlagAndWorkerStateChecksRetained": true,
+  "allProductionNamedHostRepliesAndAdmissionInputsSynthetic": true,
+  "fixtureTimersShortened": true,
+  "realQQAndLongTermStabilityNotProven": true,
+  "negativeGeneratorProofsRefusedBeforeOutput": 2,
+  "legacySchema166GuardRetained": true,
+  "legacyReviewArtifactNotCurrentFullArchitectureRelease": true,
+  "verifierFollowup": {
+    "path": "scripts/verify-agent-main-nonpaper-candidate.mjs",
+    "previousLfSha256": "fcfb51af7db797507dd9315bd7bede156a076b6b841883209eb651fca8251202",
+    "lfSha256": "44ccb46af9656294b500508580a79cfc01f2fb1a66d730e20b7ca7de98e744c5",
+    "onlySixExactReviewPathsAdded": true,
+    "logicRelaxed": false
+  },
+  "originalWholeUnitSuitePredatesThisFollowup": true,
+  "onlineTouched": false,
+  "existingServicesChanged": false,
+  "modelsInvoked": false,
+  "oldTasksRetried": false,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "previousScopedDeliveryReviews": [
+    {
+      "sourceReview": {
+        "path": "E:/CodexData/temp/agent-public-scheduler-delivery-review-20261210.json",
+        "sha256": "c9c5476b88ac8ab88f495bede0783a2cb523e62fcb0796f5333bd980ad6c7046"
+      },
+      "legacyReviewPackage": {
+        "path": "E:/CodexData/build/Right/agent-server-preflight/20261210-public-scheduler-handoff-t1/local-validation.json",
+        "sha256": "1da1f221c57b9f063ecdcf40b236b898eefe65ff50b97b30d21e7e2ce90b7fed"
+      },
+      "qualification": "Before deriving the generated module readback path from the exact bundle manifest source key, instead of repeating a generated alias string."
+    },
+    {
+      "sourceReview": {
+        "path": "E:/CodexData/temp/agent-public-scheduler-delivery-review-v2-20261210.json",
+        "sha256": "71e1a83ade1fd16e1f73613fcd1d0288d0be2f5a5deb6b8c1b199f3ca4360255"
+      },
+      "legacyReviewPackage": {
+        "path": "E:/CodexData/build/Right/agent-server-preflight/20261210-public-scheduler-handoff-t2/local-validation.json",
+        "sha256": "9f7b6a38eaab2a1f19b62f1f4b9b999789df038079b4049c77410408e103fc04"
+      },
+      "qualification": "Before deriving both generated module and root launcher readback paths from the exact bundle manifest, instead of repeating generated alias strings."
+    }
+  ],
+  "generatedModuleReadbackPathDerivedFromExactBundleManifest": true
+}

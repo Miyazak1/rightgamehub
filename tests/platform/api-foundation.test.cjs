@@ -17,12 +17,34 @@ test('configuration fails closed for missing database and weak OTP keys', async 
   assert.equal(config.port, 3091);
   assert.equal(config.requestBodyLimit, 65536);
   assert.equal(config.validatorExecutionMode, 'local');
-  assert.equal(config.storageWarnPercent, 70);
-  assert.equal(config.storageBlockPercent, 85);
+  assert.equal(config.storageWarnPercent, 60);
+  assert.equal(config.storageBlockPercent, 80);
   assert.equal(config.rulesManifestPath, null);
   assert.deepEqual(config.rulesTrustedKeys, {});
   assert.deepEqual(config.corsOrigins, []);
   assert.equal(config.githubSourceImportEnabled, false);
+  assert.equal(config.deepSeekSearchEnabled, false);
+  assert.equal(config.deepSeekFetchEnabled, false);
+  assert.equal(config.deepSeekSearchPriceUsdMicrosPerRequest, 750);
+  assert.equal(config.deepSeekFetchPriceUsdMicrosPerRequest, 750);
+  assert.equal(config.researcherWorkerEnabled, false);
+  assert.equal(config.researcherWorkerToken, null);
+  assert.equal(config.researcherProvider, 'deepseek-researcher');
+  assert.equal(config.researcherProviderModel, 'deepseek-chat');
+  assert.equal(config.researcherEstimatedCostUsdMicrosPerJob, 20000);
+  assert.equal(config.researcherLeaseSeconds, 120);
+  assert.equal(config.researchTopicMaxActiveRunsPerAccount, 1);
+  assert.equal(config.researcherMaxActiveJobsPerAccount, 1);
+  assert.equal(config.researchTopicMaxActiveRunsGlobal, 1);
+  assert.equal(config.researcherMaxActiveJobsGlobal, 1);
+  assert.equal(config.researchMaxBillableRequestsPerAccountMonth, 100);
+  assert.equal(config.researchMaxProviderCostUsdMicrosPerAccountMonth, 1000000);
+  assert.equal(config.researchMaxBillableRequestsGlobalMonth, 1000);
+  assert.equal(config.researchMaxProviderCostUsdMicrosGlobalMonth, 10000000);
+  assert.equal(config.researchProviderCircuitFailureThreshold, 3);
+  assert.equal(config.researchProviderCircuitWindowSeconds, 300);
+  assert.equal(config.researchProviderCircuitCooldownSeconds, 300);
+  assert.equal(config.researchProviderCircuitProbeSeconds, 120);
   assert.equal(config.sourceBuildEnabled, false);
   assert.equal(config.sourceBuilderExecutionMode, 'local');
   assert.equal(config.ruleBuildEnabled, false);
@@ -46,6 +68,51 @@ test('configuration fails closed for missing database and weak OTP keys', async 
   assert.throws(() => loadConfig({ NODE_ENV: 'production', DATABASE_URL: 'postgres://db/test', OTP_HMAC_KEY: 'x'.repeat(32), REALTIME_PUBLIC_URL: 'wss://example.com/v1/realtime', RULES_ALLOW_UNSIGNED: 'true' }), /cannot be enabled/u);
   assert.throws(() => loadConfig({ NODE_ENV: 'test', DATABASE_URL: 'postgres://db/test', OTP_HMAC_KEY: 'x'.repeat(32), RULES_TRUSTED_KEYS_JSON: '{bad' }), /valid JSON/u);
   assert.throws(() => loadConfig({ NODE_ENV: 'test', DATABASE_URL: 'postgres://db/test', OTP_HMAC_KEY: 'x'.repeat(32), GITHUB_SOURCE_IMPORT_ENABLED: 'true' }), /GITHUB_APP_ID/);
+  assert.throws(() => loadConfig({ NODE_ENV: 'test', DATABASE_URL: 'postgres://db/test', OTP_HMAC_KEY: 'x'.repeat(32), DEEPSEEK_SEARCH_ENABLED: 'true' }), /DEEPSEEK_API_KEY/);
+  const search = loadConfig({ NODE_ENV: 'test', DATABASE_URL: 'postgres://db/test', OTP_HMAC_KEY: 'x'.repeat(32), DEEPSEEK_SEARCH_ENABLED: 'true', DEEPSEEK_API_KEY: 'test-key', DEEPSEEK_SEARCH_TIMEOUT_MS: '9000' });
+  assert.equal(search.deepSeekSearchEnabled,true);
+  assert.equal(search.deepSeekSearchTimeoutMs,9000);
+  assert.throws(() => loadConfig({ NODE_ENV: 'test', DATABASE_URL: 'postgres://db/test', OTP_HMAC_KEY: 'x'.repeat(32), DEEPSEEK_FETCH_ENABLED: 'true' }), /DEEPSEEK_API_KEY/);
+  const fetchConfig = loadConfig({ NODE_ENV: 'test', DATABASE_URL: 'postgres://db/test', OTP_HMAC_KEY: 'x'.repeat(32), DEEPSEEK_FETCH_ENABLED: 'true', DEEPSEEK_API_KEY: 'test-key', DEEPSEEK_FETCH_TIMEOUT_MS: '11000', DEEPSEEK_FETCH_PRICE_USD_MICROS_PER_REQUEST: '900' });
+  assert.equal(fetchConfig.deepSeekFetchEnabled,true);
+  assert.equal(fetchConfig.deepSeekFetchTimeoutMs,11000);
+  assert.equal(fetchConfig.deepSeekFetchPriceUsdMicrosPerRequest,900);
+  assert.throws(() => loadConfig({ NODE_ENV: 'test', DATABASE_URL: 'postgres://db/test', OTP_HMAC_KEY: 'x'.repeat(32), DEEPSEEK_FETCH_PRICE_USD_MICROS_PER_REQUEST: '-1' }), /DEEPSEEK_FETCH_PRICE/);
+  assert.throws(() => loadConfig({ NODE_ENV: 'test', DATABASE_URL: 'postgres://db/test', OTP_HMAC_KEY: 'x'.repeat(32), RESEARCH_CANDIDATE_ASSESSMENT_ENABLED: 'true' }), /DEEPSEEK_API_KEY/);
+  const candidateAssessment = loadConfig({ NODE_ENV: 'test', DATABASE_URL: 'postgres://db/test', OTP_HMAC_KEY: 'x'.repeat(32), RESEARCH_CANDIDATE_ASSESSMENT_ENABLED: 'true', DEEPSEEK_API_KEY: 'test-key', RESEARCH_CANDIDATE_ASSESSMENT_MODEL: 'deepseek-chat', RESEARCH_CANDIDATE_ASSESSMENT_TIMEOUT_MS: '12000', RESEARCH_CANDIDATE_ASSESSMENT_PRICE_USD_MICROS_PER_REQUEST: '2500', RESEARCH_CANDIDATE_ASSESSMENT_MAX_PER_RUN: '4' });
+  assert.equal(candidateAssessment.researchCandidateAssessmentEnabled,true);
+  assert.equal(candidateAssessment.researchCandidateAssessmentModel,'deepseek-chat');
+  assert.equal(candidateAssessment.researchCandidateAssessmentTimeoutMs,12000);
+  assert.equal(candidateAssessment.researchCandidateAssessmentPriceUsdMicrosPerRequest,2500);
+  assert.equal(candidateAssessment.researchCandidateAssessmentMaxPerRun,4);
+  assert.throws(() => loadConfig({ NODE_ENV: 'test', DATABASE_URL: 'postgres://db/test', OTP_HMAC_KEY: 'x'.repeat(32), RESEARCH_CANDIDATE_ASSESSMENT_MAX_PER_RUN: '11' }), /RESEARCH_CANDIDATE_ASSESSMENT_MAX_PER_RUN/);
+  assert.throws(() => loadConfig({ NODE_ENV: 'test', DATABASE_URL: 'postgres://db/test', OTP_HMAC_KEY: 'x'.repeat(32), RESEARCHER_WORKER_ENABLED: 'true' }), /RESEARCHER_WORKER_TOKEN/);
+  assert.throws(() => loadConfig({ NODE_ENV: 'test', DATABASE_URL: 'postgres://db/test', OTP_HMAC_KEY: 'x'.repeat(32), RESEARCHER_WORKER_ENABLED: 'true', RESEARCHER_WORKER_TOKEN: 'short' }), /32 UTF-8 bytes/);
+  assert.throws(() => loadConfig({ NODE_ENV: 'test', DATABASE_URL: 'postgres://db/test', OTP_HMAC_KEY: 'x'.repeat(32), RESEARCHER_WORKER_ENABLED: 'true', RESEARCHER_WORKER_TOKEN: 'r'.repeat(32), RESEARCHER_ESTIMATED_COST_USD_MICROS_PER_JOB: '0' }), /must be greater than zero/u);
+  const researcher = loadConfig({ NODE_ENV: 'test', DATABASE_URL: 'postgres://db/test', OTP_HMAC_KEY: 'x'.repeat(32), RESEARCHER_WORKER_ENABLED: 'true', RESEARCHER_WORKER_TOKEN: 'r'.repeat(32), RESEARCHER_LEASE_SECONDS: '90', RESEARCH_TOPIC_MAX_ACTIVE_RUNS_PER_ACCOUNT: '3', RESEARCHER_MAX_ACTIVE_JOBS_PER_ACCOUNT: '2', RESEARCH_TOPIC_MAX_ACTIVE_RUNS_GLOBAL: '7', RESEARCHER_MAX_ACTIVE_JOBS_GLOBAL: '5', RESEARCH_MAX_BILLABLE_REQUESTS_PER_ACCOUNT_MONTH: '25', RESEARCH_MAX_PROVIDER_COST_USD_MICROS_PER_ACCOUNT_MONTH: '250000', RESEARCH_MAX_BILLABLE_REQUESTS_GLOBAL_MONTH: '250', RESEARCH_MAX_PROVIDER_COST_USD_MICROS_GLOBAL_MONTH: '2500000', RESEARCH_PROVIDER_CIRCUIT_FAILURE_THRESHOLD: '4', RESEARCH_PROVIDER_CIRCUIT_WINDOW_SECONDS: '600', RESEARCH_PROVIDER_CIRCUIT_COOLDOWN_SECONDS: '180', RESEARCH_PROVIDER_CIRCUIT_PROBE_SECONDS: '60', RESEARCH_ACTION_RECOVERY_GRACE_SECONDS: '180' });
+  assert.equal(researcher.researcherWorkerEnabled,true);
+  assert.equal(researcher.researcherEstimatedCostUsdMicrosPerJob,20000);
+  assert.equal(researcher.researcherLeaseSeconds,90);
+  assert.equal(researcher.researchTopicMaxActiveRunsPerAccount,3);
+  assert.equal(researcher.researcherMaxActiveJobsPerAccount,2);
+  assert.equal(researcher.researchTopicMaxActiveRunsGlobal,7);
+  assert.equal(researcher.researcherMaxActiveJobsGlobal,5);
+  assert.equal(researcher.researchMaxBillableRequestsPerAccountMonth,25);
+  assert.equal(researcher.researchMaxProviderCostUsdMicrosPerAccountMonth,250000);
+  assert.equal(researcher.researchMaxBillableRequestsGlobalMonth,250);
+  assert.equal(researcher.researchMaxProviderCostUsdMicrosGlobalMonth,2500000);
+  assert.equal(researcher.researchProviderCircuitFailureThreshold,4);
+  assert.equal(researcher.researchProviderCircuitWindowSeconds,600);
+  assert.equal(researcher.researchProviderCircuitCooldownSeconds,180);
+  assert.equal(researcher.researchProviderCircuitProbeSeconds,60);
+  assert.equal(researcher.researchActionRecoveryGraceSeconds,180);
+  assert.throws(() => loadConfig({ NODE_ENV: 'test', DATABASE_URL: 'postgres://db/test', OTP_HMAC_KEY: 'x'.repeat(32), RESEARCH_TOPIC_MAX_ACTIVE_RUNS_PER_ACCOUNT: '0' }), /RESEARCH_TOPIC_MAX_ACTIVE_RUNS_PER_ACCOUNT/u);
+  assert.throws(() => loadConfig({ NODE_ENV: 'test', DATABASE_URL: 'postgres://db/test', OTP_HMAC_KEY: 'x'.repeat(32), RESEARCHER_MAX_ACTIVE_JOBS_PER_ACCOUNT: '11' }), /RESEARCHER_MAX_ACTIVE_JOBS_PER_ACCOUNT/u);
+  assert.throws(() => loadConfig({ NODE_ENV: 'test', DATABASE_URL: 'postgres://db/test', OTP_HMAC_KEY: 'x'.repeat(32), RESEARCH_TOPIC_MAX_ACTIVE_RUNS_GLOBAL: '101' }), /RESEARCH_TOPIC_MAX_ACTIVE_RUNS_GLOBAL/u);
+  assert.throws(() => loadConfig({ NODE_ENV: 'test', DATABASE_URL: 'postgres://db/test', OTP_HMAC_KEY: 'x'.repeat(32), RESEARCHER_MAX_ACTIVE_JOBS_GLOBAL: '0' }), /RESEARCHER_MAX_ACTIVE_JOBS_GLOBAL/u);
+  assert.throws(() => loadConfig({ NODE_ENV: 'test', DATABASE_URL: 'postgres://db/test', OTP_HMAC_KEY: 'x'.repeat(32), RESEARCH_MAX_BILLABLE_REQUESTS_PER_ACCOUNT_MONTH: '-1' }), /RESEARCH_MAX_BILLABLE_REQUESTS_PER_ACCOUNT_MONTH/u);
+  assert.throws(() => loadConfig({ NODE_ENV: 'test', DATABASE_URL: 'postgres://db/test', OTP_HMAC_KEY: 'x'.repeat(32), RESEARCH_PROVIDER_CIRCUIT_FAILURE_THRESHOLD: '0' }), /RESEARCH_PROVIDER_CIRCUIT_FAILURE_THRESHOLD/u);
+  assert.throws(() => loadConfig({ NODE_ENV: 'test', DATABASE_URL: 'postgres://db/test', OTP_HMAC_KEY: 'x'.repeat(32), RESEARCH_ACTION_RECOVERY_GRACE_SECONDS: '10' }), /RESEARCH_ACTION_RECOVERY_GRACE_SECONDS/u);
   const privateKey = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 }).privateKey.export({ type: 'pkcs8', format: 'pem' });
   const githubImport = loadConfig({
     NODE_ENV: 'test', DATABASE_URL: 'postgres://db/test', OTP_HMAC_KEY: 'x'.repeat(32), GITHUB_SOURCE_IMPORT_ENABLED: 'true',
@@ -136,6 +203,48 @@ test('public profile reads are anonymous while profile edits require the current
   assert.equal(updated.statusCode, 200); assert.equal(updated.headers['cache-control'], 'no-store'); assert.equal(calls[1][1], actor);
 });
 
+test('session bootstrap resolves valid, refreshable, and expired browser credentials without 401 responses', async t => {
+  const { createApp } = await import(moduleUrl('app.mjs'));
+  const { AuthError } = await import(moduleUrl('auth-service.mjs'));
+  const actor = { userId: crypto.randomUUID(), scopes: ['profile:read'] };
+  const profile = { id: actor.userId, displayName: '墨鱼玩家', role: 'user', canPublish: false };
+  const refreshedTokens = { accessToken: 'a'.repeat(43), refreshToken: 'r'.repeat(43), profile };
+  const app = createApp({
+    config: { requestBodyLimit: 65536 }, database: { ping: async () => true }, migrations: { status: async () => ({ ready: true }) },
+    authService: {
+      authenticateBearer: async authorization => {
+        if (authorization === 'Bearer valid-session-token') return actor;
+        throw new AuthError('AUTH_REQUIRED', 401, 'Authentication required.');
+      },
+      refresh: async ({ refreshToken }) => {
+        if (refreshToken === 'g'.repeat(43)) return refreshedTokens;
+        throw new AuthError('REFRESH_INVALID', 401, 'Refresh token is invalid.');
+      },
+      getProfile: async current => ({ ...profile, id: current.userId }),
+    },
+  });
+  t.after(() => app.close());
+
+  const anonymous = await app.inject({ method: 'POST', url: '/v1/auth/session', payload: {} });
+  assert.equal(anonymous.statusCode, 200);
+  assert.equal(anonymous.headers['cache-control'], 'no-store');
+  assert.deepEqual(anonymous.json().data, { authenticated: false, profile: null, tokens: null });
+
+  const valid = await app.inject({ method: 'POST', url: '/v1/auth/session', headers: { authorization: 'Bearer valid-session-token' }, payload: {} });
+  assert.equal(valid.statusCode, 200);
+  assert.equal(valid.json().data.authenticated, true);
+  assert.equal(valid.json().data.tokens, null);
+
+  const rotated = await app.inject({ method: 'POST', url: '/v1/auth/session', headers: { authorization: 'Bearer expired-session-token' }, payload: { refreshToken: 'g'.repeat(43) } });
+  assert.equal(rotated.statusCode, 200);
+  assert.equal(rotated.json().data.authenticated, true);
+  assert.equal(rotated.json().data.tokens.accessToken, refreshedTokens.accessToken);
+
+  const expired = await app.inject({ method: 'POST', url: '/v1/auth/session', headers: { authorization: 'Bearer expired-session-token' }, payload: { refreshToken: 'x'.repeat(43) } });
+  assert.equal(expired.statusCode, 200);
+  assert.deepEqual(expired.json().data, { authenticated: false, profile: null, tokens: null });
+});
+
 test('creator work routes accept discovery metadata from the creation form', async t => {
   const { createApp } = await import(moduleUrl('app.mjs'));
   let received, receivedUpdate;
@@ -189,12 +298,12 @@ test('creator analytics, public work pages and badges stay catalog-gated', async
   const sharp = require('../../apps/api/node_modules/sharp');
   const workId = '00000000-0000-4000-8000-000000000777';
   const actor = { userId: 'creator-user', scopes: ['works:read'], profile: { canPublish: true } };
-  const calls = [];
+  const calls = [], analyticsEvents = [];
   const coverBody = await sharp({ create: { width: 960, height: 540, channels: 3, background: '#563d7c' } }).png().toBuffer();
   const app = createApp({
     config: { requestBodyLimit: 65536, gameShareSiteOrigin: 'https://games.example' }, database: { ping: async () => true }, migrations: { status: async () => ({ ready: true }) },
-    authService: { authenticateBearer: async authorization => { if (!authorization) throw new AuthError('AUTH_REQUIRED', 401, 'Authentication required.'); return actor; } },
-    analyticsService: { creatorOverview: async (viewer, query) => { calls.push(['analytics', viewer, query]); return { range: { days: 30 }, totals: {}, daily: [], works: [] }; }, overview: async () => ({}), record: async () => ({ accepted: 1 }) },
+    authService: { authenticateBearer: async authorization => { if (!authorization || authorization === 'Bearer stale') throw new AuthError('AUTH_REQUIRED', 401, 'Authentication required.'); return actor; } },
+    analyticsService: { creatorOverview: async (viewer, query) => { calls.push(['analytics', viewer, query]); return { range: { days: 30 }, totals: {}, daily: [], works: [] }; }, overview: async () => ({}), record: async (viewer, input) => { analyticsEvents.push([viewer, input]); return { accepted: input.events.length }; } },
     catalogService: {
       get: async id => { calls.push(['catalog', id]); return { id, title: '公开游戏 <测试>', description: '一起玩 & 分享', kind: 'game', creatorDisplayName: '作者 "甲"', coverUrl: `/v1/works/${id}/cover`, revision: '7' }; },
       list: async query => { calls.push(['catalog-list', query]); return [{ id: workId, title: '公开游戏', kind: 'game', updatedAt: '2026-10-12T08:00:00.000Z' }]; },
@@ -202,6 +311,19 @@ test('creator analytics, public work pages and badges stay catalog-gated', async
     workService: { getCover: async id => { calls.push(['cover', id]); return { mediaType: 'image/webp', body: coverBody }; } },
   });
   t.after(() => app.close());
+  const tracked = await app.inject({ method: 'POST', url: '/v1/analytics/events', payload: { events: [{
+    type: 'page_view', anonymousId: '22222222-2222-4222-8222-222222222222', sessionId: '33333333-3333-4333-8333-333333333333',
+    hostKind: 'mcp-app', route: 'learning', occurredAt: '2026-10-20T12:00:00.000Z',
+  }] } });
+  assert.equal(tracked.statusCode, 202);
+  assert.equal(analyticsEvents[0][1].events[0].hostKind, 'mcp-app');
+  assert.equal(analyticsEvents[0][1].events[0].route, 'learning');
+  const trackedWithStaleAuth = await app.inject({ method: 'POST', url: '/v1/analytics/events', headers: { authorization: 'Bearer stale' }, payload: { events: [{
+    type: 'session_ping', anonymousId: '22222222-2222-4222-8222-222222222222', sessionId: '33333333-3333-4333-8333-333333333333',
+    hostKind: 'browser', route: 'discover', occurredAt: '2026-10-20T12:00:00.000Z',
+  }] } });
+  assert.equal(trackedWithStaleAuth.statusCode, 202);
+  assert.equal(analyticsEvents[1][0], null);
   const denied = await app.inject({ method: 'GET', url: '/v1/creator/analytics?days=30' });
   assert.equal(denied.statusCode, 401);
   const analytics = await app.inject({ method: 'GET', url: '/v1/creator/analytics?days=30', headers: { authorization: 'Bearer token' } });
@@ -284,6 +406,8 @@ test('production edge sends stable public work links to the metadata route befor
   assert.match(caddy, /handle \/sitemap\.xml \{\s*reverse_proxy api:3090/u);
   assert.match(caddy, /@private_routes path [^\n]*\/creator\*[^\n]*\/play\/\*/u);
   assert.match(caddy, /header @private_routes X-Robots-Tag "noindex, nofollow"/u);
+  assert.match(caddy, /handle \/assets\/\* \{[\s\S]*Cache-Control "public, max-age=31536000, immutable"[\s\S]*file_server[\s\S]*\}/u);
+  assert.match(caddy, /handle \{[\s\S]*try_files \{path\} \/index\.html[\s\S]*Cache-Control "no-store"/u);
 });
 
 test('GitHub source routes authenticate creators and preserve raw webhook bytes', async t => {
@@ -389,6 +513,30 @@ test('ready returns success only when database and migrations are current', asyn
   assert.equal(response.json().data.status, 'ready');
   assert.deepEqual(response.json().data.rules,rules);
   assert.deepEqual(response.json().data.rules, rules);
+  assert.match(response.json().data.mcpUi.uri, /^ui:\/\/gamehub\/platform-[a-f0-9]{16}\.html$/u);
+  assert.equal(response.json().data.mcpUi.revision.length, 16);
+  assert.equal(response.json().data.mcpUi.sha256.length, 64);
+  assert.match(response.json().data.mcpUi.script.path, /^\/mcp-widget\/[a-f0-9]{16}\/widget\.js$/u);
+  assert.equal(response.json().data.mcpUi.script.revision.length, 16);
+  assert.equal(response.json().data.mcpUi.script.sha256.length, 64);
+});
+
+test('readiness exposes and gates the local autonomous research scheduler without failing on a live degraded loop',async t=>{
+  const {createApp}=await import(moduleUrl('app.mjs'));
+  let scheduler={healthy:false,status:'stale',lastTickCompletedAt:'2026-10-21T00:00:00.000Z'};
+  const app=createApp({
+    config:{requestBodyLimit:65536},database:{ping:async()=>true},migrations:{status:async()=>({ready:true})},
+    authService:{requestChallenge:async()=>({}),verifyChallenge:async()=>({})},
+    researchTopicWorker:{status:()=>scheduler},
+  });
+  t.after(()=>app.close());
+  const stale=await app.inject({url:'/ready'});
+  assert.equal(stale.statusCode,503);
+  assert.equal(stale.json().data.researchScheduler.status,'stale');
+  scheduler={healthy:true,status:'degraded',consecutiveErrors:1,lastErrorCode:'DB_UNAVAILABLE'};
+  const degraded=await app.inject({url:'/ready'});
+  assert.equal(degraded.statusCode,200);
+  assert.equal(degraded.json().data.researchScheduler.status,'degraded');
 });
 
 test('authenticated users can create no-store realtime connection tickets', async t => {

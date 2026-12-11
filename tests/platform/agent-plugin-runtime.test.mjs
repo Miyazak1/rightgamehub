@@ -9,8 +9,8 @@ test('legacy public factory retains scheduler, article and shared ports without 
  let queries=0,ends=0;const pool={query(){queries++;throw Error('unexpected connection');},end(){ends++;}};
  const env={AGENT_BLOG_PUBLIC_RUNTIME_ENABLED:'true',AGENT_BLOG_PUBLIC_RUNTIME_AGENT_USER_ID:randomUUID(),AGENT_SECRET_ENCRYPTION_KEY:'cd'.repeat(32)};
  const runtime=createAgentBlogPublicRuntime({env,pool});
- assert.equal(typeof runtime.runner.run,'function');assert.equal(typeof runtime.paperArticleRunner.run,'function');
- assert.ok(runtime.paperArticleAcceptance);assert.ok(runtime.interactionPorts.preflightRepository);assert.equal(runtime.pool,pool);
+ assert.equal(typeof runtime.runner.run,'function');
+ assert.deepEqual(Object.keys(runtime).sort(),['config','pool','runner','interactionPorts','close'].sort());assert.ok(runtime.interactionPorts.preflightRepository);assert.equal(runtime.pool,pool);
  await runtime.close();assert.equal(queries,0);assert.equal(ends,0);
  assert.throws(()=>createAgentBlogPublicRuntime({env:{...env,AGENT_PLUGINS_DISABLED:'mooyu.github'},pool}),{code:'AGENT_PLUGIN_DISABLED'});
  assert.equal(queries,0);

@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "agent-public-pending-evidence-reconciliation-v1",
+  "date": "2026-12-08",
+  "result": "PUBLIC_EXISTING_PROOFS_AND_PENDING_REVISIONS_RECONCILED",
+  "revisions": [
+    {
+      "path": "docs/releases/agent-public-metadata-v3-regression-revisions-20261206.json",
+      "previousGitBlob": "65ea9c5448b9e003e65b61705f8c98dfbfc08724",
+      "previousLfSha256": "45d10343da86eff58f38a7ff5ab123b6bbfbc01b0111a5801ac4bc866b2b0d58",
+      "lfSha256": "ae730b60dd5ef67cb36bd4414f87da7be50f13ec8de5a4acd6de923373a99385"
+    },
+    {
+      "path": "docs/releases/agent-public-native-gateway-contract-revisions-20261206.json",
+      "previousGitBlob": "bb1128d75c610f3c84cce2368d89bc25ca7a8d0e",
+      "previousLfSha256": "520354f6e72567008b6db1bf3e532ff9ad69deb3198f5cb03e0b5af8ab0c3cc3",
+      "lfSha256": "a7f604b849d08d8a8b882078e3f3ad0d4727027ffcb241301bcc08f36606c308"
+    },
+    {
+      "path": "docs/releases/agent-public-schema-handover-acceptance-20261206.json",
+      "previousGitBlob": "34f76d55c5456c32c2d37150e28bdbc1ccd8d83f",
+      "previousLfSha256": "32a2ad16113af66d3ca998aad59fcdc357d3463a924c694b2119f78c87204ef2",
+      "lfSha256": "5047aba4b61495ab4fa832106ebbed30f6cec25a8f8d87d6caa4e1347f137512"
+    },
+    {
+      "path": "docs/releases/agent-public-schema-handover-revisions-20261206.json",
+      "previousGitBlob": "085b7883551fa9e6717088e10067ab821fc51ecf",
+      "previousLfSha256": "5c03b24db2948b0648bd3acf92bec9ff8e2ea1747bc7319fb32122d7a99cfabe",
+      "lfSha256": "04618ca35418ff2652f4614b1d3a9adf5f7711bcafe49e37e6854eabad944ffa"
+    },
+    {
+      "path": "scripts/verify-agent-public-default-docker-local.mjs",
+      "previousGitBlob": "c61194b3f9e2223147bdb6ebfd63f7ffdea3f524",
+      "previousLfSha256": "6acf314bcf29e581b8df1ae764e3097d2548d49d7f20cd08b6769500fe4389d2",
+      "lfSha256": "316f42620772ce494d6231f801cad20250c8b72578fa79476b2b67fb267bec70"
+    },
+    {
+      "path": "scripts/verify-napcat-mode-compose-local.mjs",
+      "previousGitBlob": "dcc9d776ed10025da3c814eb78c5b0b2652762ba",
+      "previousLfSha256": "6474e536abab41832ec71e5a21d0293cf8dc8fb8baa4031deecad80690efa27e",
+      "lfSha256": "4c5dfae1f55e6a746cb9aa644e0cd96331e0b8369b32c8566f33aefc3f6756b0"
+    }
+  ],
+  "proofs": [
+    {
+      "path": "E:/CodexData/build/Right/agent-public-current-image-regressions-20261206-t1/packaged/acceptance.json",
+      "sha256": "3d8d74db28ee5d78ba17f47d7b8dbd726ca5788da7faaf28ddd7012d5cd46bd4"
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-packaged-metadata-v3-20261206-t1/acceptance.json",
+      "sha256": "26ee67289dc0ef55c95d2d64de0d610f96e7c9eccc8f5e53cd5df7d62460893b"
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-server-preflight/public-native-contract-20261206-t2/result.json",
+      "sha256": "e23d7b4f61288f87779fcae8a0b5ff0f6549a5e371e6afca08b4a3d91ecef368"
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-application-handover-20261206-t3/acceptance.json",
+      "sha256": "6766d42d5a2fd03c669d85e6ab387bfb6fb61865bc7d28ec3aefa995875058a8"
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-application-handover-20261206-t4/acceptance.json",
+      "sha256": "e46e966c0bddc781c23fa4ab1bf459a4977211f3636aad79dbe6a81ccace620b"
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-application-handover-20261206-t5/acceptance.json",
+      "sha256": "c3e779bf2153c826bbb9c7534788fa92d4dc158c9f71da1a53083f8c64fd9b1f"
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-application-handover-20261206-t6/acceptance.json",
+      "sha256": "a5250e13adb92fa9b9c2eecc041ebe7f2ae736a6fc08b81872aa3854c2a47403"
+    }
+  ],
+  "ordinaryBuild": {
+    "path": "E:/CodexData/build/Right/agent-public-default-docker-20261206-t14/images.json",
+    "sha256": "8a4f4f360a51e37ecc8be8f53d85502bf0394ea722f51097a8a053d2de8e65a0",
+    "previousWebBuild": {
+      "path": "E:\\CodexData\\build\\Right\\agent-public-default-docker-20261205-t13\\images.json",
+      "sha256": "0f93032bb7eae09810d22418d58baf5cf630da22c35113660cab934a4b83be48"
+    },
+    "webInputScope": 702,
+    "webInputFootprintMatched": true,
+    "newBuildRun": false
+  },
+  "review": {
+    "metadataCurrentT14ImageMatchesPackagedProof": true,
+    "earlierMetadataProofRetained": true,
+    "nativeComposeIsSyntheticAndProtectsAllExistingContainers": true,
+    "nativeVerifierMatchesRecordedLfSha256": true,
+    "historicalHandoverWasAlreadyAdoptedNotFirstAdoption": true,
+    "defaultBuilderWebReuseMatchesExistingBuildReceipt": true
+  },
+  "noNewRuntimeChanges": true,
+  "noNewTestsClaimed": true,
+  "onlineTouched": false,
+  "servicesRestarted": false,
+  "modelsInvoked": false,
+  "oldTasksRetried": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

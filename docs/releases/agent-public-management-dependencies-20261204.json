@@ -1,0 +1,161 @@
+{
+  "schemaVersion": "agent-public-management-dependencies-v1",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "files": [
+    {
+      "path": "apps/api/src/agent-blog-automation.mjs",
+      "sourcePath": "apps/api/src/agent-blog-automation.mjs",
+      "kind": "unchanged-source-dependency",
+      "sourceBlob": "8cef74453944f99c61ad480293d04d06bfc2588c",
+      "sourceLfSha256": "fdf8e21076e24fdf541dc5f5507eec9baea98607e550728335dd44efab3b1b67",
+      "lfSha256": "fdf8e21076e24fdf541dc5f5507eec9baea98607e550728335dd44efab3b1b67"
+    },
+    {
+      "path": "apps/api/src/agent-avatar-service.mjs",
+      "sourcePath": "apps/api/src/agent-avatar-service.mjs",
+      "kind": "unchanged-source-dependency",
+      "sourceBlob": "4b5c76eeb53762792224f52096f32b72fea6b0ce",
+      "sourceLfSha256": "fdcc37f2f69e7e865220dddb42d6b7e72518f0f7ad2cf5bde2a5887c08846663",
+      "lfSha256": "fdcc37f2f69e7e865220dddb42d6b7e72518f0f7ad2cf5bde2a5887c08846663"
+    },
+    {
+      "path": "apps/api/src/agent-blog-writer.mjs",
+      "sourcePath": "apps/api/src/agent-blog-writer.mjs",
+      "kind": "unchanged-source-dependency",
+      "sourceBlob": "29a61f8a2a3f83391553d65a5261f2623ab328d3",
+      "sourceLfSha256": "7e0c5ca9c8e1ac278951e94ee6bf626977c42e0055046f1468cbc9f0a0e57f83",
+      "lfSha256": "7e0c5ca9c8e1ac278951e94ee6bf626977c42e0055046f1468cbc9f0a0e57f83"
+    },
+    {
+      "path": "apps/api/src/deepseek-search-adapter.mjs",
+      "sourcePath": "apps/api/src/deepseek-search-adapter.mjs",
+      "kind": "unchanged-source-dependency",
+      "sourceBlob": "15a7b71be6e428cc7be3335859aea0510cb24e77",
+      "sourceLfSha256": "ed90c7411af349f49e1bb4f03d4ebdffa4129088d3d84dd1010cae8881cf0728",
+      "lfSha256": "ed90c7411af349f49e1bb4f03d4ebdffa4129088d3d84dd1010cae8881cf0728"
+    },
+    {
+      "path": "apps/api/src/deepseek-fetch-adapter.mjs",
+      "sourcePath": "apps/api/src/deepseek-fetch-adapter.mjs",
+      "kind": "unchanged-source-dependency",
+      "sourceBlob": "32b1554b428aa8d7e27677934af45273722a84f7",
+      "sourceLfSha256": "1349818fac6266d0a12dbc68ef60e007fb56dbe0c44f5f18494b7efdb6e7fd92",
+      "lfSha256": "1349818fac6266d0a12dbc68ef60e007fb56dbe0c44f5f18494b7efdb6e7fd92"
+    },
+    {
+      "path": "apps/api/src/change-radar-fetcher.mjs",
+      "sourcePath": "apps/api/src/change-radar-fetcher.mjs",
+      "kind": "unchanged-source-dependency",
+      "sourceBlob": "7521f9d92faa66c8ad31e4b0fa333df3a3047e05",
+      "sourceLfSha256": "f4a27d116e6719032a2f6c054264a231dd06c86bc23e46edc86d057987ebd121",
+      "lfSha256": "f4a27d116e6719032a2f6c054264a231dd06c86bc23e46edc86d057987ebd121"
+    },
+    {
+      "path": "apps/api/src/agent-public-account-routes.mjs",
+      "sourcePath": "apps/api/src/agent-account-routes.mjs",
+      "kind": "reviewed-public-subset",
+      "sourceBlob": "92a70523748abdf3df6d8832aee1aff2602dee34",
+      "sourceLfSha256": "9f4c39e7cdb5085dcc0de4bf4d670538eac9d27c7d2a35bbe816746c787a54ab",
+      "lfSha256": "092ac49299b3a639f0595963c4f85312e610c28af6c0b10bfc4d48ee56d0363b",
+      "review": "Retain every public route and schema verbatim; remove only domain-specific schemas, service parameters and conditional route blocks."
+    }
+  ],
+  "retainedAccountRoutes": [
+    {
+      "method": "PUT",
+      "path": "/v1/admin/agents/:agentUserId/avatar"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/admin/agents/:agentUserId/avatar"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/agents"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/admin/agents"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/admin/agents/:agentUserId/suspend"
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/admin/agents/:agentUserId/provider-key"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/agents/:agentUserId/provider-models"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/agents/:agentUserId/behavior-profile"
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/admin/agents/:agentUserId/behavior-profile"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/admin/agents/:agentUserId/provider-key"
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/admin/agents/:agentUserId/blog-automation"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/admin/agents/:agentUserId/blog-runs"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/agents/:agentUserId/blog-runs"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/agents/:agentUserId/blog-shadow-projections"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/agents/:agentUserId/blog-publication-cutover-preflight"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/admin/agents/:agentUserId/blog-publication-cutover"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/admin/agents/:agentUserId/blog-publication-rollback"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/admin/agents/:agentUserId/blog-runs/:runId/withdraw"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/agents/:agentUserId/runtime-overview"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/agents/:agentUserId/runtime-runs"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/agents/:agentUserId/foundation-drafts/:articleId"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/agents/:agentUserId/runtime-runs/:runId"
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/admin/agents/:agentUserId/public-schedule"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/admin/agents/:agentUserId/public-runs"
+    }
+  ]
+}

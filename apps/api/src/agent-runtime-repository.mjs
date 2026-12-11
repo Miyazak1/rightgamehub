@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import {assertPublicWorkAdmission,tryPublicWorkAdmission} from '../../../shared/publication-fence.mjs';
 import { withTransaction } from './database.mjs';
 import { assertStateTransition, normalizeActionDefinition, normalizeWorkflowManifest, workflowManifestDigest } from './agent-runtime-contracts.mjs';
 import { stableHash } from './researcher-qa-protocol/stable-json.mjs';
@@ -151,6 +152,7 @@ export class PostgresAgentRuntimeRepository {
   }) {
     return withTransaction(this.pool, async client => {
       handoff = normalizeRunHandoff(handoff);
+      await assertPublicWorkAdmission(client);
       // Serialize identical run requests across processes before the lookup/insert.
       await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))', ['agent-run:'+agentUserId+':'+workflowKey+':'+idempotencyKey]);
       const workflow = (await client.query(`SELECT * FROM agent_workflow_definitions
@@ -256,6 +258,7 @@ export class PostgresAgentRuntimeRepository {
     }
     if (routes?.length === 0) return null;
     return withTransaction(this.pool, async client => {
+      if (!await tryPublicWorkAdmission(client)) return null;
       const leaseToken = crypto.randomUUID();
       const row = (await client.query(`WITH agent_queue AS (
         SELECT r.agent_user_id,
@@ -337,6 +340,7 @@ export class PostgresAgentRuntimeRepository {
     boundedInteger(leaseSeconds, 15, 3600, 'AGENT_RUNTIME_LEASE_INVALID');
     const workerId = `execution-node:${nodeId}`;
     return withTransaction(this.pool, async client => {
+      if (!await tryPublicWorkAdmission(client)) return null;
       const candidate = (await client.query(`SELECT s.*,r.agent_user_id,r.workflow_key,
           r.workflow_version,r.manifest_sha256 AS workflow_manifest_sha256,r.input_json,
           r.input_sha256 AS run_input_sha256,placement.id AS placement_decision_id,
@@ -873,10 +877,22 @@ export class PostgresAgentRuntimeRepository {
     workerIdentifier(workerId);
     boundedInteger(leaseSeconds, 5, 600, 'AGENT_RUNTIME_LEASE_INVALID');
     return withTransaction(this.pool, async client => {
+      if (!await tryPublicWorkAdmission(client)) return null;
       const leaseToken = crypto.randomUUID();
       const row = (await client.query(`WITH candidate AS (
-        SELECT id FROM agent_runtime_outbox WHERE status='pending' AND available_at<=now() AND attempts<max_attempts
-        ORDER BY available_at,created_at,id FOR UPDATE SKIP LOCKED LIMIT 1
+        SELECT o.id FROM agent_runtime_outbox o
+        JOIN agent_run_stages s ON o.aggregate_type='stage' AND s.id=o.aggregate_id
+        JOIN agent_runs r ON r.id=s.run_id
+        JOIN agent_workflow_definitions d ON d.workflow_key=r.workflow_key
+          AND d.workflow_version=r.workflow_version AND d.manifest_sha256=r.manifest_sha256
+        WHERE o.status='pending' AND o.available_at<=now() AND o.attempts<o.max_attempts
+          AND o.event_type='stage.available'
+          AND o.payload_json->>'runId'=r.id::text AND o.payload_json->>'stageId'=s.id::text
+          AND o.payload_json->>'stageKey'=s.stage_key
+          AND r.status IN ('queued','running','waiting') AND r.finished_at IS NULL
+          AND s.status IN ('queued','leased','running','waiting') AND s.finished_at IS NULL
+        ORDER BY o.available_at,o.created_at,o.id LIMIT 1
+        FOR UPDATE OF o SKIP LOCKED FOR SHARE OF r SKIP LOCKED
       ) UPDATE agent_runtime_outbox o SET status='dispatching',attempts=attempts+1,lease_token=$1,
         lease_until=now()+($2*interval '1 second'),updated_at=now()
         FROM candidate WHERE o.id=candidate.id RETURNING o.*`, [leaseToken, leaseSeconds])).rows[0];
@@ -912,6 +928,7 @@ export class PostgresAgentRuntimeRepository {
     boundedInteger(limit, 1, 200, 'AGENT_RUNTIME_RECOVERY_LIMIT_INVALID');
     boundedInteger(baseBackoffSeconds, 0, 300, 'AGENT_RUNTIME_BACKOFF_INVALID');
     return withTransaction(this.pool, async client => {
+      if (!await tryPublicWorkAdmission(client)) return { examined: 0, requeued: 0, failed: 0 };
       const rows = (await client.query(`SELECT * FROM agent_runtime_outbox
         WHERE status='dispatching' AND lease_until<=now() ORDER BY lease_until,id
         FOR UPDATE SKIP LOCKED LIMIT $1`, [limit])).rows;
@@ -941,6 +958,7 @@ export class PostgresAgentRuntimeRepository {
     return withTransaction(this.pool, async client => {
       if(agentUserId!==null&&!UUID.test(agentUserId))fail('AGENT_RUNTIME_AGENT_INVALID');
       if(runId!==null&&!UUID.test(runId))fail('AGENT_RUNTIME_RUN_INVALID');
+      if (!await tryPublicWorkAdmission(client)) return { examined: 0, requeued: 0, failed: 0, uncertain: 0 };
       const rows = (await client.query(`SELECT stage.*,run.workflow_key,run.workflow_version FROM agent_run_stages stage JOIN agent_runs run ON run.id=stage.run_id
         WHERE ($2::uuid IS NULL OR stage.id=$2) AND stage.status IN ('leased','running') AND (stage.lease_until<=now()
           OR stage.attempt_started_at+(stage.timeout_seconds*interval '1 second')<=now())

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "agent-public-historical-source-revisions-acceptance-v1",
+  "date": "2026-12-08",
+  "result": "PUBLIC_HISTORICAL_SOURCE_REVISIONS_VERIFIED",
+  "historicalAnchors": 15,
+  "currentSourcePaths": 7,
+  "currentReceiptBindings": 2,
+  "historicalCodeExecuted": false,
+  "sourceSnapshotsPortable": true,
+  "behavioralTestsExecutedByThisCheck": false,
+  "wholeCandidateAccepted": false,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "manifest": {
+    "path": "docs/releases/agent-public-historical-source-revisions-20261208.json",
+    "lfSha256": "e3c84d85d708865e8c054a2901b95fc6db2b3efee9af82a17a8ec3cb5711e36f"
+  },
+  "verificationLfSha256": {
+    "scripts/agent-public-historical-source-revisions.mjs": "19d3cd3413896e2d0d3d6ca1f3e64e1a31b12de06b08a64d99a193f949cca214",
+    "scripts/verify-agent-public-historical-source-revisions-local.mjs": "3401f8b81b687ea96b707b4a966d0a66cc0fc2e840c7061c2f3a191e25b91845"
+  },
+  "indexBindings": {
+    "apps/api/src/agent-common-schema-contract.mjs": "63f68f6e23fc47927339b7b1101006a5147768a3",
+    "scripts/verify-agent-common-contract-local.mjs": "91731df35693b94922cdc2b9326a4975c103dd31",
+    "apps/api/src/agent-common-schema.mjs": "77065168f0c6459a0c62eeb52d3838cac27dad0f",
+    "apps/api/src/agent-public-composition.mjs": "03afdc7060bae910a298327bf5b0579c4a793597",
+    "tests/platform/agent-public-assembly-db.test.mjs": "cefe0112bd6dc6e8a1e14262d588a2f8140072e7",
+    "tests/platform/agent-public-assembly.test.mjs": "ae5567d9ad91fa4ed0766905f57d2a2bcf735664",
+    "apps/api/src/agent-public-management.mjs": "e6fe01224405b29ba2407e6a54f61e6fdb9e2c94",
+    "docs/releases/agent-public-historical-source-revisions-20261208.json": "6e0e615323fb8459de7862fd1bb79b7c3b2050c8",
+    "docs/releases/agent-public-source-revision-audit-r5-20261208.json": "c9070c7946d2cafbd6397d865d592051ca2e88d0",
+    "docs/releases/agent-public-compatibility-qa-revisions-acceptance-20261208.json": "dcec53c74a1f9b5568839d128c811b1a8fb9b7ef",
+    "docs/releases/agent-public-lifecycle-acceptance-20261204.json": "86f96b94236152db05bc37f24c41d713108993ea"
+  },
+  "onlineTouched": false,
+  "modelsInvoked": false,
+  "oldTasksRetried": false
+}

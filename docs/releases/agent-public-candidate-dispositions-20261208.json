@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "agent-public-candidate-dispositions-v1",
+  "date": "2026-12-08",
+  "main": "7bbbbd1a1342789ba34d53f781228b3730a0fcd7",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "originalSelectedCount": 799,
+  "entries": [
+    {
+      "path": "scripts/package-qq-native-reception-recovery.mjs",
+      "sourceBlob": "5923091d7b1a24a685c6aa9c9be25723c001f150",
+      "sourceLfSha256": "ea8b1d240c93eba456fdfa2f90814c4884c541a92be697e2f8a236f01250795e",
+      "action": "retain-local-history-only",
+      "incidentDate": "2026-11-25",
+      "legacyEntry": "scripts/recover-qq-native-reception-once.mjs",
+      "legacyEntryLfSha256": "babb1eae2e19e010c2d17ecd3fa00df44e07128aca3264791a1c90fe101604cd",
+      "evidence": {
+        "path": "docs/releases/agent-public-manual-receive-recovery-acceptance-20261208.json",
+        "lfSha256": "3400cfbac93a647895130748f359bd25b2868f24b987b39587fa87258a21283b"
+      },
+      "reason": "One-incident delivery generator for the explicitly expired 2026-11-25 private recovery entry; no product references. Public reservation/ordering contracts and all five original case bodies are independently retained and tested."
+    }
+  ],
+  "productOrTestFilesExcluded": false,
+  "physicalFilesDeleted": false,
+  "originalSplitManifestChanged": false,
+  "onlineTouched": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

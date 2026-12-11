@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "public-cutover-readonly-controls-v1",
+  "kind": "closed-inventory-and-readonly-window-guards",
+  "source": {
+    "commit": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+    "path": "scripts/agent-server-cutover.mjs",
+    "lfSha256": "1dcbf5e2e9202867fec8f76de9f3f63b43585c87b27f1bcbd784cf8c352606b6"
+  },
+  "executionServicePattern": "agent-.*(?:worker|scheduler)|paper-study.*worker",
+  "windowQueries": [
+    [
+      "api",
+      "agent_runs",
+      "status IN ('queued','running','waiting','uncertain')"
+    ],
+    [
+      "api",
+      "agent_blog_runs",
+      "status IN ('queued','generating','checking')"
+    ],
+    [
+      "api",
+      "agent_schedule_fires",
+      "status IN ('running','uncertain')"
+    ],
+    [
+      "api",
+      "agent_runtime_outbox",
+      "status <> 'delivered'"
+    ],
+    [
+      "api",
+      "agent_provider_calls",
+      "status IN ('reserved','sending','acknowledged','uncertain')"
+    ],
+    [
+      "api",
+      "agent_budget_reservations",
+      "status IN ('reserved','uncertain')"
+    ],
+    [
+      "api",
+      "agent_run_stages",
+      "status IN ('leased','running','uncertain')"
+    ],
+    [
+      "api",
+      "agent_paper_research_executions",
+      "status IN ('queued','running')"
+    ],
+    [
+      "api",
+      "agent_paper_research_queue_items",
+      "state IN ('queued','blocked')"
+    ],
+    [
+      "api",
+      "paper_study_tasks",
+      "COALESCE(to_jsonb(t)->>'status',to_jsonb(t)->>'state','') IN ('queued','running','processing')"
+    ],
+    [
+      "api",
+      "agent_interactions",
+      "state IN ('queued','running','waiting','needs-review')",
+      true
+    ],
+    [
+      "api",
+      "agent_blog_public_requests",
+      "COALESCE(to_jsonb(t)->>'status',to_jsonb(t)->>'state','') IN ('running','waiting','uncertain','pending','claimed') OR (to_jsonb(t)->>'status'='needs-review' AND COALESCE(to_jsonb(t)->>'safe_for_next','false')<>'true')"
+    ],
+    [
+      "qq",
+      "mooyu_qq.messages",
+      "status NOT IN ('delivered','failed')"
+    ],
+    [
+      "qq",
+      "mooyu_qq.agent_links",
+      "task_id IS NOT NULL AND NOT task_settled",
+      true
+    ],
+    [
+      "qq",
+      "mooyu_qq.agent_image_pages",
+      "EXISTS(SELECT 1 FROM mooyu_qq.messages m WHERE m.channel_id=t.channel_id AND m.message_id=t.message_id AND m.status<>'delivered')",
+      true
+    ]
+  ],
+  "sourcePatternsUsedOnlyToRefuseUnlistedExecutionServices": true,
+  "closedDomainQueriesAreReadonlyBusyChecksOnly": true,
+  "applicationModulesImported": false,
+  "workersStarted": false,
+  "authorityGranted": false
+}

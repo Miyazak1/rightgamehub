@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "agent-public-historical-scheduler-acceptance-v1",
+  "date": "2026-12-09",
+  "result": "PUBLIC_HISTORICAL_SCHEDULER_CONTRACTS_SCOPED_ACCEPTED",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "implementationAndVerificationLfSha256": {
+    "scripts/agent-public-historical-scheduler-contracts.mjs": "0319e02fadbb37876a4d7bd9a205a7635fa0fcfc1fb677c34a4b9c7a8dc2d967",
+    "docs/releases/agent-public-historical-scheduler-extraction-20261209.json": "7c9bfc920abd69c5a093580dc5e5a2daef7a341508f7128d5343975590f6b9fa",
+    "tests/platform/scheduler-compat-switch.test.mjs": "909d848db5560dddfc6a0cc3b674eff04b8a914e4971e9d9e003777a42ce893a"
+  },
+  "fixedGitOriginsVerified": 1,
+  "exactDeclarations": 7,
+  "importOnlyTestRevision": true,
+  "historicalTestBodiesUnchanged": true,
+  "windows": {
+    "proof": {
+      "path": "E:/CodexData/temp/agent-public-scheduler-contracts-20261209-t1-windows.tap",
+      "sha256": "a4fd72112287c6a4158fcfd1a5ff21af8a419d886f15838ca06f696451f1576c"
+    },
+    "tests": 5,
+    "pass": 5,
+    "fail": 0,
+    "skipped": 0
+  },
+  "linux": {
+    "proof": {
+      "path": "E:/CodexData/temp/agent-public-scheduler-contracts-20261209-t1-linux.tap",
+      "sha256": "8972ba9c9c5d70b8cb4279a3d14feee237c5e327564b44d844e286310cade576"
+    },
+    "tests": 5,
+    "pass": 5,
+    "fail": 0,
+    "skipped": 0,
+    "image": "sha256:df23849fd05764cef11e1162912ec559086753f63aa08ce26cdbff6fd0d97b04",
+    "network": "none",
+    "readOnlyFixtureOverlay": [
+      "scripts/agent-public-historical-scheduler-contracts.mjs",
+      "tests/platform/scheduler-compat-switch.test.mjs"
+    ]
+  },
+  "defaultPostgresSelection": {
+    "proof": {
+      "path": "E:\\CodexData\\build\\Right\\agent-public-default-pg17-check-20261209-t1\\probe.json",
+      "sha256": "4fc6a1bc8e38a53f0b77da891f7313d9de07a8253b97c312c40dc87d051fc509"
+    },
+    "majorVersion": "17",
+    "actualServerVersionNum": 170011,
+    "tests": 1,
+    "pass": 1
+  },
+  "applicationSourceChanged": false,
+  "privateHostEntrypointsRestored": false,
+  "existingServicesChanged": false,
+  "onlineTouched": false,
+  "modelsInvoked": false,
+  "oldTasksRetried": false,
+  "fullRegressionAccepted": false,
+  "candidateGateIntegrationPending": false,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "sourceBoundaryObservation": {
+    "proof": {
+      "path": "E:/CodexData/temp/agent-public-candidate-scheduler-contracts-20261209-t1/acceptance.json",
+      "sha256": "faa30766c69f5ad230877ae296954e16884322d84ccaf3da080b6eead4cbcc39"
+    },
+    "sourceBoundaryPhasePassed": true,
+    "fullCandidateAccepted": false,
+    "originalDecisions": 799,
+    "deliveryFiles": 798,
+    "reviewedSelectedRevisions": 33,
+    "exactPureDeclarations": 24
+  }
+}

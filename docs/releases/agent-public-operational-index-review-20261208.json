@@ -1,0 +1,94 @@
+{
+  "result": "PUBLIC_DISPOSITION_AND_SOURCE_REVIEW_CHECKED_REMAINING_GATES_PENDING",
+  "dispositionCurrentAndIndexPinsMatch": true,
+  "originalSelection": 799,
+  "deliverySelection": 798,
+  "physicalArtifactRetained": true,
+  "baselineAnchorReceiptIndexDrift": 0,
+  "baselineAnchorSourceIndexDrift": 0,
+  "operationalSourcePathsChecked": 701,
+  "operationalWorktreeAuditDrift": [],
+  "operationalIndexDrift": [
+    "scripts/agent-database-restore-drill.mjs",
+    "scripts/agent-recovery-drill-common.mjs",
+    "tests/platform/agent-context-v2-db.test.cjs",
+    "tests/platform/agent-memory-lifecycle-db.test.cjs",
+    "tests/platform/agent-memory-migration-db.test.cjs",
+    "tests/platform/agent-plugin-runtime.test.mjs",
+    "tests/platform/agent-production-entry.test.mjs",
+    "tests/platform/agent-shared-release-db.test.cjs",
+    "tests/platform/support/researcher-qa-db.cjs"
+  ],
+  "remainingRoots": 10,
+  "remainingPaths": 57,
+  "remainingHistoricalTests": 21,
+  "missingHistoricalRevisionAnchors": 15,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "schemaVersion": "agent-public-operational-index-review-v1",
+  "date": "2026-12-08",
+  "sourceReport": {
+    "path": "E:/CodexData/temp/agent-public-final-index-review-20261208.json",
+    "sha256": "40a7029f65a39015200e5f3a9527fd7de9f74644701c22b88f4df92678e4344f"
+  },
+  "operationalAudit": {
+    "path": "docs/releases/agent-public-operational-dependency-audit-r15-20261208.json",
+    "sha256": "d1499e6a810c1f69fd1fc72d58823952ee95ad3fd6e22f9096f18b46a8f19b2c"
+  },
+  "pendingSourceBindings": [
+    {
+      "path": "scripts/agent-database-restore-drill.mjs",
+      "indexBlob": "38c053cb9c476f5937158d5cc9bf2efa994c4229",
+      "recordedWorktreeLfSha256": "72ac3fc9745c6b3fbf1404d71bfbdc3ed24767db5f01dfd4e19335d343acb6d6",
+      "reviewedOrStagedByThisCheck": false
+    },
+    {
+      "path": "scripts/agent-recovery-drill-common.mjs",
+      "indexBlob": "880ae78e3a49ecaf5d96c2655d1171ae26a119b1",
+      "recordedWorktreeLfSha256": "537af3dea501d6baaef096cf1f722b5b773b0c381d1ac16a88a20019f9d36795",
+      "reviewedOrStagedByThisCheck": false
+    },
+    {
+      "path": "tests/platform/agent-context-v2-db.test.cjs",
+      "indexBlob": "95ad3ba7e780b36d09f5081a1b92f0c1fa5bcab4",
+      "recordedWorktreeLfSha256": "e43c275ff7ffc05debb73643958f169467d5969307535e095e95343beb803851",
+      "reviewedOrStagedByThisCheck": false
+    },
+    {
+      "path": "tests/platform/agent-memory-lifecycle-db.test.cjs",
+      "indexBlob": "27d4fe3821060f630d0b02b0cc035192b15b6324",
+      "recordedWorktreeLfSha256": "7eca3b5bf39f38d3907066b3c72584944e2e77df7e58731f0a87d33706572e6f",
+      "reviewedOrStagedByThisCheck": false
+    },
+    {
+      "path": "tests/platform/agent-memory-migration-db.test.cjs",
+      "indexBlob": "6b0ca896ca1c26b3478b9b4343e419e8c9f04ba4",
+      "recordedWorktreeLfSha256": "6bb1befd9aa10bc5c04939cebba7829e1f0e8b10a40cfe5e137498bd45895f2e",
+      "reviewedOrStagedByThisCheck": false
+    },
+    {
+      "path": "tests/platform/agent-plugin-runtime.test.mjs",
+      "indexBlob": "e46680ea632cd7cf0fa2ba03b80133aafcae0d8c",
+      "recordedWorktreeLfSha256": "6fd48d98f819b60f47982d6b8141a2d0e09043b3b802a6d70dc108aab974fc4e",
+      "reviewedOrStagedByThisCheck": false
+    },
+    {
+      "path": "tests/platform/agent-production-entry.test.mjs",
+      "indexBlob": "b9c7e8434ad0b31e04f2126f1fadbbc785cfeb0a",
+      "recordedWorktreeLfSha256": "89699891bfa69e25187e021d2450c29839327bc352783d9b4245e1938385ae5b",
+      "reviewedOrStagedByThisCheck": false
+    },
+    {
+      "path": "tests/platform/agent-shared-release-db.test.cjs",
+      "indexBlob": "8e6515f1ad1078fb0fa6a1e9e3c0dc3223ff2b2c",
+      "recordedWorktreeLfSha256": "8e8b5d33814c9f3adb85f71d7b7a03468e2cd9ecdb641f5db766a22b94137da6",
+      "reviewedOrStagedByThisCheck": false
+    },
+    {
+      "path": "tests/platform/support/researcher-qa-db.cjs",
+      "indexBlob": "a03dda3e6aeb02feca0ed1176b0c661e6a29f4ed",
+      "recordedWorktreeLfSha256": "7b3eaa099af6d4672768c5f7892ff10c786c0f95d66cb80fd99740e089f6b5fc",
+      "reviewedOrStagedByThisCheck": false
+    }
+  ]
+}

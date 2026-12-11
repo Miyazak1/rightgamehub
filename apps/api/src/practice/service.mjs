@@ -1,3 +1,4 @@
+import {createBackgroundTaskScope} from '../background-task-scope.mjs';
 import { practiceSubjects, practiceStages, practiceDifficulties, practiceCurricula, matchesPracticeFilter } from '../../../../packages/practice-core/src/catalog.mjs';
 import { rejectPractice } from './error.mjs';
 
@@ -106,7 +107,8 @@ export function createPracticeWorker({ repository, engine, logger = console }) {
     active = (async () => {
       const batch = await repository.claim();
       if (!batch) return false;
-      const heartbeat = setInterval(() => repository.renew(batch).catch(error => logger.error?.({ error: error.message }, 'practice lease renewal failed')), 20000);
+      const renewals=createBackgroundTaskScope();
+      const heartbeat = setInterval(() => {void renewals.run(async()=>{try{await repository.renew(batch);}catch(error){logger.error?.({error:error.message},'practice lease renewal failed');}});}, 20000);
       heartbeat.unref?.();
       try {
         const questions = await repository.available(batch);
@@ -126,7 +128,7 @@ export function createPracticeWorker({ repository, engine, logger = console }) {
         logger.error?.({ code: error.code ?? error.message, batchId: batch.id }, 'practice preparation failed');
         const code = error.message === 'PRACTICE_SUPPLY_EXHAUSTED' ? error.message : 'PRACTICE_PREPARATION_FAILED';
         await repository.fail(batch, code);
-      } finally { clearInterval(heartbeat); }
+      } finally { clearInterval(heartbeat); await renewals.stop(); }
       return true;
     })();
     try { return await active; } finally { active = null; }

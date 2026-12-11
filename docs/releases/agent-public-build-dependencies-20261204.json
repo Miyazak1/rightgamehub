@@ -1,0 +1,285 @@
+{
+  "schemaVersion": "agent-public-build-dependencies-v1",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "status": "public-resources-locally-accepted-clean-images-pending",
+  "files": [
+    {
+      "path": "package.json",
+      "sourcePath": "package.json",
+      "kind": "unchanged-source-dependency",
+      "sourceBlob": "d8080ffe9b4056277d5585722eac35b589bfec86",
+      "sourceLfSha256": "5db99a4089aa87dd3579d35a1dfadac58ae4229a9be19fcee035d3d55d08f1a2",
+      "lfSha256": "5db99a4089aa87dd3579d35a1dfadac58ae4229a9be19fcee035d3d55d08f1a2"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sourcePath": "pnpm-lock.yaml",
+      "kind": "unchanged-source-dependency",
+      "sourceBlob": "3c02acea08febe064b64f2b3ce9d193a2db3cbe1",
+      "sourceLfSha256": "0e11dab4c6cbec49c7d5800e63e98fe4bae63303d42bcb2ea4be30f4b8b33778",
+      "lfSha256": "0e11dab4c6cbec49c7d5800e63e98fe4bae63303d42bcb2ea4be30f4b8b33778"
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "sourcePath": "pnpm-workspace.yaml",
+      "kind": "unchanged-source-dependency",
+      "sourceBlob": "e9ce898f11e3564daf80ea96bd83066af77a3d04",
+      "sourceLfSha256": "fc0477d6bb87931b0c06ce321234004d305fa50653e8a99f6e36dc3382535092",
+      "lfSha256": "fc0477d6bb87931b0c06ce321234004d305fa50653e8a99f6e36dc3382535092"
+    },
+    {
+      "path": "apps/api/package.json",
+      "sourcePath": "apps/api/package.json",
+      "kind": "reviewed-public-subset",
+      "sourceBlob": "ff92fe468f0d7185a291eb3a3ea02561dbfcc7bf",
+      "sourceLfSha256": "6e1772cc03d47df95786de5a3c9967e75c50e015e220aa27c801ea4dc9f700fb",
+      "lfSha256": "e12be1e2d50c77ab524afdc92fbdcdcf75e777ab3f9bcf36a12cc791b5f1917e"
+    },
+    {
+      "path": "question-engine/math-v143/worker.cjs",
+      "sourcePath": "question-engine/math-v143/worker.cjs",
+      "kind": "unchanged-source-dependency",
+      "sourceBlob": "2041481aefa1e8b0f9bc3b0751281072e16ad327",
+      "sourceLfSha256": "3c26ab9da9e58bb9d01759f229c729dc7435cb3e6e5dc97078207583ef3b5108",
+      "lfSha256": "3c26ab9da9e58bb9d01759f229c729dc7435cb3e6e5dc97078207583ef3b5108"
+    },
+    {
+      "path": "question-engine/math-v143/catalog-summary.json",
+      "sourcePath": "question-engine/math-v143/catalog-summary.json",
+      "kind": "unchanged-source-dependency",
+      "sourceBlob": "54e5f284836aa667e8b06b2e5ad9aec377194248",
+      "sourceLfSha256": "862f6c30867a672863c5d09f9a20a5b275823c1b6d9ba9f6fba623fa34da724d",
+      "lfSha256": "862f6c30867a672863c5d09f9a20a5b275823c1b6d9ba9f6fba623fa34da724d"
+    },
+    {
+      "path": "question-engine/math-v143/cli.cjs",
+      "sourcePath": "question-engine/math-v143/cli.cjs",
+      "kind": "unchanged-source-dependency",
+      "sourceBlob": "a06748603da05a26bfa98db47e13b6b429a2ab8b",
+      "sourceLfSha256": "d7fdbecf5a1727d4eb0b19d07448ec33476b90423aea8d471447cc768d516acf",
+      "lfSha256": "d7fdbecf5a1727d4eb0b19d07448ec33476b90423aea8d471447cc768d516acf"
+    },
+    {
+      "path": "question-engine/math-v143/test.cjs",
+      "sourcePath": "question-engine/math-v143/test.cjs",
+      "kind": "unchanged-source-dependency",
+      "sourceBlob": "4b4441938dfc99331b69b7891f0bfaed36bf9089",
+      "sourceLfSha256": "38ae500c0674b19e7797c9b7edad0940a2db9ef41576aecbeae247d2dc8e2418",
+      "lfSha256": "38ae500c0674b19e7797c9b7edad0940a2db9ef41576aecbeae247d2dc8e2418"
+    },
+    {
+      "path": "question-engine/math-v143/README.md",
+      "sourcePath": "question-engine/math-v143/README.md",
+      "kind": "unchanged-source-dependency",
+      "sourceBlob": "aac413fa8524f061b46e9f361c0cde1c3b7b5b90",
+      "sourceLfSha256": "5a5bd9e88c4d01f78f03103aff61de3c8705b4eba091227fef4b20c18ee10ec1",
+      "lfSha256": "5a5bd9e88c4d01f78f03103aff61de3c8705b4eba091227fef4b20c18ee10ec1"
+    },
+    {
+      "path": "question-engine/math-v143/examples/cone.json",
+      "sourcePath": "question-engine/math-v143/examples/cone.json",
+      "kind": "unchanged-source-dependency",
+      "sourceBlob": "deb96d53b598e9eb1317071a1f772f2e4789fe59",
+      "sourceLfSha256": "fbfdbe46c69697fb8778a17ec3016bb81f5254c47cbc63810a1e309fc6944746",
+      "lfSha256": "fbfdbe46c69697fb8778a17ec3016bb81f5254c47cbc63810a1e309fc6944746"
+    },
+    {
+      "path": "artifacts/math-lab/csca-math-lab-1.43.0.zip",
+      "sourcePath": "artifacts/math-lab/csca-math-lab-1.43.0.zip",
+      "kind": "unchanged-source-asset",
+      "sourceBlob": "fcb191f4b193041fa418fd6863aae0567703bcc2",
+      "rawSha256": "10b51845d51093711050d3fbd290ca73e78b6a094d0e8bd74fab1096df0fd3a2",
+      "bytes": 24030848
+    },
+    {
+      "path": "apps/capability-executor/package.json",
+      "sourcePath": "apps/capability-executor/package.json",
+      "kind": "unchanged-source-dependency",
+      "sourceBlob": "ff74aa50f90174c23de08c953a31a1753aff0527",
+      "sourceLfSha256": "6caab8a89c300ee37350efbac6443f856019da7bc9856021ddb3f697b5ce3d9a",
+      "lfSha256": "6caab8a89c300ee37350efbac6443f856019da7bc9856021ddb3f697b5ce3d9a"
+    },
+    {
+      "path": "apps/desktop/package.json",
+      "sourcePath": "apps/desktop/package.json",
+      "kind": "unchanged-source-dependency",
+      "sourceBlob": "0c417685595e94af8236d31bab0128319f69b2ee",
+      "sourceLfSha256": "ca65118bf932fa0bf3e41425fb561fb44ca87f44e6eaa6fd5b4a0eadd22860df",
+      "lfSha256": "ca65118bf932fa0bf3e41425fb561fb44ca87f44e6eaa6fd5b4a0eadd22860df"
+    },
+    {
+      "path": "apps/qq-channel/package.json",
+      "sourcePath": "apps/qq-channel/package.json",
+      "kind": "unchanged-source-dependency",
+      "sourceBlob": "e3c32598fdb9f7eaef82ed37306cbd2123f9c189",
+      "sourceLfSha256": "957659317104910c95ba7cfe2b26f2eaac3c8fee5cbae615325970d60207d44a",
+      "lfSha256": "957659317104910c95ba7cfe2b26f2eaac3c8fee5cbae615325970d60207d44a"
+    },
+    {
+      "path": "apps/realtime/package.json",
+      "sourcePath": "apps/realtime/package.json",
+      "kind": "unchanged-source-dependency",
+      "sourceBlob": "8be1cdc5ea7080ed9ff8b607dbafc2a894ec7632",
+      "sourceLfSha256": "a04f14ccb2740f6f6c1d5d2f9e84df97f5f06358307227053741a7beff03d717",
+      "lfSha256": "a04f14ccb2740f6f6c1d5d2f9e84df97f5f06358307227053741a7beff03d717"
+    },
+    {
+      "path": "extensions/harness/package.json",
+      "sourcePath": "extensions/harness/package.json",
+      "kind": "unchanged-source-dependency",
+      "sourceBlob": "05560e6495cc87780d43df34317bf7535f389129",
+      "sourceLfSha256": "44f12eb5e6c78781694d13ff30c9887151ce9fdf792aa47901240af3c0f5b8c6",
+      "lfSha256": "44f12eb5e6c78781694d13ff30c9887151ce9fdf792aa47901240af3c0f5b8c6"
+    },
+    {
+      "path": "extensions/vscode/package.json",
+      "sourcePath": "extensions/vscode/package.json",
+      "kind": "unchanged-source-dependency",
+      "sourceBlob": "d3b9bb98df86c34abe51b42ddcb6efb53e3a6cff",
+      "sourceLfSha256": "beb351d6269566c0bbcc8126eace8fb7357d09d6fc0e46927da2142529613025",
+      "lfSha256": "beb351d6269566c0bbcc8126eace8fb7357d09d6fc0e46927da2142529613025"
+    },
+    {
+      "path": "question-engine/diagrams/adapter.cjs",
+      "sourcePath": "question-engine/diagrams/adapter.cjs",
+      "kind": "unchanged-source-dependency",
+      "sourceBlob": "c90d86b36ce43910ab0d335369736f25e0b0efd0",
+      "sourceLfSha256": "eb26ce4907c48ce84040bef46864d97eca09829694f5a196ce3988681660c189",
+      "lfSha256": "eb26ce4907c48ce84040bef46864d97eca09829694f5a196ce3988681660c189"
+    },
+    {
+      "path": "question-engine/diagrams/expanded/catalog.cjs",
+      "sourcePath": "question-engine/diagrams/expanded/catalog.cjs",
+      "kind": "unchanged-source-dependency",
+      "sourceBlob": "3120122afd22e1301a08139c27a6348a55d86c1f",
+      "sourceLfSha256": "df16aeee90ecc56016c4a7f3acd3de388f29dcb936e5c40d8901a2d6729660b4",
+      "lfSha256": "df16aeee90ecc56016c4a7f3acd3de388f29dcb936e5c40d8901a2d6729660b4"
+    },
+    {
+      "path": "question-engine/diagrams/expanded/plots.cjs",
+      "sourcePath": "question-engine/diagrams/expanded/plots.cjs",
+      "kind": "unchanged-source-dependency",
+      "sourceBlob": "c6afc7782220b6caa5d31981052919b542a5e6ac",
+      "sourceLfSha256": "2536e51160f1efc629a26277f2198e69aeffe6c182bbd569c34a7cd8e123db0a",
+      "lfSha256": "2536e51160f1efc629a26277f2198e69aeffe6c182bbd569c34a7cd8e123db0a"
+    },
+    {
+      "path": "question-engine/diagrams/expanded/tables.cjs",
+      "sourcePath": "question-engine/diagrams/expanded/tables.cjs",
+      "kind": "unchanged-source-dependency",
+      "sourceBlob": "3b11d8df3a5202b3cb76f5725174aea05c77c62b",
+      "sourceLfSha256": "70c178e369a57a02119ef4e9edb817beb4a6990e01c87916a8f3964f2a238936",
+      "lfSha256": "70c178e369a57a02119ef4e9edb817beb4a6990e01c87916a8f3964f2a238936"
+    },
+    {
+      "path": "question-engine/diagrams/frozen.cjs",
+      "sourcePath": "question-engine/diagrams/frozen.cjs",
+      "kind": "unchanged-source-dependency",
+      "sourceBlob": "9b4e537fa1d92e04c05412c178fb2f2b5b3e2c4f",
+      "sourceLfSha256": "2ddae8ff766fc0fa45ebaaa52b97d9971607671bc3becccc8918880bfc4d315e",
+      "lfSha256": "2ddae8ff766fc0fa45ebaaa52b97d9971607671bc3becccc8918880bfc4d315e"
+    },
+    {
+      "path": "question-engine/diagrams/geometry.cjs",
+      "sourcePath": "question-engine/diagrams/geometry.cjs",
+      "kind": "unchanged-source-dependency",
+      "sourceBlob": "04176cac68e1762fa15147af8e4b42b417f2c333",
+      "sourceLfSha256": "ff29992acce1f5f0be3e094ad3b5bc9798faddb6842433c6c1e6d5a271236af2",
+      "lfSha256": "ff29992acce1f5f0be3e094ad3b5bc9798faddb6842433c6c1e6d5a271236af2"
+    },
+    {
+      "path": "question-engine/diagrams/index.cjs",
+      "sourcePath": "question-engine/diagrams/index.cjs",
+      "kind": "unchanged-source-dependency",
+      "sourceBlob": "bdc10d1c93972850fc704d792ce10e612420c114",
+      "sourceLfSha256": "faa5ff9b047bac930c1cc9dda7900c3aff56a8ae9ddc2f8eb31104fa4e1938b1",
+      "lfSha256": "faa5ff9b047bac930c1cc9dda7900c3aff56a8ae9ddc2f8eb31104fa4e1938b1"
+    },
+    {
+      "path": "question-engine/diagrams/integration.json",
+      "sourcePath": "question-engine/diagrams/integration.json",
+      "kind": "unchanged-source-dependency",
+      "sourceBlob": "0047d47ad0233d9fbf7339fcc19593d7240b9b8e",
+      "sourceLfSha256": "20ddb879cc4b8e4ca710275bf6a3b9188a774881706d6d952e475bd710092826",
+      "lfSha256": "20ddb879cc4b8e4ca710275bf6a3b9188a774881706d6d952e475bd710092826"
+    },
+    {
+      "path": "question-engine/diagrams/policy.tsv",
+      "sourcePath": "question-engine/diagrams/policy.tsv",
+      "kind": "unchanged-source-dependency",
+      "sourceBlob": "5531a3f9d3f29f3ecf16247608276d3358596d69",
+      "sourceLfSha256": "b6ff5b87bd7143b51e86b550d9bd46de2af0915861e9577718b76e076cda3894",
+      "lfSha256": "b6ff5b87bd7143b51e86b550d9bd46de2af0915861e9577718b76e076cda3894"
+    },
+    {
+      "path": "question-engine/diagrams/render.cjs",
+      "sourcePath": "question-engine/diagrams/render.cjs",
+      "kind": "unchanged-source-dependency",
+      "sourceBlob": "236d19b61541e2dcac21eadc31b46f5aa8386128",
+      "sourceLfSha256": "519d211f1fa9978c3a7797ef6abe99c7d727582543cd67381e3e0e9c601c08b3",
+      "lfSha256": "519d211f1fa9978c3a7797ef6abe99c7d727582543cd67381e3e0e9c601c08b3"
+    },
+    {
+      "path": "apps/api/src/researcher-worker-cli.mjs",
+      "sourcePath": "apps/api/src/researcher-worker-cli.mjs",
+      "kind": "unchanged-source-dependency",
+      "sourceBlob": "c80e29fcf75d7ed41132e45406a75af8c316c09a",
+      "sourceLfSha256": "f3714aa2ae7f9ae4550dc75d9e5c1b4a6f6ef2c0e8ebc94d3e4298e23ed25ae5",
+      "lfSha256": "f3714aa2ae7f9ae4550dc75d9e5c1b4a6f6ef2c0e8ebc94d3e4298e23ed25ae5"
+    },
+    {
+      "path": "apps/api/src/researcher-worker.mjs",
+      "sourcePath": "apps/api/src/researcher-worker.mjs",
+      "kind": "unchanged-source-dependency",
+      "sourceBlob": "b0d751d3362d9330cabeddc5d1f16e61f8fab5b3",
+      "sourceLfSha256": "97ee3acf1ea03d8552cd7f16864a0d2e1feedbd2b326c5e753ba1cbced3d941c",
+      "lfSha256": "97ee3acf1ea03d8552cd7f16864a0d2e1feedbd2b326c5e753ba1cbced3d941c"
+    },
+    {
+      "path": "apps/api/src/agent-runtime-worker-cli.mjs",
+      "sourcePath": "apps/api/src/agent-runtime-worker-cli.mjs",
+      "kind": "unchanged-source-dependency",
+      "sourceBlob": "8230f340d5c0d7b8a7afd7bde424cd4a8f547386",
+      "sourceLfSha256": "7ea1886d815e7e34d424eee269f86c71bfa6ed2ccebfacec6fbfdaa13908dd3e",
+      "lfSha256": "7ea1886d815e7e34d424eee269f86c71bfa6ed2ccebfacec6fbfdaa13908dd3e"
+    }
+  ],
+  "review": "Reuse exact source public dependency lock and question-engine release. Only four dedicated API commands removed; no dependencies installed or services started.",
+  "revisions": [
+    {
+      "path": "scripts/build-learning-library.mjs",
+      "sourceBlob": "5ea45ee2bccbe173f5a670ad7f0b7d41248671d1",
+      "previousLfSha256": "ccb3e77b37ac0a47a3c87577f8ddddf07ec8077bf036977ac2672b1aabe1935e",
+      "lfSha256": "650d8e42ef88bd72b63ddd106ece1ce0cdf58b86896641be97b4cfebfbb2c956",
+      "review": "Add explicit build output/template/dependency paths, preserving existing default behavior."
+    },
+    {
+      "path": "scripts/build-multiplayer-templates.mjs",
+      "sourceBlob": "487e11542ec9236093b5331cd900bbf366e467c5",
+      "previousLfSha256": "40859d73052dd8eb18336f4ea826fad8553a367ee630e0e302b4bea5def3697e",
+      "lfSha256": "ce1f0960ea8f681d83e0f9d7e49796ce472c54441a29e4ecaf3895c81d3c2361",
+      "review": "Add explicit build output/template/dependency paths, preserving existing default behavior."
+    },
+    {
+      "path": "scripts/build-competition-template.mjs",
+      "sourceBlob": "ad6091f9d4e9f6a5bddd220fd29483ceeb54aa9e",
+      "previousLfSha256": "f75e5c5fd55705835fb3446cdeff1d1cc20c60d6a62186ac0f32d70f356eb373",
+      "lfSha256": "65465942dbde40e1ddea334922539e6d01dfed6336a1575255875237c61b3a96",
+      "review": "Add explicit build output/template/dependency paths, preserving existing default behavior."
+    }
+  ],
+  "verificationRevisions": [
+    {
+      "path": "scripts/verify-agent-public-client-local.mjs",
+      "previousLfSha256": "facb8a6245f6daf9915071a912a3eba62174e674431ad0408940fa2681eb5626",
+      "lfSha256": "eea7a004e1edb2bd52b509afa0d80f46d689bb10051159f25bb7353ce0ac6726",
+      "review": "Accept the public release artifact, mount candidate manifests/archive explicitly, and check delivered resources with bounded concurrency."
+    },
+    {
+      "path": "scripts/verify-agent-public-full-app-local.mjs",
+      "previousLfSha256": "b75aba08fe9d9e67d6a50577b9803c4afe177a212fcf969b61b0980e28e3403c",
+      "lfSha256": "2a8902f7af4b0a23e06b70ece226b6af4b0b706de494c48e50fe909cf42507bc",
+      "review": "Accept the public release artifact, mount candidate manifests/archive explicitly, and check delivered resources with bounded concurrency."
+    }
+  ]
+}

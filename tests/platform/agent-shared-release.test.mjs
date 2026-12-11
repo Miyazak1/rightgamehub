@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {checkSharedMigrationCatalog} from '../../scripts/migrate-agent-shared-only.mjs';
-import {entryOverlay,releaseCommands,assertSharedRelease} from '../../scripts/agent-shared-entry-release-plan.mjs';
+import {checkSharedMigrationCatalog} from '../../scripts/agent-public-historical-shared-entry-contracts.mjs';
+import {entryOverlay,releaseCommands,assertSharedRelease} from "../../scripts/agent-shared-entry-release-plan.mjs";
 test('shared migration accepts only exact reviewed 166/167/168 prefixes',()=>{
  const catalog=Array.from({length:168},(_,i)=>({version:String(i+1).padStart(4,'0'),name:i===166?'0167_agent_memory_lifecycle.sql':i===167?'0168_agent_shared_conversations.sql':'old.sql',checksum:'sum'+i}));
  const rows=catalog.map(m=>({version:m.version,checksum_sha256:m.checksum}));

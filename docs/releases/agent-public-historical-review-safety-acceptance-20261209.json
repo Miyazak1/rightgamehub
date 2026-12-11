@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "agent-public-historical-review-safety-acceptance-v1",
+  "date": "2026-12-09",
+  "result": "PUBLIC_HISTORICAL_REVIEW_SAFETY_CONTRACTS_SCOPED_ACCEPTED",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "implementationAndVerificationLfSha256": {
+    "scripts/agent-public-historical-review-safety-contracts.mjs": "9611c58865c2ee1f308984ba9f9a17102b4bea7a4aa0294b5de3f1ed1bb9e6bb",
+    "docs/releases/agent-public-historical-review-safety-extraction-20261209.json": "cc43eb1818a15fe72f4fc3feac95431c8a547123c28ed3e95bb1f90469139ab2",
+    "tests/platform/generate-agent-cutover-files.test.mjs": "271df7cd8e4ba3d6df928d8cd6e14f6bc011a5f50691926b421ddf4cb3290a51",
+    "tests/platform/audit-generated-agent-files.test.mjs": "39c34503b02629ea61e76b3353a551026747656fff9b62733be5e50b63697f84"
+  },
+  "fixedGitOriginsVerified": 2,
+  "exactDeclarations": 5,
+  "reviewedPublicSubsets": 0,
+  "publicWindowSubset": null,
+  "importOnlyTestRevisions": true,
+  "historicalTestBodiesUnchanged": true,
+  "combinedWindows": {
+    "proof": {
+      "path": "E:/CodexData/temp/agent-public-readonly-review-contracts-20261209-t1-windows.tap",
+      "sha256": "d6cc6c7f88563097a9aa7b6598392b41c100161174b5909dad63c68ec2cad566"
+    },
+    "tests": 9,
+    "pass": 9,
+    "fail": 0,
+    "skipped": 0
+  },
+  "combinedLinux": {
+    "proof": {
+      "path": "E:/CodexData/temp/agent-public-readonly-review-contracts-20261209-t1-linux.tap",
+      "sha256": "27d9d9ca53701ea45edfed79ac52e834aad29ebd5ff0a49f483cc6aad4eb7b57"
+    },
+    "tests": 9,
+    "pass": 9,
+    "fail": 0,
+    "skipped": 0,
+    "image": "sha256:922aaf4a4f57d718f2245b76df63c7f3f321e4ca6279e516baaf28714910d421",
+    "network": "none",
+    "readOnlyFixtureOverlay": [
+      "tests/platform/generate-agent-cutover-files.test.mjs",
+      "tests/platform/audit-generated-agent-files.test.mjs",
+      "scripts/agent-public-historical-review-safety-contracts.mjs",
+      "tests/platform/qq-websocket-window-readonly.test.mjs",
+      "tests/platform/qq-websocket-outbox-readonly.test.mjs",
+      "scripts/agent-public-historical-readonly-window-contracts.mjs",
+      "scripts/agent-public-historical-outbox-classification.mjs",
+      "scripts/agent-public-historical-window-proof-contracts.mjs"
+    ]
+  },
+  "dependencyLfSha256": {
+    "scripts/agent-public-historical-outbox-classification.mjs": "905199242e362521061be164c4fa883c7f09e073b4ac4e708dff34410ab186aa",
+    "scripts/agent-public-historical-window-proof-contracts.mjs": "a680d0e25bd77d27dca59ba4ea6909c24f541e44763e0b3c7528256ea6b19679"
+  },
+  "closedWorkerFlagsPreserved": true,
+  "publicLedgersOnly": false,
+  "historicalCommandTextNotACurrentDeploymentCommand": true,
+  "commandStringsExecuted": false,
+  "liveDatabaseQueriesExecuted": false,
+  "hostEntrypointInvoked": false,
+  "applicationSourceChanged": false,
+  "privateHostEntrypointsRestored": false,
+  "existingServicesChanged": false,
+  "onlineTouched": false,
+  "modelsInvoked": false,
+  "oldTasksRetried": false,
+  "fullRegressionAccepted": false,
+  "candidateGateIntegrationPending": false,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "sourceBoundaryObservation": {
+    "proof": {
+      "path": "E:/CodexData/temp/agent-public-candidate-readonly-review-20261209-t1/acceptance.json",
+      "sha256": "fe31984889ab2453b291dbe765f27adc6220187933a806b2716e0f32cda32455"
+    },
+    "sourceBoundaryPhasePassed": true,
+    "fullCandidateAccepted": false,
+    "nativeProcessExit": 2,
+    "originalDecisions": 799,
+    "deliveryFiles": 798,
+    "originalSourceBlobsRetained": 748,
+    "reviewedSelectedSourceRevisions": 50,
+    "reviewedEntrySourceRevisions": 4,
+    "registeredSelectedRevisions": 42,
+    "contractModules": 11,
+    "exactDeclarations": 64,
+    "reviewedPublicSubsets": 1,
+    "originalMainMigrations": 69,
+    "excludedMigrations": 11,
+    "unexpectedChangedFiles": 0
+  }
+}

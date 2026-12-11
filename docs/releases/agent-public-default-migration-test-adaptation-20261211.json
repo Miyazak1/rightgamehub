@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "public-default-migration-test-adaptation-v1",
+  "result": "ORIGINAL_MIGRATION_ASSERTIONS_AND_PUBLIC_LINEAGES_LOCALLY_ACCEPTED",
+  "main": "7bbbbd1a1342789ba34d53f781228b3730a0fcd7",
+  "sourceTests": [
+    {
+      "path": "tests/platform/migration-runner.test.cjs",
+      "mainBlob": "44dffcf791d29ee79dd1afec4b9f4097a86be644",
+      "mainLfSha256": "61dbc106594c92200e9ba9ad0d9b2e215411fb85177b27806c9c5145c2d44406",
+      "currentLfSha256": "066f9c4569a4d203762fcc21173535d17af577bd374c0bfc8a3c442ae7647200",
+      "mainSourceAvailableFromReachableFixedCommit": true
+    },
+    {
+      "path": "tests/platform/migrations.test.cjs",
+      "mainBlob": "ecc9de5a18d3e2a5e0f1a7af6f1b34c21cf3e49d",
+      "mainLfSha256": "6801103fefea32582dfd5c4815197a7627f93eb4c06135f424995b03b77dfe91",
+      "currentLfSha256": "4ed9d9fdda7c277ef3749ed6a53a32b435908f65aedd30339bcbbb0d2a35e414",
+      "mainSourceAvailableFromReachableFixedCommit": true
+    }
+  ],
+  "changes": [
+    "Original main-0069 assertions execute against a fresh exact-checksum fixture of all 69 immutable originals.",
+    "All original test bodies and assertions reverse exactly to their main bytes; no assertion removed, no new skip.",
+    "New case requires actual legacy gap rejection and loads the real 90-unit public catalogue plus three evolution units."
+  ],
+  "existingMigrationsChanged": false,
+  "legacyLoaderChanged": false,
+  "runtimeEntryChanged": false,
+  "paperImplementationAdded": false,
+  "dependenciesInstalled": false,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "targetedTests": {
+    "proof": {
+      "path": "E:/CodexData/temp/agent-public-default-migration-tests-20261211-t3.tap",
+      "sha256": "7a2756d6c27b1af1070333e854b05f095b9bb3ad707eae951482e71c921ce586"
+    },
+    "tests": 7,
+    "pass": 6,
+    "fail": 0,
+    "skip": 1,
+    "optionalLegacyDatabaseCaseNotRun": true
+  },
+  "initialRestrictedRealpathFailureRetained": true,
+  "addedCaseInitialWrongPropertyCorrectedWithoutProductChange": true,
+  "helper": {
+    "path": "tests/platform/support/agent-public-main-migrations.cjs",
+    "lfSha256": "dd702163a14f9165c6367983b3304b34f6d06eaaa679ca8153d04672d8a4dbb7"
+  },
+  "originalCallbackBodiesByteExact": 6,
+  "sourceTextDuplicationAvoided": true,
+  "addedPublicLineageCase": 1
+}

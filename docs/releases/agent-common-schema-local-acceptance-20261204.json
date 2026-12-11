@@ -1,0 +1,241 @@
+{
+  "schemaVersion": "agent-common-schema-local-acceptance-v1",
+  "date": "2026-12-04",
+  "result": "COMMON_SCHEMA_FRESH_AND_69_EXECUTION_ISOLATED_ACCEPTED",
+  "candidateBaseline": "096e91a34f43b1d86245215f402c0d29ba8c85b6",
+  "sourceLegacyCommit": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "executionScope": "experimental-unwired-component; fresh or exact main69 only",
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "commonContractVerified": false,
+  "legacy169AdoptionImplemented": false,
+  "implementationLfSha256": {
+    "apps/api/src/agent-common-schema.mjs": "760fc3c53f6fe889c82a6061a3945e14be5acd916780660d519324a13d2500f9",
+    "apps/api/common-schema/manifest.json": "88d1ba63a893a7349de648938ed054638c13028adcb2c280a5939f3cde2af1f3",
+    "apps/api/common-schema/units/common-0076-operator-audit.sql": "b556e709b580c0a16d338974b33f67d84e1b7e366314292303aa1f47935709d6"
+  },
+  "testSourceLfSha256": {
+    "apps/api/src/agent-common-schema.mjs": "760fc3c53f6fe889c82a6061a3945e14be5acd916780660d519324a13d2500f9",
+    "apps/api/common-schema/manifest.json": "88d1ba63a893a7349de648938ed054638c13028adcb2c280a5939f3cde2af1f3",
+    "apps/api/common-schema/units/common-0076-operator-audit.sql": "b556e709b580c0a16d338974b33f67d84e1b7e366314292303aa1f47935709d6",
+    "scripts/agent-restore-check-normalization.mjs": "4268e991aafa787f1b265654d97b5156a0036c96791bf26f0279b4cc79515fed",
+    "tests/platform/agent-common-schema.test.mjs": "32bf113604edd01d4bd2ee5ae088506e6c54ce725c64f259ef4197041a590b91",
+    "tests/platform/agent-common-schema-db.test.mjs": "b0a436ea212f4270c585ed0a199a41daee1fc02c00a518594b6f3e1dc521859b",
+    "scripts/verify-agent-common-schema-local.mjs": "27c70bb5a7fbe0238e7ef7f699374770a9cb45140b771f0cb98a0aa0e7610d15"
+  },
+  "behavior": {
+    "baseMigrationsUnchanged": 69,
+    "newCommonUnits": 90,
+    "reusedPayloads": 89,
+    "newIndependentAuditPayload": 1,
+    "newOperatorAuditGenericGuard": true,
+    "oldExcludedMigrationFilesRestored": false,
+    "atomicBaseAndCommonSuffix": true,
+    "oldMain69RowsAndColumnsRetained": true,
+    "old169SnapshotUnchanged": true,
+    "legacy169ReplayRejectedBeforeMetadataCreation": true,
+    "commonExecutionReceiptsImmutable": true,
+    "observationRowsDoNotRepresentExecution": true,
+    "commitAcknowledgementUncertaintyNeverAutomaticallyRetried": true,
+    "existingObjectsNotAutomaticallyRepaired": true
+  },
+  "databases": [
+    {
+      "image": "sha256:029660641a0cfc575b14f336ba448fb8a75fd595d42e1fa316b9fb4378742297",
+      "serverVersion": "16.10",
+      "databaseScenarios": 17,
+      "checks": [
+        {
+          "case": "empty-bootstrap-idempotence-and-audit-scope",
+          "base": 69,
+          "units": 90,
+          "noDedicatedPaperObjects": true
+        },
+        {
+          "case": "main69-original-columns-and-rows-preserved",
+          "tables": 132
+        },
+        {
+          "case": "full-legacy169-readonly-no-ddl-no-fake-receipts",
+          "tables": 308
+        },
+        {
+          "case": "partial-legacy166-refused"
+        },
+        {
+          "case": "legacy-checksum-tamper-refused"
+        },
+        {
+          "case": "object-collision-refused-before-ddl"
+        },
+        {
+          "case": "mid-suffix-failure-rolls-back-all-common-sql-and-receipts"
+        },
+        {
+          "case": "old-and-new-runner-lock-coordinates-no-retry"
+        },
+        {
+          "case": "commit-ack-lost-explicit-reconcile-does-not-repeat-ddl"
+        },
+        {
+          "case": "disabled-guard-and-forged-receipt-refused"
+        },
+        {
+          "case": "ledger-schema-change-refused"
+        },
+        {
+          "case": "ledger-insert-rewrite-rule-refused"
+        },
+        {
+          "case": "incomplete-common-receipts-refused-not-resumed"
+        },
+        {
+          "case": "observation-does-not-substitute-execution-history"
+        },
+        {
+          "case": "legacy-history-view-cannot-impersonate-real-ledger"
+        },
+        {
+          "case": "counterfeit-legacy169-plus-common-receipts-never-adopts"
+        },
+        {
+          "case": "untracked-function-is-not-overwritten-by-replace-ddl"
+        }
+      ],
+      "tapTests": 4,
+      "tapFailures": 0,
+      "tapSkipped": 0
+    },
+    {
+      "image": "sha256:b8faeff7712663c2773a190181e1246e37e364b887611c04658c28b44e2408fe",
+      "serverVersion": "17.11 (Debian 17.11-1.pgdg13+2)",
+      "databaseScenarios": 17,
+      "checks": [
+        {
+          "case": "empty-bootstrap-idempotence-and-audit-scope",
+          "base": 69,
+          "units": 90,
+          "noDedicatedPaperObjects": true
+        },
+        {
+          "case": "main69-original-columns-and-rows-preserved",
+          "tables": 132
+        },
+        {
+          "case": "full-legacy169-readonly-no-ddl-no-fake-receipts",
+          "tables": 308
+        },
+        {
+          "case": "partial-legacy166-refused"
+        },
+        {
+          "case": "legacy-checksum-tamper-refused"
+        },
+        {
+          "case": "object-collision-refused-before-ddl"
+        },
+        {
+          "case": "mid-suffix-failure-rolls-back-all-common-sql-and-receipts"
+        },
+        {
+          "case": "old-and-new-runner-lock-coordinates-no-retry"
+        },
+        {
+          "case": "commit-ack-lost-explicit-reconcile-does-not-repeat-ddl"
+        },
+        {
+          "case": "disabled-guard-and-forged-receipt-refused"
+        },
+        {
+          "case": "ledger-schema-change-refused"
+        },
+        {
+          "case": "ledger-insert-rewrite-rule-refused"
+        },
+        {
+          "case": "incomplete-common-receipts-refused-not-resumed"
+        },
+        {
+          "case": "observation-does-not-substitute-execution-history"
+        },
+        {
+          "case": "legacy-history-view-cannot-impersonate-real-ledger"
+        },
+        {
+          "case": "counterfeit-legacy169-plus-common-receipts-never-adopts"
+        },
+        {
+          "case": "untracked-function-is-not-overwritten-by-replace-ddl"
+        }
+      ],
+      "tapTests": 4,
+      "tapFailures": 0,
+      "tapSkipped": 0
+    }
+  ],
+  "counters": {
+    "uniqueDatabaseScenarios": 17,
+    "databaseVariants": 2,
+    "sqlAndPayloadTestCasesPerVariant": 3,
+    "overlappingCoverageNotAddedAsDistinctCases": true
+  },
+  "evidenceDirectory": "E:/CodexData/build/Right/agent-common-schema-20261204-r6",
+  "command": "node scripts/verify-agent-common-schema-local.mjs --out-dir <fresh-E-build-directory>",
+  "retainedEarlierRuns": [
+    {
+      "directory": "agent-common-schema-20261204-r1",
+      "result": "fixture failure: domain-array parsing in snapshot helper"
+    },
+    {
+      "directory": "agent-common-schema-20261204-r2",
+      "result": "fixture failure: Agent user/disclosure created in separate transactions; corrected fixture, original constraints retained"
+    },
+    {
+      "directory": "agent-common-schema-20261204-r3",
+      "result": "11 database scenarios passed on PG16/17"
+    },
+    {
+      "directory": "agent-common-schema-20261204-r4",
+      "result": "14 database scenarios passed on PG16/17"
+    },
+    {
+      "directory": "agent-common-schema-20261204-r5",
+      "result": "16 database scenarios passed on PG16/17"
+    }
+  ],
+  "isolation": {
+    "newNetworkNoneTmpfsFixturesOnly": true,
+    "portsPublished": 0,
+    "existingDatabaseVolumesMounted": false,
+    "existingContainersUnchanged": true,
+    "newFixtureContainersRemoved": true,
+    "existingFilesOrVolumesDeleted": false,
+    "dependenciesInstalled": false,
+    "imagesDownloaded": false,
+    "sourceHistoricalSqlUsedOnlyInReadOnlySyntheticFixture": true,
+    "sourceHistoricalSqlNotAddedToCandidate": true
+  },
+  "preservation": {
+    "legacyRunnerOrExistingMigrationSqlChanged": false,
+    "oldChecksumsChanged": false,
+    "applicationEntrypointsChanged": false,
+    "onlineTouched": false,
+    "servicesRestarted": false,
+    "realUserDataChanged": false,
+    "oldLocksModified": false,
+    "loginOrHistoryChanged": false,
+    "permissionsBudgetsOrSchedulesChanged": false,
+    "modelsInvoked": false,
+    "oldTasksRetried": false,
+    "paperOrOnlineD5Enabled": false
+  },
+  "notCovered": [
+    "Full positive common-schema contract, including all owner/ACL/function/trigger definitions",
+    "Existing169 observation/adoption and later common-stream continuation",
+    "Arbitrarily manually modified main69 database baseline",
+    "Real production backup or nonempty production budget/schedule/history datasets",
+    "API/worker/Web/QQ integration and full product regression",
+    "Production release and compatibility rollback",
+    "Physical crash, WAL/PITR, RTO/RPO or long-term stability"
+  ]
+}

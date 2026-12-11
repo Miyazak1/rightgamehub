@@ -1,18 +1,19 @@
+import {NATIVE_MODE_TOOL_FILES} from './agent-public-native-mode-repair.mjs';
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import {spawnSync} from 'node:child_process';
 const out=process.argv[2],smoke=JSON.parse(fs.readFileSync(process.argv[3],'utf8')),compose=JSON.parse(fs.readFileSync(process.argv[4],'utf8'));
 if(!out||!path.resolve(out).toLowerCase().startsWith('e:\\codexdata\\build\\right\\agent-server-preflight\\')||fs.existsSync(out))throw Error('NEW_BUILD_DIRECTORY_REQUIRED');
 if(smoke.result!=='PASSED_BOOTSTRAP_ONLY'||!smoke.minimalEnvironmentChange||smoke.nodeProcessCount<2||!smoke.markers.addonPreloaded||compose.result!=='PASSED'||!compose.realComposeModeSwitchAndRollback||!compose.canonicalUlimitsVerified||!compose.hostnamePreserved||!compose.otherContainerNotRestarted||!compose.historyPreserved)throw Error('ACTUAL_LOCAL_PROOFS_REQUIRED');
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
-const files=['repair-napcat-process-mode.mjs','recover-qq-gateway-once.mjs','github-search-runtime-verification.mjs'].map(name=>{const b=fs.readFileSync(path.join('scripts',name));if(spawnSync(process.execPath,['--input-type=module','--check'],{input:b,encoding:'utf8'}).status!==0)throw Error('NODE_SYNTAX_FAILED');return {name,sha256:sha(b),base64:b.toString('base64')};});
-const probe=fs.readFileSync('scripts/repair-napcat-process-mode.mjs','utf8').match(/const nativeProbe=String.raw`([\s\S]*?)`;/)?.[1];
+const files=NATIVE_MODE_TOOL_FILES.map(source=>{const b=fs.readFileSync(source),name=source==='scripts/agent-public-native-mode-repair.mjs'?'scripts/repair-napcat-process-mode.mjs':source;if(source.endsWith('.mjs')&&spawnSync(process.execPath,['--input-type=module','--check'],{input:b,encoding:'utf8'}).status!==0)throw Error('NODE_SYNTAX_FAILED');return {name,source,sha256:sha(b),base64:b.toString('base64')};});
+const probe=fs.readFileSync('scripts/agent-public-native-mode-repair.mjs','utf8').match(/const nativeProbe=String.raw`([\s\S]*?)`;/)?.[1];
 if(!probe||spawnSync(process.execPath,['--input-type=module','--check'],{input:probe,encoding:'utf8'}).status!==0)throw Error('NATIVE_PROBE_SYNTAX_FAILED');
-const body=String.raw`import fs from 'node:fs';import crypto from 'node:crypto';import {spawnSync} from 'node:child_process';
+const body=String.raw`import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import {spawnSync} from 'node:child_process';
 const files=FILES;
 for(const f of files)if(crypto.createHash('sha256').update(Buffer.from(f.base64,'base64')).digest('hex')!==f.sha256)throw Error('REPAIR_TOOL_HASH_MISMATCH');
 const tools=fs.mkdtempSync('/www/backup/gamehub/qq-gateway-mode-tools-20261124-');fs.chmodSync(tools,0o700);
-for(const f of files)fs.writeFileSync(tools+'/'+f.name,Buffer.from(f.base64,'base64'),{flag:'wx',mode:0o600});
+for(const f of files){const target=path.join(tools,f.name);fs.mkdirSync(path.dirname(target),{recursive:true,mode:0o700});fs.writeFileSync(target,Buffer.from(f.base64,'base64'),{flag:'wx',mode:0o600});}
 console.log('新网关修复工具目录：'+tools);
-const r=spawnSync(process.execPath,[tools+'/repair-napcat-process-mode.mjs','apply'],{stdio:'inherit',env:{...process.env,MOOYU_GATEWAY_MODE_AUTH:'20261124'}});process.exitCode=r.status??1;`.replace('FILES',JSON.stringify(files));
+const r=spawnSync(process.execPath,[tools+'/scripts/repair-napcat-process-mode.mjs','apply'],{stdio:'inherit',env:{...process.env,MOOYU_GATEWAY_MODE_AUTH:'20261124'}});process.exitCode=r.status??1;`.replace('FILES',JSON.stringify(files));
 const runtime=String.raw`node_hash=$(docker exec gamehub-production-api-1 node -e 'const fs=require("node:fs"),c=require("node:crypto");console.log(c.createHash("sha256").update(fs.readFileSync("/usr/local/bin/node")).digest("hex"));')
 [[ "$node_hash" =~ ^[a-f0-9]{64}$ ]]
 runtime=''

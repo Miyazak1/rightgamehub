@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "agent-public-metadata-v3-regression-revisions-v1",
+  "date": "2026-12-06",
+  "status": "ordinary-image-default-entry-and-preservation-regression-accepted",
+  "revisions": [
+    {
+      "path": "tests/platform/agent-public-entry-db.test.mjs",
+      "previousGitBlob": "3f7f8c746df7ae92ef649930225c0c3c21f34cdd",
+      "previousLfSha256": "18d7ae4e07fa62feb6f15a7cdea98934be1acbb73c785fe91627d8e4cf3832fa",
+      "lfSha256": "ace37a624dd4d0316550832bd34b6d9fd990a068a578fc3af42970f7eca6d78c",
+      "reason": "Default migration now executes exactly 90 base units and three real metadata units; original 69 history and idempotence assertions retained."
+    }
+  ],
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "proof": {
+    "path": "E:/CodexData/build/Right/agent-public-current-image-regressions-20261206-t1/packaged/acceptance.json",
+    "sha256": "3d8d74db28ee5d78ba17f47d7b8dbd726ca5788da7faaf28ddd7012d5cd46bd4"
+  },
+  "applicationImage": "sha256:e553645994a429cd538d565b28c5da130e718dabc4a6d5c87443c2469b48a047",
+  "postgresVariants": [
+    {
+      "version": "16.10",
+      "assemblyScenarios": 30,
+      "entryScenarios": 24,
+      "preservation": "PUBLIC_NONEMPTY_STARTUP_PRESERVATION_ACCEPTED"
+    },
+    {
+      "version": "17.11 (Debian 17.11-1.pgdg13+2)",
+      "assemblyScenarios": 30,
+      "entryScenarios": 24,
+      "preservation": "PUBLIC_NONEMPTY_STARTUP_PRESERVATION_ACCEPTED"
+    }
+  ],
+  "oldServicesUnchanged": true,
+  "previousAcceptedProof": {
+    "path": "E:/CodexData/build/Right/agent-public-packaged-metadata-v3-20261206-t1/acceptance.json",
+    "sha256": "26ee67289dc0ef55c95d2d64de0d610f96e7c9eccc8f5e53cd5df7d62460893b"
+  },
+  "previousApplicationImage": "sha256:e40dc8976465329d4d9194b6f70f9b951572e8267d427fc3ad332912424c3f90",
+  "currentReadLockRevisionCovered": true
+}

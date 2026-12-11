@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "agent-public-promotion-revisions-v1",
+  "status": "local-component-accepted-final-candidate-pending",
+  "revisions": [
+    {
+      "path": "apps/api/src/agent-public-startup-window.mjs",
+      "previousGitBlob": "b069708e536386e451213b08c57d29c1f428b7d3",
+      "previousLfSha256": "7d4db085d7bcf17a4f1ded8150e922b29d02549d344de24b2b40c046cd85e9ac",
+      "lfSha256": "f1e588521ea4816242d8196810e8cfaf4bf4e68b98f9fc4024e5786ec0e4c6fb"
+    },
+    {
+      "path": "apps/api/src/agent-public-composition.mjs",
+      "previousGitBlob": "5d7d251c16da0ac23d4834ebd539f462895e0ebf",
+      "previousLfSha256": "4df7e59ed14d29abebab515560b625c07ffd3d478019e5f96e3522434eb449e7",
+      "lfSha256": "8daa80ee041da40b0dfa7ac69412c7718bb85aee7d0a3abe59b7a89c4aa20abb"
+    },
+    {
+      "path": "apps/api/src/agent-interaction-worker-cli.mjs",
+      "previousGitBlob": "8ad765359c6e93d88347dc409d47870d907f7a58",
+      "previousLfSha256": "7437aca756f21db61e6c345212b280d6f21b9869b9d5648f19ff82440c9e8938",
+      "lfSha256": "f7de84a431fbcfffac36a47a244a5e5051dda9911f49c8409a6cc48467bbbf5b"
+    },
+    {
+      "path": "apps/api/src/agent-runtime-worker-cli.mjs",
+      "previousGitBlob": "424c5087881a076575c3b99c2e95069e5f2a3c7a",
+      "previousLfSha256": "af9dad5d52db8c48ca94d3bffc8c0464923d8cfa53ccd56cfd6809bc535495c0",
+      "lfSha256": "eebf904b80d8b917ddbb9948a4ad8347cc0723e9990ba5ca20eb6c4aa06af285"
+    },
+    {
+      "path": "apps/api/src/agent-runtime-repository.mjs",
+      "previousGitBlob": "364ffeddb4cf2435b19983103644468c1e52cb3e",
+      "previousLfSha256": "7e42ae47fd823fa31a1d36dc311a60caeee03992e595d4495d7ade610e1fe501",
+      "lfSha256": "c251eb1f892711122a59f50dadd412d44c95b70a226d10012c132369b1c9fba4"
+    },
+    {
+      "path": "scripts/verify-agent-public-publication-fence-local.mjs",
+      "previousGitBlob": "457e86d347c0d9ad9f719cafc2e256a5577233ec",
+      "previousLfSha256": "c4d1659086a828379b01d18b34ea2993327b1c98ef4077e133fe31b1b4c5fb8e",
+      "lfSha256": "d3c4fe966a856d95c7a834af015ea3f21ae57994534732fecc69bccdf074e552"
+    }
+  ],
+  "newImplementationFiles": [],
+  "newVerificationFiles": [
+    "tests/platform/agent-public-promotion-db.test.mjs"
+  ],
+  "newSchemaUnits": 0,
+  "verificationLfSha256": {
+    "tests/platform/agent-public-promotion-db.test.mjs": "f2bfafb7830f89a417e8171e87255ce32a70e132f6f12424d3c050dcb10d1646"
+  }
+}

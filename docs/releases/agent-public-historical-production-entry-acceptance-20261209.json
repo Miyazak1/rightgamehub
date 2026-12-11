@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "agent-public-historical-production-entry-acceptance-v1",
+  "date": "2026-12-09",
+  "result": "PUBLIC_HISTORICAL_PRODUCTION_ENTRY_CONTRACTS_SCOPED_ACCEPTED",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "implementationAndVerificationLfSha256": {
+    "scripts/agent-public-historical-production-entry-contracts.mjs": "91659e4173931aba202e11bc39c2b48d1690eb53cdd3d71aeb7f873659bf8776",
+    "docs/releases/agent-public-historical-production-entry-extraction-20261209.json": "1771a90305ea0ff08a18539e207a21bc6783b3079ca5d906685a8d24c5dfd46a",
+    "tests/platform/agent-production-release.test.mjs": "b06d54e3020c0b187bef12305b8254f0ae3683f3f9b28d406c118a7bdff4d688"
+  },
+  "fixedGitOriginsVerified": 3,
+  "exactDeclarations": 6,
+  "importOnlyTestRevision": true,
+  "historicalTestBodiesUnchanged": true,
+  "combinedWindows": {
+    "proof": {
+      "path": "E:/CodexData/temp/agent-public-entry-release-contracts-20261209-t1-windows.tap",
+      "sha256": "6a25c96ef0625c1baeb94c411b85fa8c1434d170f223356bec63ab637d1edc5d"
+    },
+    "tests": 10,
+    "pass": 10,
+    "fail": 0,
+    "skipped": 0
+  },
+  "combinedLinux": {
+    "proof": {
+      "path": "E:/CodexData/temp/agent-public-entry-release-contracts-20261209-t1-linux.tap",
+      "sha256": "e66a57e0c05f194a286249d71d25ac3eaf6416f555fddab626c1794dfa0754e3"
+    },
+    "tests": 10,
+    "pass": 10,
+    "fail": 0,
+    "skipped": 0,
+    "image": "sha256:d99ba357842bda3f088355c90f6a73d7d1548b73d84b84957242fba6c85f0f49",
+    "network": "none",
+    "readOnlyFixtureOverlay": [
+      "scripts/agent-public-historical-production-entry-contracts.mjs",
+      "tests/platform/agent-production-release.test.mjs",
+      "scripts/agent-public-historical-shared-entry-contracts.mjs",
+      "tests/platform/agent-shared-release.test.mjs"
+    ]
+  },
+  "originalNineGrantCompatibilityRetained": true,
+  "closedPaperFlagsPreserved": true,
+  "compatibilityAndNoReplayAssertionsRetained": true,
+  "catalogChecksumsValidatedWithoutMigrationRunner": true,
+  "commandStringsExecuted": false,
+  "sqlExecuted": false,
+  "hostEntrypointInvoked": false,
+  "applicationSourceChanged": false,
+  "privateHostEntrypointsRestored": false,
+  "existingServicesChanged": false,
+  "onlineTouched": false,
+  "modelsInvoked": false,
+  "oldTasksRetried": false,
+  "fullRegressionAccepted": false,
+  "candidateGateIntegrationPending": false,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "sourceBoundaryObservation": {
+    "proof": {
+      "path": "E:/CodexData/temp/agent-public-candidate-entry-release-20261209-t1/acceptance.json",
+      "sha256": "6758f93a68407bf29becfcca98560d3ce7c63d881cf7df3479a3c5ca76436909"
+    },
+    "sourceBoundaryPhasePassed": true,
+    "fullCandidateAccepted": false,
+    "nativeProcessExit": 2,
+    "originalDecisions": 799,
+    "deliveryFiles": 798,
+    "originalSourceBlobsRetained": 752,
+    "reviewedSelectedSourceRevisions": 46,
+    "reviewedEntrySourceRevisions": 4,
+    "registeredSelectedRevisions": 38,
+    "exactContractModules": 9,
+    "exactDeclarations": 55,
+    "originalMainMigrations": 69,
+    "excludedMigrations": 11,
+    "unexpectedChangedFiles": 0
+  }
+}

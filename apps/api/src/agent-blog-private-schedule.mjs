@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import {tryPublicWorkAdmission} from '../../../shared/publication-fence.mjs';
 import { withTransaction } from './database.mjs';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu;
@@ -132,6 +133,7 @@ export class PostgresAgentBlogPrivateScheduleRepository {
       fail('AGENT_BLOG_SCHEDULE_LEASE_INVALID');
     }
     return withTransaction(this.pool, async client => {
+      if (!await tryPublicWorkAdmission(client)) return null;
       await client.query(`UPDATE agent_schedule_fires SET status='uncertain',attempt_id=NULL,lease_until=NULL,
         error_code='AGENT_BLOG_SCHEDULE_LEASE_EXPIRED',error_message='计划执行进程在完成前失去租约；为避免重复外部调用，未自动重发。',
         finished_at=now(),updated_at=now() WHERE status='running' AND lease_until<now()`);

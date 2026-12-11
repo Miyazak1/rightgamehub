@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "agent-public-restore-identity-revisions-v1",
+  "status": "identity-protocol-and-full-api-restore-accepted-host-integration-pending",
+  "revisions": [
+    {
+      "path": "apps/api/src/agent-common-schema-evolution.mjs",
+      "previousGitBlob": "1541c04424947a94c6ecde0110c76d76577e8625",
+      "previousLfSha256": "fcd3a7fdb858b021d1e3a76db1c08782d3a31b60641916558347c299697bb824",
+      "lfSha256": "31472e05b0916e0e98a52b1c74df209e2b44b4813937e23265e3d658e62a770d"
+    },
+    {
+      "path": "apps/api/common-schema/evolution-index.json",
+      "previousGitBlob": "f8ec6d44bb7881574eefc959086754c3d0daee47",
+      "previousLfSha256": "9746745c2db56b54408f71434121e79d53a187f48529986b43629e545e450c2a",
+      "lfSha256": "9095fd7ce48d331b76f2a9a9a2abc71a718484abd8eca38bc813a7c983b1bc6c"
+    },
+    {
+      "path": "apps/api/src/agent-common-schema-contract.mjs",
+      "previousGitBlob": "6a051fc5396191b84c01fe6219c418c23ef9ea5f",
+      "previousLfSha256": "9707fc39afe43b8b70e51143fe5a0a112d528a188545898fdab666cf33dd5fce",
+      "lfSha256": "ca2bdb0e23bd69ddd3a5b64049cf6de0ecabdc32fa40e0475980df6dbcaa0588"
+    },
+    {
+      "path": "tests/platform/agent-common-evolution.test.mjs",
+      "previousGitBlob": "8783a4f479ed070e4c4546c7852c7041e017b520",
+      "previousLfSha256": "fceccf72eaf53168cc1496d29adde07e6c980f7be5275ff41d502a3172632703",
+      "lfSha256": "942e5e83274cd6d39321d0e89f73d9bb4841a4503231eedb027ac3f959d32ec1"
+    },
+    {
+      "path": "tests/platform/agent-common-evolution-db.test.mjs",
+      "previousGitBlob": "8a34b270cd2a64487645f07c59c12825bbe1fcc3",
+      "previousLfSha256": "c135655d1cfb8935fe8f33796a6f93b0f4efad585f4f2582bd601d4545993654",
+      "lfSha256": "ee82ab7e460035627e31569a44c1b7777894f95e2bed593dcfad059d924e189b"
+    }
+  ],
+  "newSchemaUnits": [
+    "apps/api/common-schema/units/common-0093-restore-identity.sql"
+  ],
+  "unitRegisteredInEvolution": true,
+  "originalObservationAndTransitionRowsMustRemainUnchanged": true,
+  "automaticStartupRebindingAllowed": false,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "newImplementationFiles": [
+    "apps/api/src/agent-common-restore-identity.mjs"
+  ],
+  "newVerificationFiles": [
+    "tests/platform/agent-common-restore-identity.test.mjs",
+    "tests/platform/agent-common-restore-release-generate.test.mjs",
+    "scripts/generate-agent-public-restore-release-local.mjs",
+    "tests/platform/agent-common-restore-identity-db.test.mjs",
+    "scripts/verify-agent-public-restore-identity-local.mjs",
+    "scripts/verify-agent-public-evolution-regression-local.mjs"
+  ],
+  "currentPureReaderUnitTests": {
+    "tests": 5,
+    "pass": 5,
+    "fail": 0,
+    "integrationCovered": true,
+    "packagedRegressionProof": "E:/CodexData/build/Right/agent-public-evolution-regression-20261206-t1/acceptance.json"
+  },
+  "newSchemaUnitsRegisteredInEvolution": true,
+  "fullRestoreStillBlockedByPhysicalIdentity": false,
+  "referenceGenerationProof": "E:/CodexData/build/Right/agent-public-restore-release-20261205-t1/acceptance.json",
+  "runtimeReaderAndRestoreWriterIntegrated": true,
+  "databaseAcceptancePending": false,
+  "hostRecoveryControllerIntegrated": false,
+  "implementationLfSha256": {
+    "apps/api/src/agent-common-restore-identity.mjs": "8536a7d885ffdfc4f5d98ce49add3fe6acf4c83dda0b96fc50ad3170b717a5e5",
+    "apps/api/common-schema/units/common-0093-restore-identity.sql": "47213b88369a0c0e8ad87b61b5f6637c1234dedbc994a7acf04713a2ce98aa67",
+    "apps/api/src/agent-common-schema-evolution.mjs": "31472e05b0916e0e98a52b1c74df209e2b44b4813937e23265e3d658e62a770d",
+    "apps/api/common-schema/evolution-index.json": "9095fd7ce48d331b76f2a9a9a2abc71a718484abd8eca38bc813a7c983b1bc6c",
+    "apps/api/src/agent-common-schema-contract.mjs": "ca2bdb0e23bd69ddd3a5b64049cf6de0ecabdc32fa40e0475980df6dbcaa0588"
+  },
+  "verificationLfSha256": {
+    "tests/platform/agent-common-restore-identity.test.mjs": "4fd64227b8ffd256fb363dbe4f47f8d9c57e0a81a83bff17c1e06a72cbe79908",
+    "tests/platform/agent-common-restore-release-generate.test.mjs": "29ac87fc7d671b9a75f6eb53eb4708c9ae13f4ac42afaa2b817c320391b4c82b",
+    "scripts/generate-agent-public-restore-release-local.mjs": "53217caba2c318ddecacb135fae8209e3a692ea0542982f27d8484f724741268",
+    "tests/platform/agent-common-restore-identity-db.test.mjs": "d4d4bd16a8c675ffe92f4a878ea82ba7ea391c5a4b21ddd2ca6dc2061218815d",
+    "scripts/verify-agent-public-restore-identity-local.mjs": "b7b84f24f0291133d6017cf19255cae2dec95bbebfc7cdf47b7b0bbaa347395e",
+    "scripts/verify-agent-public-evolution-regression-local.mjs": "6dae93abcad3ab2dbca01a879a75fc0dd108554d4040e86821941d6affcb4673"
+  },
+  "proofs": [
+    {
+      "path": "E:/CodexData/build/Right/agent-public-restore-identity-20261205-t1/acceptance.json",
+      "sha256": "2a2bef0e86040692705d408bc7e24934c5aa6de3ad611e6019c1b2f69cda4d64",
+      "result": "PUBLIC_PACKAGED_RESTORE_IDENTITY_LOCAL_ACCEPTED"
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-evolution-regression-20261206-t1/acceptance.json",
+      "sha256": "de814b52edfcc84fe8c1f2b6026b910964fb65820c50d96c5921f7d80039b037",
+      "result": "PUBLIC_PACKAGED_EVOLUTION_REGRESSION_LOCAL_ACCEPTED"
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-full-restore-20261205-t5/acceptance.json",
+      "sha256": "c5609cd1ed4b404caebc3e5721805843172d009b15d7ff8e0f3a671c551ad6ac",
+      "result": "PUBLIC_FULL_APPLICATION_LOGICAL_RESTORE_LOCAL_ACCEPTED"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "agent-public-host-window-revisions-v1",
+  "status": "local-components-accepted-full-protocol-pending",
+  "newImplementationFiles": [
+    "scripts/agent-public-host-barrier.mjs",
+    "scripts/agent-public-database-window.mjs"
+  ],
+  "newVerificationFiles": [
+    "scripts/verify-agent-public-host-barrier-local.mjs",
+    "scripts/verify-agent-public-database-window-local.mjs",
+    "tests/platform/agent-public-host-barrier.test.mjs",
+    "tests/platform/agent-public-database-window-db.test.mjs"
+  ],
+  "lfSha256": {
+    "scripts/agent-public-host-barrier.mjs": "86492ad650c7839af0144b9dc0c1ae99cd0a9655ec9b1cc4c670c87bb4d97561",
+    "scripts/agent-public-database-window.mjs": "753ca3753c1c2a9e18388c83900d90f1a63204123888a4e83f45a618f0233b77",
+    "scripts/verify-agent-public-host-barrier-local.mjs": "b1965d60a3d71fd508f98ec78e00f946ce230cf87bc56adc761bd0cd5ed5c743",
+    "scripts/verify-agent-public-database-window-local.mjs": "a79e7e184704447a9bd5db8297570f38fea71a9a54b2fda817b02720deb5bc45",
+    "tests/platform/agent-public-host-barrier.test.mjs": "568c1c2b7fbb0c4fa4d3d442c2547448293ac1ff7db6ce08fc569742e98bf253",
+    "tests/platform/agent-public-database-window-db.test.mjs": "6ec5fb774c41d653af08f6adaaaf20a11f268d7868c8aa9b85712aae3b7aee6d"
+  },
+  "newSchemaUnits": 0
+}

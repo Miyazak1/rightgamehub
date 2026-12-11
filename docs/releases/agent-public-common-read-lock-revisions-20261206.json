@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "agent-public-common-read-lock-revisions-v1",
+  "date": "2026-12-06",
+  "status": "database-and-real-default-process-concurrency-accepted",
+  "revisions": [
+    {
+      "path": "apps/api/src/agent-common-schema.mjs",
+      "previousGitBlob": "19b02837fe1fce892250c64cf43cec58abb853d7",
+      "previousLfSha256": "71466c52dabb17c0e2210b0f65e2ce556a1fffeb8bcbb755c77e0f95f46ac4f5",
+      "lfSha256": "e8cd930d99b4bf875b5187961a844634b3ab29a5ae32d4ef2d907018cce88cab"
+    }
+  ],
+  "triggerProof": "E:/CodexData/build/Right/agent-public-application-handover-20261206-t1/acceptance.json",
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "newVerificationFiles": [
+    "tests/platform/agent-common-read-lock.test.mjs",
+    "tests/platform/agent-common-read-lock-db.test.mjs",
+    "scripts/verify-agent-public-common-read-lock-local.mjs"
+  ],
+  "verificationLfSha256": {
+    "tests/platform/agent-common-read-lock.test.mjs": "8227e9970891bbd158c4a14cc5c6c30d5782362f6382fc17cde9763ad08dfbc3",
+    "tests/platform/agent-common-read-lock-db.test.mjs": "f40d711fad6bce9a2103a98940859d7da4beac1fabca6f0a83acbc10adabdbb1",
+    "scripts/verify-agent-public-common-read-lock-local.mjs": "d0bb43056d3f09a63b57030d49e7a01855f4a3edf84f1f0aea0fba206fc23773"
+  },
+  "proof": {
+    "path": "E:/CodexData/build/Right/agent-public-common-read-lock-20261206-t2/acceptance.json",
+    "sha256": "bd35496b8095ca8c5ccb6bcff64a18a89031838c60caf670b83895b90e36f7e8"
+  },
+  "image": "sha256:e553645994a429cd538d565b28c5da130e718dabc4a6d5c87443c2469b48a047",
+  "pureUnitProof": {
+    "path": "E:/CodexData/temp/agent-public-common-read-lock-units-20261206-t1/tests.tap",
+    "sha256": "68543f0c6f114cbb370ac13e8682dba569a397536153b4679326deaf67b05229",
+    "tests": 8,
+    "pass": 8,
+    "fail": 0
+  },
+  "databaseCases": 12,
+  "realDefaultProcessConcurrencyCovered": true,
+  "failedFixtureAttemptRetained": "E:/CodexData/build/Right/agent-public-common-read-lock-20261206-t1/acceptance.json",
+  "concurrentDefaultProcessProof": {
+    "path": "E:/CodexData/build/Right/agent-public-application-handover-20261206-t4/acceptance.json",
+    "sha256": "e46e966c0bddc781c23fa4ab1bf459a4977211f3636aad79dbe6a81ccace620b"
+  }
+}

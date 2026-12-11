@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "agent-public-restore-git-source-revisions-v1",
+  "date": "2026-12-08",
+  "result": "PUBLIC_RESTORE_EXTRACTOR_GIT_SOURCE_LOCAL_ACCEPTED",
+  "revisions": [
+    {
+      "path": "scripts/verify-agent-public-restore-extraction-local.mjs",
+      "previousGitBlob": "72e1ad72766f74547ec151614a2c2473dd975d39",
+      "previousLfSha256": "eba80a23dfe222685377a8e76b07280a52a5c2106c84ea3281b22938ae531a8e",
+      "lfSha256": "8d752f23a88e16b8fe4c2f2a4894c861e803b40a60768383a8daeb2be744941a"
+    }
+  ],
+  "newEvidenceFiles": [
+    "docs/releases/agent-public-restore-extraction-source-bindings-20261208.json"
+  ],
+  "evidenceLfSha256": {
+    "docs/releases/agent-public-restore-extraction-source-bindings-20261208.json": "3a243d9efb98eae1404bf00b1190cbf378bfe783d6cdab884a34c04bbe61ea8b"
+  },
+  "proof": {
+    "path": "E:/CodexData/temp/agent-public-restore-git-extraction-20261208-t1/acceptance.json",
+    "sha256": "7fbc6a60ff6c4647c741ab9f5d262b0138cb949bbdf90786fd5840ecbb77b3df"
+  },
+  "isolationProof": {
+    "path": "E:/CodexData/temp/agent-public-restore-git-source-isolation-20261208.json",
+    "sha256": "6a23e63ca3b1d454b73a524771c1955d1a4edd0db76f496037a41f00fd385f6e"
+  },
+  "declarationsUnchanged": 28,
+  "negativeAndIsolationCases": 6,
+  "privateSourceWorkingFilesRequired": false,
+  "historicalCodeExecuted": false,
+  "publicImplementationChanged": false,
+  "applicationImagesChanged": false,
+  "oldSourceManifestRewritten": false,
+  "onlineTouched": false,
+  "servicesRestarted": false,
+  "oldTasksRetried": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

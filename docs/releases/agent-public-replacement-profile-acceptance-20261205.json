@@ -1,0 +1,252 @@
+{
+  "schemaVersion": "agent-public-replacement-profile-acceptance-v1",
+  "date": "2026-12-05",
+  "result": "LOCAL_PUBLIC_REPLACEMENT_PROFILE_COMPONENT_ACCEPTED",
+  "revisionManifest": {
+    "path": "docs/releases/agent-public-replacement-profile-revisions-20261204.json",
+    "sha256": "2ded37cb8d56459db0b41ceed10d3134c1616f461fe470abd851a47b96e5150f"
+  },
+  "unitTests": {
+    "tests": 51,
+    "pass": 51,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "path": "E:/CodexData/temp/agent-public-replacement-units-20261205-t1/tests.tap",
+    "sha256": "d4caddc805c5799f2bb47b5afb6c5ca0446fef8843d76c0210a866c10e56e815"
+  },
+  "proof": {
+    "result": "PUBLIC_REPLACEMENT_COMPLETE_SETTINGS_LOCAL_ACCEPTED",
+    "records": [
+      {
+        "matches": true,
+        "role": "executor",
+        "sourceId": "e5b8b6a96080399ec09cd1914293c9fb7643b7ad9bedb0c63d9739e70fa578a3",
+        "targetId": "f0977d39705ed2b2eed7613a0921de46f9e1682ed9eb6c3b4bc83a75a95c8c5b",
+        "sourceImage": "sha256:dc728bada73a4ab7f2faadb0bf4fe6f52f28a1dcbd123dad590ca24ebd434c96",
+        "targetImage": "sha256:c287f3ff58f1875cd1f1ccd250a4ce1e359083516a12f87953befd9aa9314adc",
+        "allHostSettingsPreserved": true,
+        "persistentMountsPreserved": true,
+        "networkAndPublishedBindingsPreserved": true,
+        "preStartOnly": false,
+        "rawEnvironmentPrinted": false,
+        "readyToDeploy": false,
+        "persistentFixtureDataRetained": true,
+        "literalEnvironmentRetained": true,
+        "uid": 1000,
+        "gid": 1000
+      },
+      {
+        "matches": true,
+        "role": "api",
+        "sourceId": "cc6a0c5abcce9f1fbf2fb4b785430c36495dcdd99a3cc56601d29bce786e9df9",
+        "targetId": "c9a1c146a78de93d963605f8d8fea02bdbc02f5ec0a07804e1c9a3c7531fb8b7",
+        "sourceImage": "sha256:dc728bada73a4ab7f2faadb0bf4fe6f52f28a1dcbd123dad590ca24ebd434c96",
+        "targetImage": "sha256:c287f3ff58f1875cd1f1ccd250a4ce1e359083516a12f87953befd9aa9314adc",
+        "allHostSettingsPreserved": true,
+        "persistentMountsPreserved": true,
+        "networkAndPublishedBindingsPreserved": true,
+        "preStartOnly": false,
+        "rawEnvironmentPrinted": false,
+        "readyToDeploy": false,
+        "persistentFixtureDataRetained": true,
+        "literalEnvironmentRetained": true,
+        "uid": 1000,
+        "gid": 1000
+      },
+      {
+        "matches": true,
+        "role": "web",
+        "sourceId": "6cf70abb227d5987839f28ba240034d7308678e016750dec13e4a0280399471e",
+        "targetId": "f929198158476bcb5c3fe1e2d1bd1081576b3425d4e9a943b4e3380a145ff002",
+        "sourceImage": "sha256:6b9822bd9e1612e6cc327bbfae459a690ad3519d792502f48899c071033e476f",
+        "targetImage": "sha256:6b9822bd9e1612e6cc327bbfae459a690ad3519d792502f48899c071033e476f",
+        "allHostSettingsPreserved": true,
+        "persistentMountsPreserved": true,
+        "networkAndPublishedBindingsPreserved": true,
+        "preStartOnly": false,
+        "rawEnvironmentPrinted": false,
+        "readyToDeploy": false,
+        "persistentFixtureDataRetained": true,
+        "literalEnvironmentRetained": true,
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "matches": true,
+        "role": "qq",
+        "sourceId": "646fa321ddee1375f5c9e1b6d397246f1a525454922afee1f0a0c9802835c47f",
+        "targetId": "a9f7fd3db849bb3177a8402370b925533045909671c30da17dd8259d9d26c07d",
+        "sourceImage": "sha256:3c05902d9577bf6e93940cbf112c7a770a25d9b4aa1080bb1f98d6201ecc05ca",
+        "targetImage": "sha256:c47fb64728a99584d857d09e530858cb5873aa91b773be16ed366368d24c6178",
+        "allHostSettingsPreserved": true,
+        "persistentMountsPreserved": true,
+        "networkAndPublishedBindingsPreserved": true,
+        "preStartOnly": false,
+        "rawEnvironmentPrinted": false,
+        "readyToDeploy": false,
+        "persistentFixtureDataRetained": true,
+        "literalEnvironmentRetained": true,
+        "uid": 1000,
+        "gid": 1000
+      },
+      {
+        "matches": true,
+        "role": "executor",
+        "sourceId": "f0977d39705ed2b2eed7613a0921de46f9e1682ed9eb6c3b4bc83a75a95c8c5b",
+        "targetId": "a4256f80dec416ea7388ef94e43c465c4a62615f41172f0d8af12496691c6e80",
+        "sourceImage": "sha256:c287f3ff58f1875cd1f1ccd250a4ce1e359083516a12f87953befd9aa9314adc",
+        "targetImage": "sha256:c287f3ff58f1875cd1f1ccd250a4ce1e359083516a12f87953befd9aa9314adc",
+        "allHostSettingsPreserved": true,
+        "persistentMountsPreserved": true,
+        "networkAndPublishedBindingsPreserved": true,
+        "preStartOnly": false,
+        "rawEnvironmentPrinted": false,
+        "readyToDeploy": false,
+        "persistentFixtureDataRetained": true,
+        "literalEnvironmentRetained": true,
+        "uid": 1000,
+        "gid": 1000
+      },
+      {
+        "matches": true,
+        "role": "api",
+        "sourceId": "c9a1c146a78de93d963605f8d8fea02bdbc02f5ec0a07804e1c9a3c7531fb8b7",
+        "targetId": "01c5e832517a0c23652f318a1f6cb5f82b89179492f76262eb386fc852108217",
+        "sourceImage": "sha256:c287f3ff58f1875cd1f1ccd250a4ce1e359083516a12f87953befd9aa9314adc",
+        "targetImage": "sha256:c287f3ff58f1875cd1f1ccd250a4ce1e359083516a12f87953befd9aa9314adc",
+        "allHostSettingsPreserved": true,
+        "persistentMountsPreserved": true,
+        "networkAndPublishedBindingsPreserved": true,
+        "preStartOnly": false,
+        "rawEnvironmentPrinted": false,
+        "readyToDeploy": false,
+        "persistentFixtureDataRetained": true,
+        "literalEnvironmentRetained": true,
+        "uid": 1000,
+        "gid": 1000
+      },
+      {
+        "matches": true,
+        "role": "web",
+        "sourceId": "f929198158476bcb5c3fe1e2d1bd1081576b3425d4e9a943b4e3380a145ff002",
+        "targetId": "69736a92b30428c609a31315e679155c91271c4cfe2e162ccb2afda0e24b362b",
+        "sourceImage": "sha256:6b9822bd9e1612e6cc327bbfae459a690ad3519d792502f48899c071033e476f",
+        "targetImage": "sha256:6b9822bd9e1612e6cc327bbfae459a690ad3519d792502f48899c071033e476f",
+        "allHostSettingsPreserved": true,
+        "persistentMountsPreserved": true,
+        "networkAndPublishedBindingsPreserved": true,
+        "preStartOnly": false,
+        "rawEnvironmentPrinted": false,
+        "readyToDeploy": false,
+        "persistentFixtureDataRetained": true,
+        "literalEnvironmentRetained": true,
+        "uid": 0,
+        "gid": 0
+      },
+      {
+        "matches": true,
+        "role": "qq",
+        "sourceId": "a9f7fd3db849bb3177a8402370b925533045909671c30da17dd8259d9d26c07d",
+        "targetId": "f743120723f7e3f5a8021b469a58197fced26a4b3b318d19fe987e49ff3ecf3e",
+        "sourceImage": "sha256:c47fb64728a99584d857d09e530858cb5873aa91b773be16ed366368d24c6178",
+        "targetImage": "sha256:c47fb64728a99584d857d09e530858cb5873aa91b773be16ed366368d24c6178",
+        "allHostSettingsPreserved": true,
+        "persistentMountsPreserved": true,
+        "networkAndPublishedBindingsPreserved": true,
+        "preStartOnly": false,
+        "rawEnvironmentPrinted": false,
+        "readyToDeploy": false,
+        "persistentFixtureDataRetained": true,
+        "literalEnvironmentRetained": true,
+        "uid": 1000,
+        "gid": 1000
+      }
+    ],
+    "ordinaryImages": {
+      "source": {
+        "web": {
+          "tag": "codex-default-agent-public-web:20261204-317ff0165152",
+          "id": "sha256:6b9822bd9e1612e6cc327bbfae459a690ad3519d792502f48899c071033e476f"
+        },
+        "api": {
+          "tag": "codex-default-agent-public-api:20261204-de40a82a68ca",
+          "id": "sha256:dc728bada73a4ab7f2faadb0bf4fe6f52f28a1dcbd123dad590ca24ebd434c96"
+        },
+        "qq": {
+          "tag": "codex-default-agent-public-qq:20261204-de40a82a68ca",
+          "id": "sha256:3c05902d9577bf6e93940cbf112c7a770a25d9b4aa1080bb1f98d6201ecc05ca"
+        }
+      },
+      "target": {
+        "web": {
+          "tag": "codex-default-agent-public-web:20261204-317ff0165152",
+          "id": "sha256:6b9822bd9e1612e6cc327bbfae459a690ad3519d792502f48899c071033e476f"
+        },
+        "api": {
+          "tag": "codex-default-agent-public-api:20261204-c8d586b70601",
+          "id": "sha256:c287f3ff58f1875cd1f1ccd250a4ce1e359083516a12f87953befd9aa9314adc"
+        },
+        "qq": {
+          "tag": "codex-default-agent-public-qq:20261204-c8d586b70601",
+          "id": "sha256:c47fb64728a99584d857d09e530858cb5873aa91b773be16ed366368d24c6178"
+        }
+      }
+    },
+    "realDockerAndCompose": true,
+    "daemonFixtureBindPathsObserved": true,
+    "simulatedBusinessProcesses": true,
+    "realQQUsed": false,
+    "modelsInvoked": false,
+    "actualPromotionOrRollbackTested": false,
+    "originalComposeRetained": true,
+    "existingServicesChanged": false,
+    "onlineTouched": false,
+    "oldTasksRetried": false,
+    "readyToMerge": false,
+    "readyToDeploy": false
+  },
+  "proofFile": {
+    "path": "E:/CodexData/build/Right/agent-public-replacement-profile-20261205-t5/acceptance.json",
+    "sha256": "22ca823a9c9db3f02ab6c21123b718320e5b9dd38d27a0db19beec55b155ce7a"
+  },
+  "metadataProofFile": {
+    "path": "E:/CodexData/build/Right/agent-public-release-review-20261204-t5/acceptance.json",
+    "sha256": "25e42ded1c30756131a9854d1c84faeeb7a934e7af6040141ef95fa8bea91fd8"
+  },
+  "priorAttemptsRetained": [
+    {
+      "path": "E:/CodexData/build/Right/agent-public-replacement-profile-20261205-t1",
+      "accepted": false,
+      "reason": "Desktop bind presentation and mount declaration order"
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-replacement-profile-20261205-t2",
+      "accepted": false,
+      "reason": "source bind identity was not a Linux daemon path"
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-replacement-profile-20261205-t3",
+      "accepted": false,
+      "reason": "test exited on inventory difference; no acceptance receipt"
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-replacement-profile-20261205-t4",
+      "accepted": false,
+      "reason": "Desktop alias discovery refused; existing inventory unchanged"
+    }
+  ],
+  "uncovered": [
+    "Windows host drive alias translation",
+    "actual application promotion and compatibility rollback",
+    "full application database restoration",
+    "fresh real QQ/model and long-term connection stability",
+    "final global boundary gate and full regression",
+    "production execution"
+  ],
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "onlineTouched": false,
+  "modelsInvoked": false,
+  "oldTasksRetried": false
+}

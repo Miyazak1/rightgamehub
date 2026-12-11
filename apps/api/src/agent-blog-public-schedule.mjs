@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import {tryPublicWorkAdmission} from '../../../shared/publication-fence.mjs';
 import {publicImmediateAdmission} from './agent-blog-public-admission.mjs';
 import { withTransaction } from './database.mjs';
 import { nextAgentBlogPrivateDailyFire, scheduleFireRequestId } from './agent-blog-private-schedule.mjs';
@@ -134,6 +135,7 @@ export class PostgresAgentBlogPublicScheduleRepository {
       fail('AGENT_BLOG_PUBLIC_SCHEDULE_LEASE_INVALID');
     }
     return withTransaction(this.pool, async client => {
+      if (!await tryPublicWorkAdmission(client)) return null;
       const expired=(await client.query(`SELECT fire.* FROM agent_schedule_fires fire
         JOIN agent_schedules schedule ON schedule.id=fire.schedule_id
         JOIN agent_blog_publication_owners owner ON owner.agent_user_id=fire.agent_user_id

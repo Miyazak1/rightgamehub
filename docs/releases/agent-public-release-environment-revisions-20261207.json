@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-07",
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "onlineTouched": false,
+  "oldTasksRetried": false,
+  "existingServicesRestarted": false,
+  "schemaVersion": "agent-public-release-environment-revisions-v1",
+  "status": "shared-environment-contract-units-accepted-host-combination-pending",
+  "revisions": [
+    {
+      "path": "scripts/agent-public-replacement-profile.mjs",
+      "previousGitBlob": "2d551f317d7457691eb47bb023826286b307f4bd",
+      "previousLfSha256": "2252e8077d8be2a921a3a1a9c36ff7ea4c12eb209c2963004710735447482045",
+      "lfSha256": "d0678d5ff7f1b3e18ab71f1273dc5eb16024ff7b95b8e50173e16de02a8e5562"
+    },
+    {
+      "path": "scripts/agent-public-release-review.mjs",
+      "previousGitBlob": "8cf9b7a17c1f533f9e90f0d96f383df5f0c32ad8",
+      "previousLfSha256": "e976e18d7dbe716ea60694d1978cf9fbcbdcf8e08137164c762788dfcc323aad",
+      "lfSha256": "63be520b72357e9bc2fead28fc557b0345ee050d41c9e05de3592f774ccdc508"
+    },
+    {
+      "path": "tests/platform/agent-public-release-review.test.mjs",
+      "previousGitBlob": "66e1d50fb4fdb9d99073f6c8d72149351c259c2c",
+      "previousLfSha256": "fe303c4f5de02b387885aaffb88d4d59002a3c820100880242c32b7c12b1c6b3",
+      "lfSha256": "7b2dec57270d939be14268c1f9e66c3446b0d9d3c8d85b48e7f3be7af437f614"
+    }
+  ],
+  "unitProof": {
+    "path": "E:\\CodexData\\temp\\agent-public-release-environment-units-20261207-t1\\tests.tap",
+    "sha256": "606ce88eba78be965c27705cbf549edef42dc5f29498507fbcca5c277e2b3ad1",
+    "tests": 67,
+    "pass": 67,
+    "fail": 0,
+    "skipped": 0
+  },
+  "inheritedImageMetadataKeys": [
+    "NODE_VERSION",
+    "YARN_VERSION"
+  ],
+  "explicitOverridesRetained": true,
+  "existingAuthorityBudgetsAndApplicationValuesPinned": true,
+  "unknownImageDefaultsRefused": true,
+  "metadataReviewStillExecutionLocked": true,
+  "fullReplacementModelRequired": true,
+  "realComposeRevalidationPending": true
+}

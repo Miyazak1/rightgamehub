@@ -1,0 +1,283 @@
+{
+  "schemaVersion": "agent-public-current-full-restore-acceptance-v1",
+  "date": "2026-12-07",
+  "result": "CURRENT_PUBLIC_API_FULL_RESTORE_ACCEPTED",
+  "image": "sha256:e553645994a429cd538d565b28c5da130e718dabc4a6d5c87443c2469b48a047",
+  "proof": {
+    "path": "E:/CodexData/build/Right/agent-public-full-restore-20261207-t2/acceptance.json",
+    "sha256": "1a4ffbbd67703338a497e6e867718086db7f9c2a9a7f5911b268e937025a5be9"
+  },
+  "sourceFileSha256": {
+    "scripts/verify-agent-public-full-restore-local.mjs": "882f172bc055c9d8f461c798f6867c38ba731bcf1f22bb159865432b73531f6e",
+    "tests/platform/agent-public-restore-fixture.mjs": "5f3343bf2494d258b4750c8ca714b3ef3f1461b6275ad2b9aad029f030a84de2",
+    "tests/platform/agent-public-auth-activity-proof.mjs": "c40bbc8b280cec1b0c1cb4c40c9358b9e17a6bcd1f3549c30711f7a6f0b8dff1",
+    "scripts/agent-public-logical-restore.mjs": "b56ee7866f91e922f000af93a13dd40c0427e8ffcdc7b294879520c8c420c3e5",
+    "scripts/agent-public-restore-io.mjs": "b678cd366011268fe34efdb7c3160975f2f7d67c94a89d69de5aa531d26628a9",
+    "scripts/agent-restore-check-normalization.mjs": "9c902de90a8557d9669f169f7891fe3fa65db5100b09d334a24211057d7563be"
+  },
+  "sourceLfSha256": {
+    "scripts/verify-agent-public-full-restore-local.mjs": "882f172bc055c9d8f461c798f6867c38ba731bcf1f22bb159865432b73531f6e",
+    "tests/platform/agent-public-restore-fixture.mjs": "5f3343bf2494d258b4750c8ca714b3ef3f1461b6275ad2b9aad029f030a84de2",
+    "tests/platform/agent-public-auth-activity-proof.mjs": "c40bbc8b280cec1b0c1cb4c40c9358b9e17a6bcd1f3549c30711f7a6f0b8dff1",
+    "scripts/agent-public-logical-restore.mjs": "b56ee7866f91e922f000af93a13dd40c0427e8ffcdc7b294879520c8c420c3e5",
+    "scripts/agent-public-restore-io.mjs": "b678cd366011268fe34efdb7c3160975f2f7d67c94a89d69de5aa531d26628a9",
+    "scripts/agent-restore-check-normalization.mjs": "4268e991aafa787f1b265654d97b5156a0036c96791bf26f0279b4cc79515fed"
+  },
+  "sourceExtraction": {
+    "path": "docs/releases/agent-public-restore-extraction-20261207.json",
+    "sha256": "b0044d876872abff6b8e37311f01fdc25c95b7718590febf5c435101973fe8e2"
+  },
+  "priorExtractionAcceptance": {
+    "path": "docs/releases/agent-public-restore-extraction-acceptance-20261207.json",
+    "sha256": "d089b8edd70819092a24179406d23232a1b4bb037abd9dcf996a57ed8de4abde"
+  },
+  "authenticationRevalidation": {
+    "path": "docs/releases/agent-public-restore-auth-revalidation-20261207.json",
+    "sha256": "5896e6e0d3f4375bb3b83b503910d9eb9ee45d3d32da031e34c306d1521e570b"
+  },
+  "cases": [
+    {
+      "postgres": "16",
+      "origin": "stream90",
+      "tables": 285,
+      "rows": 239,
+      "sequences": 12,
+      "allCopyDataMatched": true,
+      "schemaOwnerAclAndOtherSQLMatched": true,
+      "application": {
+        "result": "PUBLIC_FULL_RESTORED_APPLICATION_ACCEPTED",
+        "origin": "stream90",
+        "cases": [
+          {
+            "mode": "unified",
+            "realHttp": true,
+            "memoryReadable": true,
+            "ownerIsolation": true,
+            "originalAuthorityAndSchemaHistoryPreserved": true,
+            "authenticationActivity": {
+              "changedGrantRows": 0,
+              "changedFields": [],
+              "grantInventoryPreserved": true,
+              "allAuthorityAndExpiryFieldsPreserved": true,
+              "oldRowsDeleted": false
+            }
+          },
+          {
+            "mode": "guarded-compat",
+            "realHttp": true,
+            "memoryReadable": true,
+            "ownerIsolation": true,
+            "originalAuthorityAndSchemaHistoryPreserved": true,
+            "authenticationActivity": {
+              "changedGrantRows": 0,
+              "changedFields": [],
+              "grantInventoryPreserved": true,
+              "allAuthorityAndExpiryFieldsPreserved": true,
+              "oldRowsDeleted": false
+            }
+          }
+        ],
+        "ordinaryDatabaseRole": true,
+        "physicalDatabaseIdentityChanged": true,
+        "copiedLedgerRefusedBeforeExplicitAdoption": true,
+        "explicitRestoreBindingAppended": 1,
+        "originalLineageAndAuthorityPreserved": true,
+        "onlyKnownLoginActivityMayChange": true,
+        "plainLegacyRefused": true,
+        "modelsInvoked": false,
+        "oldTasksRetried": false,
+        "onlineTouched": false,
+        "auditedImportEvents": 323
+      },
+      "sourceDataUnchanged": true,
+      "sourceContainerUnchanged": true
+    },
+    {
+      "postgres": "16",
+      "origin": "legacy169",
+      "tables": 312,
+      "rows": 254,
+      "sequences": 12,
+      "allCopyDataMatched": true,
+      "schemaOwnerAclAndOtherSQLMatched": true,
+      "application": {
+        "result": "PUBLIC_FULL_RESTORED_APPLICATION_ACCEPTED",
+        "origin": "legacy169",
+        "cases": [
+          {
+            "mode": "unified",
+            "realHttp": true,
+            "memoryReadable": true,
+            "ownerIsolation": true,
+            "originalAuthorityAndSchemaHistoryPreserved": true,
+            "authenticationActivity": {
+              "changedGrantRows": 0,
+              "changedFields": [],
+              "grantInventoryPreserved": true,
+              "allAuthorityAndExpiryFieldsPreserved": true,
+              "oldRowsDeleted": false
+            }
+          },
+          {
+            "mode": "guarded-compat",
+            "realHttp": true,
+            "memoryReadable": true,
+            "ownerIsolation": true,
+            "originalAuthorityAndSchemaHistoryPreserved": true,
+            "authenticationActivity": {
+              "changedGrantRows": 0,
+              "changedFields": [],
+              "grantInventoryPreserved": true,
+              "allAuthorityAndExpiryFieldsPreserved": true,
+              "oldRowsDeleted": false
+            }
+          }
+        ],
+        "ordinaryDatabaseRole": true,
+        "physicalDatabaseIdentityChanged": true,
+        "copiedLedgerRefusedBeforeExplicitAdoption": true,
+        "explicitRestoreBindingAppended": 1,
+        "originalLineageAndAuthorityPreserved": true,
+        "onlyKnownLoginActivityMayChange": true,
+        "plainLegacyRefused": true,
+        "modelsInvoked": false,
+        "oldTasksRetried": false,
+        "onlineTouched": false,
+        "auditedImportEvents": 323
+      },
+      "sourceDataUnchanged": true,
+      "sourceContainerUnchanged": true
+    },
+    {
+      "postgres": "17",
+      "origin": "stream90",
+      "tables": 285,
+      "rows": 239,
+      "sequences": 12,
+      "allCopyDataMatched": true,
+      "schemaOwnerAclAndOtherSQLMatched": true,
+      "application": {
+        "result": "PUBLIC_FULL_RESTORED_APPLICATION_ACCEPTED",
+        "origin": "stream90",
+        "cases": [
+          {
+            "mode": "unified",
+            "realHttp": true,
+            "memoryReadable": true,
+            "ownerIsolation": true,
+            "originalAuthorityAndSchemaHistoryPreserved": true,
+            "authenticationActivity": {
+              "changedGrantRows": 0,
+              "changedFields": [],
+              "grantInventoryPreserved": true,
+              "allAuthorityAndExpiryFieldsPreserved": true,
+              "oldRowsDeleted": false
+            }
+          },
+          {
+            "mode": "guarded-compat",
+            "realHttp": true,
+            "memoryReadable": true,
+            "ownerIsolation": true,
+            "originalAuthorityAndSchemaHistoryPreserved": true,
+            "authenticationActivity": {
+              "changedGrantRows": 0,
+              "changedFields": [],
+              "grantInventoryPreserved": true,
+              "allAuthorityAndExpiryFieldsPreserved": true,
+              "oldRowsDeleted": false
+            }
+          }
+        ],
+        "ordinaryDatabaseRole": true,
+        "physicalDatabaseIdentityChanged": true,
+        "copiedLedgerRefusedBeforeExplicitAdoption": true,
+        "explicitRestoreBindingAppended": 1,
+        "originalLineageAndAuthorityPreserved": true,
+        "onlyKnownLoginActivityMayChange": true,
+        "plainLegacyRefused": true,
+        "modelsInvoked": false,
+        "oldTasksRetried": false,
+        "onlineTouched": false,
+        "auditedImportEvents": 323
+      },
+      "sourceDataUnchanged": true,
+      "sourceContainerUnchanged": true
+    },
+    {
+      "postgres": "17",
+      "origin": "legacy169",
+      "tables": 312,
+      "rows": 254,
+      "sequences": 12,
+      "allCopyDataMatched": true,
+      "schemaOwnerAclAndOtherSQLMatched": true,
+      "application": {
+        "result": "PUBLIC_FULL_RESTORED_APPLICATION_ACCEPTED",
+        "origin": "legacy169",
+        "cases": [
+          {
+            "mode": "unified",
+            "realHttp": true,
+            "memoryReadable": true,
+            "ownerIsolation": true,
+            "originalAuthorityAndSchemaHistoryPreserved": true,
+            "authenticationActivity": {
+              "changedGrantRows": 0,
+              "changedFields": [],
+              "grantInventoryPreserved": true,
+              "allAuthorityAndExpiryFieldsPreserved": true,
+              "oldRowsDeleted": false
+            }
+          },
+          {
+            "mode": "guarded-compat",
+            "realHttp": true,
+            "memoryReadable": true,
+            "ownerIsolation": true,
+            "originalAuthorityAndSchemaHistoryPreserved": true,
+            "authenticationActivity": {
+              "changedGrantRows": 0,
+              "changedFields": [],
+              "grantInventoryPreserved": true,
+              "allAuthorityAndExpiryFieldsPreserved": true,
+              "oldRowsDeleted": false
+            }
+          }
+        ],
+        "ordinaryDatabaseRole": true,
+        "physicalDatabaseIdentityChanged": true,
+        "copiedLedgerRefusedBeforeExplicitAdoption": true,
+        "explicitRestoreBindingAppended": 1,
+        "originalLineageAndAuthorityPreserved": true,
+        "onlyKnownLoginActivityMayChange": true,
+        "plainLegacyRefused": true,
+        "modelsInvoked": false,
+        "oldTasksRetried": false,
+        "onlineTouched": false,
+        "auditedImportEvents": 323
+      },
+      "sourceDataUnchanged": true,
+      "sourceContainerUnchanged": true
+    }
+  ],
+  "publicRestoreModulePathActuallyTested": true,
+  "retainedTargets": 4,
+  "existingServicesChanged": false,
+  "unexpectedNewContainers": [],
+  "priorFailureRecordsRetained": true,
+  "priorFailuresReclassified": false,
+  "network": "none",
+  "publishedPorts": 0,
+  "realProductionDataUsed": false,
+  "clusterRoleCredentialsRestored": false,
+  "externalVolumesCovered": false,
+  "crossDatabaseAtomic": false,
+  "applicationFailoverTested": false,
+  "modelsInvoked": false,
+  "realQQUsed": false,
+  "oldTasksRetried": false,
+  "onlineTouched": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

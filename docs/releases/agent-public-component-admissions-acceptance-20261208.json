@@ -1,0 +1,495 @@
+{
+  "schemaVersion": "agent-public-component-admissions-acceptance-v1",
+  "date": "2026-12-08",
+  "result": "PUBLIC_COMPONENT_SOURCE_RULES_LOCALLY_TESTED",
+  "main": "7bbbbd1a1342789ba34d53f781228b3730a0fcd7",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "implementationAndVerificationLfSha256": {
+    "scripts/agent-public-component-admissions.mjs": "3294824f3e63bf1f8d7ff146b18a7f190c36390bb68aad114b5d49dac2c5bb55",
+    "tests/platform/agent-public-component-admissions.test.mjs": "ce259fd1219035a676fb3a131a82fcb32b9330ab41e26870a58bd3ed92a4400d",
+    "docs/releases/agent-public-component-admissions-20261208.json": "2085138a7ec929045a607de5e95f12d175a826b26baa650c96027416e16e021c"
+  },
+  "frozenInventorySha256": "f3b1962638cbc996bd98646790ba8e1da19cf7d5f39390ddda368e2b7429920b",
+  "scope": {
+    "files": 199,
+    "scripts": 57,
+    "testsAndFixtures": 48,
+    "documents": 94,
+    "executableSourceWitnesses": 105,
+    "witnessScope": "source-bytes-only",
+    "historicalAcceptancesNotUpgraded": true,
+    "unitOriginFixtures": "synthetic; actual fixed-commit origins independently required by the complete candidate verifier",
+    "heldPublicProjections": [
+      "scripts/agent-production-baseline-readonly.cjs",
+      "scripts/agent-server-readonly-probe.cjs",
+      "tests/platform/support/agent-production-permission-cases.cjs"
+    ]
+  },
+  "units": {
+    "tap": {
+      "path": "E:/CodexData/temp/agent-public-component-units-20261208-t2.tap",
+      "sha256": "e2c02e2062141e84deb25070be9885d83922b6e5f93670f03bca9de43d6bd260"
+    },
+    "tests": 122,
+    "pass": 122,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "componentAdmissionCases": 20,
+    "existingProtectionCases": 102
+  },
+  "totalCandidateGatePassed": false,
+  "fullRegressionAccepted": false,
+  "executionAuthorized": false,
+  "onlineTouched": false,
+  "existingServicesRestarted": false,
+  "modelsInvoked": false,
+  "oldTasksRetried": false,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "actualCandidateObservation": {
+    "stderr": {
+      "path": "E:/CodexData/temp/agent-public-candidate-component-admissions-20261208-t1.stderr.txt",
+      "sha256": "1694c799a6abb7a2b1917ca71678317d22648894949bc79ac7de38a0ec3db923"
+    },
+    "supplementalAdmissionPassed": true,
+    "heldPublicProjectionsValidatedFromFixedGitSource": true,
+    "completeGatePassed": false,
+    "nextRefusal": "SOURCE_BLOB_CHANGED:apps/qq-channel/src/cli.mjs"
+  },
+  "latestCombinedUnits": {
+    "tap": {
+      "path": "E:/CodexData/temp/agent-public-historical-release-final-linux-controls-20261209-t1.tap",
+      "sha256": "e4f02c70dfeef4c3bc9902214277ae3b1b5cba73fddad5b99cac01c252741890"
+    },
+    "tests": 250,
+    "pass": 250,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "newLocalQaCases": 41,
+    "existingProtectionCases": 209,
+    "sourceRecordCases": 8,
+    "indexedResourceCases": 12,
+    "cliHostCommandGuards": 15,
+    "applicationAdmissionCases": 23,
+    "historicalSourceCases": 13,
+    "revisionRegistryCases": 18,
+    "originalBoundaryCases": 2,
+    "originalDispositionCases": 10,
+    "manualRecoveryCases": 7,
+    "componentAdmissionCases": 20,
+    "selectedRevisionCases": 17,
+    "powerShellLineEndingCases": 1,
+    "acceptedImagePreservationCases": 3,
+    "operatorExtractionGuardCases": 16,
+    "historicalPureOperatorCases": 29,
+    "exactOperatorDeclarations": 92,
+    "historicalFilesystemContextCases": 1,
+    "historicalReadonlyCases": 9,
+    "reviewedPublicWindowSubsets": 1,
+    "platform": "linux",
+    "originalLinuxOnlyCaseSkipped": false,
+    "fullLinuxCombinedPending": false,
+    "composeReviewReaderGuardCases": 6,
+    "historicalComposeContextCases": 6,
+    "reviewedDeclarationRevisions": 2,
+    "gitRequestFixture": {
+      "scope": "Only the original disposition unit receives ten captured read responses from actual host Git; this is not a Linux Git implementation or a replacement for the actual host candidate gate.",
+      "sourceCommit": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+      "requests": 10,
+      "snapshotSha256": "7741c5e51a99a81301394922ab67b3a1081d7e5ee8deb9014f2e9fdd196c7b5a",
+      "shimSha256": "4b4ac1c635458a3dbbc7a85f94ca0db3accc0965fa2cc79f99ff54f13ac301da",
+      "indexSnapshotSha256": "1060ef2d6b45f4e9903ab123905e1938d0fbdf9b99a41df74f57451a8048b003",
+      "unknownRequestsRefused": true,
+      "gitRepositoryCopied": false,
+      "gitMetadataMounted": false,
+      "sourceSnapshotsExecuted": false
+    },
+    "proof": {
+      "path": "E:/CodexData/temp/agent-public-historical-release-final-linux-controls-20261209-t1.json",
+      "sha256": "c11fb60943c46db29fa13be77cadc631726ec9add8511aeff191d09d8afe67c9"
+    },
+    "windowsProof": {
+      "path": "E:/CodexData/temp/agent-public-compose-context-integrated-windows-20261209-t2.json",
+      "sha256": "393119b089b3c044037ed9c3836ae2a5d0d333314c382835642d7f1bc07ba28a"
+    },
+    "historicalSourceDataGuardCases": 6,
+    "historicalReleaseRegressionCases": 32,
+    "readOnlyFixtureOverlay": [
+      "scripts/verify-agent-main-nonpaper-candidate.mjs",
+      "scripts/agent-public-operator-contract-admissions.mjs",
+      "scripts/agent-public-historical-release-source-fixtures.mjs",
+      "tests/helpers/agent-historical-release-sources.mjs",
+      "docs/releases/agent-public-historical-release-source-fixture-20261209.json",
+      "scripts/agent-public-historical-independent-release-contracts.mjs",
+      "docs/releases/agent-public-historical-independent-release-extraction-20261209.json",
+      "scripts/agent-public-historical-release-format-contracts.mjs",
+      "docs/releases/agent-public-historical-release-format-extraction-20261209.json",
+      "scripts/build-github-plan-format-release.mjs",
+      "scripts/build-qq-group-ready-release.mjs",
+      "tests/platform/agent-public-historical-release-sources.test.mjs",
+      "tests/platform/github-search-scopes-release.test.mjs",
+      "tests/platform/qq-group-worker-release.test.mjs",
+      "tests/platform/qq-independent-release.test.mjs",
+      "tests/platform/agent-public-operator-contract-admissions.test.mjs",
+      "tests/platform/qq-plugin-stability.test.mjs",
+      "docs/releases/agent-public-historical-release-review-acceptance-20261209.json",
+      "scripts/agent-public-selected-revisions.mjs",
+      "tests/platform/agent-public-selected-revisions.test.mjs",
+      "docs/releases/agent-public-selected-revisions-20261208.json",
+      "docs/releases/agent-public-publication-fence-acceptance-20261204.json",
+      "docs/releases/agent-public-compatibility-qa-revisions-acceptance-20261208.json",
+      "docs/releases/agent-public-operational-dependency-audit-r11-20261208.json",
+      "docs/releases/agent-public-general-restore-acceptance-20261207.json",
+      "docs/releases/agent-public-manual-receive-recovery-acceptance-20261208.json",
+      "docs/releases/agent-public-legacy-backup-test-revisions-20261208.json",
+      "docs/releases/agent-public-restore-diagnostic-acceptance-20261208.json",
+      "docs/releases/agent-public-operator-contract-acceptance-20261209.json",
+      "docs/releases/agent-public-historical-receipt-query-acceptance-20261209.json",
+      "docs/releases/agent-public-qq-pipeline-cleanup-acceptance-20261209.json",
+      "docs/releases/agent-public-historical-outbox-acceptance-20261209.json",
+      "docs/releases/agent-public-historical-scheduler-acceptance-20261209.json",
+      "docs/releases/agent-public-historical-window-proof-acceptance-20261209.json",
+      "docs/releases/agent-public-historical-observation-acceptance-20261209.json",
+      "docs/releases/agent-public-historical-event-diagnostic-acceptance-20261209.json",
+      "docs/releases/agent-public-historical-production-entry-acceptance-20261209.json",
+      "docs/releases/agent-public-historical-shared-entry-acceptance-20261209.json",
+      "docs/releases/agent-public-historical-review-safety-acceptance-20261209.json",
+      "docs/releases/agent-public-historical-readonly-window-acceptance-20261209.json",
+      "docs/releases/agent-public-historical-compose-context-acceptance-20261209.json",
+      "docs/releases/agent-public-component-admissions-20261208.json",
+      "docs/releases/agent-public-component-admissions-acceptance-20261208.json",
+      "docs/agent-public-remaining-work-20261206.zh-CN.md",
+      "docs/agent-public-source-revision-review-20261208.zh-CN.md"
+    ],
+    "windowsScopedProof": {
+      "path": "E:/CodexData/temp/agent-public-historical-release-review-20261209-t2.windows.tap",
+      "sha256": "c7f634e760189764b18abc41730f1660457d287914f81ab060992c6466a18bea"
+    },
+    "windowsScopedCases": 32,
+    "windowsWholeCombinationPending": true,
+    "readOnlyFixtureRawSha256": {
+      "scripts/verify-agent-main-nonpaper-candidate.mjs": "cd113d90cd5d74a53894c3b472393994866f45e5d45f614364266b865d5d5367",
+      "scripts/agent-public-operator-contract-admissions.mjs": "82fd5b9aa9237421cddc12eb7025ac321838c12e7c97128bdd681ae896552757",
+      "scripts/agent-public-historical-release-source-fixtures.mjs": "68dc0df4dd42f2b2ef77eda8eddf2fd1e1dcdb0b51657859098b671c9106fb3a",
+      "tests/helpers/agent-historical-release-sources.mjs": "4febd48cb97c12ad1c15737db072f37c0375e8cc167acbd0b43c8e4e93a9c5d3",
+      "docs/releases/agent-public-historical-release-source-fixture-20261209.json": "a70c83f730e8bb22245750ecb11dab92f3d14758f2569e5b487156420eaa7e87",
+      "scripts/agent-public-historical-independent-release-contracts.mjs": "71dd7d8fba36b997d7febfb7b9f591436d15a0cc786e5437e391d25db04409c9",
+      "docs/releases/agent-public-historical-independent-release-extraction-20261209.json": "471ab960b0f66615e75f833de14d98a239dd1718e7f64054d72b33801bd35707",
+      "scripts/agent-public-historical-release-format-contracts.mjs": "e1798ced6addbc6c4600eff9c143bc9b5a8270d61f82c5e869dd0480ac1eac5f",
+      "docs/releases/agent-public-historical-release-format-extraction-20261209.json": "f0bde5bcd5954f29e2ce7b944dddb57ca7638c9b7d1f3269ed08830b409d6db6",
+      "scripts/build-github-plan-format-release.mjs": "4c926a67abb2dccd97fb0b7d52662cfd10e6945584263e029722c549f11001e4",
+      "scripts/build-qq-group-ready-release.mjs": "30157d617fcb79e8fabf9a11050d1660b8b146ede253850dc973cf800a73d19d",
+      "tests/platform/agent-public-historical-release-sources.test.mjs": "acac2ee8dec443c49dcca3981896ae1b974c808d7f9d6106258422968ab5f814",
+      "tests/platform/github-search-scopes-release.test.mjs": "351a9a6e9a6a64dd08438c73876edc49d4e29c3f0cb7511562c118700a232fe8",
+      "tests/platform/qq-group-worker-release.test.mjs": "107ca9a61681fe5bd14425f637fc423f20826a301172f64d82f5e8a644170799",
+      "tests/platform/qq-independent-release.test.mjs": "db1f32925b906aebbec7f7341c7d2a9b08937186fecff5355639c60cc38c76d7",
+      "tests/platform/agent-public-operator-contract-admissions.test.mjs": "573f2d05be8ce123e6c50dbdabc0def825956e63ee956f9dcb0bc45c12214ac5",
+      "tests/platform/qq-plugin-stability.test.mjs": "c32a985b3751cf890750fba9bf3fc278b801d74fce11372b39f0870f7a42c76f",
+      "docs/releases/agent-public-historical-release-review-acceptance-20261209.json": "34ed8fb866923fdfeabd0bb5fbe91f2699abdfed0d1fe6c7dd967227051bf5fc",
+      "scripts/agent-public-selected-revisions.mjs": "7f5ba3177b47ab6daa433040f1c6fcb6e87c4e452c53a078b16f93a9e75f20a6",
+      "tests/platform/agent-public-selected-revisions.test.mjs": "edeefd25aebe93eda0e56af66e118e46d942e8fda61cae76c3396c905131d5b0",
+      "docs/releases/agent-public-selected-revisions-20261208.json": "2c3420f370e187a4acce38b6bca06b9646329bec2c2ed628c003073c7d454fcd",
+      "docs/releases/agent-public-publication-fence-acceptance-20261204.json": "382603f9ff5500c0606421cef327b8f7ebb79292eda0c8a0bc06f17b96e5c432",
+      "docs/releases/agent-public-compatibility-qa-revisions-acceptance-20261208.json": "e0823e5d8af801a1f0feb3b299c4c777b22d5d833069dcbb448e8d857aeaa87e",
+      "docs/releases/agent-public-operational-dependency-audit-r11-20261208.json": "7919a25cc3138fae57e1416190c6699db8f432a2b5f58462299d6134bc06d227",
+      "docs/releases/agent-public-general-restore-acceptance-20261207.json": "534ec9e39c9d7d4177e529be0e18e7943432b2b76a498e08923a4e58f1d3d634",
+      "docs/releases/agent-public-manual-receive-recovery-acceptance-20261208.json": "3400cfbac93a647895130748f359bd25b2868f24b987b39587fa87258a21283b",
+      "docs/releases/agent-public-legacy-backup-test-revisions-20261208.json": "1791f15b2b9b84238ecd3b7a2c58985d635c8ffc24b4aa3aca0c1a28f60cf0a8",
+      "docs/releases/agent-public-restore-diagnostic-acceptance-20261208.json": "e08e43e589bcaf4927023e0f24eca8d2e72802100a349d27e15cf43cb50c582b",
+      "docs/releases/agent-public-operator-contract-acceptance-20261209.json": "d4a3eb6b2c5243db8d93fcb1c1e9c619fd7dda4dc0f85dadc51d52c16323515f",
+      "docs/releases/agent-public-historical-receipt-query-acceptance-20261209.json": "6d312396e62df0917f41da5b402cfbdce0cecc9a8d1e5620164107a54a086ec1",
+      "docs/releases/agent-public-qq-pipeline-cleanup-acceptance-20261209.json": "3bc18e4ebd0965e915a371ffe7dd7e4b97a1ec610221b9c09213736fef93066e",
+      "docs/releases/agent-public-historical-outbox-acceptance-20261209.json": "ce1447be4a41836bbd27a04d3f14e2286083f3dce8dd4ff353b707098f07a43f",
+      "docs/releases/agent-public-historical-scheduler-acceptance-20261209.json": "d95fc35e0eaf19fd7b23e614649a74c1d679793d42f852fe44913051d3e8169c",
+      "docs/releases/agent-public-historical-window-proof-acceptance-20261209.json": "5aeae800ee274dd463e58ed53564b8e74d791f4a6867a889836230586d226214",
+      "docs/releases/agent-public-historical-observation-acceptance-20261209.json": "1be5c3e72e3c65d5aba81c6162f016908b172b3fd9c58b524116bb36bf3f357e",
+      "docs/releases/agent-public-historical-event-diagnostic-acceptance-20261209.json": "e088ec2999ace61ded11e8c1b68865f78aeeee3ae878af1281971b8c3e91af77",
+      "docs/releases/agent-public-historical-production-entry-acceptance-20261209.json": "ac3249f35c9cfc4c09d188df18147a234d699121b31b9fc7374c166e8a91020c",
+      "docs/releases/agent-public-historical-shared-entry-acceptance-20261209.json": "66d10319a308b4d39d3842184795c0a7175b10105c62ea6ed53bc4568ba14aad",
+      "docs/releases/agent-public-historical-review-safety-acceptance-20261209.json": "5a14475f5fda6ed7dae30b6fc30762e3f3ea369c590a520a54ea46a9fe56eea3",
+      "docs/releases/agent-public-historical-readonly-window-acceptance-20261209.json": "8a5ba18978db1989697348f2e21919cf88e36dfd02477b06eec6ce4a44ebd33b",
+      "docs/releases/agent-public-historical-compose-context-acceptance-20261209.json": "836ce75822a0144021cb42d5d9106821cf64e4561497e72fc7d79834d2158a75",
+      "docs/releases/agent-public-component-admissions-20261208.json": "c07a3174790e6d05dbda9d73405a0c0fd7c1630903df334cf54bb177ca91397e",
+      "docs/releases/agent-public-component-admissions-acceptance-20261208.json": "ef357d729e0d676320ef5cfd14fd0d715305e823466e9db9dc840ff580f2b692",
+      "docs/agent-public-remaining-work-20261206.zh-CN.md": "bc2a7bc94fca7ad8c5a5b4de547eb62464ecbf8a026729cd46d9ab746866d924",
+      "docs/agent-public-source-revision-review-20261208.zh-CN.md": "c97e8cf2d2b60465ce5bcdfb0746aab7a5a3dafb8af81d328822d7503a415750"
+    },
+    "sourceBytesUnchangedAfterTest": true
+  },
+  "latestOriginalWholeUnitProbe": {
+    "proof": {
+      "path": "E:/CodexData/build/Right/agent-public-regression-probe-20261210-t1/probe.json",
+      "sha256": "06aa22f910a9b2a29ed79dee8b20038b58d261b0b21b88a44bd03ac8d97e4c86"
+    },
+    "files": 82,
+    "tests": 363,
+    "pass": 354,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 9,
+    "image": "sha256:bc4a2d50fbd4867b01fce7dbdd7e3688a93339e146051bcbf651cb07b5a47f45"
+  },
+  "productionWebAndManagementFollowup": {
+    "result": "PUBLIC_PRODUCTION_DOMAIN_WEB_AND_FULL_MANAGEMENT_LOCAL_ACCEPTED",
+    "domain": "runtime.mooyu.fun",
+    "domainObservation": {
+      "path": "E:/CodexData/temp/agent-public-production-runtime-domain-20261209.json",
+      "sha256": "d8d65b8c8955e595d0b74a66616aafa467d4a270dc41075c9f9a4418543e2f09"
+    },
+    "images": {
+      "web": {
+        "tag": "codex-agent-public-web:20261209-domain-1bcaa230b0c7",
+        "id": "sha256:7a8ca07dc9d807b9c6e3719da47e88ad03fc451b322ff5c535c861d47091b269"
+      },
+      "api": {
+        "tag": "codex-default-agent-public-api:20261204-6a85fe2f79ae",
+        "id": "sha256:e553645994a429cd538d565b28c5da130e718dabc4a6d5c87443c2469b48a047"
+      },
+      "qq": {
+        "tag": "codex-default-agent-public-qq:20261204-6a85fe2f79ae",
+        "id": "sha256:a1d343a4ca94443b40319c1bfa4d02b6e18d110b0022045093911e3d85975dc9"
+      }
+    },
+    "webProof": {
+      "path": "E:/CodexData/build/Right/agent-public-web-production-domain-20261209-t4/images.json",
+      "sha256": "3f9dd36f9ad68b379215b93cdf8f81e3e5867240c244b66456e1cbce24d803c2"
+    },
+    "browserProof": {
+      "path": "E:/CodexData/build/Right/agent-public-production-domain-browser-20261209-t1/production-domain-acceptance.json",
+      "sha256": "59e0b2db965aeaff528cb32d482af6c1fc6453074ab3331602cc49c48e6fe928"
+    },
+    "fullBrowserProof": {
+      "path": "E:/CodexData/build/Right/agent-public-production-domain-browser-20261209-t1/browser/acceptance.json",
+      "sha256": "f7d91d20f7f4c98fc1d1a5f0d321167a782a944d95bb87c4029d715c4ea3e24b"
+    },
+    "browserNetworkAudit": {
+      "path": "E:/CodexData/build/Right/agent-public-production-domain-browser-20261209-t1/browser-network-audit.json",
+      "sha256": "0d56b18d4ab7fb5ae586c827ae22d1e0f52c779b779309883fcf9f347544b201"
+    },
+    "sourceWebInputsMatched": 702,
+    "inputNewlineReview": {
+      "path": "E:/CodexData/temp/agent-public-web-input-newline-review-20261209.json",
+      "sha256": "d5174aae31323cbea0f6e2f4060443df017d53c109f8ba84cef9029a040a21de"
+    },
+    "originalBuildContextRetainedUnchanged": true,
+    "exactBinaryInputsRetained": true,
+    "defaultDockerfileUnchanged": true,
+    "dependencyLayersReused": true,
+    "freshDependencyDownloadsNeeded": false,
+    "buildNetworkMode": "standard cached Docker build; no claim of fully offline execution",
+    "webExport": {
+      "files": 349,
+      "bytes": 160736107,
+      "sourceImage": "sha256:7a8ca07dc9d807b9c6e3719da47e88ad03fc451b322ff5c535c861d47091b269"
+    },
+    "productionDomainPresentInCompiledJs": true,
+    "oldFixtureDomainAbsent": true,
+    "fullMainManagementChecks": [
+      "publicArtifactsDeliveredOverHttp",
+      "restoredExistingAuthorizedConversation",
+      "realSessionBootstrap",
+      "preferenceConfirmedAndTraceable",
+      "preferenceRevoked",
+      "topicCreated",
+      "topicRenamed",
+      "reloadRetainedAnchorAndTopic",
+      "mobile390",
+      "topicClosed",
+      "otherAccountDenied",
+      "presentationPlugin",
+      "formulaFontLoadedInBrowser",
+      "unrelatedAdminDenied",
+      "logoutClearedBrowserSession"
+    ],
+    "apiSourceOverlays": false,
+    "apiResponsesMocked": false,
+    "newIsolatedResourcesOnly": true,
+    "modelRequestsSent": 0,
+    "browserExternalRequestsSent": 0,
+    "existingServicesChanged": false,
+    "onlineTouched": false,
+    "oldTasksRetried": false,
+    "originalDataAndOldLocksTouched": false,
+    "notCovered": [
+      "external login provider flow",
+      "real native QQ fault",
+      "24-hour endurance",
+      "production mixed versions"
+    ],
+    "wholeCurrentRegressionPending": true,
+    "nineLegacyOperatorRootsStillPending": true,
+    "finalPackageAndRollbackPending": true,
+    "readyToMerge": false,
+    "readyToDeploy": false
+  },
+  "nativeObservationAndSharedLoader": {
+    "result": "PUBLIC_NATIVE_AND_SHARED_READONLY_SOURCE_REVIEWED",
+    "proof": {
+      "path": "docs/releases/agent-public-worker-observation-acceptance-20261210.json",
+      "sha256": "cc36fca3f1b3bc087dad84917167f33a8d0bf646f6ef3933c7e1c98b245840a5"
+    },
+    "implementationAndVerificationLfSha256": {
+      "scripts/agent-public-native-mode-reader.mjs": "1b36cd03a1e4292ad9690cdb81b986bd37faf0c54b97e3080a594bb4d3a22b38",
+      "scripts/agent-public-native-observation.mjs": "5644e34465948029cc52bf45897fb790cf7ac81daeb345d8a2320c8d4f51f07e",
+      "scripts/agent-public-readonly-command.mjs": "399b9d047e227d1db76ae5a08fcfd3d3ead2b79a62bd5849ab6ccaffbee0e313",
+      "tests/platform/agent-public-native-observation.test.mjs": "5f880b3b0614b31878d333448820638af04c1345fdcc5d6dbf7227ef0745e0b8",
+      "scripts/build-napcat-mode-readonly-command.mjs": "22244751c18cc93a1b06340367d973790c7d6e1d7c2ab61159fa76964774ec66",
+      "scripts/verify-napcat-multiprocess-isolated.mjs": "6c52c31379250329176bdbf03637253449464aee73709df0fa919f33ba79a667",
+      "scripts/qq-websocket-window-readonly.mjs": "49f2ce53098cf970d241bf3d2f0b5062213c0da98a245822296d2024b30a84f5",
+      "tests/platform/qq-websocket-window-readonly.test.mjs": "296a355632ef165ac881f432024b82f4c8bf98037477028199d964b3d710c992",
+      "scripts/agent-public-selected-revisions.mjs": "613eef3a2c17ee5532cd5d2487fbe79f08f6c7b58974d02a170bdafb45e5d9d4",
+      "tests/platform/agent-public-selected-revisions.test.mjs": "aecb60262e58ca37839e3ee5b0198cdff2cf99fadffe54a4e85593781b28a93c"
+    },
+    "nativeProof": {
+      "path": "E:/CodexData/temp/agent-public-domain-native-fixtures-20261210-t4.json",
+      "sha256": "e97108d19f6d14e1b1c6630cf9249c0b9aead78d4b43ed5ddb77b6b0d4262dbf"
+    },
+    "sharedQQProof": {
+      "path": "E:/CodexData/temp/agent-public-current-ws-readonly-20261210-t3.json",
+      "sha256": "5f62e755c40590f6fb41cd53fbc7b0925a506bd963bed5a0a70870c43ed09bd2"
+    },
+    "sourceClosureProof": {
+      "path": "E:/CodexData/temp/agent-public-readonly-source-closure-20261210-r3.json",
+      "sha256": "7247828b5f12503cef0299533fb9c2c56d053db000da1cea43c11e4b089e5a66"
+    },
+    "windows": {
+      "tests": 8,
+      "pass": 7,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 1
+    },
+    "linux": {
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "sharedQQWindows": {
+      "tests": 9,
+      "pass": 8,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 1
+    },
+    "sharedQQLinux": {
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "exactOldProcessProbePreserved": true,
+    "isolatedSmokeBodyUnchangedExceptImport": true,
+    "originalWindowThreeTestBodiesUnchanged": true,
+    "currentGeneratedNativeBashActuallyExecuted": true,
+    "actualBuilderCliFreshOutputsCompared": true,
+    "publicClosures": {
+      "window": 6,
+      "outbox": 6,
+      "nativeMode": 17
+    },
+    "historicalHostModulesExecuted": false,
+    "retainedOperationScope": "Read-only verification of the retained Nov24 mode record; not a repair, login, current publication approval or new restore.",
+    "explicitReleaseRootAndAccountRequired": true,
+    "backupsCheckedUsingPriorReceiptsAndCurrentBytes": true,
+    "newArchiveDecodePerformed": false,
+    "fixturesSynthetic": true,
+    "network": "none",
+    "hostDataOrDockerSocketMounted": false,
+    "existingServicesChanged": false,
+    "onlineTouched": false,
+    "modelsInvoked": false,
+    "oldTasksRetried": false,
+    "currentOriginalWholeUnitProbePending": true,
+    "fullRegressionAccepted": false,
+    "readyToMerge": false,
+    "readyToDeploy": false,
+    "currentOriginalWholeUnitProbe": {
+      "proof": {
+        "path": "E:/CodexData/build/Right/agent-public-regression-probe-20261210-t1/probe.json",
+        "sha256": "06aa22f910a9b2a29ed79dee8b20038b58d261b0b21b88a44bd03ac8d97e4c86"
+      },
+      "files": 82,
+      "tests": 363,
+      "pass": 354,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 9,
+      "image": "sha256:bc4a2d50fbd4867b01fce7dbdd7e3688a93339e146051bcbf651cb07b5a47f45"
+    },
+    "originalSuiteDoesNotIncludeSeparateEightNativeTests": true,
+    "currentDomainAndNativeCombinedLinux": {
+      "tests": 13,
+      "pass": 13,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "composeModelSourceReview": {
+      "path": "E:/CodexData/temp/agent-public-worker-projection-and-package-20261210.json",
+      "sha256": "a3a536692d1c11d44bc303a7a480cf2cc7ba85218d6bb04186ceae8b04f12f9a"
+    }
+  },
+  "domainDiagnosticReaders": {
+    "path": "docs/releases/agent-public-domain-diagnostic-readers-acceptance-20261210.json",
+    "sha256": "096eb93e4c1ece47c65235c467979b2ea2dbe27c6ec6198d27206e0724d497a4"
+  },
+  "operationalInputAndComposeFollowup": {
+    "path": "docs/releases/agent-public-operational-inputs-acceptance-20261210.json",
+    "sha256": "97abe31d7a74c3a309c41a0c80efe7c4032edf04b2a9b11e7927839bd0b20b3e"
+  },
+  "workerObservationFollowup": {
+    "path": "docs/releases/agent-public-worker-observation-acceptance-20261210.json",
+    "sha256": "cc36fca3f1b3bc087dad84917167f33a8d0bf646f6ef3933c7e1c98b245840a5"
+  },
+  "nativeModeRepairFollowup": {
+    "path": "docs/releases/agent-public-native-mode-repair-acceptance-20261210.json",
+    "sha256": "d264d58e0ea08c345c752eaaaf9e449639ac8688d9777cd6b2cff01a83016bd8"
+  },
+  "websocketOwnerOperatorFollowup": {
+    "path": "docs/releases/agent-public-websocket-operator-acceptance-20261210.json",
+    "sha256": "43bea6e3576280a65b2fef464124ea713cc0f1ceda4efcd40fdfa285c13dcc90"
+  },
+  "schedulerCompatibilityFollowup": {
+    "path": "docs/releases/agent-public-scheduler-compat-acceptance-20261210.json",
+    "sha256": "768abadf2d291257a62762f08f436cfb27abba644d5afb2d65c14f5e8ef76973"
+  },
+  "qqAuthAndGroupCompatibilityFollowup": {
+    "path": "docs/releases/agent-public-qq-auth-group-acceptance-20261210.json",
+    "sha256": "628581e88d7886891cd799e3bc1c6a86413541076e11bbda73a0fd1d7c565136"
+  },
+  "githubUpdaterCompatibilityFollowup": {
+    "path": "docs/releases/agent-public-github-updater-acceptance-20261210.json",
+    "sha256": "99cedc2abe96d98fb762f3b72ba7312d2df58e2a821d149ec12da622ce899b8d"
+  },
+  "entryPlannerFollowup": {
+    "path": "docs/releases/agent-public-entry-planners-acceptance-20261210.json",
+    "sha256": "e9f546b46f5d61cf3477c86c6ee21f199a13f8e5f4dceeecbf78596030f21e36"
+  },
+  "independentQQFollowup": {
+    "path": "docs/releases/agent-public-independent-qq-acceptance-20261210.json",
+    "sha256": "a40909037c1a3b8d8ddb47497bd2bbfd45af8360ce0a998f4d2058c928547213"
+  },
+  "cutoverFollowup": {
+    "path": "docs/releases/agent-public-cutover-acceptance-20261211.json",
+    "sha256": "4971c6108def81edaf719854f6e7aaa9af05b012a8d06497feb97fcaf0d1f5c8"
+  },
+  "authorizedFollowup": {
+    "path": "docs/releases/agent-public-authorized-acceptance-20261211.json",
+    "sha256": "b4b924b99150ec752b3e25fa608b223373db3438082fd07073df0b18160b5495"
+  },
+  "modernDeliveryReviewNarrativeFollowup": {
+    "sourceNarrativeOnly": true,
+    "mutableReviewDocuments": [
+      "docs/agent-public-remaining-work-20261206.zh-CN.md",
+      "docs/agent-public-source-revision-review-20261208.zh-CN.md"
+    ],
+    "validatorSourceChanged": false,
+    "originalInventoryUnchanged": true,
+    "executionAuthorized": false
+  }
+}

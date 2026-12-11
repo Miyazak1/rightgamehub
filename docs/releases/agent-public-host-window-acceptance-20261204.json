@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "agent-public-host-window-acceptance-v1",
+  "date": "2026-12-04",
+  "result": "LOCAL_PUBLIC_HOST_BARRIER_AND_DATABASE_WINDOW_COMPONENTS_ACCEPTED",
+  "revisionManifest": {
+    "path": "docs/releases/agent-public-host-window-revisions-20261204.json",
+    "sha256": "b5dfa99511d8f11b978fb8919160b58d6322b376cfd7268f10d000274295af5a"
+  },
+  "host": {
+    "result": "PUBLIC_HOST_BARRIER_LOCAL_ACCEPTED",
+    "checks": [
+      "four-exact-role-identities-stopped-once",
+      "only-declared-retained-writer-paused",
+      "gateway-and-database-fixtures-unchanged",
+      "configuration-and-three-old-locks-unchanged",
+      "each-side-effect-has-intent-and-observed-receipt"
+    ],
+    "realDocker": true,
+    "simulatedApplicationProcesses": true,
+    "realDatabaseFenceUsed": false,
+    "fullCutoverTested": false,
+    "existingServicesChanged": false,
+    "onlineTouched": false,
+    "modelsInvoked": false,
+    "oldTasksRetried": false,
+    "readyToMerge": false,
+    "readyToDeploy": false
+  },
+  "database": {
+    "result": "PUBLIC_DATABASE_QUIESCENCE_LOCAL_ACCEPTED",
+    "records": [
+      {
+        "postgres": "16",
+        "exitCode": 0,
+        "error": null,
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      {
+        "postgres": "17",
+        "exitCode": 0,
+        "error": null,
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      }
+    ],
+    "controlFailure": false,
+    "image": "sha256:d872494f923b9594d2d218a58585be046701494fba8cfa0bd85286fc74b83d20",
+    "realPostgres": true,
+    "ordinaryApplicationRole": true,
+    "fullCutoverTested": false,
+    "existingServicesChanged": false,
+    "onlineTouched": false,
+    "modelsInvoked": false,
+    "oldTasksRetried": false,
+    "readyToMerge": false,
+    "readyToDeploy": false
+  },
+  "unitTests": {
+    "tests": 6,
+    "pass": 6,
+    "fail": 0,
+    "skipped": 0,
+    "path": "E:/CodexData/temp/agent-public-host-barrier-units-20261204-t1/tests.tap",
+    "sha256": "948f2711021421b04408546c91e01b0e346205c046e04e97a85877fdd6d6b356"
+  },
+  "proofs": [
+    {
+      "path": "E:/CodexData/build/Right/agent-public-host-barrier-20261204-t2/acceptance.json",
+      "sha256": "d889c167e979173a86bd7d8d1c1ddda124214e8ee05889255ba37c2549ccec82"
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-database-window-20261204-t2/acceptance.json",
+      "sha256": "229919c4e928028b2a73779a177a48fc9355d0207abd2befa55951c8ada09245"
+    }
+  ],
+  "priorFailedAttemptsRetained": [
+    "E:/CodexData/build/Right/agent-public-host-barrier-20261204-t1/acceptance.json",
+    "E:/CodexData/build/Right/agent-public-database-window-20261204-t1/acceptance.json"
+  ],
+  "uncovered": [
+    "host barrier and real database owner combined with application promotion",
+    "fresh versioned backups and restoration proof",
+    "compatibility rollback and interrupted external commands",
+    "power-loss filesystem durability beyond successful file fsync",
+    "complete final candidate regression",
+    "fresh real QQ/model on this candidate"
+  ],
+  "oldTasksRetried": false,
+  "modelsInvoked": false,
+  "existingServicesChanged": false,
+  "onlineTouched": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

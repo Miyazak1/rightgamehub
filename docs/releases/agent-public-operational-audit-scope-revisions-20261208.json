@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "agent-public-operational-audit-scope-revisions-v1",
+  "date": "2026-12-08",
+  "result": "PUBLIC_OPERATIONAL_NEW_SOURCE_SCOPE_LOCAL_ACCEPTED",
+  "implementationAndVerificationLfSha256": {
+    "scripts/audit-agent-public-operational-dependencies-local.mjs": "6d508af1037d5d4a86bdabdd7333308f0de6a08e81811f2d99256a5c499d376d",
+    "scripts/review-agent-public-operator-boundary-local.mjs": "b63440dce6a5f3d1bcbaa5eee655926acced42af9bd3a28ac5c57ff37290361e",
+    "scripts/verify-agent-public-audit-scope-local.mjs": "3fe2dc6e4d53659ad9bfb318e4e45ffe5908c7df25bbf45ad2cf7e39a5b34f8f"
+  },
+  "proof": {
+    "path": "E:/CodexData/build/Right/agent-public-audit-new-source-scope-20261208-t2/acceptance.json",
+    "sha256": "449b825dd15671517c1dd5ccca90998fba0bef09e7c2d26b855dcc38ee857f7e"
+  },
+  "report": {
+    "path": "E:\\CodexData\\build\\Right\\agent-public-audit-new-source-scope-20261208-t2\\docs\\releases\\audit.json",
+    "realPath": "E:\\CodexData\\build\\Right\\agent-public-audit-new-source-scope-20261208-t2\\docs\\releases\\audit.json",
+    "bytes": 1967,
+    "sha256": "747a7f9af106fb69afc01b25034246f2b24e0db29bad87f6df74489dd0e6fa63"
+  },
+  "assertions": {
+    "originalSelectedEmpty": true,
+    "newIndexedScriptAndTestBothBlocked": true,
+    "unindexedLocalHelperDoesNotResolveDeliveryEdge": true,
+    "affectedNewTestReported": true,
+    "sourceOrHistoricalCodeExecuted": false,
+    "selectionChanged": false
+  },
+  "auditScope": "all indexed scripts/tests plus original split selection; static AST only",
+  "uncovered": [
+    "generated code strings",
+    "nonliteral dynamic paths",
+    "product runtime import closure uses separate gates"
+  ],
+  "onlineTouched": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

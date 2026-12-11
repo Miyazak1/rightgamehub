@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "agent-public-entry-planners-acceptance-v1",
+  "date": "2026-12-10",
+  "result": "PUBLIC_ENTRY_PLANNERS_ACTUAL_CLI_AND_PRESERVATION_LOCAL_ACCEPTED",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "implementationAndVerificationLfSha256": {
+    "scripts/agent-public-entry-review-reader.mjs": "30ab89408fd151f012c1f5e2f19136579c7f703deeafd13b2ac57182d614be2a",
+    "tests/platform/agent-public-entry-planners.test.mjs": "4c2a1e8b7d12e505f3785923e541a57f7640d2497453652e36ae2984de08a21b",
+    "tests/platform/fixtures/public-entry-review-driver.cjs": "fd38ac908a9d12ad47e4cfbc2e1317a5862bd980b8ccd309781622f29c3b1516",
+    "scripts/agent-production-entry-release-plan.mjs": "ff016a803eb68b2e34e6b42cd7403c20dbc6109889f5643de09c8d395593cf37",
+    "scripts/agent-shared-entry-release-plan.mjs": "31ee66b2c7412f07829af680bf5aa765d7f0e7f1f9abe0b799231fe55dd39c4d",
+    "tests/platform/agent-production-release.test.mjs": "8928b200d8a3d84c179b8ee4bd2aed0e0ef4e19826cd6271ae3678e883319c13",
+    "tests/platform/agent-shared-release.test.mjs": "58bb15354cb11d853a48a035d8e197cfc68ce8b536238c5397c6301e849a8ef2",
+    "tests/platform/agent-shared-release-compose-context.test.mjs": "57b5497df46a89caaee6f13b997aa97677179d31a9876cb2b77a5bd1f415ed4a",
+    "scripts/verify-agent-main-nonpaper-candidate.mjs": "be70edbeebce3677c86438b0f343fd29943587cacbcdc8bf90864ccce3634d13",
+    "scripts/agent-public-selected-revisions.mjs": "b1c5bc80c217cc62919225c9c2b2b13e82ffd2fa22eb41515a5d73a8a0df8aa0",
+    "tests/platform/agent-public-selected-revisions.test.mjs": "00f5a67dd2fa4fe03f413c003f1e8521e5890e0f5a929c0bd71d610df45efe4c"
+  },
+  "hostFixture": {
+    "path": "E:/CodexData/temp/agent-public-entry-planners-fixture-20261210-t2.json",
+    "sha256": "ac13028da610495dd33c6ef7447691ef46781b46e74a96227ffac2418ae41042"
+  },
+  "projectionSnapshot": {
+    "path": "E:/CodexData/temp/agent-public-entry-planners-before-20261210.json",
+    "sha256": "43e097bac5dc1713801c229988c333a4ab72798a01d7b45e5d234aedbad734b5"
+  },
+  "originalPlanBodiesPreservedExceptReaderBindingAndCompleteDependencyPins": true,
+  "originalThreeTestBodiesPreservedExceptActualImportsAndFullPinCount": true,
+  "originalHostSixteenCasesRetained": true,
+  "linux": {
+    "tests": 20,
+    "pass": 20,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "readerStaticSourceClosure": 9,
+  "sharedPinnedFiles": 10,
+  "bothActualCopiedCLIsAndDefaultLocalBoundaryExecuted": true,
+  "sharedCommonReaderRemainsExplicitCallbackOnly": true,
+  "newLocalAdapterDefaultMetadataAndSelectOnly": true,
+  "noLifecycleMethodsOrAuthorityGrantsAddedToReader": true,
+  "existingReviewedComposeWriterStaysAtCaller": true,
+  "sharedReviewedStopOnlyExecutedWithSyntheticDriver": true,
+  "unreviewedRestartRejectedBeforeDriver": true,
+  "activeTasksAuthorityDriftOldLocksAndFullSourcePinChangesRejected": true,
+  "bothActualLocalChecksumPathsRejectCorruptSyntheticBackup": true,
+  "generatedShellSyntaxChecked": true,
+  "syntheticSchema166AndLegacyManifestProofOnly": true,
+  "noCurrentFullReleaseOrLiveMigrationApproval": true,
+  "dockerAndDatabaseRepliesSynthetic": true,
+  "noHostDockerSocket": true,
+  "network": "none",
+  "existingContainerInventoryUnchanged": true,
+  "firstFixtureNoexecFailurePreserved": {
+    "path": "E:/CodexData/build/Right/agent-server-preflight/20261210-public-entry-planners-t1/process.json",
+    "qualification": "Default temporary tmpfs was noexec; separate minimal EACCES reproduction confirmed, then only isolated test tmpfs changed to exec. Product source unchanged."
+  },
+  "verifierFollowup": {
+    "path": "scripts/verify-agent-main-nonpaper-candidate.mjs",
+    "previousLfSha256": "059917d2ba1c4216cf34faf08c6994e27f1c9a53fa15afea6b238c6701a2b66c",
+    "lfSha256": "be70edbeebce3677c86438b0f343fd29943587cacbcdc8bf90864ccce3634d13",
+    "onlyFourExactReviewPathsAdded": true,
+    "logicRelaxed": false
+  },
+  "realQQModelNativeAuthAndLongStabilityNotTested": true,
+  "currentApplicationSourcesChanged": false,
+  "onlineTouched": false,
+  "existingServicesChanged": false,
+  "oldTasksRetried": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

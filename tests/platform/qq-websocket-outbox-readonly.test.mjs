@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { OUTBOX_WINDOW_SQL } from '../../scripts/agent-server-cutover.mjs';
-import { outboxClassificationSQL, collectOutboxClassification, wsOutboxReadonlyCommand } from '../../scripts/qq-websocket-outbox-readonly.mjs';
+import { OUTBOX_WINDOW_SQL } from '../../scripts/agent-public-historical-readonly-window-contracts.mjs';
+import { outboxClassificationSQL, collectOutboxClassification, wsOutboxReadonlyCommand } from '../../scripts/agent-public-historical-readonly-window-contracts.mjs';
 
 test('classification reuses the exact gate predicate and performs one SELECT with bounded output', () => {
   const sql = outboxClassificationSQL(OUTBOX_WINDOW_SQL);

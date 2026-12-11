@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "agent-public-restore-diagnostic-acceptance-v1",
+  "date": "2026-12-08",
+  "result": "PUBLIC_READONLY_RESTORE_DIAGNOSTIC_MIGRATION_LOCAL_ACCEPTED",
+  "historicalTest": {
+    "path": "tests/platform/agent-restore-mismatch-readonly.test.mjs",
+    "beforeGitBlob": "a13747ea1b3e71543a3e64a35170599dd4dfb789",
+    "beforeLfSha256": "bdddf4abc137c73f74c0ed5e0f417ffffd0cbb71f0cd78aa2d9feb2849a4098f",
+    "afterLfSha256": "6148159918df88587a6ad8c3f7ca2ede19b32571d4878f974bd8e83b0d48832a",
+    "testNames": [
+      "diagnosis distinguishes rows, sequences, strict schema and block order without exposing contents",
+      "generated readonly diagnosis has valid Node syntax and no execution-mode command"
+    ],
+    "testNamesRetained": true,
+    "cases": [
+      {
+        "original": "rows, sequences, strict schema, block order, redaction and truncated COPY",
+        "replacement": "unchanged assertions against the already extracted public fingerprint/evidence modules"
+      },
+      {
+        "original": "generated readonly shell parses as Node; no restore/start commands; context preservation call present",
+        "replacement": "public shell syntax and nonexecution checks; dedicated cases additionally execute hash-pinned Bash with inspect-only synthetic metadata peer and refuse changed source identities before/after inspection"
+      }
+    ]
+  },
+  "implementationAndVerificationLfSha256": {
+    "scripts/agent-public-restore-diagnostic.mjs": "00613674c750d6206a645327f64343c0abe05fa2d98af257be1b62363fe84e8c",
+    "scripts/agent-public-restore-evidence.mjs": "a5b816a5381153e7a60cad48f7703e2420fe8e0d736ec51a0caf82d92d7a8edd",
+    "scripts/agent-public-logical-restore.mjs": "b56ee7866f91e922f000af93a13dd40c0427e8ffcdc7b294879520c8c420c3e5",
+    "scripts/agent-public-restore-io.mjs": "b678cd366011268fe34efdb7c3160975f2f7d67c94a89d69de5aa531d26628a9",
+    "scripts/agent-public-release-common.mjs": "0ca1961aed3e0bb8f55f9822d33e77eebccfaa52f1ef7593f392af5c7cb85025",
+    "scripts/agent-restore-check-normalization.mjs": "4268e991aafa787f1b265654d97b5156a0036c96791bf26f0279b4cc79515fed",
+    "tests/platform/agent-restore-mismatch-readonly.test.mjs": "6148159918df88587a6ad8c3f7ca2ede19b32571d4878f974bd8e83b0d48832a",
+    "tests/platform/agent-public-restore-evidence.test.mjs": "aeab12ce06d8d8114975f89b073ff936d2e952d45244a32d612cc40459731221",
+    "tests/platform/agent-public-restore-diagnostic.test.mjs": "b68fb1a7fde747a919dccaad411f1285d484083e7d8dfe2f1b99b6ed0d1bf120",
+    "scripts/verify-agent-public-restore-diagnostic-local.mjs": "399be8f771288299dc45f6f59acd60d3f583e657b941273b6f3d536c799f3aac"
+  },
+  "proofs": {
+    "linux": {
+      "path": "E:/CodexData/build/Right/agent-public-restore-diagnostic-linux-20261208-t4/acceptance.json",
+      "sha256": "cd9715a87ece671bfce2d36948ae117fa48d73e31a3b84f455290ad71d844300",
+      "tap": {
+        "path": "E:/CodexData/build/Right/agent-public-restore-diagnostic-linux-20261208-t4/tests.tap",
+        "sha256": "c14434153888da363219cbd9a6c7b1f2531c99d61b47521613a2828689601ebd"
+      },
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "generatedBashExecuted": true,
+      "privateFileModesExercised": true,
+      "sourceMetadataPeerSynthetic": true
+    },
+    "windows": {
+      "tap": {
+        "path": "E:/CodexData/build/Right/agent-public-restore-diagnostic-windows-20261208-t2/tests.tap",
+        "sha256": "ef7c54ad18ca3a491c060a5f4fb870d55234324fe2906b97e6a446908010bbb1"
+      },
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "generatedBashExecuted": false,
+      "posixFileModesClaimed": false
+    }
+  },
+  "priorFailedLinuxProofs": [
+    {
+      "path": "E:/CodexData/build/Right/agent-public-restore-diagnostic-linux-20261208-t1/acceptance.json",
+      "sha256": "cde91515324418a84a54d0daa1a5cdab71987fcdf6e1a6016c87410d49ce9567"
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-restore-diagnostic-linux-20261208-t2/acceptance.json",
+      "sha256": "1638944e516f01933717dc8736dbc84c8faa6c3e5f134d2b86686e8ed5afa42e"
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-restore-diagnostic-linux-20261208-t3/acceptance.json",
+      "sha256": "ab08c9564c1d898767a382cd7bf070c652403325e691ca298a2cd29e60410fee"
+    }
+  ],
+  "linuxFixtureCorrection": {
+    "cause": "synthetic CLI executable was placed on the deliberately noexec evidence tmpfs",
+    "correction": "separate owned 8 MiB exec tmpfs only for the synthetic inspect peer; SQL/evidence tmpfs remains noexec",
+    "productGuardRelaxed": false
+  },
+  "boundaries": {
+    "sourceArtifactAndContainerMetadataOnly": true,
+    "sourceDatabaseRead": false,
+    "sourceContainerIdentityAndAllEvidenceRechecked": true,
+    "hashPinnedRuntimeAndToolFiles": 7,
+    "restoreAcceptanceGranted": false,
+    "oldDatedHostContextSupported": false,
+    "legacyLiveDatabaseDefinitionAndOldLockSamplingPorted": false,
+    "finalReleaseControllerPreservationIsSeparate": true
+  },
+  "candidateSelectionChanged": false,
+  "filesRemoved": false,
+  "testsSkipped": false,
+  "onlineTouched": false,
+  "servicesRestarted": false,
+  "oldTasksRetried": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

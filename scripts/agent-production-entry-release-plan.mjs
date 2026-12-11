@@ -1,6 +1,6 @@
 // Generates review files only. It never runs stop/up/migrate/bootstrap/login.
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import{spawnSync}from'node:child_process';import{pathToFileURL}from'node:url';
-import{Cutover,composeArgs,fingerprint,PAPER_KEYS,WINDOW_QUERIES,SCHEDULE_INVARIANT_SQL}from'./agent-server-cutover.mjs';
+import{PublicEntryReviewReader as Cutover,composeArgs,fingerprint,PAPER_KEYS,WINDOW_QUERIES,SCHEDULE_INVARIANT_SQL,ENTRY_REVIEW_SOURCE_FILES}from'./agent-public-entry-review-reader.mjs';
 import{ENTRY_OUTBOX_SQL,assessEntryOutbox}from'./agent-production-entry-window.mjs';
 const sha=x=>crypto.createHash('sha256').update(x).digest('hex'),quote=x=>"'"+x.replaceAll("'","'\\''")+"'";
 const env=c=>Object.fromEntries(c.Config.Env.map(x=>{const i=x.indexOf('=');return[x.slice(0,i),x.slice(i+1)];}));

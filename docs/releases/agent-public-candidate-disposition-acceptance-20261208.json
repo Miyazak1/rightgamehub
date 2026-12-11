@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "agent-public-candidate-disposition-acceptance-v1",
+  "date": "2026-12-08",
+  "result": "PUBLIC_CANDIDATE_HISTORICAL_DISPOSITION_LOCAL_ACCEPTED",
+  "main": "7bbbbd1a1342789ba34d53f781228b3730a0fcd7",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "implementationAndVerificationLfSha256": {
+    "scripts/agent-public-candidate-dispositions.mjs": "e9833c7225b941635137ecaeb77d5bb60baaf64eaf1bedc7803408121e7c932f",
+    "tests/platform/agent-public-candidate-dispositions.test.mjs": "ca563c9d8a6a5bb0a7af80134d3fd31b02fbf70cdd54621f683a3cf0ebdcf106",
+    "scripts/verify-agent-main-nonpaper-candidate.mjs": "12f9388f40638dc2581d88c1b36284647e3ce6a5ffa1df3e573d20440917ccca",
+    "docs/releases/agent-public-candidate-dispositions-20261208.json": "735f0213f181d0eb562318d3ae1502d042327c8a7f2e851794dd8a9f2633dc35"
+  },
+  "verifierRevision": {
+    "path": "scripts/verify-agent-main-nonpaper-candidate.mjs",
+    "previousLfSha256": "67d894c35e62e20e97f44c9f6ce7b294816886463fbe1d68f4f8dfd456f18aee",
+    "previousIndexBlob": "d43e07787c2f00c9ee90281d2d3d47714f78f972",
+    "lfSha256": "bee15fb94c3ae0102faa824a47ebf7308f047b93d65a2871ebf7ac988db089f8"
+  },
+  "originalDecisionsRetained": 799,
+  "deliverySelectedSourceFiles": 798,
+  "dispositions": [
+    {
+      "path": "scripts/package-qq-native-reception-recovery.mjs",
+      "sourceBlob": "5923091d7b1a24a685c6aa9c9be25723c001f150",
+      "localArtifactRetained": true,
+      "incidentDate": "2026-11-25",
+      "evidence": "docs/releases/agent-public-manual-receive-recovery-acceptance-20261208.json"
+    }
+  ],
+  "originalManifestLfSha256": "cb7c9bf72abc6710171a75e8256bccabd0619e39eed180c44c276f467be67bf8",
+  "originalMainMigrationsUnchanged": 69,
+  "excludedMigrationsUnchanged": 11,
+  "legacyMixedRecoveryEntryNotIndexed": true,
+  "units": {
+    "tap": {
+      "path": "E:/CodexData/temp/agent-public-candidate-dispositions-units-20261208-t1.tap",
+      "sha256": "548c43c7d0525b583be1f05effac3642e48f8b5aaead172c49e58bc465f6b5f0"
+    },
+    "tests": 19,
+    "pass": 19,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "dispositionCases": 10,
+    "originalBoundaryCases": 2,
+    "recoveryCases": 7
+  },
+  "physicalArtifactStillPresent": true,
+  "physicalFilesDeleted": false,
+  "testFilesExcluded": false,
+  "excludedPathsMatchOnlyTheExactReviewedDisposition": true,
+  "totalCandidateGatePassed": false,
+  "onlineTouched": false,
+  "servicesRestarted": false,
+  "modelsInvoked": false,
+  "oldTasksRetried": false,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "verifierFollowup": {
+    "path": "scripts/verify-agent-main-nonpaper-candidate.mjs",
+    "previousLfSha256": "bee15fb94c3ae0102faa824a47ebf7308f047b93d65a2871ebf7ac988db089f8",
+    "lfSha256": "12f9388f40638dc2581d88c1b36284647e3ce6a5ffa1df3e573d20440917ccca",
+    "change": "Require the disposition approval JSON to match the index as well as its pinned implementation source files."
+  }
+}

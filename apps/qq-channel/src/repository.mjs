@@ -1,4 +1,5 @@
 import {createHash,randomUUID} from 'node:crypto';
+import {assertPublicWorkAdmission,acquirePublicWorkSession,releasePublicWorkSession} from '../../../shared/publication-fence.mjs';
 import {normalizeModeBinding,parseBanterControl} from '../../api/src/agent-plugins/banter/contracts.mjs';
 import {readFile} from 'node:fs/promises';
 import {reject,parseInbound,applyQQControlPolicy} from './config.mjs';
@@ -40,14 +41,17 @@ export class QQRepository {
     }catch(error){try{await client.query('ROLLBACK');}catch{client.qqBroken=true;}throw error;}
   }
   async locked(fn){
-    const client=await this.pool.connect();let locked=false,destroy=false;
+    const client=await this.pool.connect();let locked=false,destroy=false,fenced=false;
     const disconnected=()=>{destroy=true;};client.on('error',disconnected);
     try{
+      try{await acquirePublicWorkSession(client);fenced=true;}
+      catch(error){if(error.code!=='AGENT_PUBLIC_RELEASE_WINDOW_BUSY')destroy=true;throw error;}
       locked=(await client.query('SELECT pg_try_advisory_lock(hashtextextended($1,2)) AS acquired',[this.id])).rows[0].acquired;
       if(!locked)return {busy:true};
       return await fn(client);
     }finally{
       if(locked)try{await client.query('SELECT pg_advisory_unlock(hashtextextended($1,2))',[this.id]);}catch{destroy=true;}
+      if(fenced)try{await releasePublicWorkSession(client);}catch{destroy=true;}
       client.removeListener('error',disconnected);client.release(destroy||Boolean(client.qqBroken));
     }
   }
@@ -107,6 +111,7 @@ export class QQRepository {
     const client=await this.pool.connect();let destroy=false;
     const disconnected=()=>{destroy=true;};client.on('error',disconnected);
     try{return await this.transaction(client,async c=>{
+      await assertPublicWorkAdmission(c);
       await this.check(c);
       if(inbound){input=(this.messageContext?.parseInbound??parseInbound)(this.config,input,{modeBinding});if(!input)return {accepted:false,code:'QQ_IGNORED'};}
       else if(this.control&&!this.config.enabled)return {accepted:false,code:'QQ_DISABLED'};

@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {reserveManualReceiveRecovery,manualReceiveRecoverySequence} from '../../scripts/recover-qq-native-reception-once.mjs';
+import {reserveManualReceiveRecovery,manualReceiveRecoverySequence} from '../../scripts/agent-public-manual-receive-recovery.mjs';
 const now=Date.UTC(2026,10,25,14,0),prior={version:1,attempts:[],incident:null,stableSince:null,manualRequired:false,lastAt:now-1000};
 test('manual recovery preserves old attempt history and consumes the existing daily limit without resetting it',()=>{
  const old={...prior,attempts:[now-2*86400000,now-3600000]},r=reserveManualReceiveRecovery(old,now);

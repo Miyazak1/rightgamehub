@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "agent-public-historical-independent-release-extraction-v1",
+  "date": "2026-12-09",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "origins": [
+    {
+      "path": "scripts/deploy-qq-independent-plugin.mjs",
+      "sourceBlob": "8516816afd43e93112736c4efc4d6c894325bbd6",
+      "sourceLfSha256": "6e5a51b83b4046664947b049f4578fe6a9bcec79bfd665cc6591b9119d856969"
+    }
+  ],
+  "parts": [
+    {
+      "name": "ROOT",
+      "sourcePath": "scripts/deploy-qq-independent-plugin.mjs",
+      "sourceFragment": "ROOT='/www/backup/gamehub'",
+      "sourceFragmentLfSha256": "06e630a73f1cd6ba12a9636bb3d9d57dcc26fca779d528d68370819dc798821a",
+      "prefix": "const ",
+      "suffix": ";"
+    },
+    {
+      "name": "STATE_ROOT",
+      "sourcePath": "scripts/deploy-qq-independent-plugin.mjs",
+      "sourceFragment": "STATE_ROOT=ROOT+'/qq-independent-guardian-20261124-r1'",
+      "sourceFragmentLfSha256": "bf0b33160398ad1db55c454341df7d7e72e4f670d9a876dbbe695a3a52adf330",
+      "prefix": "const ",
+      "suffix": ";"
+    },
+    {
+      "name": "SERVICE",
+      "sourcePath": "scripts/deploy-qq-independent-plugin.mjs",
+      "sourceFragment": "SERVICE='mooyu-qq-guardian.service'",
+      "sourceFragmentLfSha256": "78ab8ebf955dd9b867e5951a35cde96a7bf8092df0561560a5365c700aeffdd3",
+      "prefix": "const ",
+      "suffix": ";"
+    },
+    {
+      "name": "TIMER",
+      "sourcePath": "scripts/deploy-qq-independent-plugin.mjs",
+      "sourceFragment": "TIMER='mooyu-qq-guardian.timer'",
+      "sourceFragmentLfSha256": "d75473f0d2c0a6193d3259b6b73d5cdf7e3f1aead83862b551c118689d98756c",
+      "prefix": "const ",
+      "suffix": ";"
+    },
+    {
+      "name": "fail",
+      "sourcePath": "scripts/deploy-qq-independent-plugin.mjs",
+      "sourceFragment": "fail=code=>{throw Error(code);}",
+      "sourceFragmentLfSha256": "f51a5ec5cea5a7792b31f8fd618abce5de8b122eca06f589071c64080ab59fbb",
+      "prefix": "const ",
+      "suffix": ";"
+    },
+    {
+      "name": "QQ_SCAN_PROBE",
+      "sourcePath": "scripts/deploy-qq-independent-plugin.mjs",
+      "sourceFragment": "export const QQ_SCAN_PROBE=String.raw`import fs from 'node:fs';import {randomUUID} from 'node:crypto';import {qqSignature} from '/app/apps/api/src/qq-admin-protocol.mjs';\nconst secret=fs.readFileSync(process.env.QQ_ADMIN_SECRET_FILE,'utf8').trim(),agent=process.env.QQ_ADMIN_AGENT_USER_ID,time=String(Date.now()),id=randomUUID(),body=JSON.stringify({operation:'qr',actorId:agent,agentUserId:agent,args:{}});\nconst r=await fetch('http://127.0.0.1:6780/control',{method:'POST',headers:{'content-type':'application/json','x-qq-time':time,'x-qq-request':id,'x-qq-signature':qqSignature(secret,time,id,body)},body,signal:AbortSignal.timeout(12000)}),v=await r.json();\nconsole.log(JSON.stringify(r.ok?{result:'QR_READY_USE_WEB_UI',qrAvailable:typeof v.data?.qrText==='string',qrContentPrinted:false}:v.error?.code==='QQ_ALREADY_LOGGED_IN'?{result:'ALREADY_LOGGED_IN_QR_GUARD_CONFIRMED',loginPreserved:true}:{result:'QR_CHECK_PENDING',code:/^QQ_[A-Z0-9_]+$/.test(v.error?.code??'')?v.error.code:'QQ_CONTROL_UNAVAILABLE'}));`;",
+      "sourceFragmentLfSha256": "44f8e8e9ba3c80bb642fc7122d56c7921f3f4d6aeba7f77035619814a7726ae8",
+      "prefix": "",
+      "suffix": ""
+    },
+    {
+      "name": "guardianUnits",
+      "sourcePath": "scripts/deploy-qq-independent-plugin.mjs",
+      "sourceFragment": "export function guardianUnits({runtime,stage,stateRoot}){\n if(!/^\\/root\\/mooyu-(qq-gateway|github-search)-runtime-20261124-[A-Za-z0-9]+\\/node$/u.test(runtime)||stage!==QQ_RELEASE_STAGE||stateRoot!==STATE_ROOT)fail('QQ_GUARDIAN_PATH_REVIEW_REQUIRED');\n const service=`[Unit]\\nDescription=MOOYU QQ bounded native gateway recovery\\nAfter=docker.service\\nRequisite=docker.service\\n[Service]\\nType=oneshot\\nUser=root\\nUMask=0077\\nExecStart=${runtime} ${stage}/scripts/qq-plugin-guardian.mjs recover ${stateRoot}/config.private.json ${stateRoot}\\nTimeoutStartSec=600\\nNice=10\\nNoNewPrivileges=true\\nProtectSystem=strict\\nProtectHome=read-only\\nPrivateTmp=true\\nReadWritePaths=${stateRoot} /var/lock\\nStandardOutput=journal\\nStandardError=journal\\n`;\n const timer='[Unit]\\nDescription=Check independent QQ recovery policy\\n[Timer]\\nOnBootSec=90\\nOnUnitInactiveSec=20\\nAccuracySec=2\\nUnit='+SERVICE+'\\n[Install]\\nWantedBy=timers.target\\n';return {[SERVICE]:service,[TIMER]:timer};\n}",
+      "sourceFragmentLfSha256": "a579c4906a2730aaf9ac0264f640438cedee1d647f7e1693bc318381780cf3d6",
+      "prefix": "",
+      "suffix": ""
+    }
+  ],
+  "modulePath": "scripts/agent-public-historical-independent-release-contracts.mjs",
+  "header": "// Exact historical pure guardian configuration and inert QR probe text.\n// No original deployment module or host runner is imported or executed.\nimport {QQ_RELEASE_STAGE} from './qq-independent-release-common.mjs';\n",
+  "moduleLfSha256": "71dd7d8fba36b997d7febfb7b9f591436d15a0cc786e5437e391d25db04409c9",
+  "privateHostEntrypointsRestored": false,
+  "wholeHistoricalModulesCopied": false,
+  "executionAuthorized": false,
+  "fullRegressionAccepted": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

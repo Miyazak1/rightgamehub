@@ -1,0 +1,16 @@
+{
+  "name": "@gamehub/desktop",
+  "version": "0.2.0-dev",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node ../../scripts/start-desktop-shell.mjs",
+    "build": "node ../../scripts/build-desktop-shell.mjs"
+  },
+  "dependencies": {
+    "https-proxy-agent": "9.1.0",
+    "socks-proxy-agent": "10.1.0",
+    "ws": "8.22.0",
+    "electron-updater": "6.8.12"
+  }
+}

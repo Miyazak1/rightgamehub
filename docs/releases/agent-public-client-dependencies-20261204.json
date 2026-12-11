@@ -1,0 +1,186 @@
+{
+  "schemaVersion": "agent-public-client-dependencies-v1",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "status": "public-client-local-accepted-release-pending",
+  "files": [
+    {
+      "path": "packages/platform-client/src/AgentAdmin.jsx",
+      "sourcePath": "packages/platform-client/src/AgentAdmin.jsx",
+      "sourceBlob": "e99ca1577f0db1a1496cfe62ceea0d9249534173",
+      "sourceLfSha256": "8a96347742057378ef4104eea13ecfa77db36ad3da873a5a6ab44a86cdeb8283",
+      "lfSha256": "138965d73e05b6a5ae54f90d95086bc2cefed301383631e418c6fc4e0d900c34",
+      "kind": "reviewed-public-subset",
+      "removedComponents": [
+        "PaperFollowUpDialog",
+        "PaperQualityCard",
+        "PaperIntakeCard",
+        "PaperResearchOperationsCard",
+        "PaperResearchLifecycleCard",
+        "PaperDiscoveryCard"
+      ],
+      "removedRanges": 25,
+      "privateAliases": [
+        "semantic"
+      ],
+      "review": "Remove dedicated components, state, workflow labels/filter branches and display fields; preserve public management and handlers."
+    },
+    {
+      "path": "packages/platform-api-client/src/index.mjs",
+      "sourcePath": "packages/platform-api-client/src/index.mjs",
+      "sourceBlob": "26b1e8a3368cd356c01c2aed01644006d9827d1f",
+      "sourceLfSha256": "89982df8fcd06b9dda21a2c810744a7e1c189d3b78a998c29e8b84c8ed52dfec",
+      "lfSha256": "46444849a814dc47f1158f79529fc461c40f0e7b4c720e98b58a5b0da96c1c09",
+      "kind": "reviewed-public-subset",
+      "removedComponents": [],
+      "removedRanges": 1,
+      "privateAliases": [],
+      "review": "Remove only dedicated API members; preserve request/auth/error implementation and all public methods."
+    },
+    {
+      "path": "packages/platform-client/src/styles.css",
+      "sourcePath": "packages/platform-client/src/styles.css",
+      "kind": "reviewed-public-subset",
+      "sourceBlob": "730ca1027d517cb19d86ce621d99e5cfb4e6d820",
+      "sourceLfSha256": "1c5513a31093a07ad4d508a7d7fb49e5b9e578b1e5fb20482d78c57d7d44572f",
+      "lfSha256": "17f58f2eff2987bf69f70083d7fe2ee7cfc5036a8e5559fa25e578e74419cd18",
+      "removedRules": 159,
+      "review": "Retain public stylesheet rules; remove dedicated selectors and comments only."
+    },
+    {
+      "path": "packages/platform-client/package.json",
+      "sourcePath": "packages/platform-client/package.json",
+      "kind": "unchanged-source-dependency",
+      "sourceBlob": "86656f751203af67297acb4e15815083e76e9dcf",
+      "sourceLfSha256": "e66284ee58692b7a44d94cd850cb0c9bd1c1323185ac613ca873ab1447f45cb1",
+      "lfSha256": "e66284ee58692b7a44d94cd850cb0c9bd1c1323185ac613ca873ab1447f45cb1",
+      "review": "Restore the exact source public client dependency declarations; reuse installed dependencies for validation."
+    },
+    {
+      "path": "packages/agent-capabilities/src/index.mjs",
+      "sourcePath": "packages/agent-capabilities/src/index.mjs",
+      "kind": "reviewed-public-entry-shim",
+      "sourceBlob": "25fd9c63b264bf3d4e216ec8f08dd901554efeda",
+      "sourceLfSha256": "29ceae29bfac3c8e13c641f12cf62fb31ed6d30df4ef3094a030990603e08b0a",
+      "lfSha256": "d532c4fb96567e0fc97995901c69ecc75f1c3997fd593550a40b39346a3a0e15",
+      "review": "Keep all public metadata and execution exports; remove dangling exports of excluded domain implementations. Explicit revision of an originally selected source file."
+    },
+    {
+      "path": "packages/host-contract/src/capability-artifact-open.mjs",
+      "sourcePath": "packages/host-contract/src/capability-artifact-open.mjs",
+      "sourceBlob": "b60cae29cffa81f332592600f2fea8b128aa6e1a",
+      "kind": "unchanged-source-dependency",
+      "sourceLfSha256": "bf46b2fbfa5145bde92076f04362234dc1703eda7edc9d94cb1f7f3ecc0ee80e",
+      "lfSha256": "bf46b2fbfa5145bde92076f04362234dc1703eda7edc9d94cb1f7f3ecc0ee80e",
+      "review": "Exact public dependency required by the full application import graph."
+    },
+    {
+      "path": "packages/platform-client/src/assets/xiaomoyu-avatar-v1.webp",
+      "sourcePath": "packages/platform-client/src/assets/xiaomoyu-avatar-v1.webp",
+      "sourceBlob": "f48267f44b3206d4a11e389411f9186af732eeb6",
+      "kind": "unchanged-source-asset",
+      "sha256": "ddd671e05c31a046448d40e7d83d225b5dd04afc65463be85d8db63d2b30b8a9",
+      "bytes": 49370,
+      "visualReview": "Reviewed public illustrated avatar, no QR/login/credential content.",
+      "review": "Exact existing public avatar asset."
+    },
+    {
+      "path": "packages/platform-client/src/agent-admin-settings.mjs",
+      "sourcePath": "packages/platform-client/src/agent-admin-settings.mjs",
+      "sourceBlob": "98596e14cb1f3ebbed58acfe8b5110c38b56ff69",
+      "kind": "unchanged-source-dependency",
+      "sourceLfSha256": "62902812ed5faec3c7d8af16eb03c0a0cefe96bb8a1cbca1319a09659b78a825",
+      "lfSha256": "62902812ed5faec3c7d8af16eb03c0a0cefe96bb8a1cbca1319a09659b78a825",
+      "review": "Exact public dependency required by the full application import graph."
+    },
+    {
+      "path": "packages/platform-client/src/CapabilityTaskPanel.jsx",
+      "sourcePath": "packages/platform-client/src/CapabilityTaskPanel.jsx",
+      "sourceBlob": "15a888271d0b796bd393ee2125e9efee709529aa",
+      "kind": "unchanged-source-dependency",
+      "sourceLfSha256": "ae6227d57faca5ba98314d36f04280182d22589375a65c8ff782de3732286f24",
+      "lfSha256": "ae6227d57faca5ba98314d36f04280182d22589375a65c8ff782de3732286f24",
+      "review": "Exact public dependency required by the full application import graph."
+    },
+    {
+      "path": "packages/platform-client/src/AgentAvatarEditor.jsx",
+      "sourcePath": "packages/platform-client/src/AgentAvatarEditor.jsx",
+      "sourceBlob": "be839316c89db3d2b575b7c21df5132e278dda3a",
+      "kind": "unchanged-source-dependency",
+      "sourceLfSha256": "29a33b206a7f29d4111d9a6890912a929ea52962e3f390d38fe670b156ad043d",
+      "lfSha256": "29a33b206a7f29d4111d9a6890912a929ea52962e3f390d38fe670b156ad043d",
+      "review": "Exact public dependency required by the full application import graph."
+    },
+    {
+      "path": "packages/platform-client/src/capability-task-panel.mjs",
+      "sourcePath": "packages/platform-client/src/capability-task-panel.mjs",
+      "sourceBlob": "0d373c6390febcf35aecbf8e413cf7423d87e669",
+      "kind": "unchanged-source-dependency",
+      "sourceLfSha256": "26f661e998f039a51e13e8ddd9d1e2872235403805129a268bda34368ee2445f",
+      "lfSha256": "26f661e998f039a51e13e8ddd9d1e2872235403805129a268bda34368ee2445f",
+      "review": "Exact public dependency required by the full application import graph."
+    },
+    {
+      "path": "packages/platform-client/src/knowledge-map-model.mjs",
+      "sourcePath": "packages/platform-client/src/knowledge-map-model.mjs",
+      "sourceBlob": "ebd190cd5eee026c8026f3bc1a9939810b397933",
+      "kind": "unchanged-source-dependency",
+      "sourceLfSha256": "6b79a74dbc9f8d81b500172aa03a528c89107ba50b15ea2f0666a9c6841fd231",
+      "lfSha256": "6b79a74dbc9f8d81b500172aa03a528c89107ba50b15ea2f0666a9c6841fd231",
+      "review": "Exact public dependency required by the full application import graph."
+    },
+    {
+      "path": "packages/platform-client/src/pdf-reader-workspace.mjs",
+      "sourcePath": "packages/platform-client/src/pdf-reader-workspace.mjs",
+      "sourceBlob": "dfc58c21d8c9816480875b4d69f01444093f873d",
+      "kind": "unchanged-source-dependency",
+      "sourceLfSha256": "72569ef7f3e1b1c99b7939e60178ffd5d85cbf150574b879e975a1f80ac9076f",
+      "lfSha256": "72569ef7f3e1b1c99b7939e60178ffd5d85cbf150574b879e975a1f80ac9076f",
+      "review": "Exact public dependency required by the full application import graph."
+    },
+    {
+      "path": "apps/web/src/main.jsx",
+      "sourcePath": "apps/web/src/main.jsx",
+      "sourceBlob": "8e6512a0c1e3f407bf3751559c5a1ac45adf33a9",
+      "kind": "unchanged-source-dependency",
+      "sourceLfSha256": "293bfb6d0476f8eee97dbf5e53e77a6e9ae55a23755dcb927c04c134808b0a92",
+      "lfSha256": "293bfb6d0476f8eee97dbf5e53e77a6e9ae55a23755dcb927c04c134808b0a92",
+      "review": "Exact public dependency required by the full application import graph."
+    },
+    {
+      "path": "packages/platform-client/src/web-game-multiplayer-handlers.mjs",
+      "sourcePath": "packages/platform-client/src/web-game-multiplayer-handlers.mjs",
+      "sourceBlob": "49d3f4461c42059ffe6535277e6dad8d341bedac",
+      "kind": "unchanged-source-dependency",
+      "sourceLfSha256": "dd79c3fd47f5fe711ab890187cecd24eac2198bce63ecbc13d9a4caf4aa9a445",
+      "lfSha256": "dd79c3fd47f5fe711ab890187cecd24eac2198bce63ecbc13d9a4caf4aa9a445",
+      "review": "Exact public dependency required by the full application import graph."
+    },
+    {
+      "path": "packages/platform-client/src/i18n.mjs",
+      "sourcePath": "packages/platform-client/src/i18n.mjs",
+      "sourceBlob": "5af3258bb91cdf772dc05f55a3f7364614073446",
+      "kind": "reviewed-public-subset",
+      "sourceLfSha256": "edbe012af6ccb0d7bc1de44ed7fc10c1dcdea00a6fe2cd80c856c50d9b96d52b",
+      "lfSha256": "c9254ba53c92109a80ca385931b79a141a6231a234d15b267c45af5925f18e8f",
+      "removedTranslationEntries": 4,
+      "review": "Remove only the dedicated tool title/description in both locales; preserve all public translations including generic PDF/source terminology."
+    },
+    {
+      "path": "packages/platform-client/src/agent-navigation.mjs",
+      "sourcePath": "packages/platform-client/src/agent-navigation.mjs",
+      "sourceBlob": "2a7b79bfcc5ff993d36dfc646b7423ea39993854",
+      "kind": "reviewed-public-subset",
+      "sourceLfSha256": "ed97e8294e09bda5884796acde1a8022bf427722918f650b27a70714a1047e8e",
+      "lfSha256": "dc3a373afb65450f48c0a8a81a8173a4ac9b91202c6b8b1fd6820668c273256c",
+      "review": "Use the server public launch-route registry; preserve other navigation validation without accepting unknown tool routes."
+    }
+  ],
+  "priorIntegrationRevisions": [
+    {
+      "path": "packages/agent-capabilities/package.json",
+      "previousLfSha256": "3e983835d598c4000b4c80ece4251fef6aee725b83821cde98eb37ff876dbe7d",
+      "lfSha256": "d441d5269c3eab04f8a54bb9458ea077eb007cf986ac35487c993e8e590b0ad7",
+      "review": "Expose the reviewed public SDK root, including the existing execution contract; explicit execution subpath retained."
+    }
+  ]
+}

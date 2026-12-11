@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "agent-public-restored-contract-revisions-v1",
+  "status": "comparison-component-accepted-restore-identity-still-blocked",
+  "revisions": [
+    {
+      "path": "apps/api/src/agent-common-schema-catalog.mjs",
+      "previousGitBlob": "6e9157135d046cde5d365d87dd968f39f1e3e9c0",
+      "previousLfSha256": "6b6d7e18e8423b16527ad27282d5950fb4432720158d2384d24eb6ba1f49f36d",
+      "lfSha256": "fd402360739647955b16ccc8027538349f6ee8999c192a3e88c5b62fa8f9f700"
+    },
+    {
+      "path": "apps/api/src/agent-common-schema-contract.mjs",
+      "previousGitBlob": "4b30448ba0bbb70b7cbe1cf60292c81f03d114c5",
+      "previousLfSha256": "29fc325efe6d9d27a6c54c52845390e8b7ab06d9939026945750c409e40de98d",
+      "lfSha256": "9707fc39afe43b8b70e51143fe5a0a112d528a188545898fdab666cf33dd5fce"
+    }
+  ],
+  "newImplementationFiles": [
+    "apps/api/src/agent-common-check-equivalence.mjs"
+  ],
+  "newDataFiles": [
+    "apps/api/common-schema/check-equivalence-contract.json"
+  ],
+  "newVerificationFiles": [
+    "tests/platform/agent-public-check-reference.test.mjs",
+    "scripts/generate-agent-public-check-reference-local.mjs",
+    "tests/platform/agent-common-check-equivalence.test.mjs",
+    "tests/platform/agent-common-check-equivalence-db.test.mjs",
+    "scripts/verify-agent-public-check-equivalence-local.mjs"
+  ],
+  "preservesOriginalCatalogContract": true,
+  "restoredLegacyPhysicalIdentityObservationStillNeedsAudit": true,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "originalCatalogContractUnchangedSha256": "f6f16160d63b221ee3dbdb142845f2c78568dc1b51f8dfed9f4adf93329afcc2",
+  "referenceGenerationProof": "E:/CodexData/build/Right/agent-public-check-reference-20261205-t1/acceptance.json",
+  "currentSourceUnitProof": "E:/CodexData/temp/agent-public-restored-contract-units-20261205-t1/tests.tap",
+  "implementationLfSha256": {
+    "apps/api/src/agent-common-check-equivalence.mjs": "a282beb1d489fff128b46501f5a5efe9ec2b14b430c71b20b6c91a545f4855db"
+  },
+  "dataLfSha256": {
+    "apps/api/common-schema/check-equivalence-contract.json": "fe2f9dea88a66d06fc06120aa7fc7c6f4b7cc232fec3f4bc95afc99f6038790c"
+  },
+  "verificationLfSha256": {
+    "tests/platform/agent-public-check-reference.test.mjs": "c0958d728d9eab31b404468649071ef3021e89d7f484f0a3597de5e1514a5f00",
+    "scripts/generate-agent-public-check-reference-local.mjs": "6e78b0b92faf9a8e9def4a4758c94e0e14bb6e54db7331d0fc06da673dcdf6c5",
+    "tests/platform/agent-common-check-equivalence.test.mjs": "184844d40f2029b33eeee9a3361c777406f668fe574eb3613693ca16d7e35a0e",
+    "tests/platform/agent-common-check-equivalence-db.test.mjs": "703a2c631259d31bd651f587cf48af4f361437f8d7f2e56e36dab71721467e5e",
+    "scripts/verify-agent-public-check-equivalence-local.mjs": "aee58a71a438c746c3db2c7350b6fc61a55be80e6636bce34a93e6ada938bb00"
+  }
+}

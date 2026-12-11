@@ -1,0 +1,635 @@
+{
+  "schemaVersion": "agent-common-evolution-acceptance-v1",
+  "date": "2026-12-04",
+  "result": "COMMON_EVOLUTION_CHAIN_ISOLATED_ACCEPTED",
+  "candidateGitHead": "096e91a34f43b1d86245215f402c0d29ba8c85b6",
+  "sourceCommit": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "uncommittedWorkingSourcesBoundByHashes": true,
+  "implementationLfSha256": {
+    "apps/api/src/agent-common-schema.mjs": "71466c52dabb17c0e2210b0f65e2ce556a1fffeb8bcbb755c77e0f95f46ac4f5",
+    "apps/api/common-schema/manifest.json": "88d1ba63a893a7349de648938ed054638c13028adcb2c280a5939f3cde2af1f3",
+    "apps/api/common-schema/units/common-0076-operator-audit.sql": "b556e709b580c0a16d338974b33f67d84e1b7e366314292303aa1f47935709d6",
+    "apps/api/src/agent-common-schema-catalog.mjs": "6b6d7e18e8423b16527ad27282d5950fb4432720158d2384d24eb6ba1f49f36d",
+    "apps/api/src/agent-common-schema-contract.mjs": "29fc325efe6d9d27a6c54c52845390e8b7ab06d9939026945750c409e40de98d",
+    "apps/api/common-schema/catalog-contract.json": "f6f16160d63b221ee3dbdb142845f2c78568dc1b51f8dfed9f4adf93329afcc2",
+    "apps/api/src/agent-common-schema-evolution.mjs": "fcd3a7fdb858b021d1e3a76db1c08782d3a31b60641916558347c299697bb824",
+    "apps/api/common-schema/evolution-index.json": "9746745c2db56b54408f71434121e79d53a187f48529986b43629e545e450c2a",
+    "apps/api/common-schema/units/common-0091-schema-transitions.sql": "4104f44926c1e1b8812e15fc05c665a4cbc6e0c286cd68ec155425213ea16081",
+    "apps/api/common-schema/units/common-0092-schema-transition-index.sql": "8c83712ebc429306a0cc6448b6eb10d60705ede9b310a2623ffbb1342daded17"
+  },
+  "testSourceLfSha256": {
+    "apps/api/src/agent-common-schema.mjs": "71466c52dabb17c0e2210b0f65e2ce556a1fffeb8bcbb755c77e0f95f46ac4f5",
+    "apps/api/src/agent-common-schema-catalog.mjs": "6b6d7e18e8423b16527ad27282d5950fb4432720158d2384d24eb6ba1f49f36d",
+    "apps/api/common-schema/manifest.json": "88d1ba63a893a7349de648938ed054638c13028adcb2c280a5939f3cde2af1f3",
+    "apps/api/common-schema/units/common-0076-operator-audit.sql": "b556e709b580c0a16d338974b33f67d84e1b7e366314292303aa1f47935709d6",
+    "scripts/agent-restore-check-normalization.mjs": "4268e991aafa787f1b265654d97b5156a0036c96791bf26f0279b4cc79515fed",
+    "scripts/verify-agent-common-contract-local.mjs": "a151d8518ac64d9efd6356915a65e64863783f045704be7df211be03916e2401",
+    "tests/platform/agent-common-contract-fixtures.mjs": "222ad6f08996c11ce48a311786091691789792d0b26285f951d39b404a1d1e20",
+    "tests/platform/agent-common-contract-generate.test.mjs": "1a6d52c2d12f23f553ce7fc105178cee4af6d69928f90cfbdebda3e0533b493f",
+    "apps/api/src/agent-common-schema-contract.mjs": "29fc325efe6d9d27a6c54c52845390e8b7ab06d9939026945750c409e40de98d",
+    "apps/api/common-schema/catalog-contract.json": "f6f16160d63b221ee3dbdb142845f2c78568dc1b51f8dfed9f4adf93329afcc2",
+    "tests/platform/agent-common-contract-db.test.mjs": "12c94b27b57c7c485892a20518b344b5e76d7305eb26250c3c898e99edf7809d",
+    "tests/platform/agent-common-contract.test.mjs": "509e12bdfa368f55832dd7782cb62d81f74513e307c638918161e6b1aa0c88de",
+    "tests/platform/agent-common-schema-db.test.mjs": "b0a436ea212f4270c585ed0a199a41daee1fc02c00a518594b6f3e1dc521859b",
+    "tests/platform/agent-common-schema.test.mjs": "32bf113604edd01d4bd2ee5ae088506e6c54ce725c64f259ef4197041a590b91",
+    "apps/api/common-schema/units/common-0091-schema-transitions.sql": "4104f44926c1e1b8812e15fc05c665a4cbc6e0c286cd68ec155425213ea16081",
+    "apps/api/common-schema/units/common-0092-schema-transition-index.sql": "8c83712ebc429306a0cc6448b6eb10d60705ede9b310a2623ffbb1342daded17",
+    "tests/platform/agent-common-evolution-generate.test.mjs": "8a30bb91f8e2890f789ceb6da51f3fee9fe5c3edf42a82b1b39a98836c565506",
+    "apps/api/src/agent-common-schema-evolution.mjs": "fcd3a7fdb858b021d1e3a76db1c08782d3a31b60641916558347c299697bb824",
+    "apps/api/common-schema/evolution-index.json": "9746745c2db56b54408f71434121e79d53a187f48529986b43629e545e450c2a",
+    "tests/platform/agent-common-evolution-db.test.mjs": "c135655d1cfb8935fe8f33796a6f93b0f4efad585f4f2582bd601d4545993654",
+    "tests/platform/agent-common-evolution.test.mjs": "fceccf72eaf53168cc1496d29adde07e6c980f7be5275ff41d502a3172632703"
+  },
+  "referenceGenerationSourceSha256": {
+    "apps/api/src/agent-common-schema.mjs": "71466c52dabb17c0e2210b0f65e2ce556a1fffeb8bcbb755c77e0f95f46ac4f5",
+    "apps/api/src/agent-common-schema-catalog.mjs": "6b6d7e18e8423b16527ad27282d5950fb4432720158d2384d24eb6ba1f49f36d",
+    "apps/api/common-schema/manifest.json": "88d1ba63a893a7349de648938ed054638c13028adcb2c280a5939f3cde2af1f3",
+    "apps/api/common-schema/units/common-0076-operator-audit.sql": "b556e709b580c0a16d338974b33f67d84e1b7e366314292303aa1f47935709d6",
+    "scripts/agent-restore-check-normalization.mjs": "4268e991aafa787f1b265654d97b5156a0036c96791bf26f0279b4cc79515fed",
+    "scripts/verify-agent-common-contract-local.mjs": "a151d8518ac64d9efd6356915a65e64863783f045704be7df211be03916e2401",
+    "tests/platform/agent-common-contract-fixtures.mjs": "222ad6f08996c11ce48a311786091691789792d0b26285f951d39b404a1d1e20",
+    "tests/platform/agent-common-contract-generate.test.mjs": "1a6d52c2d12f23f553ce7fc105178cee4af6d69928f90cfbdebda3e0533b493f",
+    "apps/api/common-schema/units/common-0091-schema-transitions.sql": "4104f44926c1e1b8812e15fc05c665a4cbc6e0c286cd68ec155425213ea16081",
+    "apps/api/common-schema/units/common-0092-schema-transition-index.sql": "8c83712ebc429306a0cc6448b6eb10d60705ede9b310a2623ffbb1342daded17",
+    "tests/platform/agent-common-evolution-generate.test.mjs": "8a30bb91f8e2890f789ceb6da51f3fee9fe5c3edf42a82b1b39a98836c565506",
+    "apps/api/src/agent-common-schema-contract.mjs": "29fc325efe6d9d27a6c54c52845390e8b7ab06d9939026945750c409e40de98d",
+    "apps/api/common-schema/catalog-contract.json": "f6f16160d63b221ee3dbdb142845f2c78568dc1b51f8dfed9f4adf93329afcc2"
+  },
+  "evidenceDirectory": "E:/CodexData/build/Right/agent-common-evolution-20261204-t1",
+  "referenceGenerationDirectory": "E:/CodexData/build/Right/agent-common-evolution-20261204-g1",
+  "databases": [
+    {
+      "image": "sha256:029660641a0cfc575b14f336ba448fb8a75fd595d42e1fa316b9fb4378742297",
+      "result": "ISOLATED_COMMON_EVOLUTION_ACCEPTED",
+      "serverVersion": "16.10",
+      "checks": [
+        {
+          "case": "stream90-full-chain-idempotent-old-data-and-facts-preserved",
+          "records": 2488
+        },
+        {
+          "case": "stream90-explicit-first-release-then-second-release"
+        },
+        {
+          "case": "stream90-second-unit-failure-rolls-back-whole-pending-batch"
+        },
+        {
+          "case": "stream90-committed-first-release-survives-failed-next-release"
+        },
+        {
+          "case": "stream90-uncertain-commit-explicit-reconcile-does-not-repeat-ddl"
+        },
+        {
+          "case": "stream90-tampered-unit-receipt-refused"
+        },
+        {
+          "case": "stream90-tampered-parent-proof-refused"
+        },
+        {
+          "case": "stream90-post-upgrade-drift-never-auto-repaired"
+        },
+        {
+          "case": "stream90-old-migration-lock-busy-no-retry"
+        },
+        {
+          "case": "stream90-ordinary-owner-upgrades-without-new-privileges"
+        },
+        {
+          "case": "legacy169-full-chain-idempotent-old-data-and-facts-preserved",
+          "records": 2488
+        },
+        {
+          "case": "legacy169-explicit-first-release-then-second-release"
+        },
+        {
+          "case": "legacy169-second-unit-failure-rolls-back-whole-pending-batch"
+        },
+        {
+          "case": "legacy169-committed-first-release-survives-failed-next-release"
+        },
+        {
+          "case": "legacy169-uncertain-commit-explicit-reconcile-does-not-repeat-ddl"
+        },
+        {
+          "case": "legacy169-tampered-unit-receipt-refused"
+        },
+        {
+          "case": "legacy169-tampered-parent-proof-refused"
+        },
+        {
+          "case": "legacy169-post-upgrade-drift-never-auto-repaired"
+        },
+        {
+          "case": "legacy169-old-migration-lock-busy-no-retry"
+        },
+        {
+          "case": "legacy169-ordinary-owner-upgrades-without-new-privileges"
+        },
+        {
+          "case": "main69-must-first-execute-its-real-public-base"
+        },
+        {
+          "case": "legacy169-must-first-complete-live-observation-adoption"
+        },
+        {
+          "case": "unrecorded-existing-target-not-overwritten"
+        },
+        {
+          "case": "unknown-future-unit-receipt-refused"
+        },
+        {
+          "case": "missing-predecessor-receipt-not-filled-or-skipped"
+        },
+        {
+          "case": "missing-transition-proof-refused"
+        },
+        {
+          "case": "post-ddl-contract-failure-rolls-back-sql-and-receipt"
+        },
+        {
+          "case": "transition-write-failure-rolls-back-new-ddl-and-receipt"
+        }
+      ],
+      "applicationStarted": false,
+      "realModelsInvoked": false,
+      "readyToDeploy": false,
+      "newEvolutionScenarios": 28,
+      "priorContractChecks": [
+        {
+          "case": "fresh-verified-atomic-execution-idempotence-data-and-sequence-use",
+          "records": 2479
+        },
+        {
+          "case": "exact69-contract-before-common-ddl-history-preserved"
+        },
+        {
+          "case": "base69-drift-refused-before-any-common-ddl"
+        },
+        {
+          "case": "legacy169-live-readonly-contract-and-immutable-observation-not-execution",
+          "records": 2479
+        },
+        {
+          "case": "legacy-column-drift-refused-without-repair"
+        },
+        {
+          "case": "legacy-check-drift-refused-without-repair"
+        },
+        {
+          "case": "legacy-index-drift-refused-without-repair"
+        },
+        {
+          "case": "legacy-trigger-drift-refused-without-repair"
+        },
+        {
+          "case": "legacy-function-drift-refused-without-repair"
+        },
+        {
+          "case": "legacy-owner-drift-refused-without-repair"
+        },
+        {
+          "case": "legacy-table-acl-drift-refused-without-repair"
+        },
+        {
+          "case": "legacy-column-acl-drift-refused-without-repair"
+        },
+        {
+          "case": "legacy-rls-drift-refused-without-repair"
+        },
+        {
+          "case": "legacy-rewrite-rule-drift-refused-without-repair"
+        },
+        {
+          "case": "legacy-incoming-fk-drift-refused-without-repair"
+        },
+        {
+          "case": "sequence-definition-drift-refused-current-value-not-used"
+        },
+        {
+          "case": "enabled-event-trigger-refused"
+        },
+        {
+          "case": "forged-observation-cannot-substitute-live-proof"
+        },
+        {
+          "case": "expired-anchor-retained-new-live-proof-appended"
+        },
+        {
+          "case": "copied-anchor-from-another-database-refused"
+        },
+        {
+          "case": "prior-valid-anchor-does-not-hide-current-drift"
+        },
+        {
+          "case": "adoption-coordinates-old-migration-lock-no-retry"
+        },
+        {
+          "case": "failed-observation-write-rolls-back-new-metadata"
+        },
+        {
+          "case": "adoption-commit-uncertainty-no-automatic-repeat"
+        },
+        {
+          "case": "main69-cannot-use-observation-instead-of-execution"
+        },
+        {
+          "case": "partial-legacy-refused-by-positive-verifier"
+        },
+        {
+          "case": "fresh-ordinary-owner-without-superuser-or-new-grants"
+        },
+        {
+          "case": "legacy169-ordinary-owner-without-superuser-or-new-grants"
+        }
+      ],
+      "originalChecks": [
+        {
+          "case": "empty-bootstrap-idempotence-and-audit-scope",
+          "base": 69,
+          "units": 90,
+          "noDedicatedPaperObjects": true
+        },
+        {
+          "case": "main69-original-columns-and-rows-preserved",
+          "tables": 132
+        },
+        {
+          "case": "full-legacy169-readonly-no-ddl-no-fake-receipts",
+          "tables": 308
+        },
+        {
+          "case": "partial-legacy166-refused"
+        },
+        {
+          "case": "legacy-checksum-tamper-refused"
+        },
+        {
+          "case": "object-collision-refused-before-ddl"
+        },
+        {
+          "case": "mid-suffix-failure-rolls-back-all-common-sql-and-receipts"
+        },
+        {
+          "case": "old-and-new-runner-lock-coordinates-no-retry"
+        },
+        {
+          "case": "commit-ack-lost-explicit-reconcile-does-not-repeat-ddl"
+        },
+        {
+          "case": "disabled-guard-and-forged-receipt-refused"
+        },
+        {
+          "case": "ledger-schema-change-refused"
+        },
+        {
+          "case": "ledger-insert-rewrite-rule-refused"
+        },
+        {
+          "case": "incomplete-common-receipts-refused-not-resumed"
+        },
+        {
+          "case": "observation-does-not-substitute-execution-history"
+        },
+        {
+          "case": "legacy-history-view-cannot-impersonate-real-ledger"
+        },
+        {
+          "case": "counterfeit-legacy169-plus-common-receipts-never-adopts"
+        },
+        {
+          "case": "untracked-function-is-not-overwritten-by-replace-ddl"
+        }
+      ],
+      "sqlAndFileTests": 9,
+      "tapTests": 12,
+      "tapFailures": 0,
+      "tapSkipped": 0,
+      "tapLfSha256": "57c154d219b5ce057f6d844c9493e3a0e12aa84984a537bd05a8fd739afa1407"
+    },
+    {
+      "image": "sha256:b8faeff7712663c2773a190181e1246e37e364b887611c04658c28b44e2408fe",
+      "result": "ISOLATED_COMMON_EVOLUTION_ACCEPTED",
+      "serverVersion": "17.11 (Debian 17.11-1.pgdg13+2)",
+      "checks": [
+        {
+          "case": "stream90-full-chain-idempotent-old-data-and-facts-preserved",
+          "records": 2488
+        },
+        {
+          "case": "stream90-explicit-first-release-then-second-release"
+        },
+        {
+          "case": "stream90-second-unit-failure-rolls-back-whole-pending-batch"
+        },
+        {
+          "case": "stream90-committed-first-release-survives-failed-next-release"
+        },
+        {
+          "case": "stream90-uncertain-commit-explicit-reconcile-does-not-repeat-ddl"
+        },
+        {
+          "case": "stream90-tampered-unit-receipt-refused"
+        },
+        {
+          "case": "stream90-tampered-parent-proof-refused"
+        },
+        {
+          "case": "stream90-post-upgrade-drift-never-auto-repaired"
+        },
+        {
+          "case": "stream90-old-migration-lock-busy-no-retry"
+        },
+        {
+          "case": "stream90-ordinary-owner-upgrades-without-new-privileges"
+        },
+        {
+          "case": "legacy169-full-chain-idempotent-old-data-and-facts-preserved",
+          "records": 2488
+        },
+        {
+          "case": "legacy169-explicit-first-release-then-second-release"
+        },
+        {
+          "case": "legacy169-second-unit-failure-rolls-back-whole-pending-batch"
+        },
+        {
+          "case": "legacy169-committed-first-release-survives-failed-next-release"
+        },
+        {
+          "case": "legacy169-uncertain-commit-explicit-reconcile-does-not-repeat-ddl"
+        },
+        {
+          "case": "legacy169-tampered-unit-receipt-refused"
+        },
+        {
+          "case": "legacy169-tampered-parent-proof-refused"
+        },
+        {
+          "case": "legacy169-post-upgrade-drift-never-auto-repaired"
+        },
+        {
+          "case": "legacy169-old-migration-lock-busy-no-retry"
+        },
+        {
+          "case": "legacy169-ordinary-owner-upgrades-without-new-privileges"
+        },
+        {
+          "case": "main69-must-first-execute-its-real-public-base"
+        },
+        {
+          "case": "legacy169-must-first-complete-live-observation-adoption"
+        },
+        {
+          "case": "unrecorded-existing-target-not-overwritten"
+        },
+        {
+          "case": "unknown-future-unit-receipt-refused"
+        },
+        {
+          "case": "missing-predecessor-receipt-not-filled-or-skipped"
+        },
+        {
+          "case": "missing-transition-proof-refused"
+        },
+        {
+          "case": "post-ddl-contract-failure-rolls-back-sql-and-receipt"
+        },
+        {
+          "case": "transition-write-failure-rolls-back-new-ddl-and-receipt"
+        }
+      ],
+      "applicationStarted": false,
+      "realModelsInvoked": false,
+      "readyToDeploy": false,
+      "newEvolutionScenarios": 28,
+      "priorContractChecks": [
+        {
+          "case": "fresh-verified-atomic-execution-idempotence-data-and-sequence-use",
+          "records": 2479
+        },
+        {
+          "case": "exact69-contract-before-common-ddl-history-preserved"
+        },
+        {
+          "case": "base69-drift-refused-before-any-common-ddl"
+        },
+        {
+          "case": "legacy169-live-readonly-contract-and-immutable-observation-not-execution",
+          "records": 2479
+        },
+        {
+          "case": "legacy-column-drift-refused-without-repair"
+        },
+        {
+          "case": "legacy-check-drift-refused-without-repair"
+        },
+        {
+          "case": "legacy-index-drift-refused-without-repair"
+        },
+        {
+          "case": "legacy-trigger-drift-refused-without-repair"
+        },
+        {
+          "case": "legacy-function-drift-refused-without-repair"
+        },
+        {
+          "case": "legacy-owner-drift-refused-without-repair"
+        },
+        {
+          "case": "legacy-table-acl-drift-refused-without-repair"
+        },
+        {
+          "case": "legacy-column-acl-drift-refused-without-repair"
+        },
+        {
+          "case": "legacy-rls-drift-refused-without-repair"
+        },
+        {
+          "case": "legacy-rewrite-rule-drift-refused-without-repair"
+        },
+        {
+          "case": "legacy-incoming-fk-drift-refused-without-repair"
+        },
+        {
+          "case": "sequence-definition-drift-refused-current-value-not-used"
+        },
+        {
+          "case": "enabled-event-trigger-refused"
+        },
+        {
+          "case": "forged-observation-cannot-substitute-live-proof"
+        },
+        {
+          "case": "expired-anchor-retained-new-live-proof-appended"
+        },
+        {
+          "case": "copied-anchor-from-another-database-refused"
+        },
+        {
+          "case": "prior-valid-anchor-does-not-hide-current-drift"
+        },
+        {
+          "case": "adoption-coordinates-old-migration-lock-no-retry"
+        },
+        {
+          "case": "failed-observation-write-rolls-back-new-metadata"
+        },
+        {
+          "case": "adoption-commit-uncertainty-no-automatic-repeat"
+        },
+        {
+          "case": "main69-cannot-use-observation-instead-of-execution"
+        },
+        {
+          "case": "partial-legacy-refused-by-positive-verifier"
+        },
+        {
+          "case": "fresh-ordinary-owner-without-superuser-or-new-grants"
+        },
+        {
+          "case": "legacy169-ordinary-owner-without-superuser-or-new-grants"
+        }
+      ],
+      "originalChecks": [
+        {
+          "case": "empty-bootstrap-idempotence-and-audit-scope",
+          "base": 69,
+          "units": 90,
+          "noDedicatedPaperObjects": true
+        },
+        {
+          "case": "main69-original-columns-and-rows-preserved",
+          "tables": 132
+        },
+        {
+          "case": "full-legacy169-readonly-no-ddl-no-fake-receipts",
+          "tables": 308
+        },
+        {
+          "case": "partial-legacy166-refused"
+        },
+        {
+          "case": "legacy-checksum-tamper-refused"
+        },
+        {
+          "case": "object-collision-refused-before-ddl"
+        },
+        {
+          "case": "mid-suffix-failure-rolls-back-all-common-sql-and-receipts"
+        },
+        {
+          "case": "old-and-new-runner-lock-coordinates-no-retry"
+        },
+        {
+          "case": "commit-ack-lost-explicit-reconcile-does-not-repeat-ddl"
+        },
+        {
+          "case": "disabled-guard-and-forged-receipt-refused"
+        },
+        {
+          "case": "ledger-schema-change-refused"
+        },
+        {
+          "case": "ledger-insert-rewrite-rule-refused"
+        },
+        {
+          "case": "incomplete-common-receipts-refused-not-resumed"
+        },
+        {
+          "case": "observation-does-not-substitute-execution-history"
+        },
+        {
+          "case": "legacy-history-view-cannot-impersonate-real-ledger"
+        },
+        {
+          "case": "counterfeit-legacy169-plus-common-receipts-never-adopts"
+        },
+        {
+          "case": "untracked-function-is-not-overwritten-by-replace-ddl"
+        }
+      ],
+      "sqlAndFileTests": 9,
+      "tapTests": 12,
+      "tapFailures": 0,
+      "tapSkipped": 0,
+      "tapLfSha256": "bb0c3c23d0c845cdbabc157c8f57e14594777e34fd8245dc92c19ef0faafbc8d"
+    }
+  ],
+  "counters": {
+    "newEvolutionScenariosPerVariant": 28,
+    "priorContractRegressionScenariosPerVariant": 28,
+    "originalRegressionScenariosPerVariant": 17,
+    "sqlAndFileTestsPerVariant": 9,
+    "databaseVariants": 2,
+    "offlineLineageAndBoundaryTestsPassed": 12,
+    "repeatedAndOverlappingCoverageNotAddedAsDistinctScenarios": true
+  },
+  "verifiedScope": {
+    "knownReleases": 2,
+    "knownActualUnits": 2,
+    "unitOrdinals": [
+      91,
+      92
+    ],
+    "releaseParentChainPinned": true,
+    "oldBaseManifestAndCatalogUnchanged": true,
+    "currentCommonRelations": 294,
+    "currentCatalogRecords": 2488,
+    "allPendingReleasesAtomic": true,
+    "explicitStepwiseUpgrade": true,
+    "downgradeDenied": true,
+    "noAutomaticRetryOrRepair": true,
+    "commitUncertaintyExplicitReconcile": true,
+    "sourceAndPostContractChecked": true,
+    "ordinaryDatabaseOwnerBothOrigins": true,
+    "legacy169BaseExecutionReceiptsRemainZero": true,
+    "old169HistoryAndObservationRowsUnchanged": true,
+    "stream90BaseExecutionReceiptsUnchanged": true,
+    "existingBusinessRowsUnchanged": true,
+    "callerSqlOrProofNotAccepted": true
+  },
+  "isolation": {
+    "newNetworkNoneTmpfsFixturesOnly": true,
+    "publishedPorts": 0,
+    "existingDatabaseVolumesMounted": false,
+    "existingContainersUnchanged": true,
+    "ownedFixtureContainersRemoved": true,
+    "oldFilesOrVolumesDeleted": false,
+    "dependenciesInstalled": false,
+    "imagesDownloaded": false,
+    "productionDatabaseOrBackupRead": false,
+    "excludedHistoricalSqlOnlyUsedInExternalReadonlySyntheticFixture": true
+  },
+  "preservedEarlierEvidence": [
+    "docs/releases/agent-common-contract-adoption-acceptance-20261204.json",
+    "docs/releases/agent-common-schema-local-acceptance-20261204.json"
+  ],
+  "preservation": {
+    "onlineTouched": false,
+    "existingServicesRestarted": false,
+    "oldLocksModified": false,
+    "realUserDataModified": false,
+    "existingPermissionsBudgetsOrSchedulesModified": false,
+    "loginOrHistoryModified": false,
+    "oldTasksRetried": false,
+    "realModelsInvoked": false,
+    "paperOrOnlineD5Enabled": false,
+    "legacyRunnerOrMigrationSqlChanged": false,
+    "sourceAcceptedWorktreeModified": false
+  },
+  "notCovered": [
+    "Arbitrary future business SQL and multiple units within one release",
+    "Actual production layout and nonempty permission/budget/schedule compatibility",
+    "Database role membership and full business authorization",
+    "API/worker/Web/QQ integration and candidate product regression",
+    "Production release and compatibility rollback",
+    "Hostile DBA or uncoordinated concurrent DDL and offline provenance",
+    "Global physical cluster identity and physical clone recovery",
+    "Physical crash, disk durability, WAL/PITR and long-term stability"
+  ],
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "applicationIntegrated": false,
+  "submitted": false,
+  "pushed": false
+}

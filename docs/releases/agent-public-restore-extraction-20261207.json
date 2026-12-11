@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "agent-public-restore-extraction-v1",
+  "date": "2026-12-07",
+  "files": [
+    {
+      "path": "scripts/agent-public-restore-io.mjs",
+      "lfSha256": "b678cd366011268fe34efdb7c3160975f2f7d67c94a89d69de5aa531d26628a9",
+      "source": "scripts/agent-recovery-drill-common.mjs",
+      "sourceGitBlob": "880ae78e3a49ecaf5d96c2655d1171ae26a119b1",
+      "sourceWorktreeLfSha256": "537af3dea501d6baaef096cf1f722b5b773b0c381d1ac16a88a20019f9d36795"
+    },
+    {
+      "path": "scripts/agent-public-logical-restore.mjs",
+      "lfSha256": "b56ee7866f91e922f000af93a13dd40c0427e8ffcdc7b294879520c8c420c3e5",
+      "source": "scripts/agent-database-restore-drill.mjs",
+      "sourceGitBlob": "38c053cb9c476f5937158d5cc9bf2efa994c4229",
+      "sourceWorktreeLfSha256": "72ac3fc9745c6b3fbf1404d71bfbdc3ed24767db5f01dfd4e19335d343acb6d6"
+    },
+    {
+      "path": "scripts/agent-public-restore-evidence.mjs",
+      "lfSha256": "a5b816a5381153e7a60cad48f7703e2420fe8e0d736ec51a0caf82d92d7a8edd",
+      "source": "scripts/agent-restore-mismatch-readonly.mjs",
+      "sourceGitBlob": "0e0fa19dd47b106f19b5083a1e707e18b2ba96c0",
+      "sourceWorktreeLfSha256": "effd0b8f1294fa1522ad6b1bdaaa60ecd0d20d3a16d8f43cdd7333920d9a1f3e"
+    }
+  ],
+  "historicalEntrypointsCopied": false,
+  "runningVerifierFilesModified": false,
+  "applicationImageChanged": false,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "kind": "immutable-public-restore-source-extraction"
+}

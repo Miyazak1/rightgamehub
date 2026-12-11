@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "agent-public-historical-review-safety-extraction-v1",
+  "date": "2026-12-09",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "origins": [
+    {
+      "path": "scripts/generate-agent-cutover-files.mjs",
+      "sourceBlob": "82ded0f82acba54dfdf00e502436fd106d9dbeb8",
+      "sourceLfSha256": "2ef932036bf608a8279318939df25b6dee0c56fd07f71afae19e8ffd4f75cfc7"
+    },
+    {
+      "path": "scripts/audit-generated-agent-files.mjs",
+      "sourceBlob": "12b8bdb9342e3693ec0c146b3714a783ba3926a4",
+      "sourceLfSha256": "0222c156d1ff6f612cf07f254a95af1ee9561a2bcff554b20a337610377b4f4c"
+    }
+  ],
+  "parts": [
+    {
+      "name": "fail",
+      "sourcePath": "scripts/generate-agent-cutover-files.mjs",
+      "sourceFragment": "fail=m=>{throw Error(m);}",
+      "prefix": "const ",
+      "suffix": ";",
+      "sourceFragmentLfSha256": "def1d868d32952eadbb15d2156378c6115d703662a63ce6b9fedb17e8c392927"
+    },
+    {
+      "name": "assertReadOnlyDocker",
+      "sourcePath": "scripts/generate-agent-cutover-files.mjs",
+      "sourceFragment": "export function assertReadOnlyDocker(args){\n if(args[0]==='inspect'&&args.length>=2)return;\n if(args[0]==='image'&&args[1]==='inspect')return;\n if(args[0]==='ps'&&args.includes('-aq'))return;\n if(args[0]==='compose'&&args.slice(-3).join(' ')==='config --format json'&&!args.some(v=>['up','down','run','start','stop','restart','create','rm','kill','exec'].includes(v)))return;\n if(args[0]==='exec'&&args.includes('psql')&&args.includes('PGOPTIONS=-c default_transaction_read_only=on -c statement_timeout=8000 -c lock_timeout=1000')&&args.at(-2)==='-c'&&/^SELECT\\b/.test(args.at(-1))&&!/;|\\b(?:INSERT|UPDATE|DELETE|DROP|ALTER|CREATE|TRUNCATE|GRANT|REVOKE|COPY|CALL|DO|VACUUM|ANALYZE|SET|RESET)\\b/i.test(args.at(-1)))return;\n fail('GENERATOR_MUTATING_DOCKER_COMMAND_REFUSED');\n}",
+      "prefix": "",
+      "suffix": "",
+      "sourceFragmentLfSha256": "005785096918fae2eeb7ae54a13e7df9ac4823d087ff8a96f2c7cf141a396845"
+    },
+    {
+      "name": "isOutsidePaperWorker",
+      "sourcePath": "scripts/generate-agent-cutover-files.mjs",
+      "sourceFragment": "export function isOutsidePaperWorker(c,roles){const text=[...(c.Config.Entrypoint??[]),...(c.Config.Cmd??[]),c.Config.Labels?.['com.docker.compose.service']??''].join(' ');return /paper.*worker/i.test(text)&&!roles.some(r=>'/'+r.container===c.Name);}",
+      "prefix": "",
+      "suffix": "",
+      "sourceFragmentLfSha256": "566bed97ba2f680c1b41932f64b1e1a0a45c3a3950256b721e37aa8b13ce6bac"
+    },
+    {
+      "name": "keys",
+      "sourcePath": "scripts/audit-generated-agent-files.mjs",
+      "sourceFragment": "keys=['PAPER_STUDY_ENABLED','PAPER_STUDY_WORKER_ENABLED','PAPER_STUDY_MODELS_ENABLED','PAPER_STUDY_PUBLISH_ENABLED','AGENT_PAPER_SEMANTIC_ENABLED','AGENT_PAPER_RESEARCH_WORKER_ENABLED']",
+      "prefix": "const ",
+      "suffix": ";",
+      "sourceFragmentLfSha256": "b9f64bed61ae9f8b0c24dd078b518307e2d607cff1dca37a81f91b3b008b2642"
+    },
+    {
+      "name": "checkPaperOverlay",
+      "sourcePath": "scripts/audit-generated-agent-files.mjs",
+      "sourceFragment": "export function checkPaperOverlay(s,image){return s.image===image&&s.restart==='no'&&s.profiles?.includes('paper-disabled')&&keys.every(k=>s.environment?.[k]==='false')&&JSON.stringify(s.entrypoint)===JSON.stringify(['node','-e','process.exit(0)'])&&Array.isArray(s.command)&&s.command.length===0;}",
+      "prefix": "",
+      "suffix": "",
+      "sourceFragmentLfSha256": "2ae0536f8df96472e24f6dd2314b1330074bace907917249d7ac8437ee781a05"
+    }
+  ],
+  "header": "// Exact historical read-only command and closed-worker review contracts.\n// Importing or calling performs no host I/O or service/data mutation.\n",
+  "modulePath": "scripts/agent-public-historical-review-safety-contracts.mjs",
+  "moduleLfSha256": "9611c58865c2ee1f308984ba9f9a17102b4bea7a4aa0294b5de3f1ed1bb9e6bb",
+  "testRevisions": [
+    {
+      "path": "tests/platform/generate-agent-cutover-files.test.mjs",
+      "sourceBlob": "aaeac0e38cb8e0e86d4c9af024268591dfd68e94",
+      "previousLfSha256": "6cdf205df48320a21847cf451e6e0f729c104a7d8d5fc62e719565a947df36c4",
+      "lfSha256": "271df7cd8e4ba3d6df928d8cd6e14f6bc011a5f50691926b421ddf4cb3290a51",
+      "importReplacements": [
+        {
+          "from": "../../scripts/generate-agent-cutover-files.mjs",
+          "to": "../../scripts/agent-public-historical-review-safety-contracts.mjs"
+        }
+      ],
+      "change": "Only import paths change; all original test names, bodies and assertions remain byte-identical."
+    },
+    {
+      "path": "tests/platform/audit-generated-agent-files.test.mjs",
+      "sourceBlob": "5ea8d570b7a07e025c4da506c5139d1f10698aa1",
+      "previousLfSha256": "1a7fd564972b2c77a706208f959975b851daeb54c2deebfdab8965657fa282a4",
+      "lfSha256": "39c34503b02629ea61e76b3353a551026747656fff9b62733be5e50b63697f84",
+      "importReplacements": [
+        {
+          "from": "../../scripts/audit-generated-agent-files.mjs",
+          "to": "../../scripts/agent-public-historical-review-safety-contracts.mjs"
+        }
+      ],
+      "change": "Only import paths change; all original test names, bodies and assertions remain byte-identical."
+    }
+  ],
+  "publicWindowSubset": null,
+  "historicalCommandStringsForReviewOnly": true,
+  "privateHostEntrypointsRestored": false,
+  "wholeHistoricalModulesCopied": false,
+  "executionAuthorized": false,
+  "fullRegressionAccepted": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

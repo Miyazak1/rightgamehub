@@ -1,4 +1,5 @@
 import {randomUUID} from 'node:crypto';
+import {assertPublicWorkAdmission,tryPublicWorkAdmission} from '../../../shared/publication-fence.mjs';
 import {withTransaction} from './database.mjs';
 import {interactionFail,interactionHash,interactionId} from './agent-interaction-contracts.mjs';
 import {parseBanterControl} from './agent-plugins/banter/contracts.mjs';
@@ -57,6 +58,7 @@ export class PostgresAgentInteractionRepository{
  async accept({agentId,origin,input,kind='message',parentId=null,onAccepted=null}){
   const identity=[agentId,origin.channel,origin.actorRef,origin.conversationRef,origin.eventRef,kind],id=interactionId(identity),hash=interactionHash(input);
   return withTransaction(this.pool,async c=>{
+   await assertPublicWorkAdmission(c);
    await c.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',['agent-interaction:'+id]);
    const prior=(await c.query('SELECT * FROM agent_interactions WHERE id=$1',[id])).rows[0];
    if(prior){if(prior.input_sha256!==hash||prior.parent_id!==parentId)interactionFail('AGENT_INTERACTION_REQUEST_CONFLICT',409);return prior;}
@@ -82,6 +84,7 @@ export class PostgresAgentInteractionRepository{
   return rows.flatMap(item=>[{role:'user',content:item.input_json.message},{role:'assistant',content:item.result_json.reply,requestId:item.id},...(item.task_result?[{role:'assistant',content:item.task_result.reply,requestId:item.task_id}]:[])]);
  }
  async claim(agentId,kind){return withTransaction(this.pool,async c=>{
+  if(!await tryPublicWorkAdmission(c))return null;
   const row=(await c.query(`SELECT * FROM agent_interactions WHERE agent_user_id=$1 AND CASE WHEN $2::boolean THEN kind='message' ELSE kind<>'message' END
    AND ((state IN ('queued','waiting') AND next_attempt_at<=now()) OR (state='running' AND lease_until<=now()))
    ORDER BY created_at,id FOR UPDATE SKIP LOCKED LIMIT 1`,[agentId,kind==='message'])).rows[0];if(!row)return null;

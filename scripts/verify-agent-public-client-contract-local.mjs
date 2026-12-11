@@ -1,0 +1,23 @@
+// Explicit installed parser path: no dependency install or source-tree fallback.
+import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {createRequire} from 'node:module';import {createHash} from 'node:crypto';
+import {createApiClient} from '../packages/platform-api-client/src/index.mjs';
+import {agentMemoryApi} from '../packages/platform-api-client/src/agent-memory.mjs';
+import {agentSessionsApi} from '../packages/platform-api-client/src/agent-sessions.mjs';
+import {communityApi} from '../packages/platform-api-client/src/community.mjs';
+import * as capabilities from '../packages/agent-capabilities/src/index.mjs';
+import * as execution from '../packages/agent-capabilities/src/execution.mjs';
+import {validAgentNavigation} from '../packages/platform-client/src/agent-navigation.mjs';
+import {catalogKeys} from '../packages/platform-client/src/i18n.mjs';
+const root=path.resolve(import.meta.dirname,'..'),parser=process.argv[2],out=process.argv[3];
+if(!parser||!out||process.argv.length!==4||!/^E:\\CodexData\\build\\Right\\/i.test(path.resolve(out))||fs.existsSync(out))throw Error('EXPLICIT_PARSER_AND_FRESH_OUTPUT_REQUIRED');
+const {parse}=createRequire(path.join(path.resolve(parser),'package.json'))('./lib/index.js'),sha=t=>createHash('sha256').update(t).digest('hex'),read=p=>fs.readFileSync(path.join(root,p),'utf8').replace(/\r\n?/g,'\n');
+const inventory=JSON.parse(read('docs/releases/agent-public-client-interface-inventory-20261204.json')),sdk=read(inventory.sourcePath),ast=parse(sdk,{sourceType:'module'}),fn=ast.program.body.find(n=>n.type==='ExportNamedDeclaration'&&n.declaration?.id?.name==='createApiClient').declaration,obj=fn.body.body.find(n=>n.type==='ReturnStatement').argument;
+const properties=obj.properties.filter(n=>n.type!=='SpreadElement');assert.deepEqual(properties.map(n=>n.key.name??n.key.value),inventory.publicApiMembers);
+for(const n of properties)assert.equal(sha(sdk.slice(n.start,n.end)),inventory.publicMemberLfSha256[n.key.name??n.key.value],'Original public API member changed');
+const expected=[...new Set([...inventory.publicApiMembers,...[agentMemoryApi,agentSessionsApi,communityApi].flatMap(f=>Object.keys(f(()=>{throw Error('REQUEST_MUST_NOT_RUN');})))])].sort();assert.deepEqual(Object.keys(createApiClient()).sort(),expected);
+for(const name of Object.keys(execution))assert.equal(capabilities[name],execution[name]);assert(capabilities.officialToolCapabilities.length===6);
+for(const tool of capabilities.officialToolCapabilities)assert(validAgentNavigation({kind:'navigate',capabilityId:tool.id,route:tool.launch.route}));
+for(const route of ['/tools/unknown-public-tool','/tools/paper-study','/tools/paper-layout','https://example.invalid','//outside.invalid','/tools/../admin'])assert.equal(validAgentNavigation({kind:'navigate',capabilityId:'fixture',route}),false);
+const admin=read('packages/platform-client/src/AgentAdmin.jsx');parse(admin,{sourceType:'module',plugins:['jsx']});assert(!/\bsemantic\b|Paper(?:FollowUp|Quality|Intake|Research|Discovery)|paperResearch|paperQuality|agent-paper-/.test(admin));
+for(const locale of ['zh-CN','en-US'])assert(!catalogKeys(locale).some(k=>/^tools\.paperStudy\./.test(k)));
+const result={result:'PUBLIC_CLIENT_SOURCE_CONTRACT_ACCEPTED',originalPublicApiMembersUnchanged:properties.length,runtimeSdkKeys:expected.length,publicToolRoutes:6,executionExportsPreserved:Object.keys(execution).length,managementJsxParsed:true,removedPrivateAliasesAbsent:true,privateMethodsAbsent:true,modelsInvoked:false,existingServicesChanged:false};fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'acceptance.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));

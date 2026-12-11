@@ -1,7 +1,7 @@
 // Disposable, disconnected smoke test of the exact deployed gateway image.
 // Does not mount a host path/login volume or start the image entrypoint.
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import {spawnSync} from 'node:child_process';
-import {processProbeCode} from './verify-napcat-mode-readonly.mjs';
+import {processProbeCode} from './agent-public-native-observation.mjs';
 const out=process.argv[2];if(!out||!path.resolve(out).toLowerCase().startsWith('e:\\codexdata\\build\\right\\agent-server-preflight\\')||fs.existsSync(out))throw Error('NEW_BUILD_DIRECTORY_REQUIRED');fs.mkdirSync(out,{recursive:true});
 const image='sha256:ac32edd020830d3f9437ef2e46e462b0ee02390a76bd19167848ad0b2a69412d',label='mooyu.qq.mode-test',value=crypto.randomBytes(10).toString('hex'),name='napcat-mode-test-'+value;
 const docker=(args,options={})=>{const r=spawnSync('docker',args,{encoding:'utf8',windowsHide:true,timeout:30000,maxBuffer:4*1024*1024,...options});if(r.status!==0)throw Error('LOCAL_DOCKER_'+args[0]+'_FAILED');return r.stdout?.trim()??'';};

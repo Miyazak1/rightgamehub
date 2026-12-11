@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {gatewayComparable,gatewayModeSequence,assertGatewayPorts,assertGatewayUlimits} from '../../scripts/repair-napcat-process-mode.mjs';
+import {gatewayComparable,gatewayModeSequence,assertGatewayPorts,assertGatewayUlimits} from '../../scripts/agent-public-native-gateway-contract.mjs';
 const fixture=()=>({Config:{Image:'old',Hostname:'generated',Env:['KEEP=yes','NAPCAT_DISABLE_MULTI_PROCESS=1'],Labels:{'com.docker.compose.config-hash':'old',keep:'same'},Cmd:['/app/load.cjs'],User:'1000'},HostConfig:{Binds:['login:/data:rw','config:/config:ro'],PortBindings:{'6099/tcp':[{HostIp:'127.0.0.1',HostPort:'16099'}]},ReadonlyRootfs:true,CapDrop:['ALL'],RestartPolicy:{Name:'unless-stopped'}},Mounts:[{Type:'volume',Name:'login',Source:'/volume',Destination:'/data',RW:true}],NetworkSettings:{Networks:{qq:{Aliases:['napcat','gateway']}}}});
 test('only the selected process flag may differ; native image, security, port and login volume remain protected',()=>{
  const old=fixture(),next=structuredClone(old);next.Config.Env=['NAPCAT_DISABLE_MULTI_PROCESS=0','KEEP=yes'];next.Config.Hostname='new-generated';next.Config.AttachStdout=true;next.Config.Labels['com.docker.compose.config-hash']='new';next.HostConfig.Binds.reverse();
@@ -10,6 +10,15 @@ test('both validated backups precede recreation; failure never continues or retr
  const steps=['preflight','record','warmBackup','recheck','stop','coldBackup','start','verify'];const seen=[];
  await gatewayModeSequence(Object.fromEntries(steps.map(s=>[s,async()=>seen.push(s)])));assert.deepEqual(seen,steps);
  for(const bad of steps){const log=[];await assert.rejects(gatewayModeSequence(Object.fromEntries(steps.map(s=>[s,async()=>{log.push(s);if(s===bad)throw Error('STOP');}]))));assert.deepEqual(log,steps.slice(0,steps.indexOf(bad)+1));}
+});
+test('native image identity and malformed or duplicate environment cannot pass the public projection',()=>{
+ const original=fixture();original.Image='sha256:original';
+ const changed=structuredClone(original);changed.Image='sha256:other';
+ assert.notDeepEqual(gatewayComparable(changed,'1'),gatewayComparable(original,'1'));
+ for(const mutate of [c=>c.Config.Env.push('KEEP=other'),c=>c.Config.Env.push('NAPCAT_DISABLE_MULTI_PROCESS=0'),c=>c.Config.Env.push('BROKEN'),c=>c.Config.Env.push('BAD-KEY=value')]){
+  const c=structuredClone(original);mutate(c);assert.throws(()=>gatewayComparable(c,'1'),/ENVIRONMENT_INVALID/);
+ }
+ assert.throws(()=>gatewayComparable(original,'unexpected'),/PROCESS_FLAG_INVALID/);
 });
 test('the existing local-only management port must match the full compose declaration before any stop',()=>{
  const c=fixture(),s={ports:[{target:6099,published:'16099',protocol:'tcp',host_ip:'127.0.0.1'}]};assert.doesNotThrow(()=>assertGatewayPorts(c,s));

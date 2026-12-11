@@ -49,19 +49,20 @@ export async function verifyExistingApiRestore(directory,{validateFile=()=>{}}={
     schemaOwnerAclAndOtherSQLMatched:true,allCopyDataMatched:true,priorEvidenceReused:true,priorRecord:directory,
     oldFailureRecordRetained:true,originalTargetRestarted:false,applicationStarted:false,oldTasksRetried:false,roleCredentialsRestored:false};
 }
-function outputFile(file,args) {
+function outputFile(file,args,timeout=600000) {
   const fd=fs.openSync(file,'wx',0o600);
-  try { docker(args,{encoding:null,stdio:['ignore',fd,'pipe'],timeout:600000}); }
+  try { docker(args,{encoding:null,stdio:['ignore',fd,'pipe'],timeout}); }
   finally { fs.closeSync(fd); }
 }
-function inputFile(file,args) {
+function inputFile(file,args,timeout=600000) {
   const fd=fs.openSync(file,'r');
-  try { docker(args,{encoding:null,stdio:[fd,'ignore','pipe'],timeout:600000}); }
+  try { docker(args,{encoding:null,stdio:[fd,'ignore','pipe'],timeout}); }
   finally { fs.closeSync(fd); }
 }
 const quoteRole=v=>{if(typeof v!=='string'||v.length<1||v.length>63||/[\x00-\x1f]/.test(v)) fail('ROLE_NAME_INVALID');return '"'+v.replaceAll('"','""')+'"';};
-export async function restoreOne({source,directory,label,inspectSource=inspect}) {
-  dbIdentifier(source.user);dbIdentifier(source.database);
+export async function restoreOne({source,directory,label,inspectSource=inspect,targetBootstrapUser=source.user,operationTimeoutMilliseconds=600000,onTargetCreated=()=>{}}) {
+  if(!['api','qq'].includes(label)||!Number.isSafeInteger(operationTimeoutMilliseconds)||operationTimeoutMilliseconds<1000||operationTimeoutMilliseconds>1800000||typeof onTargetCreated!=='function')fail('RESTORE_OPERATION_OPTIONS_INVALID');
+  dbIdentifier(source.user);dbIdentifier(source.database);dbIdentifier(targetBootstrapUser);
   if(['postgres','template0','template1'].includes(source.database)) fail('APPLICATION_DATABASE_REQUIRED');
   const c=inspectSource(source.container);
   if(!c.State.Running||!/^sha256:[a-f0-9]{64}$/.test(c.Image)) fail('SOURCE_POSTGRES_IDENTITY_REQUIRED');
@@ -76,40 +77,45 @@ export async function restoreOne({source,directory,label,inspectSource=inspect})
   const names=sqlJSON(source,"SELECT json_agg(rolname ORDER BY rolname) FROM pg_roles WHERE rolname !~ '^pg_'"),
     databaseMeta=sqlJSON(source,"SELECT row_to_json(t) FROM (SELECT pg_encoding_to_char(encoding) AS encoding,datcollate,datctype,pg_get_userbyid(datdba) AS owner FROM pg_database WHERE datname=current_database()) t");
   if(databaseMeta.encoding!=='UTF8'||!names.includes(source.user)) fail('DATABASE_ENCODING_OR_OWNER_REVIEW_REQUIRED');
+  if(targetBootstrapUser!==source.user&&names.includes(targetBootstrapUser))fail('NEW_TARGET_BOOTSTRAP_ROLE_REQUIRED');
   const id=crypto.randomBytes(8).toString('hex'),name='agent-restore-drill-'+label+'-'+id,volume=name+'-data',
     dump=path.join(directory,label+'.dump'),redump=path.join(directory,label+'-restored.dump'),
     firstSQL=path.join(directory,label+'-original.private.sql'),secondSQL=path.join(directory,label+'-restored.private.sql'),
     credentials=path.join(directory,label+'-target.private.env');
   // New target authentication only. Production credentials are never copied.
-  fs.writeFileSync(credentials,'POSTGRES_USER='+source.user+'\nPOSTGRES_PASSWORD='+crypto.randomBytes(32).toString('hex')+'\nPOSTGRES_DB=postgres\n',{flag:'wx',mode:0o600});
+  fs.writeFileSync(credentials,'POSTGRES_USER='+targetBootstrapUser+'\nPOSTGRES_PASSWORD='+crypto.randomBytes(32).toString('hex')+'\nPOSTGRES_DB=postgres\n',{flag:'wx',mode:0o600});
   const startedAt=new Date().toISOString();
-  outputFile(dump,['exec',source.container,'pg_dump','-U',source.user,'-d',source.database,'--format=custom','--lock-wait-timeout=5s']);
+  outputFile(dump,['exec',source.container,'pg_dump','-U',source.user,'-d',source.database,'--format=custom','--lock-wait-timeout=5s'],operationTimeoutMilliseconds);
   if(inspectSource(source.container).Id!==c.Id||fileHash(dump).length!==64) fail('SOURCE_CHANGED_DURING_BACKUP');
   const backup={sha256:fileHash(dump),bytes:fs.statSync(dump).size,startedAt,completedAt:new Date().toISOString()};
   writeNew(path.join(directory,label+'-backup.json'),backup);
   if(docker(['ps','-a','--filter','name=^/'+name+'$','-q'])||docker(['volume','ls','--filter','name=^'+volume+'$','-q'])) fail('TARGET_ALREADY_EXISTS');
   docker(['volume','create','--label','codex.restore-drill='+id,volume]);
   if(JSON.parse(docker(['volume','inspect',volume]))[0].Labels?.['codex.restore-drill']!==id) fail('NEW_VOLUME_OWNER_MISMATCH');
-  let targetId=null;
+  let targetId=null,phase='create-target';
   try {
     targetId=docker(['create','--name',name,'--label','codex.restore-drill='+id,'--network','none','--restart','no','--memory','512m','--cpus','0.5','--pids-limit','256','--env-file',credentials,'--mount','type=volume,source='+volume+',target=/var/lib/postgresql/data','--pull','never',c.Image]);
+    const created=inspect(targetId);
+    if(created.Id!==targetId||created.Name!=='/'+name||created.State.Running||created.Image!==c.Image||created.HostConfig.NetworkMode!=='none'||created.HostConfig.RestartPolicy?.Name!=='no'||Object.keys(created.HostConfig.PortBindings??{}).length||created.Config.Labels['codex.restore-drill']!==id||created.Mounts.length!==1||created.Mounts[0].Name!==volume||created.Mounts[0].Destination!=='/var/lib/postgresql/data'||created.Mounts[0].RW!==true)fail('TARGET_ISOLATION_FAILED');
+    await onTargetCreated(Object.freeze({id:targetId,name,volume,sourceImage:c.Image,ownershipLabel:id,network:'none',publishedPorts:0}));phase='start-target';
     docker(['start',targetId]);let ready=false;
     // TCP is disabled during the image entrypoint's temporary init server.
-    for(let i=0;i<90;i++) { try { docker(['exec',targetId,'pg_isready','-h','127.0.0.1','-U',source.user,'-d','postgres']);ready=true;break; }catch { await wait(1000); } }
+    for(let i=0;i<90;i++) { try { docker(['exec',targetId,'pg_isready','-h','127.0.0.1','-U',targetBootstrapUser,'-d','postgres']);ready=true;break; }catch { await wait(1000); } }
     if(!ready) fail('ISOLATED_POSTGRES_NOT_READY');
     const target=inspect(targetId);
-    if(target.Image!==c.Image||target.HostConfig.NetworkMode!=='none'||Object.keys(target.HostConfig.PortBindings??{}).length||target.Config.Labels['codex.restore-drill']!==id||target.Mounts.length!==1||target.Mounts[0].Name!==volume) fail('TARGET_ISOLATION_FAILED');
-    const psql=statement=>docker(['exec',targetId,'psql','-X','-v','ON_ERROR_STOP=1','-U',source.user,'-d','postgres','-c',statement]);
-    for(const role of names) if(role!==source.user) psql('CREATE ROLE '+quoteRole(role)+' NOLOGIN');
+    if(target.Name!=='/'+name||target.Image!==c.Image||target.HostConfig.NetworkMode!=='none'||target.HostConfig.RestartPolicy?.Name!=='no'||Object.keys(target.HostConfig.PortBindings??{}).length||target.Config.Labels['codex.restore-drill']!==id||target.Mounts.length!==1||target.Mounts[0].Name!==volume||target.Mounts[0].Destination!=='/var/lib/postgresql/data'||target.Mounts[0].RW!==true) fail('TARGET_ISOLATION_FAILED');
+    const psql=statement=>docker(['exec',targetId,'psql','-X','-v','ON_ERROR_STOP=1','-U',targetBootstrapUser,'-d','postgres','-c',statement]);
+    for(const role of names) if(role!==targetBootstrapUser) psql('CREATE ROLE '+quoteRole(role)+' NOLOGIN');
     // --create preserves database-level locale/provider, owner, ACL, comments
     // and per-database settings too. It can only create inside this new target.
     // --create cannot be combined with --single-transaction; a partial failed
     // target is stopped and retained, never promoted or retried.
-    inputFile(dump,['exec','-i',targetId,'pg_restore','-U',source.user,'-d','postgres','--create','--exit-on-error']);
-    outputFile(redump,['exec',targetId,'pg_dump','-U',source.user,'-d',source.database,'--format=custom']);
+    phase='restore-archive';inputFile(dump,['exec','-i',targetId,'pg_restore','-U',targetBootstrapUser,'-d','postgres','--create','--exit-on-error'],operationTimeoutMilliseconds);
+    phase='redump-restored';outputFile(redump,['exec',targetId,'pg_dump','-U',targetBootstrapUser,'-d',source.database,'--format=custom'],operationTimeoutMilliseconds);
+    phase='decode-archives';
     for(const [input,output] of [[dump,firstSQL],[redump,secondSQL]]) {
       const inputFd=fs.openSync(input,'r'),outputFd=fs.openSync(output,'wx',0o600);
-      try { docker(['exec','-i',targetId,'pg_restore','--create','--file=-'],{encoding:null,stdio:[inputFd,outputFd,'pipe'],timeout:600000}); }
+      try { docker(['exec','-i',targetId,'pg_restore','--create','--file=-'],{encoding:null,stdio:[inputFd,outputFd,'pipe'],timeout:operationTimeoutMilliseconds}); }
       finally { fs.closeSync(inputFd);fs.closeSync(outputFd); }
     }
     const a=await dumpFingerprint(firstSQL,{normalizeChecks:true}),b=await dumpFingerprint(secondSQL,{normalizeChecks:true}),matched=compareDumps(a,b,{allowCheckNormalization:true});
@@ -122,7 +128,10 @@ export async function restoreOne({source,directory,label,inspectSource=inspect})
       schemaOwnerAclAndOtherSQLMatched:true,allCopyDataMatched:true,retainedBackup:true,
       strictSchemaMatched:a.schemaSha256===b.schemaSha256,normalizedSchemaMatched:a.checkNormalization.schemaSha256===b.checkNormalization.schemaSha256,
       checkNormalizationVersion:CHECK_NORMALIZATION_VERSION,normalizedCheckCount:a.checkNormalization.checkCount,
-      applicationStarted:false,oldTasksRetried:false,roleCredentialsRestored:false};
+      distinctTargetBootstrapUser:targetBootstrapUser!==source.user,
+      operationTimeoutMilliseconds,applicationStarted:false,oldTasksRetried:false,roleCredentialsRestored:false};
+  } catch(error) {
+    const e=error instanceof Error?error:Error('RESTORE_OPERATION_FAILED');e.restorePhase=phase;throw e;
   } finally {
     // Never stop a pre-existing object or remove any data. Failed targets remain for review.
     if(targetId) { const t=inspect(targetId);if(t.Id!==targetId||t.Config.Labels?.['codex.restore-drill']!==id) fail('OWNED_TARGET_IDENTITY_CHANGED');if(t.State.Running) docker(['stop','--time','20',targetId]); }

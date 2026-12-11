@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "agent-public-historical-readonly-window-acceptance-v1",
+  "date": "2026-12-09",
+  "result": "PUBLIC_HISTORICAL_READONLY_WINDOW_CONTRACTS_SCOPED_ACCEPTED",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "implementationAndVerificationLfSha256": {
+    "scripts/agent-public-historical-readonly-window-contracts.mjs": "b929ad41dcc675504303972d4a87d1b0bfe65c45c6d13ca38e1b6408e97eb10c",
+    "docs/releases/agent-public-historical-readonly-window-extraction-20261209.json": "ebe2e84396c601e97e7e23228bac570b17b71d0f6d12e4c7cbbd63ff547799f9",
+    "tests/platform/qq-websocket-window-readonly.test.mjs": "0e4c85bb3047b293e2d684ba5af82eba2e8b948f0ebb92f89c3e2ed5c16afae9",
+    "tests/platform/qq-websocket-outbox-readonly.test.mjs": "d9a7e183bf549dc3ac1a596c481ee604d88b04612b018e5096c2737319dfb16f"
+  },
+  "fixedGitOriginsVerified": 3,
+  "exactDeclarations": 4,
+  "reviewedPublicSubsets": 1,
+  "publicWindowSubset": {
+    "originalRows": 15,
+    "publicRows": 12,
+    "privateRowsExcluded": 3,
+    "originalCollectorBodyUnchanged": true
+  },
+  "importOnlyTestRevisions": true,
+  "historicalTestBodiesUnchanged": true,
+  "combinedWindows": {
+    "proof": {
+      "path": "E:/CodexData/temp/agent-public-readonly-review-contracts-20261209-t1-windows.tap",
+      "sha256": "d6cc6c7f88563097a9aa7b6598392b41c100161174b5909dad63c68ec2cad566"
+    },
+    "tests": 9,
+    "pass": 9,
+    "fail": 0,
+    "skipped": 0
+  },
+  "combinedLinux": {
+    "proof": {
+      "path": "E:/CodexData/temp/agent-public-readonly-review-contracts-20261209-t1-linux.tap",
+      "sha256": "27d9d9ca53701ea45edfed79ac52e834aad29ebd5ff0a49f483cc6aad4eb7b57"
+    },
+    "tests": 9,
+    "pass": 9,
+    "fail": 0,
+    "skipped": 0,
+    "image": "sha256:922aaf4a4f57d718f2245b76df63c7f3f321e4ca6279e516baaf28714910d421",
+    "network": "none",
+    "readOnlyFixtureOverlay": [
+      "tests/platform/generate-agent-cutover-files.test.mjs",
+      "tests/platform/audit-generated-agent-files.test.mjs",
+      "scripts/agent-public-historical-review-safety-contracts.mjs",
+      "tests/platform/qq-websocket-window-readonly.test.mjs",
+      "tests/platform/qq-websocket-outbox-readonly.test.mjs",
+      "scripts/agent-public-historical-readonly-window-contracts.mjs",
+      "scripts/agent-public-historical-outbox-classification.mjs",
+      "scripts/agent-public-historical-window-proof-contracts.mjs"
+    ]
+  },
+  "dependencyLfSha256": {
+    "scripts/agent-public-historical-outbox-classification.mjs": "905199242e362521061be164c4fa883c7f09e073b4ac4e708dff34410ab186aa",
+    "scripts/agent-public-historical-window-proof-contracts.mjs": "a680d0e25bd77d27dca59ba4ea6909c24f541e44763e0b3c7528256ea6b19679"
+  },
+  "closedWorkerFlagsPreserved": true,
+  "publicLedgersOnly": true,
+  "historicalCommandTextNotACurrentDeploymentCommand": true,
+  "commandStringsExecuted": false,
+  "liveDatabaseQueriesExecuted": false,
+  "hostEntrypointInvoked": false,
+  "applicationSourceChanged": false,
+  "privateHostEntrypointsRestored": false,
+  "existingServicesChanged": false,
+  "onlineTouched": false,
+  "modelsInvoked": false,
+  "oldTasksRetried": false,
+  "fullRegressionAccepted": false,
+  "candidateGateIntegrationPending": false,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "sourceBoundaryObservation": {
+    "proof": {
+      "path": "E:/CodexData/temp/agent-public-candidate-readonly-review-20261209-t1/acceptance.json",
+      "sha256": "fe31984889ab2453b291dbe765f27adc6220187933a806b2716e0f32cda32455"
+    },
+    "sourceBoundaryPhasePassed": true,
+    "fullCandidateAccepted": false,
+    "nativeProcessExit": 2,
+    "originalDecisions": 799,
+    "deliveryFiles": 798,
+    "originalSourceBlobsRetained": 748,
+    "reviewedSelectedSourceRevisions": 50,
+    "reviewedEntrySourceRevisions": 4,
+    "registeredSelectedRevisions": 42,
+    "contractModules": 11,
+    "exactDeclarations": 64,
+    "reviewedPublicSubsets": 1,
+    "originalMainMigrations": 69,
+    "excludedMigrations": 11,
+    "unexpectedChangedFiles": 0
+  }
+}

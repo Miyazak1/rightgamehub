@@ -1,6 +1,6 @@
 // Generates review files only. It never runs stop/up/migrate/bootstrap/login.
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import{spawnSync}from'node:child_process';import{pathToFileURL}from'node:url';
-import{Cutover,composeArgs,fingerprint,PAPER_KEYS,WINDOW_QUERIES,SCHEDULE_INVARIANT_SQL}from'./agent-server-cutover.mjs';
+import{PublicEntryReviewReader as Cutover,composeArgs,fingerprint,PAPER_KEYS,WINDOW_QUERIES,SCHEDULE_INVARIANT_SQL,ENTRY_REVIEW_SOURCE_FILES}from'./agent-public-entry-review-reader.mjs';
 import{ENTRY_OUTBOX_SQL,assessEntryOutbox}from'./agent-production-entry-window.mjs';
 const sha=x=>crypto.createHash('sha256').update(x).digest('hex'),quote=x=>"'"+x.replaceAll("'","'\\''")+"'";
 const env=c=>Object.fromEntries(c.Config.Env.map(x=>{const i=x.indexOf('=');return[x.slice(0,i),x.slice(i+1)];}));
@@ -110,7 +110,7 @@ export function planEntryRelease(releaseDir,specFile,record,{run}={}){
  const locks=spec.oldLockFiles.map(file=>({file,sha256:sha(fs.readFileSync(file))}));
  const manifestPath=path.join(releaseDir,'release-manifest.json');
  const hostTool=path.join(import.meta.dirname,'agent-shared-entry-release-plan.mjs');
- const hostToolHashes=Object.fromEntries(['agent-shared-entry-release-plan.mjs','agent-server-cutover.mjs','agent-production-entry-window.mjs'].map(name=>{const file=path.join(import.meta.dirname,name);return[file,sha(fs.readFileSync(file))];}));
+ const hostToolHashes=Object.fromEntries(['agent-shared-entry-release-plan.mjs',...ENTRY_REVIEW_SOURCE_FILES].map(name=>{const file=path.join(import.meta.dirname,name);return[file,sha(fs.readFileSync(file))];}));
  const state={schemaVersion:'agent-entry-review-record-v1',composeContextVersion:2,spec,roles,protectedRoles,guards,qqGuards,counts,locks,sourceFileHashes,composeEnvironment,hostToolHashes,manifestPath,manifestSha256:sha(fs.readFileSync(manifestPath)),createdAt:new Date().toISOString()};
  fs.mkdirSync(record,{recursive:true,mode:0o700});fs.writeFileSync(path.join(record,'state.private.json'),JSON.stringify(state,null,2),{mode:0o600});
  for(const r of roles){for(const prefix of['target','compat'])fs.writeFileSync(path.join(record,prefix+'-'+r.role+'.json'),JSON.stringify(entryOverlay(r.role,r.compose.service,manifest.images[r.role==='executor'?'api':r.role].id,prefix==='compat'?'guarded-compat':spec.mode,r.environment),null,2),{mode:0o600});for(const file of r.compose.files){const target=path.join(record,sha(file)+'.compose.private');fs.copyFileSync(file,target);fs.chmodSync(target,0o600);}}
@@ -123,7 +123,7 @@ export function planEntryRelease(releaseDir,specFile,record,{run}={}){
 }
 function verifyRecordFiles(s){
  if(s.composeContextVersion!==2)throw Error('ENTRY_COMPOSE_CONTEXT_VERSION_REQUIRED');
- if(!s.hostToolHashes||Object.keys(s.hostToolHashes).length!==3)throw Error('ENTRY_HOST_TOOL_PROOF_REQUIRED');
+ if(!s.hostToolHashes||Object.keys(s.hostToolHashes).length!==1+ENTRY_REVIEW_SOURCE_FILES.length)throw Error('ENTRY_HOST_TOOL_PROOF_REQUIRED');
  for(const[file,expected]of Object.entries(s.hostToolHashes))if(sha(fs.readFileSync(file))!==expected)throw Error('ENTRY_HOST_TOOL_CHANGED');
  if(sha(fs.readFileSync(s.manifestPath))!==s.manifestSha256)throw Error('ENTRY_RELEASE_MANIFEST_CHANGED');
  for(const[file,expected]of Object.entries(s.sourceFileHashes))if(sha(fs.readFileSync(file))!==expected)throw Error('ENTRY_ORIGINAL_COMPOSE_OR_SECRET_CHANGED');

@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "agent-public-versioned-backup-acceptance-v1",
+  "date": "2026-12-04",
+  "result": "LOCAL_PUBLIC_VERSIONED_BACKUP_COMPONENT_ACCEPTED",
+  "revisionManifest": {
+    "path": "docs/releases/agent-public-versioned-backup-revisions-20261204.json",
+    "sha256": "66389766da36fd19d7be783996acfb2c126e60d8db6d2ae1a32eaabf14233ed0"
+  },
+  "unitTests": {
+    "tests": 4,
+    "pass": 4,
+    "fail": 0,
+    "skipped": 0,
+    "path": "E:/CodexData/temp/agent-public-versioned-backup-units-20261204-t1/tests.tap",
+    "sha256": "4b15b2656c9790222bd2ce0b11337fc3513bf8f5289d48316bedefc80f28e3d4"
+  },
+  "proof": {
+    "result": "PUBLIC_VERSIONED_BACKUP_AND_ISOLATED_RESTORE_LOCAL_ACCEPTED",
+    "records": [
+      {
+        "role": "api",
+        "postgres": "16",
+        "ordinarySourceRole": true,
+        "sourceId": "a30c909f84b588b0badb56ea34232e9bf331d20a7ef1ddbb688c50cfe36fd6a8",
+        "targetId": "9b5587edf15008b252fcf24c066855fcdd341a56ee4c2912d4fc3abaf4d80a8c",
+        "tableRowsRestored": 2,
+        "sequenceRestored": true,
+        "constraintsRestored": true,
+        "originalDataUnchanged": true
+      },
+      {
+        "role": "qq",
+        "postgres": "17",
+        "ordinarySourceRole": true,
+        "sourceId": "ba3734cc949fb40ea28f2f68f7d75c0105a940bedd988995a778ea00899ea7f6",
+        "targetId": "93e3106ab208d00a5f9d6e7af9e7ba493f4a40955ab0504568a628c443297814",
+        "tableRowsRestored": 2,
+        "sequenceRestored": true,
+        "constraintsRestored": true,
+        "originalDataUnchanged": true
+      }
+    ],
+    "proof": {
+      "directory": "E:\\CodexData\\build\\Right\\agent-public-versioned-backup-20261204-t2\\backup-new-version",
+      "receiptFile": "E:\\CodexData\\build\\Right\\agent-public-versioned-backup-20261204-t2\\backup-new-version\\backup.private.json",
+      "receiptSha256": "157a17b2b06ba2dc12c5ffd62b296745096ff590c5fc357c5de9925cb23ba702",
+      "backups": 2,
+      "catalogsReadable": true,
+      "crossDatabaseAtomic": false,
+      "restoreTested": false
+    },
+    "realHostBarrierAndDatabaseFence": true,
+    "simulatedWriterProcesses": true,
+    "actualApplicationPromotionTested": false,
+    "sourceDatabasesFreshFixtures": true,
+    "existingServicesChanged": false,
+    "onlineTouched": false,
+    "modelsInvoked": false,
+    "oldTasksRetried": false,
+    "crossDatabaseAtomic": false,
+    "clusterRoleCredentialsRestored": false,
+    "externalVolumesCovered": false,
+    "readyToMerge": false,
+    "readyToDeploy": false
+  },
+  "proofFile": {
+    "path": "E:/CodexData/build/Right/agent-public-versioned-backup-20261204-t2/acceptance.json",
+    "sha256": "e5cf7f02b2fd1a939c437e0aafc418cba73b64ab8f4699f1159df2d7ec77dfb0"
+  },
+  "fixtureScope": {
+    "sourcePostgres": [
+      "16",
+      "17"
+    ],
+    "ordinaryExportRoles": true,
+    "newSourceAndTargetContainersOnly": true,
+    "fixtureRowsPerDatabase": 2,
+    "applicationSchemaSeeded": false,
+    "clusterCredentialsRestored": false,
+    "externalVolumesCovered": false
+  },
+  "priorFailedAttempt": {
+    "path": "E:/CodexData/build/Right/agent-public-versioned-backup-20261204-t1/acceptance.json",
+    "code": "AGENT_PUBLIC_FENCE_DISTINCT_DATABASES_REQUIRED",
+    "accepted": false
+  },
+  "uncovered": [
+    "full application/public catalog restoration and promotion combination",
+    "compatibility rollback preserving governed memory",
+    "full host profile and original Compose execution validation",
+    "remote CI and fresh real QQ/model on candidate",
+    "long-term real connection stability",
+    "actual production execution"
+  ],
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "onlineTouched": false,
+  "modelsInvoked": false,
+  "oldTasksRetried": false
+}

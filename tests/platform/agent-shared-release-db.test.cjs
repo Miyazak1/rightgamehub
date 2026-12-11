@@ -4,7 +4,9 @@ test('packaged shared migration preserves exact 166 through 169 baselines and ro
  assert.equal(process.env.QA_LEDGER_TEST_ISOLATED,'1');assert.equal(url.hostname,'127.0.0.1');assert.match(url.pathname,/^\/qa_ledger_test_[a-f0-9]{32}$/);
  const {Pool}=createRequire('/app/apps/api/package.json')('pg'),admin=new Pool({connectionString:url.href,max:1});
  const {applyMigrations}=await import('/app/apps/api/src/migrations.mjs'),{applySharedMigration}=await import('/app/scripts/migrate-agent-shared-only.mjs');
- const source='/app/apps/api/migrations',all=(await fs.readdir(source)).filter(f=>/^\d{4}_.*\.sql$/.test(f));let databases=0,oldTablesVerified=0;
+ // Retain the original sequential migration family only in an explicit QA
+ // fixture. The strict public stream is validated by its own contract suites.
+ const source=process.env.COMMON_LEGACY_FIXTURE_CATALOG;assert.equal(source,'/legacy-fixture');const all=(await fs.readdir(source)).filter(f=>/^\d{4}_.*\.sql$/.test(f));let databases=0,oldTablesVerified=0;
  const snapshot=async pool=>{const names=(await pool.query("SELECT tablename FROM pg_tables WHERE schemaname='public' AND tablename<>'schema_migrations' ORDER BY tablename")).rows;const hashes={};for(const{tablename}of names)hashes[tablename]=(await pool.query('SELECT md5(coalesce(jsonb_agg(to_jsonb(t) ORDER BY to_jsonb(t)::text)::text,\'[]\')) h FROM "'+tablename.replaceAll('"','""')+'" t')).rows[0].h;return hashes;};
  try{
   for(const baseline of[166,167,168,169]){

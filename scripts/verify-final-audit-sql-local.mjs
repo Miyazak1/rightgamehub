@@ -2,7 +2,8 @@
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import assert from 'node:assert/strict';import {spawnSync} from 'node:child_process';
 import {SCHEDULE_AUDIT_SQL} from './agent-schedule-audit-sql.mjs';
 import {OUTBOX_SUMMARY_SQL,OUTBOX_DETAILS_SQL,classifyPendingEvent} from './diagnose-final-audit-readonly.mjs';
-import {OUTBOX_WINDOW_SQL,assessOutboxWindow,legacyQQParticipantStatements} from './agent-server-cutover.mjs';
+import {OUTBOX_WINDOW_SQL} from './agent-public-historical-outbox-classification.mjs';
+import {assessOutboxWindow,legacyQQParticipantStatements} from './agent-public-historical-window-proof-contracts.mjs';
 const out=path.resolve(process.argv[2]??'');if(!process.argv[2]||!out.toLowerCase().startsWith('e:\\codexdata\\build\\right\\agent-server-preflight\\')||fs.existsSync(out))throw Error('NEW_LOCAL_E_DIRECTORY_REQUIRED');fs.mkdirSync(out);
 const task='audit-sql-'+crypto.randomBytes(5).toString('hex'),name=task+'-pg';let made=false,result;
 const run=(args,options={})=>{const r=spawnSync('docker',args,{encoding:'utf8',timeout:90000,maxBuffer:8*1024*1024,...options});if(r.status!==0)throw Error('LOCAL_SQL_TEST_FAILED');return r.stdout.trim();};

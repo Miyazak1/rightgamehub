@@ -1,0 +1,225 @@
+{
+  "schemaVersion": "agent-public-broad-regression-followup-v1",
+  "date": "2026-12-04",
+  "status": "in-progress-not-accepted",
+  "unitProbe": {
+    "result": "PUBLIC_REGRESSION_PROBE_REVIEW_REQUIRED",
+    "image": "sha256:7c67b1b064cfe91cb94663ae7ac09484e24ea3dee93f0d14d80be372df6c68c8",
+    "unitFiles": 82,
+    "databaseFilesPending": 23,
+    "exitCode": 1,
+    "tests": 315,
+    "pass": 283,
+    "fail": 25,
+    "cancelled": 0,
+    "skipped": 7,
+    "existingServicesChanged": false,
+    "network": "none",
+    "modelsInvoked": false,
+    "onlineTouched": false,
+    "readyToMerge": false,
+    "readyToDeploy": false
+  },
+  "databaseProbe": {
+    "files": 24,
+    "passedFiles": 20,
+    "failedFiles": [
+      {
+        "file": "tests/platform/github-search-online-sql-db.test.cjs",
+        "exitCode": 1,
+        "error": null,
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      {
+        "file": "tests/platform/qq-independent-release-db.test.cjs",
+        "exitCode": 1,
+        "error": null,
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      {
+        "file": "tests/platform/qq-observation-release-db.test.cjs",
+        "exitCode": 1,
+        "error": null,
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      {
+        "file": "tests/platform/qq-websocket-outbox-db.test.mjs",
+        "exitCode": 1,
+        "error": null,
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    ]
+  },
+  "unitFailureLines": [
+    "not ok 19 - tests/platform/agent-production-release.test.mjs",
+    "not ok 23 - tests/platform/agent-release-backup.test.mjs",
+    "not ok 30 - tests/platform/agent-shared-release-compose-context.test.mjs",
+    "not ok 31 - tests/platform/agent-shared-release.test.mjs",
+    "not ok 36 - tests/platform/authorized-agent-upgrade.test.mjs",
+    "not ok 37 - tests/platform/final-audit-diagnostic.test.mjs",
+    "not ok 38 - tests/platform/generate-agent-cutover-files.test.mjs",
+    "not ok 39 - tests/platform/github-search-online-update.test.mjs",
+    "not ok 166 - scopes release pins current base, two-role updater and new records without registration, old runtime or retries",
+    "not ok 167 - generated rollback command uses the verified private runtime and shared lock; rejects other versions and injected paths",
+    "not ok 169 - recovery release pins the live scopes base and cannot roll back through an earlier release directory",
+    "not ok 47 - tests/platform/napcat-process-mode.test.mjs",
+    "not ok 50 - tests/platform/outbox-window-proof.test.mjs",
+    "not ok 52 - tests/platform/qq-auth-recovery-sequence.test.mjs",
+    "not ok 240 - group worker updater pins exact live base and checks runtime and source before stop, without old Node entry",
+    "not ok 241 - group rollback is executable shell and rejects old stages, records, unverified runtimes and injection",
+    "not ok 61 - tests/platform/qq-independent-release.test.mjs",
+    "not ok 66 - tests/platform/qq-native-reception-recovery.test.mjs",
+    "not ok 256 - a hanging member query leaves time for the same-account group-list fallback and cannot discard successful login reads",
+    "not ok 69 - tests/platform/qq-observation-release.test.mjs",
+    "not ok 284 - new GitHub updater can enforce a pre-update native snapshot and post-update stable window without altering frozen artifacts",
+    "not ok 75 - tests/platform/qq-websocket-outbox-readonly.test.mjs",
+    "not ok 77 - tests/platform/qq-websocket-window-readonly.test.mjs",
+    "not ok 79 - tests/platform/scheduler-compat-switch.test.mjs",
+    "not ok 82 - tests/platform/three-live-backups.test.mjs"
+  ],
+  "skippedLines": [
+    "ok 14 - explicit real-model local acceptance: current and quoted nonces remain distinct through V2 # SKIP",
+    "ok 220 - compatible switch preserves credentials and mounts, rejects drift, and rolls back interrupted cutovers # SKIP",
+    "ok 221 - actual Compose rendering keeps the token literal and replaces old image defaults and login mount # SKIP",
+    "ok 222 - compatible profile merge preserves native and legacy files and rejects conflicting identities # SKIP",
+    "ok 248 - incident and recent SQL execute against isolated PostgreSQL; read-only collection leaves records unchanged # SKIP",
+    "ok 262 - Linux host guardian persists its circuit breaker, fully verifies backups and starts only the same simulated gateway # SKIP",
+    "ok 312 - actual pinned original modules receive only the isolation filter and heartbeat advertisement # SKIP"
+  ],
+  "syntheticSocketSoak": {
+    "result": "QQ_SOCKET_SOAK_ACCEPTED",
+    "elapsedMilliseconds": 180000,
+    "reconnectCycles": 60,
+    "nativeSamples": 37,
+    "statusReads": 60000,
+    "uniqueSyntheticMessages": 60,
+    "duplicateFrames": 9,
+    "wrongGroupIgnored": 4,
+    "acknowledgedSends": 59,
+    "uncertainSends": 1,
+    "pendingActions": 0,
+    "peakSocketClients": 1,
+    "backendTaskStayedBlocked": true,
+    "nativeBackend": "synthetic; real sampling timers",
+    "banterAdmissionEnabled": false,
+    "modeProbes": 0,
+    "modeOutagesIgnored": 0,
+    "modeBackend": "disabled",
+    "realQQLoginUsed": false,
+    "realModelCalls": 0,
+    "oldTasksRetried": false
+  },
+  "supplemental": [
+    {
+      "path": "E:/CodexData/temp/agent-public-deadline-repeat-20261204-t1/acceptance.json",
+      "sha256": "88bb66b9732121237e7457579b96f63d33cf04c0a078907b4defd5a4058cf8c6",
+      "receipt": {
+        "result": "SYNTHETIC_DEADLINE_COLD_PROCESS_REPEAT_ACCEPTED",
+        "records": [
+          {
+            "run": 1,
+            "exitCode": 0,
+            "tests": 5,
+            "pass": 5,
+            "fail": 0,
+            "skipped": 0
+          },
+          {
+            "run": 2,
+            "exitCode": 0,
+            "tests": 5,
+            "pass": 5,
+            "fail": 0,
+            "skipped": 0
+          },
+          {
+            "run": 3,
+            "exitCode": 0,
+            "tests": 5,
+            "pass": 5,
+            "fail": 0,
+            "skipped": 0
+          }
+        ],
+        "image": "sha256:3111a7b77c6d4806d02c5813b33749227858eee9a88273c2321df80f6105145a",
+        "productionTimeoutChanged": false,
+        "modelsInvoked": false,
+        "realQQUsed": false
+      }
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-authority-data-20261204-t1/probe.json",
+      "sha256": "dc27540b34abd1bc79ca51243e678dd80192980affff004ccb7d75b78fc979f8",
+      "receipt": {
+        "result": "PUBLIC_DATABASE_PROBE_PASSED_REMAINING_SCOPE_PENDING",
+        "image": "sha256:3111a7b77c6d4806d02c5813b33749227858eee9a88273c2321df80f6105145a",
+        "postgres": "sha256:b8faeff7712663c2773a190181e1246e37e364b887611c04658c28b44e2408fe",
+        "records": [
+          {
+            "file": "tests/platform/agent-memory-lifecycle-db.test.cjs",
+            "exitCode": 0,
+            "error": null,
+            "tests": 55,
+            "pass": 55,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0
+          }
+        ],
+        "originalDatabaseFiles": 24,
+        "fullOriginalDatabaseSuite": false,
+        "requestedSubset": "tests/platform/agent-memory-lifecycle-db.test.cjs",
+        "existingServicesChanged": false,
+        "network": "none",
+        "modelsInvoked": false,
+        "onlineTouched": false,
+        "readyToMerge": false,
+        "readyToDeploy": false
+      }
+    }
+  ],
+  "notes": [
+    "Full 82-file run remains failed; no manual subtraction of the separately fixed deadline case.",
+    "Three existing historical shell/scan fixtures are now indexed into QA only; executable paths are fresh container tmpfs, never host /root or /www mounts.",
+    "Image-export fixture capacity is explicitly synthetic in both success and low-space cases; production export script unchanged.",
+    "Nine historical authority tuples preserved exactly in test data; paper runtime remains closed and no production grant is inserted.",
+    "Final boundary integration, old operational contracts, application promotion/rollback and final full regression remain pending."
+  ],
+  "receipts": [
+    {
+      "path": "E:/CodexData/build/Right/agent-public-regression-probe-20261204-t4/probe.json",
+      "sha256": "0de65a2e0325a96a54b1e32c131d8ca2ccb5654841feb2ad1b9467032c753907"
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-regression-probe-20261204-t4/units.tap",
+      "sha256": "7fa4ad336bdb27a2ef62948da3de2dd5d6193be37773f3cfd57309544abf938d"
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-database-probe-20261204-t4/probe.json",
+      "sha256": "1b8ca6f218edcd3accb8ad8ede0f83778bc130da3569873d38e86a38832caa74"
+    }
+  ],
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "onlineTouched": false,
+  "modelsInvoked": false,
+  "oldTasksRetried": false,
+  "committed": false,
+  "pushed": false
+}

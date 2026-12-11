@@ -11,7 +11,7 @@
   }
   encode zstd gzip
 
-  @private_routes path /account* /creator* /admin* /play/* /challenge/* /s/* /install* /mcp-app* /community/me* /community/bookmarks* /community/review*
+  @private_routes path /account* /creator* /admin* /play/* /challenge/* /s/* /install* /mcp-app* /mcp-widget/* /community/me* /community/bookmarks* /community/review*
   header @private_routes X-Robots-Tag "noindex, nofollow"
 
   handle /health {
@@ -22,6 +22,14 @@
   }
 
   handle /mcp {
+    reverse_proxy api:3090
+  }
+
+  handle /mcp/change-radar {
+    reverse_proxy api:3090
+  }
+
+  handle /mcp-widget/* {
     reverse_proxy api:3090
   }
 
@@ -55,6 +63,85 @@
     reverse_proxy api:3090
   }
 
+  handle /blog/* {
+    reverse_proxy api:3090
+  }
+
+  # Vite filenames are content-addressed. Cache existing bundles permanently,
+  # but return a real 404 for a removed bundle instead of the SPA HTML shell.
+  handle /assets/* {
+    root * /srv/gamehub
+    header Cache-Control "public, max-age=31536000, immutable"
+    file_server
+  }
+
+  # Serve the locally verified plugin bytes; rebuilding the web image must not
+  # silently replace a versioned VSIX/tgz with differently encoded bytes.
+  @agent_updaters path /agent-update.ps1 /agent-update.mjs
+  handle @agent_updaters {
+    header Cache-Control "no-store"
+    route {
+      file_server {
+        root /srv/agent-downloads
+        pass_thru
+      }
+      file_server {
+        root /srv/gamehub
+      }
+    }
+  }
+  @agent_downloads path /downloads/manifest.json /downloads/*.vsix /downloads/*.tgz /downloads/gamehub-agent-plugin-*.json /downloads/gamehub-creator-tools-v1.json
+  handle @agent_downloads {
+    uri strip_prefix /downloads
+    header Cache-Control "no-store"
+    header X-Content-Type-Options "nosniff"
+    route {
+      file_server {
+        root /srv/agent-downloads
+        pass_thru
+      }
+      file_server {
+        root /srv/gamehub/downloads
+      }
+    }
+  }
+
+  # mooyu-desktop-downloads begin
+  @desktop_downloads path /downloads/desktop /downloads/desktop/*
+  handle @desktop_downloads {
+    uri strip_prefix /downloads/desktop
+    root * /srv/desktop-downloads
+    header {
+      Cache-Control "no-store"
+      X-Content-Type-Options "nosniff"
+    }
+    @desktop_method not method GET HEAD
+    handle @desktop_method {
+      respond "Method not allowed" 405
+    }
+    @desktop_manifest path /manifest.json /updates/preview.json /updates/stable.json
+    handle @desktop_manifest {
+      file_server
+    }
+    @desktop_release path_regexp desktop_release ^/[0-9]+\.[0-9]+\.[0-9]+-preview\.[1-9][0-9]*/(MooyuWorkshop-[0-9]+\.[0-9]+\.[0-9]+-preview\.[1-9][0-9]*-x64-Setup\.exe|SHA256SUMS\.txt|release\.json)$
+    handle @desktop_release {
+      header Cache-Control "public, max-age=31536000, immutable" {
+        match status 200 206 304
+      }
+      @desktop_exe path *.exe
+      header @desktop_exe {
+        Content-Type "application/octet-stream"
+        Content-Disposition "attachment"
+        match status 200 206 304
+      }
+      file_server
+    }
+    handle {
+      respond "Not found" 404
+    }
+  }
+  # mooyu-desktop-downloads end
+
   # Dedicated shell used only by the MCP Apps widget. Keep the main site
   # protected from framing and allow only the known OpenAI sandbox surfaces.
   handle /mcp-app {
@@ -62,7 +149,7 @@
     try_files /index.html
     header {
       Cache-Control "no-store"
-      Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; frame-src https://*.{$RUNTIME_DOMAIN}; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' https://web-sandbox.oaiusercontent.com https://*.web-sandbox.oaiusercontent.com https://chatgpt.com https://chat.openai.com vscode-webview: codex: codex-sandbox:"
+      Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://*.{$RUNTIME_DOMAIN}; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' https://web-sandbox.oaiusercontent.com https://*.web-sandbox.oaiusercontent.com https://chatgpt.com https://chat.openai.com vscode-webview: codex: codex-sandbox:"
       Referrer-Policy "no-referrer"
       X-Content-Type-Options "nosniff"
       Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), hid=()"
@@ -78,7 +165,7 @@
     try_files {path} {path}/index.html
     header {
       Cache-Control "public, max-age=300"
-      Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' vscode-webview:"
+      Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' vscode-webview:"
       Referrer-Policy "no-referrer"
       X-Content-Type-Options "nosniff"
       Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), hid=()"
@@ -90,7 +177,8 @@
     root * /srv/gamehub
     try_files {path} /index.html
     header {
-      Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; frame-src https://*.{$RUNTIME_DOMAIN}; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' vscode-webview:"
+      Cache-Control "no-store"
+      Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; frame-src https://*.{$RUNTIME_DOMAIN}; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' vscode-webview:"
       Referrer-Policy "no-referrer"
       X-Content-Type-Options "nosniff"
       Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), hid=()"

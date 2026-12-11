@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "synthetic-historical-authority-fixture-v1",
+  "syntheticOnly": true,
+  "runtimeRegistration": false,
+  "existingPermissionsAreNotFeatureEnablement": true,
+  "sourceBlob": "c964abe64e99d4a083f4b4c84c2c28e6f51ec44b",
+  "sourceArrayJsonSha256": "9f7a3807a731dd2d613b5f642d1a36b5bda0d48661cd1c703723275710586747",
+  "grants": [
+    [
+      "blog.article.draft",
+      1,
+      "L2"
+    ],
+    [
+      "blog.article.publish",
+      1,
+      "L3"
+    ],
+    [
+      "provider.text.generate",
+      1,
+      "L2"
+    ],
+    [
+      "research.github.discover",
+      1,
+      "L1"
+    ],
+    [
+      "research.github.read",
+      1,
+      "L1"
+    ],
+    [
+      "research.paper.analyze",
+      1,
+      "L2"
+    ],
+    [
+      "research.paper.follow-up",
+      1,
+      "L1"
+    ],
+    [
+      "research.paper.read",
+      2,
+      "L1"
+    ],
+    [
+      "research.paper.read",
+      1,
+      "L1"
+    ]
+  ]
+}

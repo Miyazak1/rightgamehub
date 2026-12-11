@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "agent-public-qq-restore-acceptance-v1",
+  "date": "2026-12-06",
+  "result": "PUBLIC_QQ_LOGICAL_RESTORE_COMPONENT_ACCEPTED",
+  "image": "sha256:a7ffbceeeb72ac8226d259fc8eeb0625aad468442668b277a11cfa168391a0ff",
+  "proof": {
+    "path": "E:/CodexData/build/Right/agent-public-qq-restore-20261206-t1/acceptance.json",
+    "sha256": "f4806d5e542cc70efe5ab70f94b437cf5c9287820e3abcdb9c67a3e9014486fa"
+  },
+  "verificationLfSha256": {
+    "scripts/verify-agent-public-qq-restore-local.mjs": "8e0f85f5c50e197d9abe03efadf8c277a04be22427f4f0a7a199ac53f62688e1",
+    "tests/platform/agent-public-qq-restore-fixture.mjs": "b6b8e3d5c409c9204e245737b279079b172dd577fc8881db24019dc0346b2608",
+    "tests/platform/agent-public-qq-import-audit.mjs": "93caa778e0258760802eb83e07b822887ea3e5dd43db8959f8c8156c4960a003"
+  },
+  "postgres": [
+    "16",
+    "17"
+  ],
+  "tablesPerVariant": 9,
+  "rowsPerVariant": 13,
+  "sequencesPerVariant": 2,
+  "ordinaryApplicationRole": true,
+  "allRowsPreserved": true,
+  "readOnlyRepositoryPolicyAndBudgetVerified": true,
+  "loginRevisionRetained": true,
+  "workerStarted": false,
+  "gatewayStarted": false,
+  "realQQLoginCovered": false,
+  "externalLoginFilesCovered": false,
+  "crossDatabaseAtomic": false,
+  "clusterRoleCredentialsRestored": false,
+  "existingServicesChanged": false,
+  "modelsInvoked": false,
+  "oldTasksRetried": false,
+  "onlineTouched": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

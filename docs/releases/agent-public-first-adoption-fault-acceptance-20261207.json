@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "agent-public-first-adoption-fault-acceptance-v1",
+  "date": "2026-12-07",
+  "result": "RAW_LEGACY169_COMMIT_REPLY_LOSS_LOCAL_ACCEPTED",
+  "proof": {
+    "path": "E:/CodexData/build/Right/agent-public-first-adoption-handover-20261207-t3/acceptance.json",
+    "sha256": "12e265a3516e701b34cd4f9088756037ff173c7c3bebd29f4b6ecf40a37a6364"
+  },
+  "normalHandover": {
+    "path": "docs/releases/agent-public-first-adoption-handover-acceptance-20261207.json",
+    "sha256": "7ec8516d6fb32c2f011f62b7437ca0aa19fdb70368486d5cd72d7983df1ffd48"
+  },
+  "verificationFileSha256": {
+    "scripts/verify-agent-public-application-handover-local.mjs": "dd57e622632f5818fdb2133017e82d4a329600d1e342f5e610a942e9a5716c50",
+    "tests/platform/agent-public-handover-source-fixture.mjs": "21e3efc448b271992b154dcc350a862d3578b75962187ba5acc8d2dd60bbd8b0",
+    "tests/platform/agent-public-auth-activity-proof.mjs": "c40bbc8b280cec1b0c1cb4c40c9358b9e17a6bcd1f3549c30711f7a6f0b8dff1",
+    "tests/platform/agent-public-handover-fixture-flags.mjs": "8b0660ca1fc3a5a7a7cfcc4194a01111021bdc3835bfc7505912e598f7d6edaa",
+    "tests/platform/agent-public-unadopted-legacy-fixture.mjs": "55e37912e8a8b8a1190747e69d7db13410372383738b49fe646ee6344464fee1",
+    "scripts/agent-public-controlled-handover.mjs": "e827db43b551b30640043d0f43b00e9257503acdfcd8b026010b2c4e55fbf485",
+    "scripts/agent-public-host-barrier.mjs": "5f502845c45c067cb2af3e43600e2410df4fa76c9947ad9675cb8434ab27f933",
+    "scripts/agent-public-replacement-profile.mjs": "d0678d5ff7f1b3e18ab71f1273dc5eb16024ff7b95b8e50173e16de02a8e5562",
+    "scripts/agent-public-versioned-backup.mjs": "77e0a4251004a3c27d9275b4371a1e4c2758debc68aaffdd1ec5f2f6a066583a",
+    "scripts/agent-public-database-window.mjs": "753ca3753c1c2a9e18388c83900d90f1a63204123888a4e83f45a618f0233b77",
+    "shared/publication-fence.mjs": "7793527b5d1e5ab0353f325e90f0bf4ded442f2f3fb723923c4a0838e4846975"
+  },
+  "verificationLfSha256": {
+    "scripts/verify-agent-public-application-handover-local.mjs": "dd57e622632f5818fdb2133017e82d4a329600d1e342f5e610a942e9a5716c50",
+    "tests/platform/agent-public-handover-source-fixture.mjs": "21e3efc448b271992b154dcc350a862d3578b75962187ba5acc8d2dd60bbd8b0",
+    "tests/platform/agent-public-auth-activity-proof.mjs": "c40bbc8b280cec1b0c1cb4c40c9358b9e17a6bcd1f3549c30711f7a6f0b8dff1",
+    "tests/platform/agent-public-handover-fixture-flags.mjs": "8b0660ca1fc3a5a7a7cfcc4194a01111021bdc3835bfc7505912e598f7d6edaa",
+    "tests/platform/agent-public-unadopted-legacy-fixture.mjs": "55e37912e8a8b8a1190747e69d7db13410372383738b49fe646ee6344464fee1",
+    "scripts/agent-public-controlled-handover.mjs": "e827db43b551b30640043d0f43b00e9257503acdfcd8b026010b2c4e55fbf485",
+    "scripts/agent-public-host-barrier.mjs": "5f502845c45c067cb2af3e43600e2410df4fa76c9947ad9675cb8434ab27f933",
+    "scripts/agent-public-replacement-profile.mjs": "d0678d5ff7f1b3e18ab71f1273dc5eb16024ff7b95b8e50173e16de02a8e5562",
+    "scripts/agent-public-versioned-backup.mjs": "77e0a4251004a3c27d9275b4371a1e4c2758debc68aaffdd1ec5f2f6a066583a",
+    "scripts/agent-public-database-window.mjs": "753ca3753c1c2a9e18388c83900d90f1a63204123888a4e83f45a618f0233b77",
+    "shared/publication-fence.mjs": "7793527b5d1e5ab0353f325e90f0bf4ded442f2f3fb723923c4a0838e4846975"
+  },
+  "faultState": {
+    "phase": "review",
+    "allApplicationRolesStopped": true,
+    "retainedWriterPaused": true,
+    "leaseRetained": true,
+    "schemaIntentPresent": true,
+    "schemaAcknowledgementAbsent": true,
+    "noConsumerStarted": true,
+    "admissionNotReleased": true,
+    "completionAbsent": true,
+    "subsequentOperationRefused": true,
+    "journalFrozenAfterRefusal": true,
+    "originalFixtureStatePreserved": true,
+    "schemaExecuteCalls": 1,
+    "actualCommittedRevision": 3,
+    "actualSchemaVerified": true
+  },
+  "expectedInjectedFailure": "PUBLIC_HANDOVER_TEST_SCHEMA_REPLY_LOST",
+  "sourceProcessFixture": {
+    "baseImage": "sha256:29052bd6dc4470cc0586a48ab447a7fdb096a215ebbfaae3f94e023b77185266",
+    "image": "sha256:06341e1023960bae2312ac5fe3ecc1988dfddcfa575a5f47fb932a880637e476",
+    "sourceApiAndConsumerSimulated": true,
+    "targetApplicationUnmodified": true,
+    "dependencyInstall": false,
+    "sourceInitialization": {
+      "guessBaikePuzzles": 6,
+      "customizedPuzzleRetained": true,
+      "performedBeforePreservationBaseline": true
+    }
+  },
+  "sourceApiAndConsumerSimulated": true,
+  "targetApplicationRolesStarted": 0,
+  "migrationExecutions": 1,
+  "committedCommonRevision": 3,
+  "automaticRetry": false,
+  "automaticRollback": false,
+  "databaseRestored": false,
+  "existingServicesChanged": false,
+  "productionAdapterTested": false,
+  "rawEmptyBusinessTableHostHandoverCovered": false,
+  "modelsInvoked": false,
+  "realQQUsed": false,
+  "onlineTouched": false,
+  "oldTasksRetried": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

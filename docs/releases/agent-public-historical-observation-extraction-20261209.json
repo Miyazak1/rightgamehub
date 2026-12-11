@@ -1,0 +1,111 @@
+{
+  "schemaVersion": "agent-public-historical-observation-extraction-v1",
+  "date": "2026-12-09",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "origins": [
+    {
+      "path": "scripts/update-qq-observation.mjs",
+      "sourceBlob": "8daecdf77f6180bfe23e45213e73387579a704d9",
+      "sourceLfSha256": "be3b59abc528887f5f2a506709747d7262ab37d352423f2630034b9262e4d18d"
+    }
+  ],
+  "parts": [
+    {
+      "name": "WORKER",
+      "sourcePath": "scripts/update-qq-observation.mjs",
+      "sourceFragment": "WORKER='mooyu-qq-worker-1'",
+      "prefix": "const ",
+      "suffix": ";",
+      "sourceFragmentLfSha256": "065717d4ad7ddc7c6f416d7305e15be1a6dcc98ee704ca9cfda9804de0cff06a"
+    },
+    {
+      "name": "OBSERVATION_STAGE",
+      "sourcePath": "scripts/update-qq-observation.mjs",
+      "sourceFragment": "OBSERVATION_STAGE='/www/backup/gamehub/qq-observation-release-20261125-r1'",
+      "prefix": "export const ",
+      "suffix": ";",
+      "sourceFragmentLfSha256": "db419963388fa07cf1f29a59b07c7d16ed48cc7ec6f33b3ad931400ce9da634c"
+    },
+    {
+      "name": "OBSERVATION_RECORD",
+      "sourcePath": "scripts/update-qq-observation.mjs",
+      "sourceFragment": "OBSERVATION_RECORD='/www/backup/gamehub/qq-observation-operation-20261125-'",
+      "prefix": "export const ",
+      "suffix": ";",
+      "sourceFragmentLfSha256": "0df59120fc84ca9e3f56e997de36d6031c25db64180992dfc3bc237127c186cb"
+    },
+    {
+      "name": "OLD_WORKER_SOURCES",
+      "sourcePath": "scripts/update-qq-observation.mjs",
+      "sourceFragment": "OLD_WORKER_SOURCES=Object.freeze({'napcat-control.mjs':'2a2a0fc28e6abc77b64278fa37d88d949d8a85f10ea5c5dd66bbdb6679efc49b','control-server.mjs':'9f2965af83672215acc79aa40ff1bced2910bbc8839c73f15b1e2c705e5fc247','control-store.mjs':'453080b190e283172c44d42924533627ee11d09d048644bbe2d07db4a0a43586','plugins/qq/runtime.mjs':'634527f5bd330271e88da93ffa12c17839aba90d9e07c8d312efcfb392048a33'})",
+      "prefix": "export const ",
+      "suffix": ";",
+      "sourceFragmentLfSha256": "c6e3434d4225c81edfa5fba38c5e4f41c4551d7d5a391eb7ab8749ecf1628409"
+    },
+    {
+      "name": "fail",
+      "sourcePath": "scripts/update-qq-observation.mjs",
+      "sourceFragment": "fail=code=>{throw Error(code);}",
+      "prefix": "const ",
+      "suffix": ";",
+      "sourceFragmentLfSha256": "f51a5ec5cea5a7792b31f8fd618abce5de8b122eca06f589071c64080ab59fbb"
+    },
+    {
+      "name": "assertWorkerSources",
+      "sourcePath": "scripts/update-qq-observation.mjs",
+      "sourceFragment": "export function assertWorkerSources(s,expected=OLD_WORKER_SOURCES){if(objectHash(s)!==objectHash(expected))fail('WORKER_SOURCE_BASE_CHANGED');}",
+      "prefix": "",
+      "suffix": "",
+      "sourceFragmentLfSha256": "4507ae6477e2852c7be1b2164d729c4d9e9f7276b382af9e5e8b7604c4072051"
+    },
+    {
+      "name": "createWorkerBuildContext",
+      "sourcePath": "scripts/update-qq-observation.mjs",
+      "sourceFragment": "export function createWorkerBuildContext(record,source,alias){if(!/^mooyu-qq-observation-base:20261125-[A-Za-z0-9]+$/u.test(alias))fail('NEW_BASE_ALIAS_REQUIRED');const dir=path.join(record,'build-context');fs.mkdirSync(dir,{mode:0o700});fs.copyFileSync(source,path.join(dir,'napcat-control.mjs'));fs.writeFileSync(path.join(dir,'Dockerfile'),'FROM '+alias+'\\nCOPY --chown=node:node --chmod=0444 napcat-control.mjs /app/apps/qq-channel/src/napcat-control.mjs\\n',{flag:'wx',mode:0o600});return dir;}",
+      "prefix": "",
+      "suffix": "",
+      "sourceFragmentLfSha256": "4481d8ff5d6b7a0db41b6ba63c070d127ae2e2464476a6030da4ccbc108eaef1"
+    },
+    {
+      "name": "assertDeploymentBaseline",
+      "sourcePath": "scripts/update-qq-observation.mjs",
+      "sourceFragment": "export function assertDeploymentBaseline(before,state,result){const role=state?.roles?.find(r=>r.key==='worker');if(state?.releaseId!=='qq-independent-20261124-r1'||role?.name!==WORKER||role?.compose?.project!=='mooyu-qq'||role?.compose?.service!=='worker'||result?.result!=='QQ_INDEPENDENT_DEPLOYED_GUARDIAN_ENABLED_ACCEPTANCE_PENDING'||before.Image!==state.selected?.worker||before.Image!==result.images?.worker||objectHash(runtimeComparable(before))!==role?.runtimeHash)fail('INDEPENDENT_DEPLOYMENT_BASE_REQUIRED');return role;}",
+      "prefix": "",
+      "suffix": "",
+      "sourceFragmentLfSha256": "9abda8f386310f4601afa3f187edf7933e6855b77ef99aabed21579380ec9b92"
+    },
+    {
+      "name": "observationSequence",
+      "sourcePath": "scripts/update-qq-observation.mjs",
+      "sourceFragment": "export async function observationSequence(a){await a.preflight();await a.record();await a.build();await a.stop();await a.cooldown();await a.backup();await a.start();await a.verify();}",
+      "prefix": "",
+      "suffix": "",
+      "sourceFragmentLfSha256": "8c15332d3fcd2c43c3e985278e9258b2b541dd4a4dea14fc5277528ccf0ad6c1"
+    },
+    {
+      "name": "observationRollbackCommand",
+      "sourcePath": "scripts/update-qq-observation.mjs",
+      "sourceFragment": "export function observationRollbackCommand(runtime,record){if(!/^\\/root\\/mooyu-(?:qq-gateway|github-search)-runtime-20261124-[A-Za-z0-9]+\\/node$/u.test(runtime)||!new RegExp('^'+OBSERVATION_RECORD+'[A-Za-z0-9]+$').test(record))fail('REVIEWED_ROLLBACK_PATH_REQUIRED');return '#!/usr/bin/env bash\\nset -euo pipefail\\nexec 9>/var/lock/mooyu-agent-plugin-release.lock\\nflock -n 9\\nexec 8>/var/lock/mooyu-qq-guardian.lock\\nflock -w 20 8\\nexport MOOYU_QQ_OBSERVATION_AUTH=20261125-r1\\nexec '+\"'\"+runtime+\"' '\"+OBSERVATION_STAGE+\"/scripts/update-qq-observation.mjs' rollback '\"+record+\"'\\n\";}",
+      "prefix": "",
+      "suffix": "",
+      "sourceFragmentLfSha256": "84716a34c0f5ba130d20b4bd026af4fdec082dcd34ea5036d95a1918130dffde"
+    }
+  ],
+  "header": "// Exact historical worker repair contracts; no deployment entrypoint is present.\n// Importing performs no I/O. Context creation writes only when explicitly called.\nimport fs from 'node:fs';import path from 'node:path';\nimport {objectHash,runtimeComparable} from './qq-independent-release-common.mjs';\nexport {newMessageAcceptanceSQL} from './agent-public-historical-receipt-queries.mjs';\n",
+  "modulePath": "scripts/agent-public-historical-observation-contracts.mjs",
+  "moduleLfSha256": "d3aa99effa1d8342fa7bd44466bb4d6f55838d44e90bf8ae29a0bd78ba3bedc9",
+  "testRevision": {
+    "path": "tests/platform/qq-observation-release.test.mjs",
+    "sourceBlob": "30a5bfa0192dda1d2c604c420aac33261ee62054",
+    "previousLfSha256": "699bec5a1a241d4321f5636db4a9b873794c37ffae9e8af4b990983593da2aad",
+    "lfSha256": "768f5e7106622172aa28dca20a53430c2352c5990b60b34b815e9daffe80065a",
+    "previousImport": "../../scripts/update-qq-observation.mjs",
+    "change": "Only the import path changes. Original test names, bodies, malformed/uncertain evidence, drift refusal, rollback injection and isolated context assertions remain byte-identical. No legacy deployment/diagnostic entrypoint is restored or executed."
+  },
+  "privateHostEntrypointsRestored": false,
+  "wholeHistoricalModulesCopied": false,
+  "executionAuthorized": false,
+  "fullRegressionAccepted": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

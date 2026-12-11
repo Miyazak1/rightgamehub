@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "agent-public-main-baseline-readonly-v1",
+  "checkedAt": "2026-12-06T05:56:21.147Z",
+  "repository": "Miyazak1/rightgamehub",
+  "remote": {
+    "method": "GitHub connector fetch_commit main",
+    "sha": "7bbbbd1a1342789ba34d53f781228b3730a0fcd7",
+    "url": "https://github.com/Miyazak1/rightgamehub/commit/7bbbbd1a1342789ba34d53f781228b3730a0fcd7"
+  },
+  "candidateHead": "096e91a34f43b1d86245215f402c0d29ba8c85b6",
+  "localMain": "aa896aab33aa39695f0f5d3015688e0bdf1d0386",
+  "localOriginMain": "7bbbbd1a1342789ba34d53f781228b3730a0fcd7",
+  "localMainChangedByThisWork": false,
+  "remoteChangedByThisWork": false,
+  "mergeExecuted": false,
+  "pushExecuted": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

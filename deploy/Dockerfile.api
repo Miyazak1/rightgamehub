@@ -1,36 +1,62 @@
-FROM node:22-bookworm-slim AS dependencies
+ARG NODE_IMAGE=node:22-bookworm-slim
+FROM ${NODE_IMAGE} AS dependencies
 ENV PNPM_HOME=/pnpm
 ENV PATH=$PNPM_HOME:$PATH
-RUN corepack enable
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY apps/api/package.json apps/api/package.json
-COPY packages/creator-tools/package.json packages/creator-tools/package.json
-COPY packages/courseware-runtime/package.json packages/courseware-runtime/package.json
+COPY apps/capability-executor/package.json apps/capability-executor/package.json
+COPY apps/desktop/package.json apps/desktop/package.json
+COPY apps/qq-channel/package.json apps/qq-channel/package.json
+COPY apps/realtime/package.json apps/realtime/package.json
+COPY apps/web/package.json apps/web/package.json
+COPY extensions/harness/package.json extensions/harness/package.json
+COPY extensions/vscode/package.json extensions/vscode/package.json
+COPY packages/agent-capabilities/package.json packages/agent-capabilities/package.json
 COPY packages/contracts/package.json packages/contracts/package.json
+COPY packages/courseware-domain-packs/package.json packages/courseware-domain-packs/package.json
+COPY packages/courseware-embed-sdk/package.json packages/courseware-embed-sdk/package.json
+COPY packages/courseware-mission-engine/package.json packages/courseware-mission-engine/package.json
+COPY packages/courseware-mission-workbench/package.json packages/courseware-mission-workbench/package.json
+COPY packages/courseware-runtime/package.json packages/courseware-runtime/package.json
+COPY packages/courseware-ui-kit/package.json packages/courseware-ui-kit/package.json
+COPY packages/creator-tools/package.json packages/creator-tools/package.json
+COPY packages/host-contract/package.json packages/host-contract/package.json
 COPY packages/multiplayer-protocol/package.json packages/multiplayer-protocol/package.json
+COPY packages/platform-api-client/package.json packages/platform-api-client/package.json
+COPY packages/platform-client/package.json packages/platform-client/package.json
+COPY packages/player-core/package.json packages/player-core/package.json
 COPY packages/rules-sdk/package.json packages/rules-sdk/package.json
-RUN pnpm install --frozen-lockfile --filter @gamehub/api...
+COPY packages/web-game-sdk/package.json packages/web-game-sdk/package.json
+RUN corepack enable && corepack prepare pnpm@11.7.0 --activate
+RUN pnpm install --frozen-lockfile --prod --filter @gamehub/api...
 
-FROM node:22-bookworm-slim AS runtime
+FROM ${NODE_IMAGE} AS math-runtime
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends unzip && rm -rf /var/lib/apt/lists/*
+COPY question-engine/math-v143/install.cjs question-engine/math-v143/integration.json ./question-engine/math-v143/
+COPY artifacts/math-lab/csca-math-lab-1.43.0.zip ./artifacts/math-lab/
+RUN node question-engine/math-v143/install.cjs
+
+FROM ${NODE_IMAGE} AS runtime
 ENV NODE_ENV=production
 WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends fonts-wqy-zenhei && rm -rf /var/lib/apt/lists/*
 COPY --from=dependencies /app/node_modules ./node_modules
 COPY --from=dependencies /app/apps/api/node_modules ./apps/api/node_modules
 COPY --from=dependencies /app/packages/creator-tools/node_modules ./packages/creator-tools/node_modules
-COPY --chown=node:node apps/api ./apps/api
-COPY --chown=node:node packages/creator-tools ./packages/creator-tools
-COPY --chown=node:node packages/courseware-runtime ./packages/courseware-runtime
-COPY --chown=node:node packages/contracts ./packages/contracts
-COPY --chown=node:node packages/web-game-sdk/src/sharing-protocol.mjs ./packages/web-game-sdk/src/sharing-protocol.mjs
-COPY --chown=node:node packages/competition-rules ./packages/competition-rules
-COPY --chown=node:node packages/multiplayer-protocol ./packages/multiplayer-protocol
-COPY --chown=node:node packages/rules-sdk ./packages/rules-sdk
-COPY --chown=node:node packages/platform-client/src/guess-baike-policy.mjs packages/platform-client/src/guess-baike-policy.mjs
-COPY --chown=node:node packages/platform-client/src/guess-baike-puzzles.json packages/platform-client/src/guess-baike-puzzles.json
+COPY --from=math-runtime /app/.local/math-lab/1.43.0 ./.local/math-lab/1.43.0
+COPY apps/api ./apps/api
+COPY packages ./packages
+COPY question-engine ./question-engine
+COPY artifacts/math-lab/csca-math-lab-1.43.0.zip ./artifacts/math-lab/
+COPY shared ./shared
+COPY rules ./rules
+COPY scripts/agent-restore-check-normalization.mjs scripts/link-public-workspaces.mjs ./scripts/
+RUN PUBLIC_IMAGE_BUILD=1 node scripts/link-public-workspaces.mjs
 RUN node -e "import('./apps/api/src/runtime.mjs')"
 RUN mkdir -p /data/quarantine /data/runtime /data/avatars /data/covers /data/validator /data/builder /data/source-worker /data/rule-builder /data/rule-worker /data/community-media /data/community-processor && chown -R node:node /data
+ENV PAPER_STUDY_ENABLED=false PAPER_STUDY_WORKER_ENABLED=false PAPER_STUDY_MODELS_ENABLED=false PAPER_STUDY_PUBLISH_ENABLED=false AGENT_PAPER_SEMANTIC_ENABLED=false AGENT_PAPER_RESEARCH_WORKER_ENABLED=false AGENT_BANTER_ENABLED=false
 USER node
 EXPOSE 3090 3092
-CMD ["node", "apps/api/src/server.mjs"]
+CMD ["node","apps/api/src/server.mjs"]

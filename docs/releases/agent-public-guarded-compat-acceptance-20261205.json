@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "agent-public-guarded-compat-acceptance-v1",
+  "date": "2026-12-05",
+  "result": "LOCAL_PUBLIC_FULL_APPLICATION_GUARDED_COMPAT_ACCEPTED",
+  "revisionManifest": {
+    "path": "docs/releases/agent-public-guarded-compat-revisions-20261205.json",
+    "sha256": "814282575b6998848eee38894dd00fb1a67f017a20c5abdbab531c637a0df896"
+  },
+  "proof": {
+    "result": "PUBLIC_PACKAGED_GUARDED_COMPAT_LOCAL_ACCEPTED",
+    "records": [
+      {
+        "postgres": "16",
+        "image": "sha256:029660641a0cfc575b14f336ba448fb8a75fd595d42e1fa316b9fb4378742297",
+        "receipt": {
+          "result": "PUBLIC_FULL_ROOT_GUARDED_COMPAT_ACCEPTED",
+          "checks": [
+            {
+              "case": "stream90-governed-memory-created-through-full-root-new-command-only"
+            },
+            {
+              "case": "stream90-full-root-guarded-ready-authenticated-memory-read-isolation-and-close-preserve-all-public-rows"
+            },
+            {
+              "case": "stream90-actual-default-guarded-consumer-cli-starts-and-drains-without-replaying-history"
+            },
+            {
+              "case": "stream90-plain-legacy-mode-refuses-governed-memory-with-no-state-or-authority-change"
+            },
+            {
+              "case": "legacy169-governed-memory-created-through-full-root-new-command-only"
+            },
+            {
+              "case": "legacy169-full-root-guarded-ready-authenticated-memory-read-isolation-and-close-preserve-all-public-rows"
+            },
+            {
+              "case": "legacy169-actual-default-guarded-consumer-cli-starts-and-drains-without-replaying-history"
+            },
+            {
+              "case": "legacy169-plain-legacy-mode-refuses-governed-memory-with-no-state-or-authority-change"
+            }
+          ],
+          "modelsInvoked": false,
+          "oldTasksRetried": false,
+          "onlineTouched": false,
+          "readyToDeploy": false
+        },
+        "tapSha256": "25d909d1e8241dbab3cb1ba44023fa9c0ee200e7bc0491d2e9af84039e6a76fb",
+        "auditedImports": 963,
+        "ordinaryDatabaseOwner": true,
+        "applicationSourceOverlays": false,
+        "osUserForTestHarness": "0:0"
+      },
+      {
+        "postgres": "17",
+        "image": "sha256:b8faeff7712663c2773a190181e1246e37e364b887611c04658c28b44e2408fe",
+        "receipt": {
+          "result": "PUBLIC_FULL_ROOT_GUARDED_COMPAT_ACCEPTED",
+          "checks": [
+            {
+              "case": "stream90-governed-memory-created-through-full-root-new-command-only"
+            },
+            {
+              "case": "stream90-full-root-guarded-ready-authenticated-memory-read-isolation-and-close-preserve-all-public-rows"
+            },
+            {
+              "case": "stream90-actual-default-guarded-consumer-cli-starts-and-drains-without-replaying-history"
+            },
+            {
+              "case": "stream90-plain-legacy-mode-refuses-governed-memory-with-no-state-or-authority-change"
+            },
+            {
+              "case": "legacy169-governed-memory-created-through-full-root-new-command-only"
+            },
+            {
+              "case": "legacy169-full-root-guarded-ready-authenticated-memory-read-isolation-and-close-preserve-all-public-rows"
+            },
+            {
+              "case": "legacy169-actual-default-guarded-consumer-cli-starts-and-drains-without-replaying-history"
+            },
+            {
+              "case": "legacy169-plain-legacy-mode-refuses-governed-memory-with-no-state-or-authority-change"
+            }
+          ],
+          "modelsInvoked": false,
+          "oldTasksRetried": false,
+          "onlineTouched": false,
+          "readyToDeploy": false
+        },
+        "tapSha256": "5e0a1a7caab7a8f8c4ef868b3fff90f442e79ddc8eb434ce8e6dad1bee0075c2",
+        "auditedImports": 963,
+        "ordinaryDatabaseOwner": true,
+        "applicationSourceOverlays": false,
+        "osUserForTestHarness": "0:0"
+      }
+    ],
+    "image": "sha256:c287f3ff58f1875cd1f1ccd250a4ce1e359083516a12f87953befd9aa9314adc",
+    "test": {
+      "path": "tests/platform/agent-public-guarded-compat-db.test.mjs",
+      "sha256": "c6b8d1ca8d0243f8d202cd93a911d61b6350c755f599d1a71441a300589ee059"
+    },
+    "legacyFixtureReused": true,
+    "existingServicesChanged": false,
+    "modelsInvoked": false,
+    "realQQUsed": false,
+    "oldTasksRetried": false,
+    "onlineTouched": false,
+    "fullDatabaseRestoreTested": false,
+    "actualComposePromotionTested": false,
+    "readyToMerge": false,
+    "readyToDeploy": false
+  },
+  "proofFile": {
+    "path": "E:/CodexData/build/Right/agent-public-guarded-compat-20261205-t2/acceptance.json",
+    "sha256": "078c6d0d65a04fdca7dc2042f2f1d9e251ab330ad1c3ba774c842c637f59f892"
+  },
+  "scope": {
+    "postgresVersions": [
+      16,
+      17
+    ],
+    "origins": [
+      "stream90",
+      "legacy169"
+    ],
+    "scenarioGroups": 16,
+    "actualPackagedBusinessSources": true,
+    "applicationSourceOverlays": false,
+    "ordinaryDatabaseOwner": true,
+    "osUserForTestHarness": "0:0",
+    "allPublicBusinessRowsAndSchemaHistoryPreserved": true
+  },
+  "uncovered": [
+    "integrated Compose application promotion and compatibility rollback",
+    "full application logical restore and isolated application use",
+    "final complete regression and strict extraction gate",
+    "fresh candidate real QQ/model and long-term stability",
+    "production execution"
+  ],
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "onlineTouched": false,
+  "oldTasksRetried": false
+}

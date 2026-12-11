@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "agent-public-guarded-compat-revisions-v1",
+  "status": "local-component-accepted-final-candidate-pending",
+  "revisions": [],
+  "newImplementationFiles": [],
+  "newVerificationFiles": [
+    "tests/platform/agent-public-guarded-compat-db.test.mjs",
+    "scripts/verify-agent-public-guarded-compat-local.mjs"
+  ],
+  "businessSourceChanges": false,
+  "fullDatabaseRestoreStillPending": true,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "verificationLfSha256": {
+    "tests/platform/agent-public-guarded-compat-db.test.mjs": "c6b8d1ca8d0243f8d202cd93a911d61b6350c755f599d1a71441a300589ee059",
+    "scripts/verify-agent-public-guarded-compat-local.mjs": "975cb54f7daf52c11bc75ebf33646dae6a4f011e74787ff5657ca5e31e843ad0"
+  }
+}

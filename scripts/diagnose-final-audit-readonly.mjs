@@ -1,6 +1,6 @@
 // Narrow read-only diagnostics. Never dispatches events or modifies a ledger.
 import fs from 'node:fs';import crypto from 'node:crypto';import {spawnSync} from 'node:child_process';
-import {Cutover} from './agent-server-cutover.mjs';
+import {PublicDomainReviewReader} from './agent-public-domain-review-reader.mjs';
 import {SCHEDULE_AUDIT_SQL} from './agent-schedule-audit-sql.mjs';
 export const OUTBOX_SUMMARY_SQL="SELECT COALESCE(json_agg(x),'[]'::json) FROM (SELECT status,event_type,aggregate_type,count(*)::int AS count,min(created_at) AS oldest,max(created_at) AS newest,min(attempts) AS min_attempts,max(attempts) AS max_attempts FROM agent_runtime_outbox WHERE status<>'delivered' GROUP BY status,event_type,aggregate_type ORDER BY status,event_type,aggregate_type) x";
 export const OUTBOX_DETAILS_SQL="SELECT COALESCE(json_agg(x),'[]'::json) FROM (SELECT o.id,o.status,o.event_type,o.aggregate_type,o.attempts,o.created_at,o.available_at,o.lease_until,o.lease_until>now() AS lease_active,s.id AS stage_id,s.stage_key,s.status AS stage_status,r.id AS run_id,r.workflow_key,r.status AS run_status,r.created_at AS run_created_at,r.finished_at AS run_finished_at,(o.payload_json->>'stageId'=s.id::text AND o.payload_json->>'runId'=r.id::text AND o.payload_json->>'stageKey'=s.stage_key) AS payload_binding_matches FROM agent_runtime_outbox o LEFT JOIN agent_run_stages s ON o.aggregate_type='stage' AND s.id=o.aggregate_id LEFT JOIN agent_runs r ON r.id=CASE WHEN o.aggregate_type='run' THEN o.aggregate_id ELSE s.run_id END WHERE o.status<>'delivered' ORDER BY o.created_at,o.id LIMIT 50) x";
@@ -22,7 +22,7 @@ export function diagnose({compact=false}={}){
   const actual=args[4]==='psql'?[...args.slice(0,-2),'-v','VERBOSITY=sqlstate',...args.slice(-2)]:args;
   const r=spawnSync('docker',actual,{encoding:'utf8',timeout:30000,maxBuffer:8*1024*1024,...options});if(r.error||r.status!==0){const code=r.stderr?.match(/ERROR:\s*([A-Z0-9]{5})\b/)?.[1];fail(code?'SQLSTATE_'+code:'DIAGNOSTIC_READ_FAILED');}return r.stdout?.trim()??'';
  };
- const reader=new Cutover(ROOT,{run});reader.state=state;reader.processEnv={...process.env,...state.composeEnvironment};
+ const reader=new PublicDomainReviewReader(ROOT,{run});reader.state=state;reader.processEnv={...process.env,...state.composeEnvironment};
  const q=(role,sql)=>reader.sql(state.databases[role],sql),json=(role,sql)=>JSON.parse(q(role,sql));
  section('identityPermissionsAndScheduleCorrected',()=>{
   const names=['api','worker','scheduler'].map(role=>state.roles.find(r=>r.role===role).container),cs=JSON.parse(run(['inspect',...names])),a=env(cs[0]),w=env(cs[1]),s=env(cs[2]),current=reader.invariants();

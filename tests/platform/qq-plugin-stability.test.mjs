@@ -1,3 +1,4 @@
+import {readHistoricalReleaseSource} from '../helpers/agent-historical-release-sources.mjs';
 import test from 'node:test';import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {NapCatControl,QQ_OBSERVATION_TTL_MS} from '../../apps/qq-channel/src/napcat-control.mjs';
@@ -140,8 +141,8 @@ test('platform status failure never fabricates native logout; both UI views use 
  const value={...good(1e6).runtime,groupReady:false,groupState:'unknown'},failed=qqRuntimeReadFailure(value);assert.equal(failed.loggedIn,true);assert.equal(failed.connected,true);assert.equal(qqRuntimeView(failed).label,'状态查询中断');assert.equal(qqRuntimeView(value).label,'群状态待确认');
 });
 test('new GitHub updater can enforce a pre-update native snapshot and post-update stable window without altering frozen artifacts',()=>{
- const original=fs.readFileSync(new URL('../../scripts/update-github-search-online.mjs',import.meta.url),'utf8'),generated=addQQApplicationGate(original);
+ const original=readHistoricalReleaseSource('scripts/update-github-search-online.mjs'),generated=addQQApplicationGate(original);
  assert.equal(spawnSync(process.execPath,['--input-type=module','--check'],{input:generated,encoding:'utf8'}).status,0);
  assert(generated.indexOf('assertQQApplicationHealthy(qqApplicationSnapshot())')<generated.indexOf("record:async()=>"));assert(generated.includes('qqApplicationVerified:true,qqStableWindowMs:40000'));
- assert.equal(fs.readFileSync(new URL('../../scripts/update-github-search-online.mjs',import.meta.url),'utf8'),original);assert.throws(()=>addQQApplicationGate(generated),/ANCHOR_REQUIRED/);
+ assert.equal(readHistoricalReleaseSource('scripts/update-github-search-online.mjs'),original);assert.throws(()=>addQQApplicationGate(generated),/ANCHOR_REQUIRED/);
 });

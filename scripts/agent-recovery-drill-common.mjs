@@ -3,8 +3,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import {spawnSync} from 'node:child_process';
-import {pathToFileURL} from 'node:url';
 import {completedWorkQueryWindowSQL,WORK_QUERY_POLICY} from './agent-recovery-terminal-work-policy.mjs';
+import {fingerprint} from './agent-public-historical-compose-context-contracts.mjs';
+import {PAPER_KEYS} from './agent-public-historical-shared-entry-contracts.mjs';
+import {WINDOW_QUERIES} from './agent-public-historical-readonly-window-contracts.mjs';
+import {ENTRY_OUTBOX_SQL,assessEntryOutbox} from './agent-production-entry-window.mjs';
 
 export const fail = code => { throw Error(code); };
 export const sha = value => crypto.createHash('sha256').update(value).digest('hex');
@@ -15,7 +18,7 @@ export function fileHash(file) {
 }
 export function run(command,args,options={}) {
   const r=spawnSync(command,args,{encoding:'utf8',windowsHide:true,timeout:30000,maxBuffer:4*1024*1024,...options});
-  if(r.status!==0||r.error) fail('DRILL_COMMAND_FAILED'); return r.stdout?.trim()??'';
+  if(r.status!==0||r.error) throw Object.assign(Error('DRILL_COMMAND_FAILED'),{operationFailure:{program:command==='docker'?args[0]:'external',exitCode:r.status,signal:r.signal??null,code:r.error?.code??null,stderrSha256:sha(r.stderr??'')}}); return r.stdout?.trim()??'';
 }
 export const docker=(args,options)=>run('docker',args,options);
 export const inspect=name=>JSON.parse(docker(['inspect',name]))[0];
@@ -71,8 +74,9 @@ export async function context(reportFile,{completedReadOnlyWork=false}={}) {
   if(fileHash(process.execPath)!==p.nodeSha256||fileHash(s.manifestPath)!==s.manifestSha256) fail('PINNED_TOOL_CHANGED');
   for(const [f,h] of Object.entries({...s.hostToolHashes,...s.sourceFileHashes})) if(fileHash(f)!==h) fail('ORIGINAL_SOURCE_CHANGED');
   for(const l of s.locks) if(fileHash(l.file)!==l.sha256) fail('OLD_LOCK_CHANGED');
-  const {fingerprint,PAPER_KEYS,WINDOW_QUERIES}=await import(pathToFileURL(path.join(p.releaseDirectory,'scripts/agent-server-cutover.mjs')).href);
-  const {ENTRY_OUTBOX_SQL,assessEntryOutbox}=await import(pathToFileURL(path.join(p.releaseDirectory,'scripts/agent-production-entry-window.mjs')).href);
+  // Retain every recorded old-tool hash above, but never execute code from a
+  // historical release directory. Local reviewed contracts preserve the old
+  // fingerprint and outbox rules; the window excludes the closed paper domain.
   const manifest=json(s.manifestPath), db=s.spec.databases;
   if(db.api.container!=='gamehub-production-postgres-1'||db.qq.container!=='mooyu-qq-postgres-1'||db.api.database!=='gamehub'||db.qq.database!=='mooyu_qq_local_server') fail('SOURCE_DATABASE_MISMATCH');
   for(const d of Object.values(db)) { dbIdentifier(d.user); dbIdentifier(d.database); }

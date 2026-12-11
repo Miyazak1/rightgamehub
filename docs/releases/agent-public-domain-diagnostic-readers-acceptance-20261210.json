@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "agent-public-domain-diagnostics-v1",
+  "date": "2026-12-10",
+  "result": "PUBLIC_DOMAIN_DIAGNOSTICS_AND_REAL_SQL_TOOLS_LOCAL_ACCEPTED",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "implementationAndVerificationLfSha256": {
+    "scripts/agent-public-domain-review-reader.mjs": "fe5f7fd8ed6b0e45f247c05afa476d2e6bb612bd698d99fe7fab2aa661715ce7",
+    "scripts/agent-public-native-mode-reader.mjs": "c6d5d2fad080979c956320e7c4fb14c33a9dc652117f3050f76b3cd590ecdf42",
+    "scripts/agent-public-readonly-command.mjs": "ea310e11489aa515a5849fc86c9bb9424fb0188976c862065846bda5712a713c",
+    "scripts/diagnose-final-audit-readonly.mjs": "d1a263bad03445a48ecc39c7a4ee049c673250c8e8dc5e9375751272075f70fc",
+    "scripts/verify-final-audit-sql-local.mjs": "d4534e630bba84a8acc3ed58bd8a93411802385cd87c325e9d654295242064ec",
+    "scripts/verify-scheduler-switch-sql-local.mjs": "5efe95d9cb199958a5cd248928b68aea7d7115a5bde0630721c0bbab2c05f0a3",
+    "scripts/agent-public-scheduler-read-sql.mjs": "2929b5ae3c1a97fe0b6b96b1f48238fce0ea98fa44946b456338eb399385021c",
+    "tests/platform/agent-public-domain-review-reader.test.mjs": "7b02d964a42d4c4d95a0829f8fb4f3ed453b346bee4b1b209bf229540ff0cbd9",
+    "scripts/verify-agent-main-nonpaper-candidate.mjs": "67a8c4a247f7e3b49f0b59d8be8bbf8db26af04b8fbc6bc999b242bd617a4b59",
+    "scripts/agent-public-selected-revisions.mjs": "84f4ec83c4e7ba0a43ef8021bafd206e83027099d2c867e8834e952f6720d21f",
+    "tests/platform/agent-public-selected-revisions.test.mjs": "32fc8238d5567906104ffd621563c8dbf8a2d86d49cfb1fd46e2d449db268491"
+  },
+  "sourceReview": {
+    "exactDomainMethodMovedFromReviewedNativeAdapter": true,
+    "originalDiagnosticBodyUnchangedExceptReaderImportAndConstruction": true,
+    "originalAuditSqlVerifierBodyUnchangedExceptImports": true,
+    "originalSchedulerSqlVerifierBodyUnchangedExceptImportsAndTcpReadiness": true,
+    "originalSchedulerQueryDeclarationsMatched": 3,
+    "existingAuthorityAndLedgerStatementsRetained": true,
+    "readyProbeUsesFinalTcpServerInsteadOfTemporaryInitSocket": true
+  },
+  "verifierFollowup": {
+    "path": "scripts/verify-agent-main-nonpaper-candidate.mjs",
+    "previousLfSha256": "fde413d8f257b2fd0a01be47b4f69fcb820ada3ff93ec9a2b7f342f6f754a561",
+    "lfSha256": "67a8c4a247f7e3b49f0b59d8be8bbf8db26af04b8fbc6bc999b242bd617a4b59",
+    "onlyFourExactSourceReviewPathsAdded": true,
+    "logicRelaxed": false
+  },
+  "domainAndNativeFixtures": {
+    "path": "E:/CodexData/temp/agent-public-domain-native-fixtures-20261210-t2.json",
+    "sha256": "44f125d14aa07390f32604592fdd2aa3cc80cb43813d9c72f6a5b7eb2e8bd3ac"
+  },
+  "currentWebsocketReadonly": {
+    "path": "E:/CodexData/temp/agent-public-current-ws-readonly-20261210-t2.json",
+    "sha256": "e183eed4964951307ed385d6764b12b862d90820914b35fc248979ffca54c3eb"
+  },
+  "fixedViewClosure": {
+    "path": "E:/CodexData/temp/agent-public-readonly-source-closure-20261210-r2.json",
+    "sha256": "b395e205024d24d0b9450e12b25e9553bec8003408191c914d0a9df343295346"
+  },
+  "actualPostgresSqlTools": {
+    "path": "E:/CodexData/build/Right/agent-server-preflight/20261210-public-domain-sql-t1/acceptance.json",
+    "sha256": "22a58593fbce8fdbebfa071bebc858162368bb236fd09da5e8a3a0b23c4c0155"
+  },
+  "nativeSourceClosure": 16,
+  "qqSourceClosure": 6,
+  "originalDomainInvariantQueries": 8,
+  "linuxCombined": {
+    "tests": 13,
+    "pass": 13,
+    "fail": 0,
+    "skipped": 0
+  },
+  "linuxQQ": {
+    "tests": 9,
+    "pass": 9,
+    "fail": 0,
+    "skipped": 0
+  },
+  "actualSqlVerifierTools": 2,
+  "realPostgresUsedInNewFixturesOnly": true,
+  "nativeAndDiagnosticDockerResponsesSynthetic": true,
+  "hostDataOrDockerSocketMounted": false,
+  "network": "none",
+  "onlineTouched": false,
+  "existingServicesChanged": false,
+  "modelsInvoked": false,
+  "oldTasksRetried": false,
+  "originalWholeUnitSuitePredatesThisFollowup": true,
+  "remainingLegacyOperatorsStillBlock": true,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

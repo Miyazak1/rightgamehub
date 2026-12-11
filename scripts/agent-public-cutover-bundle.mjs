@@ -1,0 +1,9 @@
+// Pure complete tool assembly; the caller supplies reads and owns record writes.
+import {createPublicToolBundle} from './agent-public-tool-bundle.mjs';
+export const CUTOVER_LAUNCHER_FILE='agent-server-cutover.mjs';
+export const CUTOVER_SOURCE_FILE="scripts/agent-public-cutover.mjs";
+export const CUTOVER_TOOL_FILES=Object.freeze(["docs/releases/agent-public-cutover-readonly-controls-20261210.json","scripts/agent-production-entry-window.mjs","scripts/agent-public-compose-review-reader.mjs","scripts/agent-public-cutover-backup-operations.mjs","scripts/agent-public-cutover-bundle.mjs","scripts/agent-public-cutover-context-operations.mjs","scripts/agent-public-cutover-context.mjs","scripts/agent-public-cutover-controls.mjs","scripts/agent-public-cutover-lifecycle-operations.mjs","scripts/agent-public-cutover-preparation-operations.mjs","scripts/agent-public-cutover.mjs","scripts/agent-public-historical-compose-context-contracts.mjs","scripts/agent-public-historical-outbox-classification.mjs","scripts/agent-public-historical-readonly-window-contracts.mjs","scripts/agent-public-historical-shared-entry-contracts.mjs","scripts/agent-public-historical-window-proof-contracts.mjs","scripts/agent-public-release-common.mjs","scripts/agent-public-tool-bundle.mjs"]);
+export function cutoverToolBundle({read}={}){
+ const source="import {main} from './scripts/agent-server-cutover.mjs';\nimport path from 'node:path';import {pathToFileURL} from 'node:url';\nexport * from './scripts/agent-server-cutover.mjs';\nif(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href)main().then(v=>console.log(JSON.stringify(v,null,2))).catch(e=>{console.error(/^[A-Z0-9_]+$/.test(e.message)?e.message:'CUTOVER_FAILED');process.exitCode=1;});\n";
+ return createPublicToolBundle({files:CUTOVER_TOOL_FILES,entry:CUTOVER_SOURCE_FILE,alias:'scripts/agent-server-cutover.mjs',launcher:{path:CUTOVER_LAUNCHER_FILE,source},read});
+}

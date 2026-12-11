@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "agent-public-qq-integration-verification-v1",
+  "date": "2026-12-06",
+  "status": "baseline-roundtrip-accepted-extended-exact-quote-proof-pending",
+  "verificationLfSha256": {
+    "scripts/verify-agent-public-qq-integration-local.mjs": "901a9393d932305ec8c5c6cdac56151520a99cade85ff4b905ed48d4a68ce1b3",
+    "tests/platform/agent-public-qq-integration-seed.mjs": "aad3128a602c09273010d295138b8fca9eab4ed3c87c8c6eee597e16db115410",
+    "tests/platform/agent-public-qq-integration-fixture.mjs": "ff10d8d1c657ff4b41586dc45fa158a1ac7d3eea1d6ccd6139e3237eaa41f597"
+  },
+  "realNativeLogin": false,
+  "realModelCalls": 0,
+  "newIsolatedDatabasesOnly": true,
+  "originalPermissionsOrBudgetsModified": false,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "allPriorPublicTableRowsCompared": true,
+  "proof": {
+    "path": "E:/CodexData/build/Right/agent-public-qq-integration-20261206-t4/acceptance.json",
+    "sha256": "38ca35193252cc79ca288e06ffd6e3afec1b0b832cb6274615e5df50b38a1432"
+  },
+  "accepted": {
+    "result": "PUBLIC_QQ_FULL_API_ROUNDTRIP_ACCEPTED",
+    "actualSignedHttp": true,
+    "actualDefaultApiAndConsumer": true,
+    "existingAuthorityAndLedgersUnchanged": true,
+    "realModelCalls": 0,
+    "nativeMode": "synthetic",
+    "actualGroupMessagesSent": false,
+    "duplicateNoSecondReply": true,
+    "quoteOnlyData": true,
+    "socketReconnect": true,
+    "newMessages": 7,
+    "delivered": 7,
+    "duplicateMessages": 0,
+    "contextProtocol": "context-v2",
+    "quoteResolved": true,
+    "foreignAndStaleNotConfirmed": true,
+    "onlineTouched": false
+  },
+  "images": {
+    "web": {
+      "tag": "codex-default-agent-public-web:20261204-317ff0165152",
+      "id": "sha256:6b9822bd9e1612e6cc327bbfae459a690ad3519d792502f48899c071033e476f"
+    },
+    "api": {
+      "tag": "codex-default-agent-public-api:20261204-6a85fe2f79ae",
+      "id": "sha256:e553645994a429cd538d565b28c5da130e718dabc4a6d5c87443c2469b48a047"
+    },
+    "qq": {
+      "tag": "codex-default-agent-public-qq:20261204-6a85fe2f79ae",
+      "id": "sha256:a1d343a4ca94443b40319c1bfa4d02b6e18d110b0022045093911e3d85975dc9"
+    }
+  },
+  "failedAttemptsRetained": [
+    {
+      "path": "E:/CodexData/build/Right/agent-public-qq-integration-20261206-t1/acceptance.json",
+      "reason": "Fixture checked consumer readiness too early"
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-qq-integration-20261206-t2/acceptance.json",
+      "reason": "Fixture final snapshot SQL omitted jsonb to text cast for md5"
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-qq-integration-20261206-t3/acceptance.json",
+      "reason": "Fixture PostgreSQL readiness observed temporary bootstrap Unix socket; no channel messages sent"
+    }
+  ],
+  "acceptedVerificationLfSha256": {
+    "scripts/verify-agent-public-qq-integration-local.mjs": "901a9393d932305ec8c5c6cdac56151520a99cade85ff4b905ed48d4a68ce1b3",
+    "tests/platform/agent-public-qq-integration-seed.mjs": "aad3128a602c09273010d295138b8fca9eab4ed3c87c8c6eee597e16db115410",
+    "tests/platform/agent-public-qq-integration-fixture.mjs": "ff10d8d1c657ff4b41586dc45fa158a1ac7d3eea1d6ccd6139e3237eaa41f597"
+  },
+  "extendedQuoteProofPending": true
+}

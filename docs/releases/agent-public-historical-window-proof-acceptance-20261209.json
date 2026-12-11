@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "agent-public-historical-window-proof-acceptance-v1",
+  "date": "2026-12-09",
+  "result": "PUBLIC_HISTORICAL_WINDOW_PROOF_CONTRACTS_SCOPED_ACCEPTED",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "implementationAndVerificationLfSha256": {
+    "scripts/agent-public-historical-window-proof-contracts.mjs": "a680d0e25bd77d27dca59ba4ea6909c24f541e44763e0b3c7528256ea6b19679",
+    "docs/releases/agent-public-historical-window-proof-extraction-20261209.json": "263d08d5eb82b3b678ea8c2bda0ddd01395f0e054fce5a12de8dfcf195c9fedd",
+    "tests/platform/outbox-window-proof.test.mjs": "e3ddf78d83f5034bebe3ede73bef800a1efe20082368d48655db4632e15d3ea7"
+  },
+  "fixedGitOriginsVerified": 1,
+  "exactDeclarations": 4,
+  "importOnlyTestRevision": true,
+  "historicalTestBodiesUnchanged": true,
+  "windows": {
+    "proof": {
+      "path": "E:/CodexData/temp/agent-public-window-proof-contracts-20261209-t2-windows.tap",
+      "sha256": "b4be2f78d0dbdbdafc0dece3fd81d0da0759a55253cabe93d8d51ea15592b583"
+    },
+    "tests": 2,
+    "pass": 2,
+    "fail": 0,
+    "skipped": 0
+  },
+  "linux": {
+    "proof": {
+      "path": "E:/CodexData/temp/agent-public-window-proof-contracts-20261209-t2-linux.tap",
+      "sha256": "5563639d781f5e351e66483466d031104d70a7c20245fec300d2eb09bd0b9ad8"
+    },
+    "tests": 2,
+    "pass": 2,
+    "fail": 0,
+    "skipped": 0,
+    "image": "sha256:df23849fd05764cef11e1162912ec559086753f63aa08ce26cdbff6fd0d97b04",
+    "network": "none",
+    "readOnlyFixtureOverlay": [
+      "scripts/agent-public-historical-window-proof-contracts.mjs",
+      "tests/platform/outbox-window-proof.test.mjs"
+    ]
+  },
+  "sqlExecuted": false,
+  "capabilityOrParticipantChanged": false,
+  "applicationSourceChanged": false,
+  "privateHostEntrypointsRestored": false,
+  "existingServicesChanged": false,
+  "onlineTouched": false,
+  "modelsInvoked": false,
+  "oldTasksRetried": false,
+  "fullRegressionAccepted": false,
+  "candidateGateIntegrationPending": false,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "sourceBoundaryObservation": {
+    "proof": {
+      "path": "E:/CodexData/temp/agent-public-candidate-window-proof-contracts-20261209-t1/acceptance.json",
+      "sha256": "5ea7fd172b8d393ac91da43f353afe270b6879b6cc355c56db887091bdd14d42"
+    },
+    "sourceBoundaryPhasePassed": true,
+    "fullCandidateAccepted": false,
+    "nativeProcessExit": 2,
+    "originalDecisions": 799,
+    "deliveryFiles": 798,
+    "originalSourceBlobsRetained": 756,
+    "reviewedSelectedSourceRevisions": 42,
+    "reviewedEntrySourceRevisions": 4,
+    "registeredSelectedRevisions": 34,
+    "exactPureModules": 5,
+    "exactPureDeclarations": 28,
+    "originalMainMigrations": 69,
+    "excludedMigrations": 11,
+    "unexpectedChangedFiles": 0
+  }
+}

@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {updateSequence,ensureUpdateWindow,UPDATE_NAMES,comparableUpdate,database}from'../../scripts/update-github-search-online.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';import {updateSequence,ensureUpdateWindow,UPDATE_NAMES,comparableUpdate,database}from'../../scripts/agent-public-operator-sequences.mjs';
 const steps=['preflight','record','stopExecutor','stopApi','recheck','backup','startApi','bootstrap','startExecutor','verify'];
 test('only two reviewed roles, backups precede bootstrap, executor starts last and failures never continue',async()=>{
  assert.deepEqual(UPDATE_NAMES,['gamehub-production-api-1','gamehub-production-agent-interactions-1']);

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "agent-public-versioned-backup-revisions-v1",
+  "status": "local-component-accepted-full-protocol-pending",
+  "newImplementationFiles": [
+    "scripts/agent-public-versioned-backup.mjs"
+  ],
+  "newVerificationFiles": [
+    "scripts/verify-agent-public-versioned-backup-local.mjs",
+    "tests/platform/agent-public-versioned-backup.test.mjs"
+  ],
+  "lfSha256": {
+    "scripts/agent-public-versioned-backup.mjs": "77e0a4251004a3c27d9275b4371a1e4c2758debc68aaffdd1ec5f2f6a066583a",
+    "scripts/verify-agent-public-versioned-backup-local.mjs": "90dbc0d69bd3dbe4afa73455928ff94ef804679c61046b51e76c926a07d97b73",
+    "tests/platform/agent-public-versioned-backup.test.mjs": "e0781e30f3a2c51d509a6724e195c7d1d6b5e183f0142df41c1b102d49eca937"
+  },
+  "newSchemaUnits": 0
+}

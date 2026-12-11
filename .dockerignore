@@ -1,6 +1,9 @@
 .git
 .runtime
-artifacts
+artifacts/*
+!artifacts/math-lab/
+artifacts/math-lab/*
+!artifacts/math-lab/csca-math-lab-1.43.0.zip
 node_modules
 **/node_modules
 **/dist
@@ -9,3 +12,12 @@ node_modules
 **/*.vsix
 **/*.tgz
 docs/evidence
+
+.codex-work
+.codex
+.aws
+**/.runtime
+**/.local
+**/.env
+**/.env.*
+**/*.private.*

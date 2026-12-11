@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {schedulerUpCommand,comparableScheduler,schedulerSwitchSequence,parseSchedulerRows,verifiedSchedulerHeartbeat} from '../../scripts/switch-scheduler-interaction-compat.mjs';
+import {schedulerUpCommand,comparableScheduler,schedulerSwitchSequence,parseSchedulerRows,verifiedSchedulerHeartbeat} from '../../scripts/agent-public-historical-scheduler-contracts.mjs';
 
 test('psql JSON row contract rejects raw tuples and an unwrapped heartbeat object',()=>{
  for(const value of ['t|2037-01-01|Asia/Shanghai|{}','{bad json'])assert.throws(()=>parseSchedulerRows(value),/SCHEDULER_QUERY_JSON_INVALID/);

@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "agent-public-historical-scheduler-extraction-v1",
+  "date": "2026-12-09",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "origins": [
+    {
+      "path": "scripts/switch-scheduler-interaction-compat.mjs",
+      "sourceBlob": "1e4f1fb7e114158a7114ad218cbecc64a91b64d9",
+      "sourceLfSha256": "331120f8ef110a7c04925bea8d1b2c514020da538d6e57a5e42c7a97c8853e44"
+    }
+  ],
+  "parts": [
+    {
+      "name": "ROOT",
+      "sourcePath": "scripts/switch-scheduler-interaction-compat.mjs",
+      "sourceFragment": "ROOT='/www/backup/gamehub'",
+      "prefix": "const ",
+      "suffix": ";",
+      "sourceFragmentLfSha256": "06e630a73f1cd6ba12a9636bb3d9d57dcc26fca779d528d68370819dc798821a"
+    },
+    {
+      "name": "fail",
+      "sourcePath": "scripts/switch-scheduler-interaction-compat.mjs",
+      "sourceFragment": "fail=m=>{throw Error(m);}",
+      "prefix": "const ",
+      "suffix": ";",
+      "sourceFragmentLfSha256": "def1d868d32952eadbb15d2156378c6115d703662a63ce6b9fedb17e8c392927"
+    },
+    {
+      "name": "parseSchedulerRows",
+      "sourcePath": "scripts/switch-scheduler-interaction-compat.mjs",
+      "sourceFragment": "export function parseSchedulerRows(text){let rows;try{rows=JSON.parse(text);}catch{fail('SCHEDULER_QUERY_JSON_INVALID');}if(!Array.isArray(rows)||rows.some(r=>!r||typeof r!=='object'||Array.isArray(r)))fail('SCHEDULER_QUERY_ROWS_REQUIRED');return rows;}",
+      "prefix": "",
+      "suffix": "",
+      "sourceFragmentLfSha256": "0ec9a00da60e141d6c4393b6d5a9dcb08e1c5cbd00c715d66b17883a2577fcaf"
+    },
+    {
+      "name": "verifiedSchedulerHeartbeat",
+      "sourcePath": "scripts/switch-scheduler-interaction-compat.mjs",
+      "sourceFragment": "export function verifiedSchedulerHeartbeat(row,previous,mode,now=Date.now()){const age=now-Date.parse(row?.heartbeatAt);return !!(row?.instanceId&&row.instanceId!==previous?.instanceId&&Number.isFinite(age)&&age>=-30000&&age<120000&&['idle','waiting'].includes(row.state)&&(mode==='switch'?row.interactionProtocolVersion===1:mode==='rollback'&&row.interactionProtocolVersion==null));}",
+      "prefix": "",
+      "suffix": "",
+      "sourceFragmentLfSha256": "f15a20ab41eae546f1b791875d86ea7fc7f69c8f431109ab95d11ad238502d0d"
+    },
+    {
+      "name": "schedulerUpCommand",
+      "sourcePath": "scripts/switch-scheduler-interaction-compat.mjs",
+      "sourceFragment": "export function schedulerUpCommand(compose,overlay){\n if(compose.service!=='agent-blog-public-scheduler'||compose.project!=='gamehub-production'||!overlay.startsWith(ROOT+'/agent-scheduler-compat-operation-'))fail('SCHEDULER_SCOPE_REQUIRED');\n // The scheduler has no HTTP healthcheck. Its fresh protocol heartbeat below\n // is the readiness check; Compose --wait is incompatible with some disabled\n // image-level healthchecks and is unnecessary here.\n return[...compose.args,'-f',overlay,'up','-d','--no-deps','--no-build','--pull','never',compose.service];\n}",
+      "prefix": "",
+      "suffix": "",
+      "sourceFragmentLfSha256": "222578eb5f2a2f8c203b365258a66346a7a5271c49acfef8b19ec4ca75a8743f"
+    },
+    {
+      "name": "comparableScheduler",
+      "sourcePath": "scripts/switch-scheduler-interaction-compat.mjs",
+      "sourceFragment": "export function comparableScheduler(c){const cfg={...c.Config};delete cfg.Image;delete cfg.Hostname;cfg.Env=(cfg.Env??[]).slice().sort();cfg.Labels=Object.fromEntries(Object.entries(cfg.Labels??{}).filter(([k])=>!k.startsWith('com.docker.compose.')));return{config:cfg,host:c.HostConfig,mounts:c.Mounts.slice().sort((a,b)=>a.Destination.localeCompare(b.Destination)),networks:Object.entries(c.NetworkSettings.Networks??{}).map(([n,v])=>[n,(v.Aliases??[]).slice().sort()]).sort()};}",
+      "prefix": "",
+      "suffix": "",
+      "sourceFragmentLfSha256": "79b2d7e552eb56547e3e1de4c5b53ecd0ee6aabb3f783625642c823e8c8d6044"
+    },
+    {
+      "name": "schedulerSwitchSequence",
+      "sourcePath": "scripts/switch-scheduler-interaction-compat.mjs",
+      "sourceFragment": "export async function schedulerSwitchSequence(a){await a.check();await a.record();await a.stop();await a.recheck();await a.up();await a.verify();}",
+      "prefix": "",
+      "suffix": "",
+      "sourceFragmentLfSha256": "050bb4dc9d8bde0d74f1704186919ca31bc75f6e9ce377c1de2e9104a6562fc3"
+    }
+  ],
+  "header": "// Pure historical scheduler scope, comparison and sequencing contracts.\n// Importing this module performs no host, database or scheduler operation.\n",
+  "modulePath": "scripts/agent-public-historical-scheduler-contracts.mjs",
+  "moduleLfSha256": "0319e02fadbb37876a4d7bd9a205a7635fa0fcfc1fb677c34a4b9c7a8dc2d967",
+  "testRevision": {
+    "path": "tests/platform/scheduler-compat-switch.test.mjs",
+    "sourceBlob": "0a958cd0a9ad95ac828ae582546cfe35964de3a3",
+    "previousLfSha256": "77dfb2c1bb19f90e80caba77b6d24d8f69bbf97f62dd39f2de0d5c7ae1b95cfe",
+    "lfSha256": "909d848db5560dddfc6a0cc3b674eff04b8a914e4971e9d9e003777a42ce893a",
+    "previousImport": "../../scripts/switch-scheduler-interaction-compat.mjs",
+    "change": "Only the exact import changes; all original test names, bodies, scope, heartbeat, comparison and failure-order assertions remain byte-identical."
+  },
+  "privateHostEntrypointsRestored": false,
+  "wholeHistoricalModulesCopied": false,
+  "executionAuthorized": false,
+  "fullRegressionAccepted": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

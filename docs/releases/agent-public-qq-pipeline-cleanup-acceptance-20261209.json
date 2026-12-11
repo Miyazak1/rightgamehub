@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "agent-public-qq-pipeline-cleanup-acceptance-v1",
+  "date": "2026-12-09",
+  "result": "PUBLIC_QQ_PIPELINE_AND_GRACEFUL_FIXTURE_CLEANUP_SCOPED_ACCEPTED",
+  "implementationAndVerificationLfSha256": {
+    "tests/platform/qq-banter-pipeline-db.test.cjs": "355fc15c32e247af214becf03d955ec517a7619984a0b670a05160d89653c7ed"
+  },
+  "scope": {
+    "applicationSourceChanged": false,
+    "syntheticProvider": true,
+    "syntheticNativeBackend": true,
+    "realSignedHttp": true,
+    "separateQQDatabase": true,
+    "realOneBotSocket": true,
+    "quoteDedupStopAndReconnectAssertionsRetained": true,
+    "cleanupWaitsForZeroPostgresBackends": true,
+    "cleanupNeverTerminatesClosingClients": true,
+    "existingServicesChanged": false
+  },
+  "proof": {
+    "path": "E:/CodexData/build/Right/agent-public-banter-cleanup-probe-20261209-t1/probe.json",
+    "sha256": "2c09006b1a0bd180fd979f1da24f832c6c503320e802452bc0424fcf00adccae"
+  },
+  "tests": [
+    {
+      "file": "tests/platform/qq-banter-pipeline-db.test.cjs",
+      "exitCode": 0,
+      "error": null,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  ],
+  "priorFailure": {
+    "path": "E:/CodexData/build/Right/agent-public-database-regression-20261209-t1/20-qq-banter-pipeline-db.test.cjs/tests.tap",
+    "sha256": "36e3a65af359edbb79775799a022cc001ba5992fef0f969621d3bea4d959f0d3",
+    "retained": true
+  },
+  "image": "sha256:bf810ac7c3ab281ac9eeea8f2bdee5d3eedf30fefa298e2ab745df1cc3bd45a2",
+  "onlineTouched": false,
+  "modelsInvoked": false,
+  "oldTasksRetried": false,
+  "fullRegressionAccepted": false,
+  "candidateGateIntegrationPending": false,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "sourceBoundaryObservation": {
+    "proof": {
+      "path": "E:/CodexData/temp/agent-public-candidate-operator-contracts-20261209-t1/acceptance.json",
+      "sha256": "258b5aab6884e5cdb7c852ad787b5f2883524fb51f7f351897f90d3b3873065e"
+    },
+    "sourceBoundaryPhasePassed": true,
+    "fullCandidateAccepted": false,
+    "exitCode": 2
+  }
+}

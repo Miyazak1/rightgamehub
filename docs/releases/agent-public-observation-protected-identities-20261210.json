@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "public-observation-protected-identities-v1",
+  "kind": "closed-state-read-only-control",
+  "source": {
+    "commit": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+    "path": "scripts/update-qq-observation.mjs"
+  },
+  "workers": [
+    "gamehub-production-agent-paper-research-worker-1",
+    "mooyu-desktop-business-test-business-paper-worker-1"
+  ],
+  "admission": {
+    "container": "mooyu-desktop-business-test-business-api-1",
+    "flag": "DESKTOP_BUSINESS_TEST_PAPER_ENABLED",
+    "expected": "false"
+  }
+}

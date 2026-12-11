@@ -1,7 +1,8 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import os from 'node:os';import path from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {dumpFingerprint} from '../../scripts/agent-database-restore-drill.mjs';
-import {compareStoredFingerprints,schemaBlocks,compareSchemaBlocks,inspectRestoreEvidence,mismatchDiagnosticShell} from '../../scripts/agent-restore-mismatch-readonly.mjs';
+import {dumpFingerprint} from '../../scripts/agent-public-logical-restore.mjs';
+import {compareStoredFingerprints,schemaBlocks,compareSchemaBlocks,inspectRestoreEvidence} from '../../scripts/agent-public-restore-evidence.mjs';
+import {publicMismatchDiagnosticShell} from '../../scripts/agent-public-restore-diagnostic.mjs';
 test('diagnosis distinguishes rows, sequences, strict schema and block order without exposing contents',async()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'restore-mismatch-readonly-'));
  const one="-- Name: a; Type: TABLE; Schema: public; Owner: owner\nCREATE TABLE public.a(id integer);\n";
@@ -21,10 +22,12 @@ test('diagnosis distinguishes rows, sequences, strict schema and block order wit
   assert.equal(compareSchemaBlocks(await schemaBlocks(a),await schemaBlocks(changed)).exactBlockMultisetEqual,false);
   assert.equal(compareStoredFingerprints(x,await dumpFingerprint(write('seq.sql',(one+two+data).replace('9,true','8,true')))).sequencesEqual,false);
   await assert.rejects(schemaBlocks(write('truncated.sql',data.split('\\.')[0])),/TRUNCATED_COPY_DATA/);
- }finally{fs.rmSync(dir,{recursive:true,force:true});}
+ }finally{const owned=fs.realpathSync(dir),base=fs.realpathSync(os.tmpdir());if(path.dirname(owned)!==base||!path.basename(owned).startsWith('restore-mismatch-readonly-'))throw Error('OWNED_DIAGNOSTIC_FIXTURE_REQUIRED');fs.rmSync(owned,{recursive:true});}
 });
 test('generated readonly diagnosis has valid Node syntax and no execution-mode command',()=>{
- const shell=mismatchDiagnosticShell(),body=shell.split("<<'RESTORE_MISMATCH_READONLY'\n")[1].split('\nRESTORE_MISMATCH_READONLY')[0];
- assert.equal(spawnSync(process.execPath,['--input-type=module','--check'],{input:body,encoding:'utf8'}).status,0);
- assert(!shell.includes('database-restore-isolated'));assert(!shell.includes("docker(['start'"));assert(shell.includes('ctx.assertPreserved()'));
+ const record=fs.mkdtempSync(path.join(os.tmpdir(),'restore-mismatch-readonly-'));
+ try{const shell=publicMismatchDiagnosticShell({record}),body=shell.split("<<'RESTORE_MISMATCH_READONLY'\n")[1].split('\nRESTORE_MISMATCH_READONLY')[0];
+  assert.equal(spawnSync(process.execPath,['--input-type=module','--check'],{input:body,encoding:'utf8'}).status,0);
+  assert(!shell.includes('database-restore-isolated'));assert(!shell.includes("docker(['start'"));assert(shell.includes('diagnosePublicRestoreMismatch'));assert(shell.includes('sha256sum --check --status'));assert(!shell.includes('agent-recovery-drill-common.mjs'));
+ }finally{const owned=fs.realpathSync(record),base=fs.realpathSync(os.tmpdir());if(path.dirname(owned)!==base||!path.basename(owned).startsWith('restore-mismatch-readonly-'))throw Error('OWNED_DIAGNOSTIC_FIXTURE_REQUIRED');fs.rmSync(owned,{recursive:true});}
 });

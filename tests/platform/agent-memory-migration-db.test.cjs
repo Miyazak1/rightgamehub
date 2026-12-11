@@ -5,7 +5,9 @@ test('memory-only migration adds 0167 once to an existing 0166 database and pres
  const {Pool}=createRequire('/app/apps/api/package.json')('pg'),admin=new Pool({connectionString:url.href,max:1}),name='qa_ledger_test_migration_'+randomBytes(16).toString('hex');let pool,created=false;
  try{
   assert.match(name,/^qa_ledger_test_migration_[a-f0-9]{32}$/);await admin.query('CREATE DATABASE '+name);created=true;url.pathname='/'+name;pool=new Pool({connectionString:url.href,max:2});
-  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'entry-migration-')),source='/app/apps/api/migrations',catalog=await fs.mkdtemp(path.join(os.tmpdir(),'entry-through-167-'));
+  // This is compatibility for the original 0166/0169 family, not the public
+  // stream. Its immutable historical DDL is a QA-only, read-only fixture mount.
+  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'entry-migration-')),source=process.env.COMMON_LEGACY_FIXTURE_CATALOG,catalog=await fs.mkdtemp(path.join(os.tmpdir(),'entry-through-167-'));assert.equal(source,'/legacy-fixture');
   for(const file of(await fs.readdir(source)).filter(x=>/^\d{4}_.*\.sql$/.test(x)&&Number(x.slice(0,4))<=167))await fs.copyFile(path.join(source,file),path.join(catalog,file));
   for(const file of(await fs.readdir(source)).filter(x=>/^\d{4}_.*\.sql$/.test(x)&&Number(x.slice(0,4))<167))await fs.copyFile(path.join(source,file),path.join(dir,file));
   const {applyMigrations}=await import('/app/apps/api/src/migrations.mjs'),{applyMemoryMigration}=await import('/app/scripts/migrate-agent-memory-only.mjs');

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "agent-public-default-test-compatibility-v1",
+  "result": "PUBLIC_DEFAULT_TARGETED_SOURCE_ACCEPTED_FULL_REPOSITORY_AND_IMAGES_PENDING",
+  "files": [
+    {
+      "path": "tests/helpers/docker-copy-contract.cjs",
+      "lfSha256": "0806ebe6fe6c5f28749bf211bacb7ac4410ba01608f043294859c6bc1e33a463"
+    },
+    {
+      "path": "tests/platform/docker-copy-contract.test.cjs",
+      "lfSha256": "bd01a55b833f71d3dbcbb993f22ea51c59b6a64363db37269e499855e3ea4e42"
+    },
+    {
+      "path": "tests/platform/creator-doctor.test.cjs",
+      "lfSha256": "b8547f9305070b25998a92fb3f119ffe0c8641f9c62a949f9a05ff82dfa0d1ea"
+    },
+    {
+      "path": "tests/platform/isolated-web-validator.test.cjs",
+      "lfSha256": "d6111cdd672b8c15cc5ef081b9b23cbadb6b5c9a4186d9c03104fb035b0b04a8"
+    },
+    {
+      "path": "tests/platform/cloud-save-disabled.test.cjs",
+      "lfSha256": "26fdc3abeab3f7408139ffc15d052e8ae798632360f265dfe22014be84fdac26"
+    },
+    {
+      "path": "tests/platform/community-contract.test.cjs",
+      "lfSha256": "1733b7aaf7d90b12ecf953831e604b730bd348b2054c936f1fcb1f08ef17d31f"
+    },
+    {
+      "path": "tests/client/embedded-component-css.test.cjs",
+      "lfSha256": "03d483d72b9e91d221dc9c83f9682be527e36fcb48ebc944abc0afab43a15744"
+    },
+    {
+      "path": "tests/client/harness-adapter.test.cjs",
+      "lfSha256": "58c168d149ca299fb14e45dfdf1901912aceec50103b04bda510db453b9476be"
+    }
+  ],
+  "dockerCopyAssertions": {
+    "count": 21,
+    "actualLocalPathAndStageChecked": true,
+    "commentsAndCrossStageCopiesRejected": true,
+    "apiNonRootUserAsserted": true
+  },
+  "disabledRouteFixtures": {
+    "realDefaultReadinessGuardRejectsUnavailableDatabase": true,
+    "routeUnitsSeparatedFromFullStartup": true,
+    "fakeSuccessfulSchemaAdded": false,
+    "productionRuntimeChanged": false
+  },
+  "sourceTestAdjustments": [
+    {
+      "path": "tests/client/embedded-component-css.test.cjs",
+      "reason": "Existing candidate intentionally retains main inline assets; fixed-source copied-assets expectations would invent a public feature change. Original main checks are retained with actual COPY projection."
+    },
+    {
+      "path": "tests/client/harness-adapter.test.cjs",
+      "reason": "Portable plugin remains 0.4.0, independently of editor 0.4.3. Keep each actual version and all manifest consistency checks."
+    }
+  ],
+  "sourceProofs": {
+    "initialTargeted": "E:/CodexData/build/Right/agent-public-default-repository-tests-20261211-t3/acceptance.json",
+    "clientAfterRealBuild": "E:/CodexData/build/Right/agent-public-default-repository-tests-20261211-t5/acceptance.json"
+  },
+  "initialTargeted": {
+    "tests": 148,
+    "pass": 144,
+    "fail": 3,
+    "skipped": 1
+  },
+  "clientRecheck": {
+    "tests": 88,
+    "pass": 88,
+    "fail": 0,
+    "skipped": 0,
+    "harnessBuildNativeExit": 0
+  },
+  "failedFixtureRecordsRetained": true,
+  "sourceOverlayUsed": true,
+  "finalImageAcceptance": false,
+  "fullDefaultRepositoryAcceptance": false,
+  "existingServicesChanged": false,
+  "modelsInvoked": false,
+  "onlineTouched": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {assertScheduleWindow,performAuthorizedDeployment} from '../../scripts/authorized-agent-upgrade.mjs';
+import {assertScheduleWindow,performAuthorizedDeployment} from '../../scripts/agent-public-authorized-upgrade.mjs';
 test('deployment refuses missing, overdue or near-trigger schedule; does not disable or reschedule it',()=>{
  const now=Date.now(),plans=[{enabled:true,next_fire_at:new Date(now+46*60000).toISOString()}],before=JSON.stringify(plans);assert.doesNotThrow(()=>assertScheduleWindow(plans,now));assert.equal(JSON.stringify(plans),before);
  for(const p of [[],null,[{enabled:true,next_fire_at:null}],[{enabled:true,next_fire_at:'invalid'}],[{enabled:true,next_fire_at:new Date(now-1).toISOString()}],[{enabled:true,next_fire_at:new Date(now+44*60000).toISOString()}]])assert.throws(()=>assertScheduleWindow(p,now));

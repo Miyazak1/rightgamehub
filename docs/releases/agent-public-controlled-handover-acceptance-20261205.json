@@ -1,0 +1,366 @@
+{
+  "schemaVersion": "agent-public-controlled-handover-acceptance-v1",
+  "date": "2026-12-05",
+  "result": "LOCAL_PUBLIC_CONTROLLED_HANDOVER_COMPONENT_ACCEPTED",
+  "revisionManifest": {
+    "path": "docs/releases/agent-public-controlled-handover-revisions-20261205.json",
+    "sha256": "c739f85d3f4a21629d68391525d7c30aeacce6eac1221a96af4d3fe05757bffd"
+  },
+  "unitTests": {
+    "tests": 21,
+    "pass": 21,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "path": "E:/CodexData/temp/agent-public-handover-units-20261205-t2/tests.tap",
+    "sha256": "5b5171df85f32c4737a6cef111c0979a4f08d227eb9efe71842f6b714fc01553"
+  },
+  "normalProof": {
+    "result": "PUBLIC_CONTROLLED_HANDOVER_LOCAL_ACCEPTED",
+    "expectedInjectedFailureAccepted": false,
+    "records": [
+      {
+        "matches": true,
+        "role": "executor",
+        "sourceId": "95f86de821ffadab15a6578424df6fc13dc9cd040172b293c5c7878498c2a4e9",
+        "targetId": "531f32a8d4b1de4e7d4d35c165866007fa4c28bee64c689121957ccaf49c5d2c",
+        "sourceImage": "sha256:dc728bada73a4ab7f2faadb0bf4fe6f52f28a1dcbd123dad590ca24ebd434c96",
+        "targetImage": "sha256:c287f3ff58f1875cd1f1ccd250a4ce1e359083516a12f87953befd9aa9314adc",
+        "allHostSettingsPreserved": true,
+        "persistentMountsPreserved": true,
+        "networkAndPublishedBindingsPreserved": true,
+        "preStartOnly": false,
+        "rawEnvironmentPrinted": false,
+        "readyToDeploy": false
+      },
+      {
+        "matches": true,
+        "role": "api",
+        "sourceId": "4ec1db021445896c47201d114d46ad9d78cff3e21856f211168e27494691b9ef",
+        "targetId": "6d2b4b4146f5196003df41f3c86d4584a7a184513e256cb9421e5f55ce1f530b",
+        "sourceImage": "sha256:dc728bada73a4ab7f2faadb0bf4fe6f52f28a1dcbd123dad590ca24ebd434c96",
+        "targetImage": "sha256:c287f3ff58f1875cd1f1ccd250a4ce1e359083516a12f87953befd9aa9314adc",
+        "allHostSettingsPreserved": true,
+        "persistentMountsPreserved": true,
+        "networkAndPublishedBindingsPreserved": true,
+        "preStartOnly": false,
+        "rawEnvironmentPrinted": false,
+        "readyToDeploy": false
+      },
+      {
+        "matches": true,
+        "role": "web",
+        "sourceId": "20ac15acb1bd19b3ab8a87032586ef339bf2c45a37bf82664383d20e3890885a",
+        "targetId": "c19a894d350f4ea05972cf5111432cdc08990c7dbb89747ef413acf0a40be5a7",
+        "sourceImage": "sha256:6b9822bd9e1612e6cc327bbfae459a690ad3519d792502f48899c071033e476f",
+        "targetImage": "sha256:6b9822bd9e1612e6cc327bbfae459a690ad3519d792502f48899c071033e476f",
+        "allHostSettingsPreserved": true,
+        "persistentMountsPreserved": true,
+        "networkAndPublishedBindingsPreserved": true,
+        "preStartOnly": false,
+        "rawEnvironmentPrinted": false,
+        "readyToDeploy": false
+      },
+      {
+        "matches": true,
+        "role": "qq",
+        "sourceId": "b825da14fc22f494226026f743af2b26e51aa1ebb4eaf15dc59f6a0748a1553c",
+        "targetId": "eeaef638101e31326cc3a0667f6f9a79da85e148489c490033b32938b31af0d5",
+        "sourceImage": "sha256:3c05902d9577bf6e93940cbf112c7a770a25d9b4aa1080bb1f98d6201ecc05ca",
+        "targetImage": "sha256:c47fb64728a99584d857d09e530858cb5873aa91b773be16ed366368d24c6178",
+        "allHostSettingsPreserved": true,
+        "persistentMountsPreserved": true,
+        "networkAndPublishedBindingsPreserved": true,
+        "preStartOnly": false,
+        "rawEnvironmentPrinted": false,
+        "readyToDeploy": false
+      },
+      {
+        "matches": true,
+        "role": "executor",
+        "sourceId": "531f32a8d4b1de4e7d4d35c165866007fa4c28bee64c689121957ccaf49c5d2c",
+        "targetId": "d24f9652e220fc1b014b9762539f2d80e1837b0fb5958c618c6146cbe3993198",
+        "sourceImage": "sha256:c287f3ff58f1875cd1f1ccd250a4ce1e359083516a12f87953befd9aa9314adc",
+        "targetImage": "sha256:c287f3ff58f1875cd1f1ccd250a4ce1e359083516a12f87953befd9aa9314adc",
+        "allHostSettingsPreserved": true,
+        "persistentMountsPreserved": true,
+        "networkAndPublishedBindingsPreserved": true,
+        "preStartOnly": false,
+        "rawEnvironmentPrinted": false,
+        "readyToDeploy": false
+      },
+      {
+        "matches": true,
+        "role": "api",
+        "sourceId": "6d2b4b4146f5196003df41f3c86d4584a7a184513e256cb9421e5f55ce1f530b",
+        "targetId": "53e626d243bab1629209f05864e46527ace336de1e40184350af38398e6442ec",
+        "sourceImage": "sha256:c287f3ff58f1875cd1f1ccd250a4ce1e359083516a12f87953befd9aa9314adc",
+        "targetImage": "sha256:c287f3ff58f1875cd1f1ccd250a4ce1e359083516a12f87953befd9aa9314adc",
+        "allHostSettingsPreserved": true,
+        "persistentMountsPreserved": true,
+        "networkAndPublishedBindingsPreserved": true,
+        "preStartOnly": false,
+        "rawEnvironmentPrinted": false,
+        "readyToDeploy": false
+      },
+      {
+        "matches": true,
+        "role": "web",
+        "sourceId": "c19a894d350f4ea05972cf5111432cdc08990c7dbb89747ef413acf0a40be5a7",
+        "targetId": "554d70f93405df68bb7a85fffb65eae31e3aa6a0c7ce29ac597a51001162989d",
+        "sourceImage": "sha256:6b9822bd9e1612e6cc327bbfae459a690ad3519d792502f48899c071033e476f",
+        "targetImage": "sha256:6b9822bd9e1612e6cc327bbfae459a690ad3519d792502f48899c071033e476f",
+        "allHostSettingsPreserved": true,
+        "persistentMountsPreserved": true,
+        "networkAndPublishedBindingsPreserved": true,
+        "preStartOnly": false,
+        "rawEnvironmentPrinted": false,
+        "readyToDeploy": false
+      },
+      {
+        "matches": true,
+        "role": "qq",
+        "sourceId": "eeaef638101e31326cc3a0667f6f9a79da85e148489c490033b32938b31af0d5",
+        "targetId": "8e874aaf8ffc62da60997136419d54aa1525bf61bc73f65919a5b7d28d2cd029",
+        "sourceImage": "sha256:c47fb64728a99584d857d09e530858cb5873aa91b773be16ed366368d24c6178",
+        "targetImage": "sha256:c47fb64728a99584d857d09e530858cb5873aa91b773be16ed366368d24c6178",
+        "allHostSettingsPreserved": true,
+        "persistentMountsPreserved": true,
+        "networkAndPublishedBindingsPreserved": true,
+        "preStartOnly": false,
+        "rawEnvironmentPrinted": false,
+        "readyToDeploy": false
+      }
+    ],
+    "handoverReceipts": [
+      {
+        "mode": "unified",
+        "completion": {
+          "completed": true,
+          "journal": {
+            "entries": 41,
+            "lastSha256": "5f8210dd401727e28968eaea6f6cfc75cc4c0daf74b26a2ef84755b880ccf89e",
+            "fileSha256": "861fbb48ee3786a31fc789eddd14901e868729b0d93793b2fae5de31f88f80bb"
+          },
+          "automaticRollback": false,
+          "oldTasksRetried": false,
+          "readyToDeploy": false
+        },
+        "backup": {
+          "directory": "E:\\CodexData\\build\\Right\\agent-public-controlled-handover-20261205-t5\\backup-unified",
+          "receiptFile": "E:\\CodexData\\build\\Right\\agent-public-controlled-handover-20261205-t5\\backup-unified\\backup.private.json",
+          "receiptSha256": "d5a0daa357c7a8a6ffa1fea4c2579614c6d63aef6b2dbad7f2b2b820c685addb",
+          "backups": 2,
+          "catalogsReadable": true,
+          "crossDatabaseAtomic": false,
+          "restoreTested": false
+        },
+        "realPostgresFence": true,
+        "ordinaryDatabaseRoles": true
+      },
+      {
+        "mode": "guarded-compat",
+        "completion": {
+          "completed": true,
+          "journal": {
+            "entries": 41,
+            "lastSha256": "8675ec05da3e48513de5f69222a8c66e14847a4bd5a5a6d557fbc5fe5ad03196",
+            "fileSha256": "b1fb83c2933a8198d172746831ad8e2622031f371c2869cdf4fa2601db1f56f0"
+          },
+          "automaticRollback": false,
+          "oldTasksRetried": false,
+          "readyToDeploy": false
+        },
+        "backup": {
+          "directory": "E:\\CodexData\\build\\Right\\agent-public-controlled-handover-20261205-t5\\backup-guarded-compat",
+          "receiptFile": "E:\\CodexData\\build\\Right\\agent-public-controlled-handover-20261205-t5\\backup-guarded-compat\\backup.private.json",
+          "receiptSha256": "9b6ead941af5bbfe081362a563be9039fa14f409f2e714e87cd45e6dd6a51c7f",
+          "backups": 2,
+          "catalogsReadable": true,
+          "crossDatabaseAtomic": false,
+          "restoreTested": false
+        },
+        "realPostgresFence": true,
+        "ordinaryDatabaseRoles": true
+      }
+    ],
+    "ordinaryImages": {
+      "source": {
+        "web": {
+          "tag": "codex-default-agent-public-web:20261204-317ff0165152",
+          "id": "sha256:6b9822bd9e1612e6cc327bbfae459a690ad3519d792502f48899c071033e476f"
+        },
+        "api": {
+          "tag": "codex-default-agent-public-api:20261204-de40a82a68ca",
+          "id": "sha256:dc728bada73a4ab7f2faadb0bf4fe6f52f28a1dcbd123dad590ca24ebd434c96"
+        },
+        "qq": {
+          "tag": "codex-default-agent-public-qq:20261204-de40a82a68ca",
+          "id": "sha256:3c05902d9577bf6e93940cbf112c7a770a25d9b4aa1080bb1f98d6201ecc05ca"
+        }
+      },
+      "target": {
+        "web": {
+          "tag": "codex-default-agent-public-web:20261204-317ff0165152",
+          "id": "sha256:6b9822bd9e1612e6cc327bbfae459a690ad3519d792502f48899c071033e476f"
+        },
+        "api": {
+          "tag": "codex-default-agent-public-api:20261204-c8d586b70601",
+          "id": "sha256:c287f3ff58f1875cd1f1ccd250a4ce1e359083516a12f87953befd9aa9314adc"
+        },
+        "qq": {
+          "tag": "codex-default-agent-public-qq:20261204-c8d586b70601",
+          "id": "sha256:c47fb64728a99584d857d09e530858cb5873aa91b773be16ed366368d24c6178"
+        }
+      }
+    },
+    "realDockerAndCompose": true,
+    "realDatabaseFenceAndVersionedBackup": true,
+    "fullApplicationSchemaCovered": false,
+    "liveFailureInjectionCovered": false,
+    "daemonFixtureBindPathsObserved": true,
+    "simulatedBusinessProcesses": true,
+    "realQQUsed": false,
+    "modelsInvoked": false,
+    "actualPromotionOrRollbackTested": false,
+    "originalComposeRetained": true,
+    "existingServicesChanged": false,
+    "onlineTouched": false,
+    "oldTasksRetried": false,
+    "readyToMerge": false,
+    "readyToDeploy": false
+  },
+  "normalProofFile": {
+    "path": "E:/CodexData/build/Right/agent-public-controlled-handover-20261205-t5/acceptance.json",
+    "sha256": "c56b02d8ab548f8eb1da8d2cf1d30ff1c6229fe7548c0378ff9c098b87f9422a"
+  },
+  "lostReleaseReplyProof": {
+    "result": "PUBLIC_CONTROLLED_HANDOVER_FAULT_LOCAL_ACCEPTED",
+    "failure": {
+      "code": "PUBLIC_HANDOVER_TEST_RELEASE_REPLY_LOST",
+      "changedCategories": null
+    },
+    "expectedInjectedFailureAccepted": true,
+    "faultState": {
+      "phase": "review",
+      "producersStopped": true,
+      "consumerRunning": true,
+      "retainedWriterPaused": true,
+      "leaseRetained": true,
+      "journal": {
+        "entries": 31,
+        "lastSha256": "466ccd5b863df7f92b15132bb118f701fe7a38b15deaf3755e81e73121e759f1",
+        "fileSha256": "5e1b7812e54eef7e7943d5958feb2dfb84d7bd91b453bb158bbcabfd2d10034a"
+      },
+      "releaseIntentPresent": true,
+      "releaseAcknowledgementAbsent": true,
+      "completionAbsent": true,
+      "subsequentOperationRefused": true,
+      "journalFrozenAfterRefusal": true,
+      "originalFixtureStatePreserved": true
+    },
+    "records": [
+      {
+        "matches": true,
+        "role": "executor",
+        "sourceId": "e214ba52b0b8f229d95050b9a9b770712329743139a9cb1254ae56c54f2f8a6b",
+        "targetId": "65f58e260d24f6f27546ad48173f7dab06976b29dc24c6440960b7b4c503b557",
+        "sourceImage": "sha256:dc728bada73a4ab7f2faadb0bf4fe6f52f28a1dcbd123dad590ca24ebd434c96",
+        "targetImage": "sha256:c287f3ff58f1875cd1f1ccd250a4ce1e359083516a12f87953befd9aa9314adc",
+        "allHostSettingsPreserved": true,
+        "persistentMountsPreserved": true,
+        "networkAndPublishedBindingsPreserved": true,
+        "preStartOnly": false,
+        "rawEnvironmentPrinted": false,
+        "readyToDeploy": false
+      }
+    ],
+    "handoverReceipts": [],
+    "ordinaryImages": {
+      "source": {
+        "web": {
+          "tag": "codex-default-agent-public-web:20261204-317ff0165152",
+          "id": "sha256:6b9822bd9e1612e6cc327bbfae459a690ad3519d792502f48899c071033e476f"
+        },
+        "api": {
+          "tag": "codex-default-agent-public-api:20261204-de40a82a68ca",
+          "id": "sha256:dc728bada73a4ab7f2faadb0bf4fe6f52f28a1dcbd123dad590ca24ebd434c96"
+        },
+        "qq": {
+          "tag": "codex-default-agent-public-qq:20261204-de40a82a68ca",
+          "id": "sha256:3c05902d9577bf6e93940cbf112c7a770a25d9b4aa1080bb1f98d6201ecc05ca"
+        }
+      },
+      "target": {
+        "web": {
+          "tag": "codex-default-agent-public-web:20261204-317ff0165152",
+          "id": "sha256:6b9822bd9e1612e6cc327bbfae459a690ad3519d792502f48899c071033e476f"
+        },
+        "api": {
+          "tag": "codex-default-agent-public-api:20261204-c8d586b70601",
+          "id": "sha256:c287f3ff58f1875cd1f1ccd250a4ce1e359083516a12f87953befd9aa9314adc"
+        },
+        "qq": {
+          "tag": "codex-default-agent-public-qq:20261204-c8d586b70601",
+          "id": "sha256:c47fb64728a99584d857d09e530858cb5873aa91b773be16ed366368d24c6178"
+        }
+      }
+    },
+    "realDockerAndCompose": true,
+    "realDatabaseFenceAndVersionedBackup": true,
+    "fullApplicationSchemaCovered": false,
+    "liveFailureInjectionCovered": true,
+    "daemonFixtureBindPathsObserved": true,
+    "simulatedBusinessProcesses": true,
+    "realQQUsed": false,
+    "modelsInvoked": false,
+    "actualPromotionOrRollbackTested": false,
+    "originalComposeRetained": true,
+    "existingServicesChanged": false,
+    "onlineTouched": false,
+    "oldTasksRetried": false,
+    "readyToMerge": false,
+    "readyToDeploy": false
+  },
+  "lostReleaseReplyProofFile": {
+    "path": "E:/CodexData/build/Right/agent-public-controlled-handover-20261205-t2/acceptance.json",
+    "sha256": "cd4f07ac2b2ae14fcb73aa3cdb2b81fae1b51b31a92fc3f23563370dc40186e0"
+  },
+  "priorAttemptsRetained": [
+    {
+      "path": "E:/CodexData/build/Right/agent-public-controlled-handover-20261205-t1/acceptance.json",
+      "result": "accepted before test-only fault option was added"
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-controlled-handover-20261205-t3/interrupted.json",
+      "accepted": false,
+      "reason": "host process ended; owned containers exited 255; no acceptance receipt"
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-controlled-handover-20261205-t4/acceptance.json",
+      "accepted": false,
+      "reason": "another existing project container started during the test; inventory guard refused continuation"
+    }
+  ],
+  "scope": {
+    "realDockerCompose": true,
+    "realPostgresFenceAndVersionedBackups": true,
+    "simulatedBusinessProcesses": true,
+    "fixtureRowsPerSourceDatabase": 1,
+    "actualAppMigrationOrFailover": false,
+    "realReleaseReplyLossInjected": true,
+    "otherReplyLossCasesUnitOnly": true
+  },
+  "uncovered": [
+    "complete application migration and Compose promotion/rollback integration",
+    "full application logical restore and restored application use",
+    "remaining complete regression and strict extraction gate",
+    "fresh candidate real QQ/model and long-term stability",
+    "actual production execution"
+  ],
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "onlineTouched": false,
+  "modelsInvoked": false,
+  "oldTasksRetried": false
+}

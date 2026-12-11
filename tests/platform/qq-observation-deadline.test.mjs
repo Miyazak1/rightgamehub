@@ -4,7 +4,10 @@ import {decideQQRecovery} from '../../apps/qq-channel/src/recovery-policy.mjs';
 const config={botId:'3922489710',groupId:'905757031'};
 function fixture(mode){
  const calls=[];let now=1000000,auth=0,groups=[{group_id:Number(config.groupId)}];
- const n=new NapCatControl({token:'a'.repeat(64),accessToken:'fixture',sampleTimeoutMs:120,now:()=>now,fetchImpl:async(url,options)=>{
+ // This is a synthetic RPC budget, not the production timeout. Keep enough
+ // room for a cold Response implementation and host scheduling before testing
+ // the quarter-budget fallback. The explicit total-deadline case stays 500 ms.
+ const n=new NapCatControl({token:'a'.repeat(64),accessToken:'fixture',sampleTimeoutMs:1000,now:()=>now,fetchImpl:async(url,options)=>{
   const p=new URL(url).pathname,body=JSON.parse(options.body);calls.push(body.action??p);
   if(p.endsWith('/auth/login')){auth++;return Response.json({code:0,data:{Credential:'fixture-'+auth}});}
   if(p.endsWith('/CheckLoginStatus'))return Response.json({code:0,data:{isLogin:true,isOffline:false,coreReady:true,loginPhase:'ready'}});
@@ -18,7 +21,7 @@ function fixture(mode){
  }});
  return {n,calls,auth:()=>auth,advance:ms=>now+=ms,groups:value=>groups=value};
 }
-async function sample(f){const keep=setTimeout(()=>{},1000);try{return await f.n.inspect(config);}finally{clearTimeout(keep);}}
+async function sample(f){const keep=setTimeout(()=>{},Math.max(1000,f.n.sampleTimeoutMs+100));try{return await f.n.inspect(config);}finally{clearTimeout(keep);}}
 test('a hanging member query leaves time for the same-account group-list fallback and cannot discard successful login reads',async()=>{
  const f=fixture('member-hangs'),s=await sample(f);
  assert.equal(s.available,true);assert.equal(s.loggedIn,true);assert.equal(s.accountMatches,true);assert.equal(s.groupReady,true);assert.equal(f.n.isReady(config),true);

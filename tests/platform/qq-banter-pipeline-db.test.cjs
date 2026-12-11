@@ -9,7 +9,17 @@ test('D5 uses real signed HTTP, separate QQ PostgreSQL and OneBot sockets throug
  await(await load('agent-interaction-bootstrap.mjs')).bootstrapAgentInteractions({repository:repo,runtimeRepository:runtime,agentId,pluginHost:host,unified:true});
  const requireQQ=createRequire('/app/apps/qq-channel/package.json'),{Pool}=requireQQ('pg'),{WebSocket}=requireQQ('ws'),{parseConfig}=await import('/app/apps/qq-channel/src/config.mjs'),{QQRepository}=await import('/app/apps/qq-channel/src/repository.mjs'),{createQQMessageContextAdapter}=await import('/app/apps/qq-channel/src/message-context.mjs'),{createQQContextAgentClient,createQQAgentClient}=await import('/app/apps/qq-channel/src/agent-bridge.mjs'),{createQQChannelRuntime}=await import('/app/apps/qq-channel/src/plugins/qq/runtime.mjs'),{OneBotGateway}=await import('/app/apps/qq-channel/src/onebot.mjs');
  const url=new URL(process.env.QA_LEDGER_TEST_URL);qqDatabase='mooyu_qq_local_pipeline_'+crypto.randomBytes(8).toString('hex');assert.match(qqDatabase,/^mooyu_qq_local_pipeline_[a-f0-9]{16}$/);await db.query('CREATE DATABASE '+qqDatabase);url.pathname='/'+qqDatabase;qqPool=new Pool({connectionString:url.href,max:8});
- t.after(async()=>{release?.();socket?.terminate();await channel?.close();await app?.close();await qqPool?.end();if(qqDatabase)await db.query('DROP DATABASE '+qqDatabase+' WITH (FORCE)');await db.end();});
+ t.after(async()=>{
+  release?.();socket?.terminate();await channel?.close();await app?.close();await qqPool?.end();
+  if(qqDatabase){
+   // Pool shutdown may finish before PostgreSQL observes every socket close.
+   // Never terminate a still-closing client merely to clean up this fixture.
+   assert.match(qqDatabase,/^mooyu_qq_local_pipeline_[a-f0-9]{16}$/);
+   let remaining;for(let i=0;i<100;i++){remaining=(await db.query('SELECT count(*)::int n FROM pg_stat_activity WHERE datname=$1',[qqDatabase])).rows[0].n;if(remaining===0)break;await sleep(20);}
+   assert.equal(remaining,0,'all disposable QQ database clients must close before cleanup');await db.query('DROP DATABASE '+qqDatabase);
+  }
+  await db.end();
+ });
  const config=parseConfig({enabled:true,botId:'3922489710',groupId:'905757031',allowedUsers:['495469022','52399347'],dailyCalls:100,dailyTokens:100000,userDailyCalls:100,userMinuteMessages:10,groupMinuteMessages:30},{QQ_DATABASE_URL:url.href,QQ_ACCESS_TOKEN:crypto.randomBytes(32).toString('hex')}),qqRepo=new QQRepository(qqPool,config,{messageContext:createQQMessageContextAdapter({agentId,sharedQuotes:true})});await qqRepo.initialize();
  const {qqSignature}=await load('qq-admin-protocol.mjs');let controlPort,gateway,samples=0,policyReads=0;
  const service=(await load('agent-interaction-service.mjs')).createAgentInteractionService({repository:repo,agentId,pluginHost:host,readQQPolicy:async()=>{

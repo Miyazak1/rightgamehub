@@ -4,6 +4,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
+import {cutoverRecordEntry} from './agent-public-cutover-record-files.mjs';
 
 const fail=message=>{throw Error(message);};
 const sha=value=>crypto.createHash('sha256').update(value).digest('hex');
@@ -22,11 +23,14 @@ export function assertUnchanged(before,after){if(JSON.stringify(before)!==JSON.s
 function run(command,args){const r=spawnSync(command,args,{encoding:'utf8',maxBuffer:16*1024*1024});if(r.error||r.status!==0)fail('COMMAND_FAILED_'+command);return r.stdout.trim();}
 async function fileSha(file){const h=crypto.createHash('sha256');for await(const b of fs.createReadStream(file))h.update(b);return h.digest('hex');}
 function writeNew(file,value){fs.writeFileSync(file,JSON.stringify(value,null,2)+'\n',{flag:'wx',mode:0o600});}
+export async function verifyStagingArtifacts(root,artifacts){
+ for(const f of artifacts.files){if(!f.sha256?.match(/^[a-f0-9]{64}$/)||await fileSha(cutoverRecordEntry(root,f.name))!==f.sha256)fail('ARTIFACT_CHECKSUM_FAILED');}
+}
 export async function stage(root){
  root=fs.realpathSync(root);if(!root.startsWith('/www/backup/gamehub/agent-plugins-stage-'))fail('PRIVATE_STAGING_PATH_REQUIRED');
  if(fs.existsSync(path.join(root,'staging-result.json'))||fs.existsSync(path.join(root,'staging-before.json')))fail('NEW_STAGING_ATTEMPT_REQUIRED');
  const artifacts=JSON.parse(fs.readFileSync(path.join(root,'staging-artifacts.json'),'utf8'));
- for(const f of artifacts.files){if(!/^[A-Za-z0-9_.-]+$/.test(f.name)||!f.sha256?.match(/^[a-f0-9]{64}$/)||await fileSha(path.join(root,f.name))!==f.sha256)fail('ARTIFACT_CHECKSUM_FAILED');}
+ await verifyStagingArtifacts(root,artifacts);
  const release=JSON.parse(fs.readFileSync(path.join(root,'release-manifest.json'),'utf8')),expected=expectedImages(release);
  const archive=path.join(root,'images.tar');
  checkArchiveTags(JSON.parse(run('tar',['-xOf',archive,'index.json'])),JSON.parse(run('tar',['-xOf',archive,'manifest.json'])),expected);

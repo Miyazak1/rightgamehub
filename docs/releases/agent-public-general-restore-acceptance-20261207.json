@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "agent-public-general-restore-acceptance-v1",
+  "date": "2026-12-07",
+  "result": "PUBLIC_GENERAL_RESTORE_BOUNDARIES_LOCAL_ACCEPTED",
+  "proof": {
+    "path": "E:/CodexData/build/Right/agent-public-general-restore-20261207-t1/acceptance.json",
+    "sha256": "c59d475560f0dea873a64b32a9455ad3eaeef1b5293076eedba79c174392389f"
+  },
+  "revision": {
+    "path": "docs/releases/agent-public-general-restore-fixture-revisions-20261207.json",
+    "sha256": "4064746546d9f9a591b4c5ee02c21df45a747b967118b842add0d5e97fcbd16e"
+  },
+  "sourceFileSha256": {
+    "scripts/agent-public-restore-io.mjs": "b678cd366011268fe34efdb7c3160975f2f7d67c94a89d69de5aa531d26628a9",
+    "scripts/agent-public-logical-restore.mjs": "b56ee7866f91e922f000af93a13dd40c0427e8ffcdc7b294879520c8c420c3e5",
+    "scripts/agent-public-release-common.mjs": "0ca1961aed3e0bb8f55f9822d33e77eebccfaa52f1ef7593f392af5c7cb85025",
+    "scripts/agent-restore-check-normalization.mjs": "9c902de90a8557d9669f169f7891fe3fa65db5100b09d334a24211057d7563be",
+    "scripts/verify-agent-database-restore-local.mjs": "8ae1394fdbb8baa9d42724fce0264e3fc00d676ee9e4dd1c36e5e90fc9c8bc7a"
+  },
+  "sourceLfSha256": {
+    "scripts/agent-public-restore-io.mjs": "b678cd366011268fe34efdb7c3160975f2f7d67c94a89d69de5aa531d26628a9",
+    "scripts/agent-public-logical-restore.mjs": "b56ee7866f91e922f000af93a13dd40c0427e8ffcdc7b294879520c8c420c3e5",
+    "scripts/agent-public-release-common.mjs": "0ca1961aed3e0bb8f55f9822d33e77eebccfaa52f1ef7593f392af5c7cb85025",
+    "scripts/agent-restore-check-normalization.mjs": "4268e991aafa787f1b265654d97b5156a0036c96791bf26f0279b4cc79515fed",
+    "scripts/verify-agent-database-restore-local.mjs": "9cb8c8f1e67aff380bc761d095105ec215bcdd91e878efd462e92f537d225620"
+  },
+  "fixtures": [
+    {
+      "postgres": 16,
+      "image": "sha256:029660641a0cfc575b14f336ba448fb8a75fd595d42e1fa316b9fb4378742297",
+      "tablesWithCopyData": 4,
+      "rows": 6,
+      "sequences": 2,
+      "fullLogicalRestore": true,
+      "schemaOwnerAclAndOtherSQLMatched": true,
+      "allCopyDataMatched": true,
+      "tamperedBackupDataRejected": true,
+      "strictSchemaMatched": false,
+      "normalizedSchemaMatched": true,
+      "checkNormalizationVersion": "named-table-check-and-v1"
+    },
+    {
+      "postgres": 17,
+      "image": "sha256:b8faeff7712663c2773a190181e1246e37e364b887611c04658c28b44e2408fe",
+      "tablesWithCopyData": 4,
+      "rows": 6,
+      "sequences": 2,
+      "fullLogicalRestore": true,
+      "schemaOwnerAclAndOtherSQLMatched": true,
+      "allCopyDataMatched": true,
+      "tamperedBackupDataRejected": true,
+      "strictSchemaMatched": false,
+      "normalizedSchemaMatched": true,
+      "checkNormalizationVersion": "named-table-check-and-v1"
+    }
+  ],
+  "retainedCaseKinds": [
+    "duplicate COPY rows",
+    "bytea",
+    "jsonb",
+    "sequence state",
+    "database settings and CONNECT ACL",
+    "partitioned archive table",
+    "identity column",
+    "foreign key",
+    "named CHECK",
+    "view",
+    "PL/pgSQL trigger",
+    "RLS and policy",
+    "large object",
+    "owner and role ACL",
+    "tampered COPY data refused"
+  ],
+  "syntheticSuperuserFixtureOnly": true,
+  "ordinaryRoleApplicationRestoreCoveredSeparately": true,
+  "targetsAndSourceFixturesStoppedAndRetained": true,
+  "existingServicesChanged": false,
+  "unexpectedNewContainers": 0,
+  "network": "none",
+  "publishedPorts": 0,
+  "modelsInvoked": false,
+  "onlineTouched": false,
+  "oldTasksRetried": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

@@ -4,7 +4,7 @@ test('post-update QQ acceptance requires a delivered expected reply, not just an
  const url=new URL(process.env.QA_LEDGER_TEST_URL);assert.equal(url.hostname,'127.0.0.1');assert.match(url.pathname,/^\/qa_ledger_test_[a-f0-9]{32}$/);const control=new Pool({connectionString:url.href}),name='mooyu_qq_local_accept_'+crypto.randomBytes(10).toString('hex');await control.query('CREATE DATABASE '+name);url.pathname='/'+name;const pool=new Pool({connectionString:url.href});
  try{
   await pool.query('CREATE SCHEMA mooyu_qq;CREATE TABLE mooyu_qq.messages(channel_id text,message_id text,status text,remote_message_id text,reply text,error_code text,created_at timestamptz,origin_group_id text,input_text text);CREATE TABLE mooyu_qq.agent_deliveries(channel_id text,message_id text,source_message_id text)');
-  const {qqAcceptanceSQL}=await import('../../scripts/deploy-qq-independent-plugin.mjs'),since=new Date(Date.now()-10000).toISOString();
+  const {qqAcceptanceSQL}=await import('../../scripts/agent-public-historical-receipt-queries.mjs'),since=new Date(Date.now()-10000).toISOString();
   const insert=(id,reply,status='delivered',created=new Date().toISOString(),input='QQ独立插件验收20261124R1')=>pool.query("INSERT INTO mooyu_qq.messages VALUES('c',$1,$2,$3,$4,NULL,$5,'905757031',$6)",[id,status,status==='delivered'?'remote-'+id:null,reply,created,input]);
   await insert('old','QQ通道验收成功','delivered',new Date(Date.now()-20000).toISOString());await insert('new','任务已保存，完成后回复');
   const read=async()=>(await pool.query(qqAcceptanceSQL(since))).rows[0].coalesce;

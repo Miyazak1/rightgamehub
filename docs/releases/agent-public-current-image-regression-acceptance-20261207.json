@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "agent-public-current-image-regression-acceptance-v1",
+  "date": "2026-12-07",
+  "result": "CURRENT_PUBLIC_API_PACKAGED_EVOLUTION_AND_RESTORE_ACCEPTED",
+  "image": "sha256:e553645994a429cd538d565b28c5da130e718dabc4a6d5c87443c2469b48a047",
+  "proofs": {
+    "packaged": {
+      "path": "E:/CodexData/build/Right/agent-public-current-image-regressions-20261206-t1/packaged/acceptance.json",
+      "sha256": "3d8d74db28ee5d78ba17f47d7b8dbd726ca5788da7faaf28ddd7012d5cd46bd4"
+    },
+    "evolution": {
+      "path": "E:/CodexData/build/Right/agent-public-current-image-regressions-20261206-t1/evolution/acceptance.json",
+      "sha256": "2973c2bbecfd5736ea7cba2931178d460e0faa56d72f60026fcd3008234c47b6"
+    },
+    "fullRestore": {
+      "path": "E:/CodexData/build/Right/agent-public-full-restore-20261207-t2/acceptance.json",
+      "sha256": "1a4ffbbd67703338a497e6e867718086db7f9c2a9a7f5911b268e937025a5be9"
+    }
+  },
+  "restoreCases": 4,
+  "priorFailedSerialRunRetained": {
+    "path": "E:/CodexData/build/Right/agent-public-current-image-regressions-20261206-t1/acceptance.json",
+    "sha256": "243daefb01a3ca7e7e4b41cdd06d21e779b7432f6e08ae09e206c2334398765e"
+  },
+  "failedSerialReceiptRewritten": false,
+  "qqDatabaseRestoreCurrentImagePending": false,
+  "wholeCandidateRegressionAccepted": false,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "qqDatabaseRestoreProof": {
+    "path": "E:/CodexData/build/Right/agent-public-qq-restore-20261207-t1/acceptance.json",
+    "sha256": "8abb529d07f4d6d027a6d9b96fdfbeeb60e1e5cb37f2cb42d9814e1b04bf1e4a"
+  },
+  "qqCurrentImage": "sha256:a1d343a4ca94443b40319c1bfa4d02b6e18d110b0022045093911e3d85975dc9",
+  "qqDatabaseRestoreCases": 2
+}

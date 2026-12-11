@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {spawnSync} from 'node:child_process';
 import fs from 'node:fs';import os from 'node:os';import path from 'node:path';
-import {observationSequence,assertWorkerSources,OLD_WORKER_SOURCES,assertDeploymentBaseline,observationRollbackCommand,newMessageAcceptanceSQL,OBSERVATION_RECORD,createWorkerBuildContext} from '../../scripts/update-qq-observation.mjs';
+import {observationSequence,assertWorkerSources,OLD_WORKER_SOURCES,assertDeploymentBaseline,observationRollbackCommand,newMessageAcceptanceSQL,OBSERVATION_RECORD,createWorkerBuildContext} from '../../scripts/agent-public-historical-observation-contracts.mjs';
 import {runtimeComparable,objectHash} from '../../scripts/qq-independent-release-common.mjs';
 test('worker repair refuses image/config drift and unidentified prior deployments before any stop',()=>{
  const before={Image:'sha256:'+'a'.repeat(64),Config:{Env:['KEEP=original'],Labels:{}},HostConfig:{Binds:[]},Mounts:[],NetworkSettings:{Networks:{}}};

@@ -20,7 +20,9 @@ elif [[ "$1 $2" = 'image inspect' ]]; then printf '16384\\n';
 elif [[ "$1 $2" = 'image save' ]]; then cp -- "$TEST_TAR" "$4";
 else echo UNEXPECTED_DOCKER_MUTATION >&2; exit 9; fi
 `,{mode:0o700});
- if(lowDisk)fs.writeFileSync(path.join(bin,'df'),"#!/bin/sh\nprintf 'Filesystem 1024-blocks Used Available Capacity Mounted\\nmock 10 9 1 90%% /\\n'\n",{mode:0o700});
+ // Capacity is synthetic just like the image archive and Docker executable.
+ // The success fixture must not depend on a QA tmpfs having a real 1 GiB free.
+ fs.writeFileSync(path.join(bin,'df'),"#!/bin/sh\nprintf 'Filesystem 1024-blocks Used Available Capacity Mounted\\nmock 4194304 1 "+(lowDisk?'1':'2097152')+" 1%% /\\n'\n",{mode:0o700});
  const quote=v=>"'"+v.replaceAll("'","'\\''")+"'";
  const source=fs.readFileSync('deploy/agent-plugins/export-original-scheduler-image.sh','utf8');
  const script=source.replace('expected_image=sha256:ee818f213525cb81a984c4c7dba8c4b4096a85e7d22da3c98df06dcb1bce2843','expected_image=sha256:'+digest).replace('backup_root=/www/backup/gamehub','backup_root='+quote(backup));

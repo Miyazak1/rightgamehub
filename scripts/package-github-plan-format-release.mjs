@@ -1,3 +1,4 @@
+import {githubSearchToolBundle,verifyGitHubStageFiles} from './agent-public-github-search-updater.mjs';
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import {spawnSync} from 'node:child_process';
 import {SCOPES_BASE,RECOVERY_BASE,SCOPES_PRIVATE_RUNTIME} from './github-search-scopes-release.mjs';
 const release=path.resolve(process.argv[2]??'');
@@ -11,16 +12,20 @@ if(modern){
  if(runtime.result!=='PASSED'||!runtime.newPrivateNodeHashAndVersionVerified||!runtime.verifiedPrivateRuntimeReusedWithoutRecopy||local.result!=='PASSED'||local.failed||local.skipped||local.sourceHashes['apps/api/src/agent-plugins/github/search.mjs']!==b.changedSources[0].sha256)throw Error('SCOPES_RUNTIME_AND_SOURCE_ACCEPTANCE_REQUIRED');
 }
 const sha=f=>{const h=crypto.createHash('sha256'),fd=fs.openSync(f,'r'),chunk=Buffer.alloc(1048576);try{let n;while((n=fs.readSync(fd,chunk,0,chunk.length,null)))h.update(chunk.subarray(0,n));}finally{fs.closeSync(fd);}return h.digest('hex');};
+const bundle=githubSearchToolBundle({read:p=>fs.readFileSync(p),variant:variant});if(!Array.isArray(b.hostToolFiles)||b.hostToolFiles.length!==bundle.length||bundle.some(row=>!b.hostToolFiles.some(p=>p.path===row.path&&p.sha256===row.sha256)))throw Error('CURRENT_TESTED_PUBLIC_TOOL_CLOSURE_REQUIRED');verifyGitHubStageFiles(release,b.hostToolFiles.map(p=>({name:p.path,sha256:p.sha256})));
+const disk=fs.statfsSync('E:/');if(disk.bavail*disk.bsize<8*1024**3+2*fs.statSync(path.join(release,'images.tar')).size)throw Error('E_DISK_RESERVE_REQUIRED');
 const payload=path.join(release,'payload');if(fs.existsSync(payload))throw Error('NEW_PAYLOAD_REQUIRED');fs.mkdirSync(payload);
 fs.linkSync(path.join(release,'images.tar'),path.join(payload,'images.tar'));
-for(const n of ['agent-server-cutover.mjs','github-search-runtime-verification.mjs'])fs.copyFileSync(path.join('scripts',n),path.join(payload,n));
-fs.copyFileSync(path.join(release,'update-github-search-online.mjs'),path.join(payload,'update-github-search-online.mjs'));
+for(const row of bundle){const target=path.join(payload,row.path);fs.mkdirSync(path.dirname(target),{recursive:true,mode:0o700});fs.writeFileSync(target,row.bytes,{flag:'wx',mode:0o600});}
+fs.writeFileSync(path.join(payload,'REVIEW.zh-CN.txt'),'固定历史镜像维护工具评审包，不是当前完整公共架构发布包，不授权当前线上更新。\n完整公共宿主模块与关闭控制已接入；应用镜像验收按原证明的历史范围保留，不能替代当前应用验收。\n本轮没有执行服务器切换、登录、模型、数据库恢复或旧任务重试；数据、权限、预算、计划、历史和旧锁须保留，两套论文保持关闭。\n',{flag:'wx',mode:0o600});
+const walk=(dir,prefix='')=>fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name)).flatMap(e=>{if(e.isSymbolicLink())throw Error('REGULAR_PUBLIC_BUNDLE_FILE_REQUIRED');return e.isDirectory()?walk(path.join(dir,e.name),prefix+e.name+'/'):[prefix+e.name];});
+
 for(const [src,name]of [[path.join(release,'build-proof.json'),'build-proof.json'],[path.join(release,'database-acceptance/result.json'),'database-acceptance.json'],[path.join(release,'switch-acceptance-current/result.json'),'switch-acceptance.json'],[variant==='recovery'?'docs/github-search-recovery-release-20261124.zh-CN.md':variant==='scopes'?'docs/github-search-scopes-release-20261124.zh-CN.md':variant==='verification'?'docs/github-search-verification-followup-20261123.zh-CN.md':variant==='receipts'?'docs/github-search-task-receipts-followup-20261123.zh-CN.md':'docs/github-search-plan-format-followup-20261123.zh-CN.md','README.zh-CN.md']])fs.copyFileSync(src,path.join(payload,name));
 if(modern)for(const [src,name]of [[path.join(release,'runtime-acceptance/result.json'),'runtime-acceptance.json'],[localProof,'local-acceptance.json']])fs.copyFileSync(src,path.join(payload,name));
 if(variant==='recovery')fs.copyFileSync('docs/github-search-recovery-six-new-requests-20261124.txt',path.join(payload,'qq-new-task-messages.txt'));
-const manifest={schemaVersion:'github-search-plan-format-update-v1',image:b.image,tag:b.tag,baseImage:b.baseImage,files:fs.readdirSync(payload).sort().map(name=>({name,sha256:sha(path.join(payload,name))})),roles:['api','agent-interactions'],noRegistrationWrites:true,migrationsAdded:false,realModelAcceptancePending:true};
+const manifest={schemaVersion:'github-search-plan-format-update-v1',image:b.image,tag:b.tag,baseImage:b.baseImage,files:walk(payload).map(name=>({name,sha256:sha(path.join(payload,name))})),roles:['api','agent-interactions'],noRegistrationWrites:true,migrationsAdded:false,realModelAcceptancePending:true,sourceClosure:24,bundleEntries:bundle.length,maintenanceToolsOnly:b.maintenanceToolsOnly===true,applicationAcceptanceScope:b.applicationAcceptanceScope??'original-proof-scope',currentProductionRolloutAuthorized:false};
 fs.writeFileSync(path.join(payload,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
-let names=fs.readdirSync(payload).sort();fs.writeFileSync(path.join(payload,'SHA256SUMS'),names.map(n=>sha(path.join(payload,n))+'  '+n).join('\n')+'\n');names.push('SHA256SUMS');
+let names=walk(payload);fs.writeFileSync(path.join(payload,'SHA256SUMS'),names.map(n=>sha(path.join(payload,n))+'  '+n).join('\n')+'\n');names.push('SHA256SUMS');
 const date=modern?'20261124':'20261123';
 const filename='github-search-'+variant+'-'+date+'-r1.tar.gz',archive=path.join(release,filename);if(fs.existsSync(archive))throw Error('NEW_ARCHIVE_REQUIRED');
 const tar=spawnSync('tar',['-czf',archive,'-C',payload,...names],{encoding:'utf8',windowsHide:true,timeout:600000});if(tar.status!==0)throw Error('ARCHIVE_FAILED');
@@ -34,4 +39,4 @@ const shell=`(\nset -euo pipefail\numask 077\nexec 9>/var/lock/mooyu-agent-plugi
 const check=spawnSync('C:\\Program Files\\Git\\bin\\bash.exe',['-n'],{input:shell,encoding:'utf8',windowsHide:true});if(check.status!==0)throw Error('COMMAND_SYNTAX_FAILED');fs.writeFileSync(path.join(release,'server-update-api-and-executor.txt'),shell);
 const mkdir=`(\nset -euo pipefail\numask 077\nbase='${stage}'\ntest ! -e "$base" && test ! -L "$base"\nmkdir -m 700 -- "$base"\nprintf '上传目录：%s\\n' "$base"\n)\n`;
 fs.writeFileSync(path.join(release,'server-create-upload-directory.txt'),mkdir);
-const result={result:'PACKAGE_PREPARED_NOT_DEPLOYED',archive,sha256:hash,bytes:fs.statSync(archive).size,image:b.image,serverStage:stage,command:path.join(release,'server-update-api-and-executor.txt'),rollback:'new-operation-directory/rollback.sh',realQQAcceptancePending:true};fs.writeFileSync(path.join(release,'package-result.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
+const result={result:'PACKAGE_PREPARED_NOT_DEPLOYED',archive,sha256:hash,bytes:fs.statSync(archive).size,image:b.image,serverStage:stage,command:path.join(release,'server-update-api-and-executor.txt'),rollback:'new-operation-directory/rollback.sh',realQQAcceptancePending:true,sourceClosure:24,bundleEntries:bundle.length,maintenanceToolsOnly:b.maintenanceToolsOnly===true,currentProductionRolloutAuthorized:false};fs.writeFileSync(path.join(release,'package-result.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
