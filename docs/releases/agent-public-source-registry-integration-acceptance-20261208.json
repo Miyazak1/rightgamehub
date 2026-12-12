@@ -5,7 +5,7 @@
   "main": "7bbbbd1a1342789ba34d53f781228b3730a0fcd7",
   "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
   "implementationAndVerificationLfSha256": {
-    "scripts/verify-agent-main-nonpaper-candidate.mjs": "2c033f3fe2f3ca795ba68636a6fe39888a2d9b58f2bf92df7cf11dffd6220c3a",
+    "scripts/verify-agent-main-nonpaper-candidate.mjs": "18d8c9b2d2f9a3674465a96fd987a04414280d1c5134ec15ca0cf9d96db299b9",
     "scripts/agent-public-source-revision-registry.mjs": "e487e0cdbcc87fc468a331cb056104130613c5b2db6c0fc31fbaedc1c1aa2cb2",
     "scripts/agent-public-historical-source-revisions.mjs": "19d3cd3413896e2d0d3d6ca1f3e64e1a31b12de06b08a64d99a193f949cca214",
     "scripts/verify-agent-public-historical-source-revisions-local.mjs": "3401f8b81b687ea96b707b4a966d0a66cc0fc2e840c7061c2f3a191e25b91845",
@@ -194,13 +194,20 @@
     "tests/platform/community-contract.test.cjs": "1733b7aaf7d90b12ecf953831e604b730bd348b2054c936f1fcb1f08ef17d31f",
     "docs/releases/agent-public-default-test-compatibility-20261211.json": "c04056086384bec03997a0d16b520dee10a03dcf239d7e07f4ce927ba7af916f",
     "docs/releases/agent-public-inventory-environment-revision-20261211.json": "8afc90636c11bcabf934a4f83c82c66c17ee7760ac841a2a2713df4213e131c3",
-    "docs/releases/agent-public-host-barrier-concurrency-revision-20261211.json": "f1fef0d4623a6c6830a4e39c925f4ef11a64bc6e513a35b33462e46be0d84cc5"
+    "docs/releases/agent-public-host-barrier-concurrency-revision-20261211.json": "f1fef0d4623a6c6830a4e39c925f4ef11a64bc6e513a35b33462e46be0d84cc5",
+    ".github/workflows/public-agent-ci.yml": "aaeca5e2d6fd0c7932d09955dee146ce121f6de3b16b342c0413ff3dbaaeca14",
+    "scripts/run-agent-public-ci.mjs": "d205488acb6da6740c8a6b81ae21165c4e96c832d86a5db3769098a6df612cea",
+    "tests/platform/agent-public-ci.test.mjs": "478f9d052182865569faf39869cecb9fdd179f27847e95869420e2e53338fa9a",
+    "docs/releases/agent-public-ci-source-bindings-20261212.json": "2af52d386b121b3a594a3198f487b8904a790a5a46e708b0077eb624e99b887c",
+    ".github/ci/package.json": "c6c6aee700408cb5ae331639a433697097a8d951f79d050bf98b8747483eebc3",
+    ".github/ci/package-lock.json": "642d5672321f1dd997af3e72a11e9be410cbb33e3c2751bd8d57bfac54f03e96",
+    "scripts/register-agent-public-ci-dependency.mjs": "e5ec419ec88863b56440fffb8fbd777d18147c8bd9d0fc612eee9341c404edb3"
   },
   "verifierRevision": {
     "path": "scripts/verify-agent-main-nonpaper-candidate.mjs",
     "previousGitBlob": "08e097fbac2751809224ac5419a87ed5c1a35f38",
     "previousLfSha256": "12f9388f40638dc2581d88c1b36284647e3ce6a5ffa1df3e573d20440917ccca",
-    "lfSha256": "2c033f3fe2f3ca795ba68636a6fe39888a2d9b58f2bf92df7cf11dffd6220c3a",
+    "lfSha256": "18d8c9b2d2f9a3674465a96fd987a04414280d1c5134ec15ca0cf9d96db299b9",
     "change": "Resolve only the reviewed exact LF revision chains, retain original source-commit and held-file checks, bind registry/receipt/current source bytes to index, preserve the original disposition approval and chain its prior verifier hash explicitly. Recognize nonpaper control naming; only the exactly pinned classifier and its negative fixture are checked by source hash and boundary tests rather than treating classifier strings as live imports."
   },
   "units": {
@@ -4581,5 +4588,15 @@
     "pushed": false,
     "readyToMerge": false,
     "readyToDeploy": false
+  },
+  "ciSourceFollowup": {
+    "date": "2026-12-12",
+    "sourceOnly": true,
+    "recordFile": "docs/releases/agent-public-ci-source-bindings-20261212.json",
+    "baselineCommit": "0ba5d05efe7feb2e7e5e23888685229fd92b83cc",
+    "sourceGateNativeExitRetained": 2,
+    "runtimeImageChanges": false,
+    "fullIntegrationAcceptanceGranted": false,
+    "remoteChecksPendingAtPreparation": true
   }
 }
