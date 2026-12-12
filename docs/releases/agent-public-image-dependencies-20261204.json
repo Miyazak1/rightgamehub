@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "agent-public-image-dependencies-v1",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "status": "clean-images-locally-accepted-default-build-pending",
+  "files": [
+    {
+      "path": "deploy/Caddyfile",
+      "sourcePath": "deploy/Caddyfile",
+      "kind": "unchanged-source-dependency",
+      "sourceBlob": "fbb2e2e0dca710bb1f450082e5ec49df8c4d2089",
+      "lfSha256": "aee25c759e57406d1e9d7a3beebcade019ffbe3b6b48c6c0643ebb849d1cf5c1",
+      "review": "Retain public MCP widget, public blog, content-addressed asset, existing plugin/desktop download routing and font policies from the accepted source; no account authority or production configuration modified."
+    }
+  ]
+}

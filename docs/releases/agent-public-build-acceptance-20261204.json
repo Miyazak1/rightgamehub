@@ -1,0 +1,1329 @@
+{
+  "schemaVersion": "agent-public-build-acceptance-v1",
+  "date": "2026-12-04",
+  "result": "PUBLIC_LOCK_QUESTION_ENGINE_AND_WEB_RESOURCES_LOCALLY_ACCEPTED",
+  "sourceCommit": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "candidateGitHead": "096e91a34f43b1d86245215f402c0d29ba8c85b6",
+  "dependencyManifestLfSha256": "781a5ee9e4a1e435df0d8982da2ca8369b630084cec3b85c85377cdb088ca5a9",
+  "implementationLfSha256": {
+    "package.json": "5db99a4089aa87dd3579d35a1dfadac58ae4229a9be19fcee035d3d55d08f1a2",
+    "pnpm-lock.yaml": "0e11dab4c6cbec49c7d5800e63e98fe4bae63303d42bcb2ea4be30f4b8b33778",
+    "pnpm-workspace.yaml": "fc0477d6bb87931b0c06ce321234004d305fa50653e8a99f6e36dc3382535092",
+    "apps/api/package.json": "e12be1e2d50c77ab524afdc92fbdcdcf75e777ab3f9bcf36a12cc791b5f1917e",
+    "question-engine/math-v143/worker.cjs": "3c26ab9da9e58bb9d01759f229c729dc7435cb3e6e5dc97078207583ef3b5108",
+    "question-engine/math-v143/catalog-summary.json": "862f6c30867a672863c5d09f9a20a5b275823c1b6d9ba9f6fba623fa34da724d",
+    "question-engine/math-v143/cli.cjs": "d7fdbecf5a1727d4eb0b19d07448ec33476b90423aea8d471447cc768d516acf",
+    "question-engine/math-v143/test.cjs": "38ae500c0674b19e7797c9b7edad0940a2db9ef41576aecbeae247d2dc8e2418",
+    "question-engine/math-v143/README.md": "5a5bd9e88c4d01f78f03103aff61de3c8705b4eba091227fef4b20c18ee10ec1",
+    "question-engine/math-v143/examples/cone.json": "fbfdbe46c69697fb8778a17ec3016bb81f5254c47cbc63810a1e309fc6944746",
+    "apps/capability-executor/package.json": "6caab8a89c300ee37350efbac6443f856019da7bc9856021ddb3f697b5ce3d9a",
+    "apps/desktop/package.json": "ca65118bf932fa0bf3e41425fb561fb44ca87f44e6eaa6fd5b4a0eadd22860df",
+    "apps/qq-channel/package.json": "957659317104910c95ba7cfe2b26f2eaac3c8fee5cbae615325970d60207d44a",
+    "apps/realtime/package.json": "a04f14ccb2740f6f6c1d5d2f9e84df97f5f06358307227053741a7beff03d717",
+    "extensions/harness/package.json": "44f12eb5e6c78781694d13ff30c9887151ce9fdf792aa47901240af3c0f5b8c6",
+    "extensions/vscode/package.json": "beb351d6269566c0bbcc8126eace8fb7357d09d6fc0e46927da2142529613025",
+    "question-engine/diagrams/adapter.cjs": "eb26ce4907c48ce84040bef46864d97eca09829694f5a196ce3988681660c189",
+    "question-engine/diagrams/expanded/catalog.cjs": "df16aeee90ecc56016c4a7f3acd3de388f29dcb936e5c40d8901a2d6729660b4",
+    "question-engine/diagrams/expanded/plots.cjs": "2536e51160f1efc629a26277f2198e69aeffe6c182bbd569c34a7cd8e123db0a",
+    "question-engine/diagrams/expanded/tables.cjs": "70c178e369a57a02119ef4e9edb817beb4a6990e01c87916a8f3964f2a238936",
+    "question-engine/diagrams/frozen.cjs": "2ddae8ff766fc0fa45ebaaa52b97d9971607671bc3becccc8918880bfc4d315e",
+    "question-engine/diagrams/geometry.cjs": "ff29992acce1f5f0be3e094ad3b5bc9798faddb6842433c6c1e6d5a271236af2",
+    "question-engine/diagrams/index.cjs": "faa5ff9b047bac930c1cc9dda7900c3aff56a8ae9ddc2f8eb31104fa4e1938b1",
+    "question-engine/diagrams/integration.json": "20ddb879cc4b8e4ca710275bf6a3b9188a774881706d6d952e475bd710092826",
+    "question-engine/diagrams/policy.tsv": "b6ff5b87bd7143b51e86b550d9bd46de2af0915861e9577718b76e076cda3894",
+    "question-engine/diagrams/render.cjs": "519d211f1fa9978c3a7797ef6abe99c7d727582543cd67381e3e0e9c601c08b3",
+    "apps/api/src/researcher-worker-cli.mjs": "f3714aa2ae7f9ae4550dc75d9e5c1b4a6f6ef2c0e8ebc94d3e4298e23ed25ae5",
+    "apps/api/src/researcher-worker.mjs": "97ee3acf1ea03d8552cd7f16864a0d2e1feedbd2b326c5e753ba1cbced3d941c",
+    "apps/api/src/agent-runtime-worker-cli.mjs": "7ea1886d815e7e34d424eee269f86c71bfa6ed2ccebfacec6fbfdaa13908dd3e",
+    "scripts/build-learning-library.mjs": "650d8e42ef88bd72b63ddd106ece1ce0cdf58b86896641be97b4cfebfbb2c956",
+    "scripts/build-multiplayer-templates.mjs": "ce1f0960ea8f681d83e0f9d7e49796ce472c54441a29e4ecaf3895c81d3c2361",
+    "scripts/build-competition-template.mjs": "65465942dbde40e1ddea334922539e6d01dfed6336a1575255875237c61b3a96"
+  },
+  "assetRawSha256": {
+    "artifacts/math-lab/csca-math-lab-1.43.0.zip": "10b51845d51093711050d3fbd290ca73e78b6a094d0e8bd74fab1096df0fd3a2"
+  },
+  "verificationLfSha256": {
+    "scripts/verify-agent-public-lock-local.mjs": "b8802890ff0bd49644ce13d86fd197a65f140987f6bd9528a2d6cd9d3af09bd0",
+    "scripts/verify-agent-public-math-local.mjs": "e49ac7abac4653ecc08c8ceff399c964e42195ebb4230553556d0cc0580d06d4",
+    "scripts/prepare-agent-public-static-local.mjs": "34e63f844dfada7e00f2333ab10bf51d62c54cd570f028a42b681b53bda6b7a3",
+    "scripts/build-agent-public-web-local.mjs": "4ff8ecaa5c4c9b2bcc9a86bca6662f3d96c5f1ee6eca68f03ef51d13d78471ff",
+    "scripts/verify-agent-public-client-local.mjs": "eea7a004e1edb2bd52b509afa0d80f46d689bb10051159f25bb7353ce0ac6726",
+    "scripts/verify-agent-public-full-app-local.mjs": "2a8902f7af4b0a23e06b70ece226b6af4b0b706de494c48e50fe909cf42507bc"
+  },
+  "manifestCanonicalLfSha256": {
+    "package.json": "5db99a4089aa87dd3579d35a1dfadac58ae4229a9be19fcee035d3d55d08f1a2",
+    "pnpm-lock.yaml": "0e11dab4c6cbec49c7d5800e63e98fe4bae63303d42bcb2ea4be30f4b8b33778",
+    "pnpm-workspace.yaml": "fc0477d6bb87931b0c06ce321234004d305fa50653e8a99f6e36dc3382535092",
+    "apps/api/package.json": "e12be1e2d50c77ab524afdc92fbdcdcf75e777ab3f9bcf36a12cc791b5f1917e",
+    "apps/capability-executor/package.json": "6caab8a89c300ee37350efbac6443f856019da7bc9856021ddb3f697b5ce3d9a",
+    "apps/desktop/package.json": "ca65118bf932fa0bf3e41425fb561fb44ca87f44e6eaa6fd5b4a0eadd22860df",
+    "apps/qq-channel/package.json": "957659317104910c95ba7cfe2b26f2eaac3c8fee5cbae615325970d60207d44a",
+    "apps/realtime/package.json": "a04f14ccb2740f6f6c1d5d2f9e84df97f5f06358307227053741a7beff03d717",
+    "apps/web/package.json": "c9f7891d70557d48e7d839272068c0072647c644f4692e3c4779deb493562604",
+    "extensions/harness/package.json": "44f12eb5e6c78781694d13ff30c9887151ce9fdf792aa47901240af3c0f5b8c6",
+    "extensions/vscode/package.json": "beb351d6269566c0bbcc8126eace8fb7357d09d6fc0e46927da2142529613025",
+    "packages/agent-capabilities/package.json": "d441d5269c3eab04f8a54bb9458ea077eb007cf986ac35487c993e8e590b0ad7",
+    "packages/contracts/package.json": "c5b6820319095c10346ee99564e1b918fcb7058e38651a97bda157011ba5165d",
+    "packages/courseware-domain-packs/package.json": "9334aa6bf2e336028dbc192bf1b825ad8893ae7b906dd66f2189330a1b3caf60",
+    "packages/courseware-embed-sdk/package.json": "f627d2a128dff56ec07f1dd527b759bbcbd70f06f9273016ddec0a98698f4475",
+    "packages/courseware-mission-engine/package.json": "9549e99dc865b515a0b69dfeea9bbb7dcffa1eaf9cae66c10b93818bc7a38687",
+    "packages/courseware-mission-workbench/package.json": "fe501f6ecb68037c5e40095266db28e461998070e674cc15bd3de96fcf2c2ed3",
+    "packages/courseware-runtime/package.json": "244e3639aff5b0a606058ac78d9792df58399c48b71d4dd1f856dd08fdf11f27",
+    "packages/courseware-ui-kit/package.json": "614b9a4e432519a8fd2bc308da4ac53549fea9b785b4652f34245823e2948ef8",
+    "packages/creator-tools/package.json": "2ee4baeae564f319716baa5856f02f17a2922e2bfa61bbb856bf64faa53503f0",
+    "packages/host-contract/package.json": "e7281148fcd775f6cdce3c42a0645a113f427767dacb8d9b127dea16daa5ff17",
+    "packages/multiplayer-protocol/package.json": "152b624ee65f4534a6e2dfc99b801c614f2cfeaa655bd9fec5adc4d78c050916",
+    "packages/platform-api-client/package.json": "926b9d4400716e951b165cf6a679b12593c1ce90d7d19f5111010cda1c09a754",
+    "packages/platform-client/package.json": "e66284ee58692b7a44d94cd850cb0c9bd1c1323185ac613ca873ab1447f45cb1",
+    "packages/player-core/package.json": "f604e1febea7af2ac71f1c69f005a924059964fa72a58665eb19322baa00fe44",
+    "packages/rules-sdk/package.json": "e38389bb8b0d5b6b6a08f9363d3d8026aaa4db850cb6b07c63b3b1d6afe9a297",
+    "packages/web-game-sdk/package.json": "5b86419d832806e3e67521231b7fb8df8dcb28cd555e6861909cf0ae17ba308b"
+  },
+  "priorWebCanonicalBindings": {
+    "apps/web/index.html": {
+      "priorRawSha256": "522f9942dcf36a43d2bf6b8a4afea85f2e69016a17eced693316ca987777b055",
+      "canonicalSha256": "b467e837ec1baf2991ea92cbc09dc152b246030a500dcffbd557950000698c65"
+    },
+    "packages/platform-client/src/styles.css": {
+      "priorRawSha256": "17f58f2eff2987bf69f70083d7fe2ee7cfc5036a8e5559fa25e578e74419cd18",
+      "canonicalSha256": "17f58f2eff2987bf69f70083d7fe2ee7cfc5036a8e5559fa25e578e74419cd18"
+    },
+    "packages/platform-client/src/App.jsx": {
+      "priorRawSha256": "4abfaf473c5c71eb4fa136809cba988cdbee00a3533d391571ea4cf1f148c275",
+      "canonicalSha256": "72a6e918a3d08b98885fbeb3dc75275bee34b9561063e5414aa7633207ff6f38"
+    },
+    "apps/web/src/main.jsx": {
+      "priorRawSha256": "293bfb6d0476f8eee97dbf5e53e77a6e9ae55a23755dcb927c04c134808b0a92",
+      "canonicalSha256": "293bfb6d0476f8eee97dbf5e53e77a6e9ae55a23755dcb927c04c134808b0a92"
+    },
+    "packages/platform-client/src/api-load-error.mjs": {
+      "priorRawSha256": "de3dbaf23d092afabbac74a00a9bd0020f40146ea6c6c820f82897146944ddba",
+      "canonicalSha256": "feee79ec7337e9bd448077678a4fd22f00323fe08bf1f094e1a78a896cc73abf"
+    },
+    "packages/platform-client/src/file-export-prompt.mjs": {
+      "priorRawSha256": "3c7c35f0d18ef9e1eaee5d7b5d9bc72dbea9ade623270d415dfbbc60d2749bc0",
+      "canonicalSha256": "9fb359424f6b947925175ae960bb0c4ec43bcfe31e732aca2d8be1c181804de1"
+    },
+    "packages/platform-api-client/src/practice.mjs": {
+      "priorRawSha256": "b2c844e1b8b8bf5260869dfe08d023e9a026f6bbc5c7e66aa2bca56c25a12c50",
+      "canonicalSha256": "7fa5ac6e7d6394691de68e75d929370d4e16554003bce6ccead5c0aa8ca69134"
+    },
+    "packages/platform-client/src/community-availability.mjs": {
+      "priorRawSha256": "3acfaaae5b9c0a0e8db5ebb992ca693a4b8154efb4e5570a46b24271f749a7db",
+      "canonicalSha256": "bd0162943d3bc95ef93c54a99ffdae8a17410150252672e2ce7fca9ed33e80ae"
+    },
+    "packages/platform-client/src/demo.mjs": {
+      "priorRawSha256": "803fc79cfd495aa7dda65ae8c86d96f011b56a0550dfb7cf6145b26b66f985e9",
+      "canonicalSha256": "38d4d763b7ac56a9e8ca54b66db499d61d835e4a44862358d598a0593ad95b72"
+    },
+    "packages/platform-client/src/upload-display.mjs": {
+      "priorRawSha256": "98dda7a4cfa331c618bee60c0aa0d3bab278d68b5de5f73255c60d0da042608d",
+      "canonicalSha256": "fa4e4044a41a03f0a59aa40f4098455437c71f837308aa39f941991ef9d48490"
+    },
+    "packages/platform-client/src/web-game-host.mjs": {
+      "priorRawSha256": "404ebcc7f87e1f2df5270ff196f6473cf90404511a8efc2375ecb3df56a03f9a",
+      "canonicalSha256": "9bbb122f22cd07dc5839c008162109ed9df506b415d7e36404d336686bd2a25f"
+    },
+    "packages/platform-client/src/work-leaderboards.mjs": {
+      "priorRawSha256": "1c9a5f33328afa7be9b1784ab3c707a99783d37e03b4eacd822fe51c9b208d98",
+      "canonicalSha256": "46264c8ef72c72c5c9302780a6bad11cd7be633f42465c6ea1ca4688635d8542"
+    },
+    "packages/platform-client/src/work-metadata.mjs": {
+      "priorRawSha256": "081815ecfe6f9b4fff768dab9661e69d9bd6c2280140879aa8903f6c08ed2eb4",
+      "canonicalSha256": "7512ed5c8ddf73bb2b94fe999bc3bec56f0b2a59025c08c36c05fd24ff6512f7"
+    },
+    "packages/platform-client/src/public-work-route.mjs": {
+      "priorRawSha256": "c713f0b678efb3bbbf7eb65e559167f49333c520f713c8e28c90ae58d9647ce8",
+      "canonicalSha256": "07003139dc0304f09ffec31692a4fc0f56d55427bdf5bf87c7be1dde24c0c3c2"
+    },
+    "packages/platform-client/src/auth-client-kind.mjs": {
+      "priorRawSha256": "46c140fa81fa49d46091867389171962dbfdf1af5aea90b20b5856b366ce3a60",
+      "canonicalSha256": "40f488a28f692711d03170509bab926ea466f5b2c9eb170f2848ef087df3744f"
+    },
+    "packages/platform-client/src/analytics-attribution.mjs": {
+      "priorRawSha256": "f8b9537f4ccd5224a04b7b02bbf06c14b2a44b63f41cf8a97bfd078b53103640",
+      "canonicalSha256": "f204a91435ae1f0043344332691dfc4272e9ab8e1bdcb13f6dddcdd3b5ed2e85"
+    },
+    "packages/platform-client/src/account-bootstrap.mjs": {
+      "priorRawSha256": "5a746cbd5231024e914be0b7e0dfa846c5dcdb071f7456d0b8d16830efa10632",
+      "canonicalSha256": "107345dc9b9b7026080b2e408dd6e7d56d63318341f622d5e4ecfdb7b7cce2bf"
+    },
+    "packages/platform-client/src/player-runtime-options.mjs": {
+      "priorRawSha256": "ad8aff4147ee46e323140be8dc5c05215dcdcf6e9eb1bd0ca9de5d387b1af595",
+      "canonicalSha256": "8e2af27451e5cd07253788e1900c11fcd1e03425620b56b5eadd55625dc95505"
+    },
+    "packages/platform-client/src/analytics-delivery.mjs": {
+      "priorRawSha256": "88a231c28068720ee31463dee5ecaf9211d7c4ba9f86cf34bac35a76a9f3257e",
+      "canonicalSha256": "25298b4d30de09cb458ac8bf1944f4878039e61d2ef87557889903da25e0ddbb"
+    },
+    "packages/player-core/src/index.mjs": {
+      "priorRawSha256": "62a488ed017df693b9b892b485a0cded9065b4ecd7bd79f7b73c747990907b91",
+      "canonicalSha256": "1415a997d8b6eeb62dc850445256b5fde90074cf085f2ad49974eb27e0fbd0ec"
+    },
+    "packages/host-contract/src/index.mjs": {
+      "priorRawSha256": "6d7464ce1728e93cd29293386b1c86cc1d42463ff1ad3a641d63ee3850e8af14",
+      "canonicalSha256": "2165096ea5a1ccf0cac368307d3f7d05d32ee730bbe051f613d1690a27cd31c4"
+    },
+    "packages/platform-client/src/AgentDisclosure.jsx": {
+      "priorRawSha256": "7097783e8aa133259c041ee5651e13abca840e1fe590b22802ffc06e897af76d",
+      "canonicalSha256": "1150aa9b3e4908bc6c65497f344950c3a43ad014479926b41f18c7286700bb8f"
+    },
+    "packages/platform-api-client/src/index.mjs": {
+      "priorRawSha256": "46444849a814dc47f1158f79529fc461c40f0e7b4c720e98b58a5b0da96c1c09",
+      "canonicalSha256": "46444849a814dc47f1158f79529fc461c40f0e7b4c720e98b58a5b0da96c1c09"
+    },
+    "packages/platform-client/src/assets/game-covers-pixel-v1-optimized.png": {
+      "priorRawSha256": "68d89927cbeceb4c40dea02e6f835b1a5e234eeb869a40057e09667a5faa60b4",
+      "canonicalSha256": "68d89927cbeceb4c40dea02e6f835b1a5e234eeb869a40057e09667a5faa60b4"
+    },
+    "packages/platform-client/src/I18n.jsx": {
+      "priorRawSha256": "2a26449a70460f35ff558d7d30930522e7965c763463236d00104f7ca91588e6",
+      "canonicalSha256": "2469f0453b13d5c621990c00bf6a0b62787084d14fba59a97a909c944d029020"
+    },
+    "packages/platform-client/src/CommunityParticipation.jsx": {
+      "priorRawSha256": "579f155523b8337bdfe1f4e634b1057270a2dead319dd1f5e1f7a13cf503edc9",
+      "canonicalSha256": "38a77ca71bd2565218be03c3d0f0cb44f4a5dffb5c7356d0ef5bbe7898d8bd24"
+    },
+    "packages/platform-client/src/GrowthContentStudio.jsx": {
+      "priorRawSha256": "83ccf44aaebe660d2903fd4c7000556d01afdeab92a7c5f557919c2e6ab7aacf",
+      "canonicalSha256": "2f8dd765bee23a0604434df4f4e0261ae79eb9a6de511c776a165a1b80f4f5bd"
+    },
+    "packages/platform-client/src/UploadStatus.jsx": {
+      "priorRawSha256": "fd11dbd880c0dcfa46351102f667a5ad27d17f9f0708499b7e0a522de197a59a",
+      "canonicalSha256": "8296f4497b6cb52b8cf7078c7a5ae367acce6dbff068501e1be8a9a30af960f2"
+    },
+    "packages/platform-client/src/CommunityParties.jsx": {
+      "priorRawSha256": "66bd9062d47a6b13b7e358603fc997d34be21516b15b836d1fe63fdcd52e6c93",
+      "canonicalSha256": "5b28cc01d444322b1e75f211c05aacbeb15a88219219d14aa9bd1bd0df309ccd"
+    },
+    "packages/platform-client/src/LearningPage.jsx": {
+      "priorRawSha256": "08016845685f01929022c9a02bcf94c55ab423904a2d16a73b8e5f2ade477bd8",
+      "canonicalSha256": "187d197f4f009a94765e875eb54f84b1b23e3e19756136a19478f1bb52069de9"
+    },
+    "packages/platform-client/src/CloudSaveStatus.jsx": {
+      "priorRawSha256": "bc8a3f694d43974f0c063ed36ff7d2ac4a86d769082d2fabcef4e753b14ded9b",
+      "canonicalSha256": "c0a42b77e909d477a53f7aabc9a726dea8706e9744d1acee4f77df3973adc6f0"
+    },
+    "packages/platform-client/src/CompetitionDeveloperCenter.jsx": {
+      "priorRawSha256": "67872c30cd0d9773f4d4cbf65cea920146baf2abf8888a7c8c8ee20810a99524",
+      "canonicalSha256": "f02aa7a6cb23700769bad98e2a26fe94ae660e1ff00bfdbcdc012a7d126eb60d"
+    },
+    "packages/platform-client/src/WorkMetadataFields.jsx": {
+      "priorRawSha256": "c3536f04f91a492060bd0ce1cbdd9820b3876001d7f1962bc274a4752e0b1ab1",
+      "canonicalSha256": "a306eed101f48b754494d39273b5a809c78059ac44aac1d5069685cf86597cd8"
+    },
+    "packages/platform-client/src/SaveManager.jsx": {
+      "priorRawSha256": "f1f119a005b8d4c8580ce7ed5b9bef427ced983dcdee4c2d596a729c7039151c",
+      "canonicalSha256": "c45d30394800908753f748d1e2e0d2c7b7a6298f1b06054a040b8673ddef4495"
+    },
+    "packages/platform-client/src/DevelopmentLogPage.jsx": {
+      "priorRawSha256": "ffece0ff7a4ec5f8048fc9801b72c73e30b7a3b53e2928550cb6d42ad158ea02",
+      "canonicalSha256": "d373d81aceac32f08a70224955f62bf2e1630681b011e7a1bf5538cdaae16b79"
+    },
+    "packages/platform-client/src/DesktopDownloadPage.jsx": {
+      "priorRawSha256": "f3deae84430bf7a62a454a5e9c14a3c783b1a67b97276897e1fb25f321bae089",
+      "canonicalSha256": "1380d13404019c25e9e5643d361e851e8e1974cfda94c1deb7a8433aeca1083e"
+    },
+    "packages/platform-client/src/ToolsPage.jsx": {
+      "priorRawSha256": "293d63979c113372b305c582aa9967865879bfbc2962495d4eeb965910453c9e",
+      "canonicalSha256": "ee689bb7e7184ff6268a97da1e4001ca7528c8c661684483300a31d1d3e74be6"
+    },
+    "packages/platform-client/src/AuthorOutreachQueue.jsx": {
+      "priorRawSha256": "5898323b41989a6805a4157a803a1226d740a34fc9c0a53b15b9c3c02c2ac4c1",
+      "canonicalSha256": "ce18f2538a5b86eb0993caf2ce6c459bebeb0ebe3d085137746d0cb02b32634d"
+    },
+    "packages/platform-client/src/PlatformLinks.jsx": {
+      "priorRawSha256": "7022121277c00a97c1071673202e52ddb33577d5aeb5316adacd3194c70928ef",
+      "canonicalSha256": "ac4ca064dc80e8d3e8c2168f97fe5a707158e3b1b1a8d809748c0dea1970fda8"
+    },
+    "packages/platform-client/src/ContributionCenter.jsx": {
+      "priorRawSha256": "437474d47b02dad22ec7ca56a2718152f26340b3467ee6a05ade34bbbea63f0c",
+      "canonicalSha256": "699c1c7bbcdcb71a72b1979905220170a5f5e52a824403426d9fcd6a07fc3087"
+    },
+    "packages/platform-client/src/WorkEditPage.jsx": {
+      "priorRawSha256": "76f238a4b9467e5fbe886deaab38dadbb6969f19054d25a37c5c0ab984decbb8",
+      "canonicalSha256": "7e82e3a06f25e73248a08b279e138ee4051dde04a571df79cc1830db0bd739da"
+    },
+    "packages/platform-client/src/ChangeRadarAppPage.jsx": {
+      "priorRawSha256": "4210b3801c82a2da44cacaefa3d8213a396e20d447b3a588ca85e59f3209b7f6",
+      "canonicalSha256": "0a6e1593186f36f290cb48202b2334abc21fe1cbf87380e43480470df4c66b78"
+    },
+    "packages/platform-client/src/CreatorAiTaskPage.jsx": {
+      "priorRawSha256": "084b747542b9e7c928532c22c3adb68f818948360b9952b7f9b7c244b2f6d32f",
+      "canonicalSha256": "70d4a3460e1e32d7d4904e6cd1e0198d197e14876677eada0b27a47136d11f06"
+    },
+    "packages/platform-client/src/MultiplayerRuleSubmissionPage.jsx": {
+      "priorRawSha256": "168648853a319d050d56fbaa82012a8ab51523f62120c6fb413b3554e9449294",
+      "canonicalSha256": "73254fdeb34d68a4cefa5a5055616778f3b41ff17a81ce5efdc6a768d38cd9e2"
+    },
+    "packages/platform-client/src/GuessBaikeGame.jsx": {
+      "priorRawSha256": "fcff2d8784a67c49b81f0ca8ddd8af736192affb9d32c39767b6e779c9c65738",
+      "canonicalSha256": "b0d61b0a3f12f9ce3c9407946dd23f142332e53b9717fdda2098fb26a610d315"
+    },
+    "packages/platform-client/src/CommunityHome.jsx": {
+      "priorRawSha256": "6a90f41b7019975ec3f46d3b0bb4fb51b56c0659b9cf4bab75508ae52eac3db7",
+      "canonicalSha256": "2a52b52dd4ddb35f95e5aed58ab7ed8fb3d1771c27d35c6ff1b6dc7cded534db"
+    },
+    "packages/platform-client/src/CommunityProjects.jsx": {
+      "priorRawSha256": "6bc07e616b58692bb040a3341fd520b32d484586321d03c57f4589e97d7e37bf",
+      "canonicalSha256": "9db606e38e12d083f5c6e8662426d6dc9671b96604bc6fe78ae0c48df87878e6"
+    },
+    "packages/platform-client/src/AvatarView.jsx": {
+      "priorRawSha256": "f7932ae885cb5060e5d0bb0f4aea934307a98e91dd5bcef7c8906d34da26ec8a",
+      "canonicalSha256": "e3aae1e92ca1835a70b0f448d4098d425fc23129a604747581910be24ac9f81c"
+    },
+    "packages/platform-client/src/GameSharePage.jsx": {
+      "priorRawSha256": "c9ec9f4652f0cf7075184ffd776bd53bb5db41a3313ab9ae7a58c322a0fb3082",
+      "canonicalSha256": "303d6f16b4a700e40d7a6bc25d42207ccf80335258b7b51ce43461799197aa0a"
+    },
+    "packages/platform-client/src/LearningInsightsPage.jsx": {
+      "priorRawSha256": "5b3d13e71749aa8bbacf57ec28d9f87cfc50655bb04d6adce7591e44ed37ab0a",
+      "canonicalSha256": "97a288b39df51527abca51d7877b5f5dc00de2dd6df6d47d7993a454cb94d422"
+    },
+    "packages/platform-client/src/MultiplayerRuleReviewQueue.jsx": {
+      "priorRawSha256": "b65f13f33961c22d8283715078672bcc64c96211f01688b4cfeebcb8177859c7",
+      "canonicalSha256": "a358c1e149f8855702c21dde61ca5bb614066e54dba91a8565dcde4c34d4f8fc"
+    },
+    "packages/platform-client/src/DiscoverPage.jsx": {
+      "priorRawSha256": "32b94746c45ff25402d661818c3e2b699ba22fcdaa36e5600433533723f60caf",
+      "canonicalSha256": "7d7d2fecc505a21f4671db3df2d9b045258c5ac4e653ebbb133c5d987e17c71b"
+    },
+    "packages/platform-client/src/DiscoveryCampaigns.jsx": {
+      "priorRawSha256": "5ffba2d335d1ad05a855eec7aa676324dec860981a2e511b245bcd66ee50f1ae",
+      "canonicalSha256": "2d12b15cad6c76110ce1787756e5b8d51f09730e8f6a288c044702c769f69c51"
+    },
+    "packages/platform-client/src/AgentAdmin.jsx": {
+      "priorRawSha256": "138965d73e05b6a5ae54f90d95086bc2cefed301383631e418c6fc4e0d900c34",
+      "canonicalSha256": "138965d73e05b6a5ae54f90d95086bc2cefed301383631e418c6fc4e0d900c34"
+    },
+    "packages/platform-client/src/PracticePage.jsx": {
+      "priorRawSha256": "58a3b7097eccb660a2786a04185eb948955ae9bfbfe543210e1c8dd5c2737310",
+      "canonicalSha256": "d6dd3738715cf7b49b052ec0384418ecefdd60a20a3c2a4743c2881f6b2eab78"
+    },
+    "packages/platform-client/src/PlatformAssistant.jsx": {
+      "priorRawSha256": "655d304076b9acb57d32c5d59baf0aa5e2309935d38c88def73e339125f6c59f",
+      "canonicalSha256": "35dcd7f1afd55ddf3b131841917ca6710ff6c74bc3b345db7002bae0e75315bf"
+    },
+    "packages/platform-client/src/MultiplayerDeveloperCenter.jsx": {
+      "priorRawSha256": "3f9b5edffcfeedd2cc1a369860113d17ec849a7ed12db53af3deedafa3ab8fdd",
+      "canonicalSha256": "e09ede800d94b17bfed2b9b0ec41666c6ee47f55072b4952cbf43ff746979bf4"
+    },
+    "packages/platform-client/src/PlatformNavigation.jsx": {
+      "priorRawSha256": "1c3cdbc876e6959089147b3de0176fb3f4b0f694dd3e1695f4f585a6f993457a",
+      "canonicalSha256": "f0cc3bf9f4be25a6a8aaf850746323efde3b49de359174846510f2a0b5cbdc19"
+    },
+    "packages/platform-client/src/WorkLeaderboard.jsx": {
+      "priorRawSha256": "5b3206350203499d51a36a875583b505efb8da73578e9f7c4430e36101a0f859",
+      "canonicalSha256": "6d32fba272d0225d32b98928f710d3ee54d6583fd092862491826e6e423fcbc4"
+    },
+    "packages/platform-client/src/CommunityPage.jsx": {
+      "priorRawSha256": "ee3bf39b7bc8211f4361499147e3d28ae92d8277600c2c616bf537882ad1841d",
+      "canonicalSha256": "6d1bc8f6ebd713e6f96bbbcb5829a08cbec1d9005dae37cbfdbfd465a1eb5a4a"
+    },
+    "packages/platform-client/src/BlogPages.jsx": {
+      "priorRawSha256": "8f559fbbe8fd0f61ad7e1d869c41269a454815b670de022c03ad4e6a22c547db",
+      "canonicalSha256": "841bd5e5155a31695a1c85937268a758e88c0fe58edbed692640074e37497ee1"
+    },
+    "packages/platform-client/src/CommunityEvents.jsx": {
+      "priorRawSha256": "dffa4190f73f9efef77146535f6e5763122107c213455817797325f634d8d87a",
+      "canonicalSha256": "39d00ddbb640c63f8ceca4692aa2714315f8c276e865cb812d4a493a10746d1c"
+    },
+    "packages/platform-api-client/src/agent-sessions.mjs": {
+      "priorRawSha256": "67e5afcd904a70dcb6f5946f977a6edb00a3589b00c2fdaa510b79d02faed083",
+      "canonicalSha256": "b447efb19aeb58dc80f712d54b1754c479d211b13d5938a97e62db50d2eac9bf"
+    },
+    "packages/platform-client/src/web-game-sharing-handlers.mjs": {
+      "priorRawSha256": "72156c7e031097d58f4ad540a051086209aecd6d4168ec7954026b8599d13fe1",
+      "canonicalSha256": "c7b65560d489d9913a1ac34c07e8c20728eb060db20732e059b07e9b5f270ed1"
+    },
+    "packages/platform-api-client/src/agent-memory.mjs": {
+      "priorRawSha256": "fff3f6a70a7612c5334c4d84d02ba41216719ce48d4fdab176996a3e5dda2fe1",
+      "canonicalSha256": "8bcf65abc089adf0082a79207eb7c22a8ecaba0f7b87bfdacd05bac3583fb6ef"
+    },
+    "packages/web-game-sdk/src/sharing-protocol.mjs": {
+      "priorRawSha256": "6fe77629a054d013f978fa68c2b67b044cdff275cfe4c8338c782a0ecc69ad08",
+      "canonicalSha256": "7fdb3fd66dac75ac26df660329ff44ecf8f1fec41533214433542d68fbdb4182"
+    },
+    "packages/platform-client/src/game-session-manager.mjs": {
+      "priorRawSha256": "d786d3ba7cfef5055af4bb6dcdf21fb3ae63c84305d4b9a623925c81b0fe2e45",
+      "canonicalSha256": "6ffaa82f125a19c3202d71139641a3960058113180aafeb7ea56b807699a7779"
+    },
+    "packages/platform-client/src/web-game-cloud-save-handlers.mjs": {
+      "priorRawSha256": "a4ec1674993b63d18c2c993072b42fb819323cccead71211c954c89ce1136dc7",
+      "canonicalSha256": "5cf621b96bde504bb98f57ee68ff02cba26bcc72aeaf1645d7cbc4ebdd8bd0fb"
+    },
+    "packages/platform-client/src/web-game-competition-handlers.mjs": {
+      "priorRawSha256": "5f4d3d10368a7e32c8f8b2487bd6b93dad6aeecd05de68c58de3094d469d6e0c",
+      "canonicalSha256": "719cd742c939b6179df071555135211381df6606bd782a7d4b9331f4472da6d7"
+    },
+    "packages/platform-client/src/web-game-multiplayer-handlers.mjs": {
+      "priorRawSha256": "dd79c3fd47f5fe711ab890187cecd24eac2198bce63ecbc13d9a4caf4aa9a445",
+      "canonicalSha256": "dd79c3fd47f5fe711ab890187cecd24eac2198bce63ecbc13d9a4caf4aa9a445"
+    },
+    "packages/web-game-sdk/src/protocol.mjs": {
+      "priorRawSha256": "f2dc1a9d9ed5ae4f8c662d8677f93c32711f7d5475394eaae90faa6568714e15",
+      "canonicalSha256": "be11a4e1d0d823124d39bd7a2a515abc3ce46cf3c7289a96a1281988b95e2780"
+    },
+    "packages/web-game-sdk/src/cloud-save-protocol.mjs": {
+      "priorRawSha256": "77bc297bff360a783d7f80f1cfea18e52fb7b73825a00b8bb0094956e681a684",
+      "canonicalSha256": "ffa21896a41dc08b3000b9d4a0d15db8b255d093aa61d9186cd2da98bcfd429d"
+    },
+    "packages/host-contract/src/browser-account.mjs": {
+      "priorRawSha256": "078df75f237e5b781070d4bd504f0fd276bae1bd5c5eadb46dc2b0a789ba7df2",
+      "canonicalSha256": "e6ce237ecec82417bb2723e094a15b742d6e361a7e60045087fbec4876d36e55"
+    },
+    "packages/host-contract/src/file-export.mjs": {
+      "priorRawSha256": "e348579872097daabaa31489ceaa225c1bfa7c7143bcaea14caad19802dd95dd",
+      "canonicalSha256": "3366b470e6f2d676a5653df1107b7a874785729d446048f584f6d8860437a667"
+    },
+    "packages/web-game-sdk/src/transfer.mjs": {
+      "priorRawSha256": "045d52c9a9c4bd30ee54ee476fabeeb36c4308b1301e804187ef5576ae6d93bc",
+      "canonicalSha256": "73bdc6c8d2474d7bf9aeda44b5ce65e2db5389a5c702e7f57b64e5458a1a1f0f"
+    },
+    "packages/save-cache/src/indexeddb-store.mjs": {
+      "priorRawSha256": "1b51088fb97f86e91c5d711354807ea46e401796b0bbe2a8d91b55a42ed94f04",
+      "canonicalSha256": "b0a5d57794539ff7114c14880a683348ed7bb5dd059727826c48c51e40c09739"
+    },
+    "packages/host-contract/src/capability-execution.mjs": {
+      "priorRawSha256": "9372ef60be25ec99ac927163b986c1a0d59a8360f7539e3ba09f8dbbd852c43b",
+      "canonicalSha256": "5d857e2db839f3592dda7659926696fe09f467534b2ca30a1036ca8c4f38974e"
+    },
+    "packages/host-contract/src/capability-control-plane.mjs": {
+      "priorRawSha256": "a30f866d2695cd2a41437af725b58cec38931c0b9c6dfdda5d9618815def6292",
+      "canonicalSha256": "d47432089294c6cd111f21c61de1e36083faf67eec8287737de104a7f24063b5"
+    },
+    "packages/save-cache/src/store-rpc.mjs": {
+      "priorRawSha256": "41da800f0e653c8286c1326741722d9080ff5d6a3b6ccbaef202684bb5343493",
+      "canonicalSha256": "aea87b47d97009de771a774f5bbb7b84514b8e7e6fc4c9f631c3e475af92c2eb"
+    },
+    "packages/platform-client/src/web-game-local-save-handlers.mjs": {
+      "priorRawSha256": "ab456bf5d4ee5a0446c0f000eb736cc56b32c37926d055d94e0a7d1709497e19",
+      "canonicalSha256": "13e68eee65dfbfe837a2c49c3cb5bf7b8aa4b292106f74a03947a5ae60053451"
+    },
+    "packages/host-contract/src/capability-artifact-open.mjs": {
+      "priorRawSha256": "bf46b2fbfa5145bde92076f04362234dc1703eda7edc9d94cb1f7f3ecc0ee80e",
+      "canonicalSha256": "bf46b2fbfa5145bde92076f04362234dc1703eda7edc9d94cb1f7f3ecc0ee80e"
+    },
+    "packages/host-contract/src/capability-task-surface.mjs": {
+      "priorRawSha256": "3b64032b29710bd1b8347a268e716bb77fc3260daf53fd8c1230574771a14168",
+      "canonicalSha256": "0bd2e002019c8267fad718c6937bf1f16c0b9975694098269e1e88f265acd7c2"
+    },
+    "packages/platform-api-client/src/community.mjs": {
+      "priorRawSha256": "a529d7255f52d273a294161eba6dcfc90d0da820b34192c75c3efeb097e6975a",
+      "canonicalSha256": "5f100601106e6bf632b91a20151359a0d58d438f1261c5a35aaaecf85e05fb34"
+    },
+    "packages/platform-client/src/growth-content-copy.mjs": {
+      "priorRawSha256": "0f3cb2a7bfd3ddaea2bf303ef22ce9b81612e4e81a4ee115e9e85d23ae0557b7",
+      "canonicalSha256": "1185dde9ef2b3d618801ab80b0cec318943e6e389acd27dc794c2508ed5974a9"
+    },
+    "packages/platform-client/src/PracticePage.css": {
+      "priorRawSha256": "478ed1b2aba6b8a0344acef1b6fed9169eb6aad8caea26306eaaeb5687284a47",
+      "canonicalSha256": "163284566b355fac29bb664bf95e11df67ce2d081414c9ed79df49d45308a8e4"
+    },
+    "packages/platform-client/src/learning-catalog.mjs": {
+      "priorRawSha256": "5561b07bd2a8f05c009c037235b39d5b32e6c09f24dd04c14adc0aadc8c98c6f",
+      "canonicalSha256": "461d13d1108d99c6b2b973ed33cf0fdcc2ba2a787eb26dfd3c7933408afad944"
+    },
+    "packages/platform-client/src/desktop-download.css": {
+      "priorRawSha256": "5863782a2d60e0235cdf231adc6c2b1b28cd8e786c872f581d5f551352396cd9",
+      "canonicalSha256": "bdb390cf69c9a28ce8ca429e1250491533051317916b2dea399610ab668b16ee"
+    },
+    "packages/platform-client/src/desktop-download.mjs": {
+      "priorRawSha256": "e8839e68b833e138d493abdd2d49f3c90350ef98adfc272eb8a75573bd8465d4",
+      "canonicalSha256": "a7bbf7c77e54075d05f7e0380742273d5aa50b1ea9cfd621e05f368690544f08"
+    },
+    "packages/platform-client/src/official-tools.mjs": {
+      "priorRawSha256": "ac6ea2cca7b13538ac4ec9650c5cd58d1a33d4315b14e185611a4d1ce0e8afdf",
+      "canonicalSha256": "1247acd613c380f2f1c555874d360f2d7508df97431776aafcd388b465af1d2a"
+    },
+    "packages/platform-client/src/author-outreach-copy.mjs": {
+      "priorRawSha256": "0b2278763dae1efac17c46eb67b3d159aaefb5407ec534510960b56a9887fbab",
+      "canonicalSha256": "debdd4b7c8da218cf71245e7ec4977d98870293dcc272f70f9deec21b7f836c6"
+    },
+    "packages/platform-client/src/creator-ai-task.mjs": {
+      "priorRawSha256": "79745a9588d57d5d5988dea539178cf9abb46f650962f6dc4b6f33b3210763fa",
+      "canonicalSha256": "817b46525b2e099f029282ef3165d1efd14b1c4aa5a1748abd61080cf336712a"
+    },
+    "packages/platform-client/src/CommunityShell.jsx": {
+      "priorRawSha256": "194a0db277c1117fd418f86227240cae5d1a2950fdef5cf74b7355c50d3abce5",
+      "canonicalSha256": "026278677799cf59eafda81fe1d85e8e9c82eddaeeae450a52e1283ee1ea4eca"
+    },
+    "packages/platform-client/src/guess-baike-puzzles.json": {
+      "priorRawSha256": "490f42b5fc40b09cb4edb2cd9bde2f86f387b057f17aa26b2729131e2508c7cd",
+      "canonicalSha256": "007090383d0f9f1ec3de7c6a168721f38d108bec12fce41867eae6b8c2c1b633"
+    },
+    "packages/platform-client/src/guess-baike-policy.mjs": {
+      "priorRawSha256": "956c1926ef11b156d535b4cda33062f08069cd9a96b72eed5b7f3ff6e44d70c2",
+      "canonicalSha256": "3303f7998335d818b8605d82322427446062c3d6b9ee6160b11d6d8bd04c65a9"
+    },
+    "packages/platform-client/src/assets/xiaomoyu-avatar-v1.webp": {
+      "priorRawSha256": "ddd671e05c31a046448d40e7d83d225b5dd04afc65463be85d8db63d2b30b8a9",
+      "canonicalSha256": "ddd671e05c31a046448d40e7d83d225b5dd04afc65463be85d8db63d2b30b8a9"
+    },
+    "packages/platform-client/src/assistant-host-bridge.mjs": {
+      "priorRawSha256": "66fbe638d2c6c50f12d79e2a381a3b90bda64bbb6a66280d40f604dec72d08a0",
+      "canonicalSha256": "7c62939a9198410386f80b0e20ff48932bffff8a101e670607c5cc79bb2f3c24"
+    },
+    "packages/practice-core/src/agent-context.mjs": {
+      "priorRawSha256": "9cbbfdfd03b5a9419eb2172c385fa6cb731a7db49090645b9e2e8f4b9569f917",
+      "canonicalSha256": "73b464ff97102e7d5846e511281f2275659a422f9942be99313471edfab8aed5"
+    },
+    "packages/platform-client/src/agent-admin-settings.mjs": {
+      "priorRawSha256": "62902812ed5faec3c7d8af16eb03c0a0cefe96bb8a1cbca1319a09659b78a825",
+      "canonicalSha256": "62902812ed5faec3c7d8af16eb03c0a0cefe96bb8a1cbca1319a09659b78a825"
+    },
+    "packages/platform-client/src/assistant-context.mjs": {
+      "priorRawSha256": "ef977376f8fde12a76cee5328ea09c2a9ca2667b30b4a455e8e62968ee0b8916",
+      "canonicalSha256": "1ece36fb2cc166c13e8b346dcca828d70409da68ac2c62e7e467af17d2de2899"
+    },
+    "packages/platform-client/src/agent-navigation.mjs": {
+      "priorRawSha256": "dc3a373afb65450f48c0a8a81a8173a4ac9b91202c6b8b1fd6820668c273256c",
+      "canonicalSha256": "dc3a373afb65450f48c0a8a81a8173a4ac9b91202c6b8b1fd6820668c273256c"
+    },
+    "packages/platform-client/src/PlatformAssistant.css": {
+      "priorRawSha256": "43745fc9f393ec486820f04e1ac7ba95ef6be578e2ce3bd3fbfd4efcba8a5550",
+      "canonicalSha256": "65693e599f11671e958b4f83b187a12b2512e133af8c3d0bdee5b4c81c43f327"
+    },
+    "packages/web-game-sdk/package.json": {
+      "priorRawSha256": "2434187738081993e15ea9856ff897fb2b2b748f06a614c18f830bae60ae142d",
+      "canonicalSha256": "5b86419d832806e3e67521231b7fb8df8dcb28cd555e6861909cf0ae17ba308b"
+    },
+    "packages/rules-sdk/package.json": {
+      "priorRawSha256": "8be2a363cf468ac424c80c2c7fbe1b7936fb62f532b5ae59879abe6f3485b8ca",
+      "canonicalSha256": "e38389bb8b0d5b6b6a08f9363d3d8026aaa4db850cb6b07c63b3b1d6afe9a297"
+    },
+    "packages/platform-client/src/community-share.mjs": {
+      "priorRawSha256": "fb6b07d67c4ed3c1b1ef90caf541132b21133c2d05422c383273b91b884f7cdb",
+      "canonicalSha256": "fc101ecd310a33b65d36294ee7e01d33ada60181e2c9859062feb5e5fdf55d4e"
+    },
+    "packages/web-game-sdk/src/index.mjs": {
+      "priorRawSha256": "afdf5431fac913b89edecb8ce91618a6f959cfc8f51aff7db3ba3cf05e17d480",
+      "canonicalSha256": "bf54ccfca009b7a94ec251a18f2a892c56d6079ebfedc876612c374dd257f610"
+    },
+    "packages/multiplayer-protocol/src/index.mjs": {
+      "priorRawSha256": "eb7cacf93a8664c92abf4b9394c739029841f24af531683495a332810d21d966",
+      "canonicalSha256": "609902b2beb866395844e189d508ebd1aa1f64ca43bffa6d9a579590c5d48a71"
+    },
+    "packages/platform-client/src/i18n.mjs": {
+      "priorRawSha256": "c9254ba53c92109a80ca385931b79a141a6231a234d15b267c45af5925f18e8f",
+      "canonicalSha256": "c9254ba53c92109a80ca385931b79a141a6231a234d15b267c45af5925f18e8f"
+    },
+    "packages/platform-client/src/CommunityIdentity.jsx": {
+      "priorRawSha256": "137327d1eed884a388028d8503daf3d49afb6b67885df264296434e747d48128",
+      "canonicalSha256": "73f476cd28012043b86c304d3bb76408c1c15c47e2ab491c4c0c7036b94f42f5"
+    },
+    "packages/save-cache/src/store-contract.mjs": {
+      "priorRawSha256": "f3d146067e11f434cd8102b0efd2fd04ef17bb6b73c093abba317928eb6a9d93",
+      "canonicalSha256": "7d2fdaf5b511b8433117d1bb7ab4a05bc97503ec8d839ad3a103180f43e34c6e"
+    },
+    "packages/platform-client/src/save-management.mjs": {
+      "priorRawSha256": "c3f7837f4673f19ebbdd3ec77bc5d9879076844faf4ad37f427972842a220654",
+      "canonicalSha256": "ac45a6f7fde7bd8ac886ec21c5b709857637b54abd51cd8f33d38124bfac29e8"
+    },
+    "packages/platform-client/src/multiplayer-session.mjs": {
+      "priorRawSha256": "55ba047b05aec7b9f3347f95f9d9fad07fc76b1e45bac894d63e9dbad1a9e624",
+      "canonicalSha256": "4af6d4bb126d24ac5e2ab3e7935b75fd235c41efd4f7489033b36ecd4404ba0f"
+    },
+    "packages/save-cache/src/outbox.mjs": {
+      "priorRawSha256": "e0c0ca15134de4633aeebcd4412c0fbb81b0f65e662656a2052a9d5ca5818909",
+      "canonicalSha256": "aa2d3b3fe3a4350fb6df613481e178877ee2f058456869fd794e92e2f0a96ea4"
+    },
+    "packages/platform-client/src/AgentAvatarEditor.jsx": {
+      "priorRawSha256": "29a33b206a7f29d4111d9a6890912a929ea52962e3f390d38fe670b156ad043d",
+      "canonicalSha256": "29a33b206a7f29d4111d9a6890912a929ea52962e3f390d38fe670b156ad043d"
+    },
+    "packages/platform-client/src/CommunityIcon.jsx": {
+      "priorRawSha256": "c9bccafb46eb76631b11e2cb56f33679252876a97593277d8436596237b12d42",
+      "canonicalSha256": "6ae7392f78b1212e4bd4d2d020270b34f2203fd28908aa9a2a267e73d52fc585"
+    },
+    "packages/platform-client/src/PlatformAgentCards.jsx": {
+      "priorRawSha256": "fce49ad808a1df15dfd68fc6c52c9fb326ad665669a40d7b305cd66b1893b780",
+      "canonicalSha256": "8c28c76e4c9112a1d9cab7bc5c81b07d2cd8806f75fce723ce35e349ed5f0c07"
+    },
+    "packages/platform-client/src/CapabilityTaskPanel.jsx": {
+      "priorRawSha256": "ae6227d57faca5ba98314d36f04280182d22589375a65c8ff782de3732286f24",
+      "canonicalSha256": "ae6227d57faca5ba98314d36f04280182d22589375a65c8ff782de3732286f24"
+    },
+    "packages/platform-client/src/AgentChannelParticipants.jsx": {
+      "priorRawSha256": "1ebb67de8d44bc24d6ede4a1eb76c00bec972cb7b1a23ad5a02e8184adcb08ae",
+      "canonicalSha256": "524511ddc2fb63214beb7c3b443576938f460d8095757a82437a4da18ef6f662"
+    },
+    "packages/platform-client/src/AgentPluginAdmin.jsx": {
+      "priorRawSha256": "c40aaa459fecd472e40d570715849d9a775af9cd5acb8cb05e5b1e16d7bb02a8",
+      "canonicalSha256": "e86e7787c8b989975dff93955b8af67960a4ed06445aa58d6cee52ad417daf7c"
+    },
+    "packages/platform-client/src/AgentMemoryManager.jsx": {
+      "priorRawSha256": "30310f807b1875b1b2883a232c75ee20fae28d6f2356765d7e29f40491ad8ee0",
+      "canonicalSha256": "8339bda0fef593f9401b957c2d59436604c9a6c66e7b73199d7404db5454d16b"
+    },
+    "packages/platform-client/src/AgentSessionManager.jsx": {
+      "priorRawSha256": "223c398f5667f5a2a76d43a3ef1068ec78baec41deb0d0b513a491f36de6f4c2",
+      "canonicalSha256": "a85c39b79344511f34c7638464d7ee8e55ebe13479251af128010db90caef7bc"
+    },
+    "packages/platform-client/src/assets/avatar-atlas-pixel-v1.png": {
+      "priorRawSha256": "ca64a7fd4d4bd132bf496869df5e32a14319ef84922dbaa96a8c0064a77532e2",
+      "canonicalSha256": "ca64a7fd4d4bd132bf496869df5e32a14319ef84922dbaa96a8c0064a77532e2"
+    },
+    "packages/platform-client/src/ChangeRadarTool.jsx": {
+      "priorRawSha256": "29a27372baeb48e1395d81dba930764add38d8754b5f903c8d7d4c6e4e1f5526",
+      "canonicalSha256": "a5f04eae8e3558693d0a39bd7d704e823a3783b73f18420fd2a035cda0027d2a"
+    },
+    "packages/platform-client/src/generated-learning-items.mjs": {
+      "priorRawSha256": "0d336997a2add9867f2827efaa1f7f1712ad050b7fd59fee8564dab6d638f5aa",
+      "canonicalSha256": "732de410c1436d81b7c2400535174ca88321e69a9393f031d39201083276dba1"
+    },
+    "packages/agent-capabilities/src/index.mjs": {
+      "priorRawSha256": "d532c4fb96567e0fc97995901c69ecc75f1c3997fd593550a40b39346a3a0e15",
+      "canonicalSha256": "d532c4fb96567e0fc97995901c69ecc75f1c3997fd593550a40b39346a3a0e15"
+    },
+    "packages/agent-capabilities/src/public-index.mjs": {
+      "priorRawSha256": "369b154911c50368222c0051640566d7d5f071bba1b8431091d674b2f3f5e3f0",
+      "canonicalSha256": "369b154911c50368222c0051640566d7d5f071bba1b8431091d674b2f3f5e3f0"
+    },
+    "packages/web-game-sdk/src/cloud-save.mjs": {
+      "priorRawSha256": "da27b4ef76ea1f3b3d0552dbac8bf3be0b92cc9a44dc873f052278aca198b9c2",
+      "canonicalSha256": "f5b6ee26819637070c9323b2386ff4fd494d20331dd558ecfb41edd703a7f70b"
+    },
+    "packages/platform-client/src/DocumentCompareTool.jsx": {
+      "priorRawSha256": "629d6b1827e846e971fa48cf94ec486f925d3c311582c754ed308f1906fc33b0",
+      "canonicalSha256": "311e0b099bb6569a52ec088a3258d8ef54b513b500c4e4faed17013bbb251d71"
+    },
+    "packages/platform-client/src/capability-task-panel.mjs": {
+      "priorRawSha256": "26f661e998f039a51e13e8ddd9d1e2872235403805129a268bda34368ee2445f",
+      "canonicalSha256": "26f661e998f039a51e13e8ddd9d1e2872235403805129a268bda34368ee2445f"
+    },
+    "packages/platform-client/src/AgentSessionManager.css": {
+      "priorRawSha256": "d63a4f7d4ff87bf6ffd603d6901ba58481da21db52993699cb9c8b1a0aa71ac0",
+      "canonicalSha256": "372534b06ca7399072360eaebf28281ff024a1b15dc54c701d5d2cdc96940039"
+    },
+    "packages/platform-client/src/qq-admin-settings.mjs": {
+      "priorRawSha256": "2f631eaf9d7209fd8a81063a6e8a2266329c5057b14c6fd3b3aa3a54117edad0",
+      "canonicalSha256": "a4ad5ad119bcd0eea5ff5a93439bafecc43dc18c804271f49093789dd2c564df"
+    },
+    "packages/platform-client/src/AgentMemoryManager.css": {
+      "priorRawSha256": "2f3abf8a81bb81614d9ff6c544a938e24974132112b129523ff3a48b992f4037",
+      "canonicalSha256": "b0d0bb6519f310b68670fd5b931190e70790cc9c7953875240564996b0c092b4"
+    },
+    "packages/platform-client/src/SpreadsheetAuditTool.jsx": {
+      "priorRawSha256": "0ac8a119d6087f05a22c47ecd6eb0f0de8a0db546bac5e72e241b4ca44a18349",
+      "canonicalSha256": "7929bebcd53bb1e345dc82a691c400a09b59e8f91287aead220fe5252d377b59"
+    },
+    "packages/platform-client/src/PrivacyRedactorTool.jsx": {
+      "priorRawSha256": "2c7b580535e855f84e47dbceee7b06d90bdf7cbc5cd1e9dff21c5d2404a42bae",
+      "canonicalSha256": "d6a1d781fb7de146a42c85b3ceabd8c5a2e134c719433fdf2bb9d22aab545a14"
+    },
+    "packages/platform-client/src/AgentQQAdmin.jsx": {
+      "priorRawSha256": "c7e675ebde910ea3de457e4057691efe24f32df22fd2455a3e485a0e9b7bdbd5",
+      "canonicalSha256": "f68811cac698bd135e3f13f05a12b9266d26658d070d67ccabc07d659e4f5819"
+    },
+    "packages/platform-client/src/agent-tool-bridge.mjs": {
+      "priorRawSha256": "39e4bfb5a72a869d1156259633c9c2fcbe4121fecd89cd3c01d1a62bd45456f1",
+      "canonicalSha256": "1cccf13de90e01ea771a9619c388396a56c12608f4b8a49e36ae142696cda4ae"
+    },
+    "packages/agent-capabilities/src/execution.mjs": {
+      "priorRawSha256": "b9ff29f40a0dc4635e01f4d36448c02ff486c47a775d6461439a7af101a52170",
+      "canonicalSha256": "b9ff29f40a0dc4635e01f4d36448c02ff486c47a775d6461439a7af101a52170"
+    },
+    "packages/platform-client/src/PracticeMath.tsx": {
+      "priorRawSha256": "95f01eebf2ca9c5205c0cff6e9ccd8f802ee5f4f91827f70a3c5b3f1d92630c9",
+      "canonicalSha256": "c384585e20eaf858ebf53b5962be0a7bc255bf3f241afd1e44688ef620faf69f"
+    },
+    "packages/agent-capabilities/src/manifests/official-tools.mjs": {
+      "priorRawSha256": "52203cfef9f737c20b31ded7b6c3c2bc64c047f1b7ae86d5116b5bed3609e142",
+      "canonicalSha256": "52203cfef9f737c20b31ded7b6c3c2bc64c047f1b7ae86d5116b5bed3609e142"
+    },
+    "packages/agent-capabilities/src/public-view.mjs": {
+      "priorRawSha256": "35f4708386f84bc040deff6de03d002b8afca65bc981b1df367471a90ce45d2c",
+      "canonicalSha256": "35f4708386f84bc040deff6de03d002b8afca65bc981b1df367471a90ce45d2c"
+    },
+    "packages/agent-capabilities/src/schema.mjs": {
+      "priorRawSha256": "949f54f6447c777a5e976d9b0c1d362713ecfb44ed111956e3cec269270fbe9a",
+      "canonicalSha256": "949f54f6447c777a5e976d9b0c1d362713ecfb44ed111956e3cec269270fbe9a"
+    },
+    "packages/agent-capabilities/src/registry.mjs": {
+      "priorRawSha256": "114e3a1dbe0d4dabadacc0ebdc4787f58a80e9648a269b4d96566495b5ac1814",
+      "canonicalSha256": "114e3a1dbe0d4dabadacc0ebdc4787f58a80e9648a269b4d96566495b5ac1814"
+    },
+    "packages/platform-client/src/DocumentCompareTool.css": {
+      "priorRawSha256": "793ba202f3bf24202f7a4c26bd4c9d1c3bec26b57d72f5b18218023d6c013a95",
+      "canonicalSha256": "9c21ceabaa5b8fe6870b2315a7dcda895a66b5ae854a5a7be64dee7bfe2d7fb5"
+    },
+    "packages/platform-client/src/SpreadsheetAuditTool.css": {
+      "priorRawSha256": "72be6698815ad7ce7d1997726ee6586b08132ac8d1412266a586b7a64caaad3c",
+      "canonicalSha256": "9fd72b0f20669af7d09aba03c26b26c1d1632738ff4e5291bb8bea13021327b0"
+    },
+    "packages/platform-client/src/spreadsheet-audit.mjs": {
+      "priorRawSha256": "dc8a0f61817b4d2902a62534a97c8c8f88c378942aba1f46c42c4ecb9283359f",
+      "canonicalSha256": "9ec479e3dcf78e931ac39c2cf8ae677f75f634d37a0f187e2c94057e6ba98733"
+    },
+    "packages/platform-client/src/privacy-redactor.mjs": {
+      "priorRawSha256": "0796b61fa41ac7391b2791ce5ff81cf1642256d077fc1f1db73b6277324d4685",
+      "canonicalSha256": "af5836a06e66165133189afaf028771f47961935f194e9f6e3858da6990a0e60"
+    },
+    "packages/platform-client/src/PrivacyRedactorTool.css": {
+      "priorRawSha256": "f86189518c3fbef6adea0def6c68f1b5a23f4dafc148655d1f0c3abbd6ebd2b4",
+      "canonicalSha256": "4fdc12d2eba1baa6e77df73a425d2dcb0eddfa9c890806c1ee66a16d23c55384"
+    },
+    "packages/platform-client/src/KnowledgeMapTool.css": {
+      "priorRawSha256": "7f9dde9b617387e07fe0820d123a605d6b0f370e2fed948a8a1224cb08a649f4",
+      "canonicalSha256": "d6a451c38670b07c2afa7cf8745c4a1e7a950a6476192e261cb4d361753de2b5"
+    },
+    "packages/platform-client/src/knowledge-map-model.mjs": {
+      "priorRawSha256": "6b79a74dbc9f8d81b500172aa03a528c89107ba50b15ea2f0666a9c6841fd231",
+      "canonicalSha256": "6b79a74dbc9f8d81b500172aa03a528c89107ba50b15ea2f0666a9c6841fd231"
+    },
+    "packages/platform-client/src/pdf-reader-model.mjs": {
+      "priorRawSha256": "88a1fb4872967e276b2b24b251f157e4134eba57cd2537c9967138cb71666723",
+      "canonicalSha256": "c241933c68df0c070c22dd43dc20cd24fdc6eef5030b5be23d5c8880c5e2211c"
+    },
+    "packages/platform-client/src/pdf-reader-ocr.mjs": {
+      "priorRawSha256": "e5df7490081e934f3e2b645d5388cffd9564c6bcfc6812bfb76da22ec04b6bbd",
+      "canonicalSha256": "c9b093b6389b391799936416d1517e15d5696351fac1c6bf57051bd36e9bc249"
+    },
+    "packages/platform-client/src/pdf-reader-workspace.mjs": {
+      "priorRawSha256": "72569ef7f3e1b1c99b7939e60178ffd5d85cbf150574b879e975a1f80ac9076f",
+      "canonicalSha256": "72569ef7f3e1b1c99b7939e60178ffd5d85cbf150574b879e975a1f80ac9076f"
+    },
+    "packages/platform-client/src/PdfReaderTool.css": {
+      "priorRawSha256": "d74b8e35d9c4b9aabac63c9354172d09a177f0ab9db3e16ad77b29310081c295",
+      "canonicalSha256": "0d1ba33fdc4d9219cb774377a039b525e059c1c16ee72454b228462c75b497c5"
+    },
+    "packages/platform-client/src/vendor/katex/katex.min.css": {
+      "priorRawSha256": "5e65a1e42103bec728b60544472940c4c01cc1a7201fb531635ec1cc15840118",
+      "canonicalSha256": "0289a02cf451a44dd73add683a09644252363871ac11713a647b732cee8b1ee3"
+    },
+    "packages/platform-client/src/vendor/katex/katex.mjs": {
+      "priorRawSha256": "5d0db7991da06297e7a285ae36e16779b8b6880302ea500649abe7d265ae0fd7",
+      "canonicalSha256": "09a78a9812d1e7d3ace85033512e6a450127b9554ef281b4b6567408694c6e36"
+    },
+    "packages/platform-client/src/document-diff.mjs": {
+      "priorRawSha256": "4f524b90013ed2a88efd71f0c0ddad923212abee7c814be6288089eb5d702478",
+      "canonicalSha256": "fa54f81da3629f3f3e13242cb153eac1626beb52f100ce79177637e3d0595def"
+    },
+    "packages/platform-client/src/KnowledgeMapTool.jsx": {
+      "priorRawSha256": "c1c774ec82d572501a05852c62f63aa64bc8af9a9b1b30aac1400e878bf77101",
+      "canonicalSha256": "d11b5c8e7b6261a04211874e5d5bebd877a591cee67f3ebccc0d844760e9bb99"
+    },
+    "packages/platform-client/src/PdfReaderTool.jsx": {
+      "priorRawSha256": "0df9c835d001901fcb15d5cf9efbf37ec32b7beb02f1e86ea1a90cb9636422a0",
+      "canonicalSha256": "4e513700be44f9a09f10e5e160bda7705f7765af03dc325a2de33223e6ae57d4"
+    },
+    "packages/platform-client/src/spreadsheet-reader.mjs": {
+      "priorRawSha256": "c7fb55a50d0fe0bde2cf2a64eb121f491124b86fc78c0cfd6dfbd8dd9a7bff7a",
+      "canonicalSha256": "6396c0cbe26558dbd06e78f135b2b7b8f745a0712240a2f065427b6cd181526a"
+    },
+    "packages/platform-client/src/document-reader.mjs": {
+      "priorRawSha256": "3cd58f8119ab3038e53426ca3324df624462e2499832a5d754dfbe758fb190d8",
+      "canonicalSha256": "81dcc573a59ee985ca5aa5a4114510d5da12a0e023d35983e6bddfb94b6a5a14"
+    },
+    "packages/platform-client/src/PdfPrivacyPanel.jsx": {
+      "priorRawSha256": "ca24bb4603d563ce2ca8a8bf0bbac7999403a47152dc589b979948cbee88074d",
+      "canonicalSha256": "42f4a18705e3e3baf687f01c81ec1c071170306558d51f77e73a6805342487cc"
+    }
+  },
+  "webInputCanonicalSha256": {
+    "apps/web/index.html": "b467e837ec1baf2991ea92cbc09dc152b246030a500dcffbd557950000698c65",
+    "packages/platform-client/src/styles.css": "17f58f2eff2987bf69f70083d7fe2ee7cfc5036a8e5559fa25e578e74419cd18",
+    "packages/platform-client/src/App.jsx": "72a6e918a3d08b98885fbeb3dc75275bee34b9561063e5414aa7633207ff6f38",
+    "packages/platform-api-client/src/practice.mjs": "7fa5ac6e7d6394691de68e75d929370d4e16554003bce6ccead5c0aa8ca69134",
+    "packages/platform-client/src/api-load-error.mjs": "feee79ec7337e9bd448077678a4fd22f00323fe08bf1f094e1a78a896cc73abf",
+    "packages/platform-client/src/community-availability.mjs": "bd0162943d3bc95ef93c54a99ffdae8a17410150252672e2ce7fca9ed33e80ae",
+    "packages/platform-client/src/file-export-prompt.mjs": "9fb359424f6b947925175ae960bb0c4ec43bcfe31e732aca2d8be1c181804de1",
+    "packages/platform-client/src/demo.mjs": "38d4d763b7ac56a9e8ca54b66db499d61d835e4a44862358d598a0593ad95b72",
+    "packages/platform-client/src/upload-display.mjs": "fa4e4044a41a03f0a59aa40f4098455437c71f837308aa39f941991ef9d48490",
+    "packages/platform-client/src/web-game-host.mjs": "9bbb122f22cd07dc5839c008162109ed9df506b415d7e36404d336686bd2a25f",
+    "packages/platform-client/src/auth-client-kind.mjs": "40f488a28f692711d03170509bab926ea466f5b2c9eb170f2848ef087df3744f",
+    "packages/platform-client/src/work-metadata.mjs": "7512ed5c8ddf73bb2b94fe999bc3bec56f0b2a59025c08c36c05fd24ff6512f7",
+    "packages/platform-client/src/work-leaderboards.mjs": "46264c8ef72c72c5c9302780a6bad11cd7be633f42465c6ea1ca4688635d8542",
+    "packages/platform-client/src/public-work-route.mjs": "07003139dc0304f09ffec31692a4fc0f56d55427bdf5bf87c7be1dde24c0c3c2",
+    "packages/platform-client/src/analytics-attribution.mjs": "f204a91435ae1f0043344332691dfc4272e9ab8e1bdcb13f6dddcdd3b5ed2e85",
+    "packages/platform-client/src/player-runtime-options.mjs": "8e2af27451e5cd07253788e1900c11fcd1e03425620b56b5eadd55625dc95505",
+    "packages/platform-client/src/analytics-delivery.mjs": "25298b4d30de09cb458ac8bf1944f4878039e61d2ef87557889903da25e0ddbb",
+    "packages/platform-client/src/account-bootstrap.mjs": "107345dc9b9b7026080b2e408dd6e7d56d63318341f622d5e4ecfdb7b7cce2bf",
+    "packages/player-core/src/index.mjs": "1415a997d8b6eeb62dc850445256b5fde90074cf085f2ad49974eb27e0fbd0ec",
+    "packages/host-contract/src/index.mjs": "2165096ea5a1ccf0cac368307d3f7d05d32ee730bbe051f613d1690a27cd31c4",
+    "packages/platform-api-client/src/index.mjs": "46444849a814dc47f1158f79529fc461c40f0e7b4c720e98b58a5b0da96c1c09",
+    "packages/platform-client/src/assets/game-covers-pixel-v1-optimized.png": "68d89927cbeceb4c40dea02e6f835b1a5e234eeb869a40057e09667a5faa60b4",
+    "packages/platform-client/src/PlatformAssistant.jsx": "35dcd7f1afd55ddf3b131841917ca6710ff6c74bc3b345db7002bae0e75315bf",
+    "apps/web/src/main.jsx": "293bfb6d0476f8eee97dbf5e53e77a6e9ae55a23755dcb927c04c134808b0a92",
+    "packages/platform-client/src/AvatarView.jsx": "e3aae1e92ca1835a70b0f448d4098d425fc23129a604747581910be24ac9f81c",
+    "packages/platform-client/src/ToolsPage.jsx": "ee689bb7e7184ff6268a97da1e4001ca7528c8c661684483300a31d1d3e74be6",
+    "packages/platform-client/src/CloudSaveStatus.jsx": "c0a42b77e909d477a53f7aabc9a726dea8706e9744d1acee4f77df3973adc6f0",
+    "packages/platform-client/src/ChangeRadarAppPage.jsx": "0a6e1593186f36f290cb48202b2334abc21fe1cbf87380e43480470df4c66b78",
+    "packages/platform-client/src/CommunityEvents.jsx": "39d00ddbb640c63f8ceca4692aa2714315f8c276e865cb812d4a493a10746d1c",
+    "packages/platform-client/src/GameSharePage.jsx": "303d6f16b4a700e40d7a6bc25d42207ccf80335258b7b51ce43461799197aa0a",
+    "packages/platform-client/src/DesktopDownloadPage.jsx": "1380d13404019c25e9e5643d361e851e8e1974cfda94c1deb7a8433aeca1083e",
+    "packages/platform-client/src/PlatformLinks.jsx": "ac4ca064dc80e8d3e8c2168f97fe5a707158e3b1b1a8d809748c0dea1970fda8",
+    "packages/platform-client/src/CommunityParticipation.jsx": "38a77ca71bd2565218be03c3d0f0cb44f4a5dffb5c7356d0ef5bbe7898d8bd24",
+    "packages/platform-client/src/CompetitionDeveloperCenter.jsx": "f02aa7a6cb23700769bad98e2a26fe94ae660e1ff00bfdbcdc012a7d126eb60d",
+    "packages/platform-client/src/CreatorAiTaskPage.jsx": "70d4a3460e1e32d7d4904e6cd1e0198d197e14876677eada0b27a47136d11f06",
+    "packages/platform-client/src/MultiplayerRuleSubmissionPage.jsx": "73254fdeb34d68a4cefa5a5055616778f3b41ff17a81ce5efdc6a768d38cd9e2",
+    "packages/platform-client/src/WorkMetadataFields.jsx": "a306eed101f48b754494d39273b5a809c78059ac44aac1d5069685cf86597cd8",
+    "packages/platform-client/src/WorkEditPage.jsx": "7e82e3a06f25e73248a08b279e138ee4051dde04a571df79cc1830db0bd739da",
+    "packages/platform-client/src/GrowthContentStudio.jsx": "2f8dd765bee23a0604434df4f4e0261ae79eb9a6de511c776a165a1b80f4f5bd",
+    "packages/platform-client/src/MultiplayerRuleReviewQueue.jsx": "a358c1e149f8855702c21dde61ca5bb614066e54dba91a8565dcde4c34d4f8fc",
+    "packages/platform-client/src/AgentDisclosure.jsx": "1150aa9b3e4908bc6c65497f344950c3a43ad014479926b41f18c7286700bb8f",
+    "packages/platform-client/src/I18n.jsx": "2469f0453b13d5c621990c00bf6a0b62787084d14fba59a97a909c944d029020",
+    "packages/platform-client/src/MultiplayerDeveloperCenter.jsx": "e09ede800d94b17bfed2b9b0ec41666c6ee47f55072b4952cbf43ff746979bf4",
+    "packages/platform-client/src/SaveManager.jsx": "c45d30394800908753f748d1e2e0d2c7b7a6298f1b06054a040b8673ddef4495",
+    "packages/platform-client/src/UploadStatus.jsx": "8296f4497b6cb52b8cf7078c7a5ae367acce6dbff068501e1be8a9a30af960f2",
+    "packages/platform-client/src/WorkLeaderboard.jsx": "6d32fba272d0225d32b98928f710d3ee54d6583fd092862491826e6e423fcbc4",
+    "packages/platform-client/src/LearningInsightsPage.jsx": "97a288b39df51527abca51d7877b5f5dc00de2dd6df6d47d7993a454cb94d422",
+    "packages/platform-client/src/LearningPage.jsx": "187d197f4f009a94765e875eb54f84b1b23e3e19756136a19478f1bb52069de9",
+    "packages/platform-client/src/PlatformNavigation.jsx": "f0cc3bf9f4be25a6a8aaf850746323efde3b49de359174846510f2a0b5cbdc19",
+    "packages/platform-client/src/DevelopmentLogPage.jsx": "d373d81aceac32f08a70224955f62bf2e1630681b011e7a1bf5538cdaae16b79",
+    "packages/platform-client/src/DiscoverPage.jsx": "7d7d2fecc505a21f4671db3df2d9b045258c5ac4e653ebbb133c5d987e17c71b",
+    "packages/platform-client/src/CommunityProjects.jsx": "9db606e38e12d083f5c6e8662426d6dc9671b96604bc6fe78ae0c48df87878e6",
+    "packages/platform-client/src/DiscoveryCampaigns.jsx": "2d12b15cad6c76110ce1787756e5b8d51f09730e8f6a288c044702c769f69c51",
+    "packages/platform-client/src/BlogPages.jsx": "841bd5e5155a31695a1c85937268a758e88c0fe58edbed692640074e37497ee1",
+    "packages/platform-client/src/CommunityParties.jsx": "5b28cc01d444322b1e75f211c05aacbeb15a88219219d14aa9bd1bd0df309ccd",
+    "packages/platform-api-client/src/agent-sessions.mjs": "b447efb19aeb58dc80f712d54b1754c479d211b13d5938a97e62db50d2eac9bf",
+    "packages/platform-api-client/src/agent-memory.mjs": "8bcf65abc089adf0082a79207eb7c22a8ecaba0f7b87bfdacd05bac3583fb6ef",
+    "packages/platform-client/src/web-game-sharing-handlers.mjs": "c7b65560d489d9913a1ac34c07e8c20728eb060db20732e059b07e9b5f270ed1",
+    "packages/platform-client/src/web-game-competition-handlers.mjs": "719cd742c939b6179df071555135211381df6606bd782a7d4b9331f4472da6d7",
+    "packages/web-game-sdk/src/sharing-protocol.mjs": "7fdb3fd66dac75ac26df660329ff44ecf8f1fec41533214433542d68fbdb4182",
+    "packages/platform-client/src/CommunityPage.jsx": "6d1bc8f6ebd713e6f96bbbcb5829a08cbec1d9005dae37cbfdbfd465a1eb5a4a",
+    "packages/platform-client/src/web-game-cloud-save-handlers.mjs": "5cf621b96bde504bb98f57ee68ff02cba26bcc72aeaf1645d7cbc4ebdd8bd0fb",
+    "packages/platform-client/src/game-session-manager.mjs": "6ffaa82f125a19c3202d71139641a3960058113180aafeb7ea56b807699a7779",
+    "packages/platform-client/src/web-game-multiplayer-handlers.mjs": "dd79c3fd47f5fe711ab890187cecd24eac2198bce63ecbc13d9a4caf4aa9a445",
+    "packages/platform-client/src/web-game-local-save-handlers.mjs": "13e68eee65dfbfe837a2c49c3cb5bf7b8aa4b292106f74a03947a5ae60053451",
+    "packages/web-game-sdk/src/transfer.mjs": "73bdc6c8d2474d7bf9aeda44b5ce65e2db5389a5c702e7f57b64e5458a1a1f0f",
+    "packages/web-game-sdk/src/protocol.mjs": "be11a4e1d0d823124d39bd7a2a515abc3ce46cf3c7289a96a1281988b95e2780",
+    "packages/web-game-sdk/src/cloud-save-protocol.mjs": "ffa21896a41dc08b3000b9d4a0d15db8b255d093aa61d9186cd2da98bcfd429d",
+    "packages/platform-client/src/CommunityHome.jsx": "2a52b52dd4ddb35f95e5aed58ab7ed8fb3d1771c27d35c6ff1b6dc7cded534db",
+    "packages/platform-client/src/GuessBaikeGame.jsx": "b0d61b0a3f12f9ce3c9407946dd23f142332e53b9717fdda2098fb26a610d315",
+    "packages/platform-client/src/PracticePage.jsx": "d6dd3738715cf7b49b052ec0384418ecefdd60a20a3c2a4743c2881f6b2eab78",
+    "packages/platform-client/src/ContributionCenter.jsx": "699c1c7bbcdcb71a72b1979905220170a5f5e52a824403426d9fcd6a07fc3087",
+    "packages/platform-client/src/AuthorOutreachQueue.jsx": "ce18f2538a5b86eb0993caf2ce6c459bebeb0ebe3d085137746d0cb02b32634d",
+    "packages/save-cache/src/store-rpc.mjs": "aea87b47d97009de771a774f5bbb7b84514b8e7e6fc4c9f631c3e475af92c2eb",
+    "packages/host-contract/src/browser-account.mjs": "e6ce237ecec82417bb2723e094a15b742d6e361a7e60045087fbec4876d36e55",
+    "packages/host-contract/src/file-export.mjs": "3366b470e6f2d676a5653df1107b7a874785729d446048f584f6d8860437a667",
+    "packages/save-cache/src/indexeddb-store.mjs": "b0a5d57794539ff7114c14880a683348ed7bb5dd059727826c48c51e40c09739",
+    "packages/platform-client/src/AgentAdmin.jsx": "138965d73e05b6a5ae54f90d95086bc2cefed301383631e418c6fc4e0d900c34",
+    "packages/host-contract/src/capability-execution.mjs": "5d857e2db839f3592dda7659926696fe09f467534b2ca30a1036ca8c4f38974e",
+    "packages/host-contract/src/capability-control-plane.mjs": "d47432089294c6cd111f21c61de1e36083faf67eec8287737de104a7f24063b5",
+    "packages/host-contract/src/capability-task-surface.mjs": "0bd2e002019c8267fad718c6937bf1f16c0b9975694098269e1e88f265acd7c2",
+    "packages/host-contract/src/capability-artifact-open.mjs": "bf46b2fbfa5145bde92076f04362234dc1703eda7edc9d94cb1f7f3ecc0ee80e",
+    "packages/platform-api-client/src/community.mjs": "5f100601106e6bf632b91a20151359a0d58d438f1261c5a35aaaecf85e05fb34",
+    "packages/platform-client/src/PlatformAssistant.css": "65693e599f11671e958b4f83b187a12b2512e133af8c3d0bdee5b4c81c43f327",
+    "packages/platform-client/src/assistant-context.mjs": "1ece36fb2cc166c13e8b346dcca828d70409da68ac2c62e7e467af17d2de2899",
+    "packages/platform-client/src/agent-navigation.mjs": "dc3a373afb65450f48c0a8a81a8173a4ac9b91202c6b8b1fd6820668c273256c",
+    "packages/platform-client/src/assistant-host-bridge.mjs": "7c62939a9198410386f80b0e20ff48932bffff8a101e670607c5cc79bb2f3c24",
+    "packages/platform-client/src/official-tools.mjs": "1247acd613c380f2f1c555874d360f2d7508df97431776aafcd388b465af1d2a",
+    "packages/platform-client/src/assets/xiaomoyu-avatar-v1.webp": "ddd671e05c31a046448d40e7d83d225b5dd04afc65463be85d8db63d2b30b8a9",
+    "packages/platform-client/src/desktop-download.css": "bdb390cf69c9a28ce8ca429e1250491533051317916b2dea399610ab668b16ee",
+    "packages/platform-client/src/desktop-download.mjs": "a7bbf7c77e54075d05f7e0380742273d5aa50b1ea9cfd621e05f368690544f08",
+    "packages/platform-client/src/growth-content-copy.mjs": "1185dde9ef2b3d618801ab80b0cec318943e6e389acd27dc794c2508ed5974a9",
+    "packages/platform-client/src/creator-ai-task.mjs": "817b46525b2e099f029282ef3165d1efd14b1c4aa5a1748abd61080cf336712a",
+    "packages/web-game-sdk/package.json": "5b86419d832806e3e67521231b7fb8df8dcb28cd555e6861909cf0ae17ba308b",
+    "packages/multiplayer-protocol/src/index.mjs": "609902b2beb866395844e189d508ebd1aa1f64ca43bffa6d9a579590c5d48a71",
+    "packages/rules-sdk/package.json": "e38389bb8b0d5b6b6a08f9363d3d8026aaa4db850cb6b07c63b3b1d6afe9a297",
+    "packages/practice-core/src/agent-context.mjs": "73b464ff97102e7d5846e511281f2275659a422f9942be99313471edfab8aed5",
+    "packages/web-game-sdk/src/index.mjs": "bf54ccfca009b7a94ec251a18f2a892c56d6079ebfedc876612c374dd257f610",
+    "packages/platform-client/src/CommunityShell.jsx": "026278677799cf59eafda81fe1d85e8e9c82eddaeeae450a52e1283ee1ea4eca",
+    "packages/platform-client/src/PracticePage.css": "163284566b355fac29bb664bf95e11df67ce2d081414c9ed79df49d45308a8e4",
+    "packages/platform-client/src/learning-catalog.mjs": "461d13d1108d99c6b2b973ed33cf0fdcc2ba2a787eb26dfd3c7933408afad944",
+    "packages/platform-client/src/AgentMemoryManager.jsx": "8339bda0fef593f9401b957c2d59436604c9a6c66e7b73199d7404db5454d16b",
+    "packages/platform-client/src/i18n.mjs": "c9254ba53c92109a80ca385931b79a141a6231a234d15b267c45af5925f18e8f",
+    "packages/platform-client/src/community-share.mjs": "fc101ecd310a33b65d36294ee7e01d33ada60181e2c9859062feb5e5fdf55d4e",
+    "packages/platform-client/src/multiplayer-session.mjs": "4af6d4bb126d24ac5e2ab3e7935b75fd235c41efd4f7489033b36ecd4404ba0f",
+    "packages/platform-client/src/save-management.mjs": "ac45a6f7fde7bd8ac886ec21c5b709857637b54abd51cd8f33d38124bfac29e8",
+    "packages/save-cache/src/outbox.mjs": "aa2d3b3fe3a4350fb6df613481e178877ee2f058456869fd794e92e2f0a96ea4",
+    "packages/platform-client/src/guess-baike-puzzles.json": "007090383d0f9f1ec3de7c6a168721f38d108bec12fce41867eae6b8c2c1b633",
+    "packages/platform-client/src/guess-baike-policy.mjs": "3303f7998335d818b8605d82322427446062c3d6b9ee6160b11d6d8bd04c65a9",
+    "packages/platform-client/src/CommunityIcon.jsx": "6ae7392f78b1212e4bd4d2d020270b34f2203fd28908aa9a2a267e73d52fc585",
+    "packages/platform-client/src/CommunityIdentity.jsx": "73f476cd28012043b86c304d3bb76408c1c15c47e2ab491c4c0c7036b94f42f5",
+    "packages/platform-client/src/PlatformAgentCards.jsx": "8c28c76e4c9112a1d9cab7bc5c81b07d2cd8806f75fce723ce35e349ed5f0c07",
+    "packages/platform-client/src/AgentSessionManager.jsx": "a85c39b79344511f34c7638464d7ee8e55ebe13479251af128010db90caef7bc",
+    "packages/platform-client/src/author-outreach-copy.mjs": "debdd4b7c8da218cf71245e7ec4977d98870293dcc272f70f9deec21b7f836c6",
+    "packages/save-cache/src/store-contract.mjs": "7d2fdaf5b511b8433117d1bb7ab4a05bc97503ec8d839ad3a103180f43e34c6e",
+    "packages/platform-client/src/agent-admin-settings.mjs": "62902812ed5faec3c7d8af16eb03c0a0cefe96bb8a1cbca1319a09659b78a825",
+    "packages/platform-client/src/assets/avatar-atlas-pixel-v1.png": "ca64a7fd4d4bd132bf496869df5e32a14319ef84922dbaa96a8c0064a77532e2",
+    "packages/platform-client/src/ChangeRadarTool.jsx": "a5f04eae8e3558693d0a39bd7d704e823a3783b73f18420fd2a035cda0027d2a",
+    "packages/agent-capabilities/src/public-index.mjs": "369b154911c50368222c0051640566d7d5f071bba1b8431091d674b2f3f5e3f0",
+    "packages/platform-client/src/AgentAvatarEditor.jsx": "29a33b206a7f29d4111d9a6890912a929ea52962e3f390d38fe670b156ad043d",
+    "packages/agent-capabilities/src/index.mjs": "d532c4fb96567e0fc97995901c69ecc75f1c3997fd593550a40b39346a3a0e15",
+    "packages/platform-client/src/generated-learning-items.mjs": "732de410c1436d81b7c2400535174ca88321e69a9393f031d39201083276dba1",
+    "packages/web-game-sdk/src/cloud-save.mjs": "f5b6ee26819637070c9323b2386ff4fd494d20331dd558ecfb41edd703a7f70b",
+    "packages/platform-client/src/AgentMemoryManager.css": "b0d0bb6519f310b68670fd5b931190e70790cc9c7953875240564996b0c092b4",
+    "packages/platform-client/src/AgentChannelParticipants.jsx": "524511ddc2fb63214beb7c3b443576938f460d8095757a82437a4da18ef6f662",
+    "packages/platform-client/src/CapabilityTaskPanel.jsx": "ae6227d57faca5ba98314d36f04280182d22589375a65c8ff782de3732286f24",
+    "packages/platform-client/src/AgentPluginAdmin.jsx": "e86e7787c8b989975dff93955b8af67960a4ed06445aa58d6cee52ad417daf7c",
+    "packages/platform-client/src/DocumentCompareTool.jsx": "311e0b099bb6569a52ec088a3258d8ef54b513b500c4e4faed17013bbb251d71",
+    "packages/platform-client/src/PrivacyRedactorTool.jsx": "d6a1d781fb7de146a42c85b3ceabd8c5a2e134c719433fdf2bb9d22aab545a14",
+    "packages/platform-client/src/SpreadsheetAuditTool.jsx": "7929bebcd53bb1e345dc82a691c400a09b59e8f91287aead220fe5252d377b59",
+    "packages/platform-client/src/AgentSessionManager.css": "372534b06ca7399072360eaebf28281ff024a1b15dc54c701d5d2cdc96940039",
+    "packages/platform-client/src/agent-tool-bridge.mjs": "1cccf13de90e01ea771a9619c388396a56c12608f4b8a49e36ae142696cda4ae",
+    "packages/platform-client/src/PracticeMath.tsx": "c384585e20eaf858ebf53b5962be0a7bc255bf3f241afd1e44688ef620faf69f",
+    "packages/agent-capabilities/src/registry.mjs": "114e3a1dbe0d4dabadacc0ebdc4787f58a80e9648a269b4d96566495b5ac1814",
+    "packages/agent-capabilities/src/public-view.mjs": "35f4708386f84bc040deff6de03d002b8afca65bc981b1df367471a90ce45d2c",
+    "packages/agent-capabilities/src/schema.mjs": "949f54f6447c777a5e976d9b0c1d362713ecfb44ed111956e3cec269270fbe9a",
+    "packages/agent-capabilities/src/manifests/official-tools.mjs": "52203cfef9f737c20b31ded7b6c3c2bc64c047f1b7ae86d5116b5bed3609e142",
+    "packages/agent-capabilities/src/execution.mjs": "b9ff29f40a0dc4635e01f4d36448c02ff486c47a775d6461439a7af101a52170",
+    "packages/platform-client/src/capability-task-panel.mjs": "26f661e998f039a51e13e8ddd9d1e2872235403805129a268bda34368ee2445f",
+    "packages/platform-client/src/qq-admin-settings.mjs": "a4ad5ad119bcd0eea5ff5a93439bafecc43dc18c804271f49093789dd2c564df",
+    "packages/platform-client/src/DocumentCompareTool.css": "9c21ceabaa5b8fe6870b2315a7dcda895a66b5ae854a5a7be64dee7bfe2d7fb5",
+    "packages/platform-client/src/privacy-redactor.mjs": "af5836a06e66165133189afaf028771f47961935f194e9f6e3858da6990a0e60",
+    "packages/platform-client/src/PrivacyRedactorTool.css": "4fdc12d2eba1baa6e77df73a425d2dcb0eddfa9c890806c1ee66a16d23c55384",
+    "packages/platform-client/src/spreadsheet-audit.mjs": "9ec479e3dcf78e931ac39c2cf8ae677f75f634d37a0f187e2c94057e6ba98733",
+    "packages/platform-client/src/SpreadsheetAuditTool.css": "9fd72b0f20669af7d09aba03c26b26c1d1632738ff4e5291bb8bea13021327b0",
+    "packages/platform-client/src/knowledge-map-model.mjs": "6b79a74dbc9f8d81b500172aa03a528c89107ba50b15ea2f0666a9c6841fd231",
+    "packages/platform-client/src/AgentQQAdmin.jsx": "f68811cac698bd135e3f13f05a12b9266d26658d070d67ccabc07d659e4f5819",
+    "packages/platform-client/src/KnowledgeMapTool.css": "d6a451c38670b07c2afa7cf8745c4a1e7a950a6476192e261cb4d361753de2b5",
+    "packages/platform-client/src/pdf-reader-model.mjs": "c241933c68df0c070c22dd43dc20cd24fdc6eef5030b5be23d5c8880c5e2211c",
+    "packages/platform-client/src/pdf-reader-ocr.mjs": "c9b093b6389b391799936416d1517e15d5696351fac1c6bf57051bd36e9bc249",
+    "packages/platform-client/src/PdfReaderTool.css": "0d1ba33fdc4d9219cb774377a039b525e059c1c16ee72454b228462c75b497c5",
+    "packages/platform-client/src/pdf-reader-workspace.mjs": "72569ef7f3e1b1c99b7939e60178ffd5d85cbf150574b879e975a1f80ac9076f",
+    "packages/platform-client/src/vendor/katex/katex.min.css": "0289a02cf451a44dd73add683a09644252363871ac11713a647b732cee8b1ee3",
+    "packages/platform-client/src/vendor/katex/katex.mjs": "09a78a9812d1e7d3ace85033512e6a450127b9554ef281b4b6567408694c6e36",
+    "packages/platform-client/src/document-diff.mjs": "fa54f81da3629f3f3e13242cb153eac1626beb52f100ce79177637e3d0595def",
+    "packages/platform-client/src/KnowledgeMapTool.jsx": "d11b5c8e7b6261a04211874e5d5bebd877a591cee67f3ebccc0d844760e9bb99",
+    "packages/platform-client/src/PdfReaderTool.jsx": "4e513700be44f9a09f10e5e160bda7705f7765af03dc325a2de33223e6ae57d4",
+    "packages/platform-client/src/spreadsheet-reader.mjs": "6396c0cbe26558dbd06e78f135b2b7b8f745a0712240a2f065427b6cd181526a",
+    "packages/platform-client/src/document-reader.mjs": "81dcc573a59ee985ca5aa5a4114510d5da12a0e023d35983e6bddfb94b6a5a14",
+    "packages/platform-client/src/PdfPrivacyPanel.jsx": "42f4a18705e3e3baf687f01c81ec1c071170306558d51f77e73a6805342487cc"
+  },
+  "backendImportLfSha256": {
+    "apps/api/src/runtime.mjs": "4447e1f465ed52e381d2b8f5ff091cdc1da20837ba7437b8e9ca5cc4d90c89b4",
+    "apps/api/src/agent-common-schema.mjs": "71466c52dabb17c0e2210b0f65e2ce556a1fffeb8bcbb755c77e0f95f46ac4f5",
+    "apps/api/src/agent-common-schema-contract.mjs": "29fc325efe6d9d27a6c54c52845390e8b7ab06d9939026945750c409e40de98d",
+    "apps/api/src/agent-common-schema-evolution.mjs": "fcd3a7fdb858b021d1e3a76db1c08782d3a31b60641916558347c299697bb824",
+    "apps/api/src/agent-account-service.mjs": "51fcc19ffe896b63aef60cb4556211d6834f820ef740af4eb351bbc165914896",
+    "apps/api/src/agent-account-repository.mjs": "b9028e68f4fff33cc7844d219a56c6092e7fb2cd6216c7d2d5f2cbb78313a9cb",
+    "apps/api/src/agent-runtime-repository.mjs": "6c947ea6e42061d350dbcf1d939959e9b28b7b169be74bfc5ca084d2b5478ced",
+    "apps/api/src/agent-interaction-repository.mjs": "93606afc12a1fa190f1e99c6de1013205eb6309fb565346d5ab6351d7f4b8d63",
+    "apps/api/src/agent-interaction-bootstrap.mjs": "d869d81109d2f45895ac1fc89459e59db4fffd6b2e88b1ca9ad875e4df0c34d6",
+    "apps/api/src/agent-plugin-catalog.mjs": "9bd4ff5f10c87a99d1f8d501d6bd6b4b53b38333b7d693845423e8975a080092",
+    "apps/api/src/agent-secret-vault.mjs": "40f0d5004eb88ff080850387d0101b9c7885082fa6d9d428a77cb00f3dae0652",
+    "apps/api/src/auth-repository.mjs": "83ea8ba83a3758a4919ccce7e2da6477fb21e55ef59005b06fcd4f5d73c696fe",
+    "apps/api/src/auth-service.mjs": "c1173f9e002a6f4801cdd02adfdf80d7f5d4f327cd021c49f3a00258e13f88a3",
+    "apps/api/src/practice/service.mjs": "6e04b17c4ee57c0e1b84ff1bb1c3d02249a463c251e4989f101e801238deb3a8",
+    "apps/api/src/practice/repository.mjs": "cbb073fb0a8ea8d90889bfaba0e79af5430a028a15f95e104a2fe6fa027b7760",
+    "apps/api/src/agent-public-runtime.mjs": "853f10e8d2f761c449fc8f32c1815f727dbfe2c43edc149d912292c09b9cbcd8",
+    "apps/api/src/agent-common-schema-catalog.mjs": "6b6d7e18e8423b16527ad27282d5950fb4432720158d2384d24eb6ba1f49f36d",
+    "apps/api/src/researcher-qa-protocol/stable-json.mjs": "4de0fb114150fda2cf8e88480221a6f7e78fbb3f7433386f7b51a7c9edf30d33",
+    "apps/api/src/database.mjs": "b7e9caf14f13352523fa31ab5522b49e67113904eac6dca50be465e92da002e7",
+    "apps/api/src/agent-behavior-profile.mjs": "1a6ea0c2f12e9f758435ef2270412244b4ac52767467d17bfcbd4ef0b1e75ebd",
+    "apps/api/src/account-avatar-view.mjs": "31ebf5fe7cacd3c01649f4a7ce722a8349ed4de9cbaadc40493068a2aa8348ea",
+    "apps/api/src/agent-runtime-contracts.mjs": "54aa6901ddd6b7e36bef1c32e5efd137d4d2626b86de5abf2433c33f20fcddd3",
+    "apps/api/src/text-boundaries.mjs": "a5977609989440ebd4781bbd0e2857bb2adf2961e359bf0b30bdee56f34ad970",
+    "apps/api/src/agent-interaction-entry-authority.mjs": "eb455eeeaca904d46867bd5b2658cb4cf4bdb669b86251eca70e4d480b53caae",
+    "apps/api/src/agent-interaction-contracts.mjs": "6e8d04e566acb208b308cfea274a85729f64efb40e536aea2b746472aeb34940",
+    "apps/api/src/agent-plugins/banter/contracts.mjs": "217ef95d7db88c49dadd4100b3d5996191b78eed586fc5bb5f4bcbaa7da0621f",
+    "apps/api/src/agent-tool-gateway-repository.mjs": "da3e2cd190d6ae35bfd18317a8e8dcb0318e9b1b29ed60257f511a8c7c59e463",
+    "apps/api/src/agent-context-conversation.mjs": "403d23cbda561c1a2feb251a7df8dfb16fff9ca0da328481b85d4473c8a069eb",
+    "apps/api/src/agent-unified-tool-invocation.mjs": "08f37e3f73a8f14106974fca2af3d7420deed2da637dacb824aa6d90658b77a9",
+    "apps/api/src/agent-plugin-host.mjs": "27e69b55aab155b36c6f678f9060bb05eb2af30846577a8119b18024f6013356",
+    "apps/api/src/agent-plugins/github/index.mjs": "438e291c7a1118d3f38a1a12f921f4b7e8f7d64db78eb27fbcf9ae384cbfdbb3",
+    "apps/api/src/agent-plugins/banter/index.mjs": "c0e9818594c3702189798a6eb2190d03f9b29627a493237dfe0627e07955be2a",
+    "apps/api/src/agent-plugin-config.mjs": "4fa7cb168eea5077718a12143960fa2b9095e5dc5557d1386e9e92da42c2a7d6",
+    "apps/api/src/avatar-processor.mjs": "6f43a845b1db1eb7d68e15dafbc3a502feb5923adc2934cf18dfaf6ab7ce14f5",
+    "apps/api/src/public-locale.mjs": "aa32071b9b83ef09130d730a4a6eaf8e2ca532aca0ee652ea71e1145a884f975",
+    "apps/api/src/background-task-scope.mjs": "cf8ca4c254eaa7dbf0db800e428006071b2cdf9e0fcf3dda16a861177a8353a2",
+    "packages/practice-core/src/catalog.mjs": "2abaec5f350e44122e7b30585953c8cab740300da6341c132687ee64d2aa6cf3",
+    "apps/api/src/practice/error.mjs": "ae104a013fab36dd8dde86ce0749b48f10b7abdd3a975b2e7cce53fb3d2c9e92",
+    "apps/api/src/practice/insights.mjs": "5e80a3a16bf57a5b05354b3f0026dfe0231488563708099fbd33265d5a018f56",
+    "apps/api/src/agent-public-composition.mjs": "516a9d5ca42aa78ddfb0dff8a2d040725cc4493ca7a5732edc7a1a55cf0bd095",
+    "apps/api/src/agent-public-management.mjs": "79fdaaf510c83441478300f2addcbf54c619c3cca985eafbaf5da29e373b8133",
+    "apps/api/src/agent-public-migrations.mjs": "d2792d455b6d2fbda56b23508315bcf1f6b8119eb5560f6ecad87e3d1624910d",
+    "apps/api/src/platform-assistant.mjs": "cead0b1dc3d733be8fc3a306702b7e04d89e02b7367a5bfc03176b286bdab36b",
+    "apps/api/src/agent-interaction-config.mjs": "80a8a8b83383efa2856d68041f313f655cd91ef86493b7a375d4c1aa2928af74",
+    "apps/api/src/agent-interaction-routes.mjs": "c5e5e18f4289f81628c2887a271cdc184c5d846cd0df7480245e7a6bf1c45171",
+    "apps/api/src/agent-qq-admin-service.mjs": "49431fad3c9e2f0fcf03b1f58932b953a6f8dee9d9f9da2944f5b3639c1804c0",
+    "apps/api/src/platform-agent-tools.mjs": "97454181d3a0d5cec9336a10b6e497d13755a402c72440ffffab092d1646b5cb",
+    "apps/api/src/agent-capability-service.mjs": "da7e06a07850f6c19de54d7811a4f9d3864bd6d38a322fca305d3c86591a1138",
+    "apps/api/src/practice/engine.mjs": "d164180e117cad94bc93e6da0bec1253a2a9fde0ffc0224302249bdc9e119872",
+    "apps/api/src/competition-service.mjs": "a79442b70ebb015b97535b3b1f919dc0b64b12e4279bfb56d3d84e9af0db9b3a",
+    "apps/api/src/save-operations-service.mjs": "fd177756da609f6e2c700a39d04375ab98dc10879f1d66b2bba60339790d5230",
+    "apps/api/src/save-health-metrics.mjs": "603ae118e77080f9e5952cfbc3b90f0477dd16f8bf0cc6b0f8719e857aa3a4f2",
+    "apps/api/src/save-library-service.mjs": "b2b7e07f50473979f8535345c13d2327aaf264b4f64e67936913481d5f8a063e",
+    "apps/api/src/game-save-repository.mjs": "44176fa2ac8929fb88ceb8f8b2a035d8eeb9229297daf51be8c0c1a0b73a1d37",
+    "apps/api/src/game-save-service.mjs": "68092b49c5ec4525f2c4d50570c2f22053846f5c8af86b5ee9158508f2198ec1",
+    "apps/api/src/game-session-repository.mjs": "418786c6e56732d3f7aae86f1a79549b6f375f245f516ac6d0d5b204843fc361",
+    "apps/api/src/game-share-service.mjs": "212a09d07730521598173804941a24f239fdf7f4a92331ccb43fea962b1b1a65",
+    "apps/api/src/game-session-service.mjs": "c30df20ea5e5a2e449686b1f6baf6cbb7234068f1deb5bcdcabba92445de2ec7",
+    "apps/api/src/agent-public-config.mjs": "ff8e82967b8b731bbf44c1d022925c65ab41f8ef6c4143f0cd8af766c855b1b7",
+    "apps/api/src/github-oauth-client.mjs": "0730e787119be47c678b633a887b47a059642ae0bbae3dc6ce4f8f103d634151",
+    "apps/api/src/agent-public-app.mjs": "69d6def4ee25009d97853660fd9118744071f3c544ce8ee0a7f4b97a6a8a5119",
+    "apps/api/src/community-service.mjs": "0f01740ea5e363b6fdc595c43c4ac0dc958a713064cc4dad4e06d4072bf852bf",
+    "apps/api/src/community-project-service.mjs": "de073a42cd395172a6dfb410006aa8239f72a3973206a894b683f549231d8c60",
+    "apps/api/src/community-activity-service.mjs": "94c1c08ef4ba8bd6be6bcd855f512cdd43e43b01a71c5284f11bb3055f4e8de4",
+    "apps/api/src/community-media-service.mjs": "d1f5a9d5dc924563ce60bc058c0b07a7b2e0492f3245a1f9ca5397300f00e348",
+    "apps/api/src/community-media-store.mjs": "27419e9f94436f2e42c5ca0d8ffeda8ddb62cf1a9ffd481ef65e2e573a667705",
+    "apps/api/src/community-image-runner.mjs": "dbd0dfe42a26e28f10d78402965f5fedfdb750ac84261e6af2ac6a354c0be44c",
+    "apps/api/src/work-repository.mjs": "5db71ff74d894fa7ea264b55da92253471689892864c9841e304147abfc5cdf5",
+    "apps/api/src/work-service.mjs": "1ad2cf7ce4af058fb7a877a1c61e2c3d115dd99c4aa612ff7305e1ee9fd8e3d1",
+    "apps/api/src/upload-repository.mjs": "8e4afb59c533f3ab4187c2982832091d842df575e740b3499431e54a888f1f5e",
+    "apps/api/src/upload-service.mjs": "060525a7ad29aeb0dfc79098bf8014739ddb5e11ee2de925054b539856774840",
+    "apps/api/src/local-object-store.mjs": "3f878adb5380d6599e85cda5ccd8699fc3d033404ccf0bcec09cf245da91de1c",
+    "apps/api/src/local-runtime-store.mjs": "953f9904ba71b5080bfde7cda577d548f396044fad996ecc6e8d8d6b72d123da",
+    "apps/api/src/local-avatar-store.mjs": "8a60ec3943d43507676ba56e07ce448800060a168109ea091f747d6f6149cb50",
+    "apps/api/src/local-cover-store.mjs": "d297d8ac85f90b2f201dc146fbdb90268d83c6acdf3d3e3a93247a2720797865",
+    "apps/api/src/oss-client.mjs": "049220da1b65e274bd0e48d4a6d653204d542150a2fb30f0c7cde6403cec16ab",
+    "apps/api/src/oss-media-store.mjs": "a70ee2da69c9c04f994d09444ea50d7a792e75b7fec91b05030baabcdf998e8d",
+    "apps/api/src/oss-runtime-store.mjs": "45d9f3fe786ce529b95dd822e3da8015255c61a40ed5a05ed7554f80128e945d",
+    "apps/api/src/validation-repository.mjs": "2f6fb0510a8483666c20e769149a5c288ca877569c9d9c456ac6a1483d8050b6",
+    "apps/api/src/validation-worker.mjs": "459d0d3c19a813df9fef297fa34fd42fee08c26bc674b2efd8cd788333cc099b",
+    "apps/api/src/catalog-repository.mjs": "5abc2a6baeaaa576c82ad7f0be59473e369443f1fe074b14bb61745dd8aad3b9",
+    "apps/api/src/catalog-service.mjs": "c63504ee6c1542877fdac337c804d810c33f47d986a11ba4f416cea5d43aa4d2",
+    "apps/api/src/runtime-edge-repository.mjs": "9997bf2cb204aacb583f9799b4c7f738582eb6008320ea9e2d03609d51aaa135",
+    "apps/api/src/runtime-edge-app.mjs": "2eb79847c1cc58dcb6620c3147a2ae1318c772ec6d19f987d5f711c07d04ec0b",
+    "apps/api/src/engagement-repository.mjs": "69d50268c2dbbe192128fc3a94b8cb796f4ea475189e80782182b84a98201b4f",
+    "apps/api/src/engagement-service.mjs": "8c3478220a4899415ee0aac296f798092681a2405576684bcdaafc47fec7749f",
+    "apps/api/src/guess-baike-service.mjs": "516a93b878bf13fa1caa0b1cbe24ccbe575a8c5e1724e9135cb8bacf48279592",
+    "apps/api/src/guess-baike-repository.mjs": "1edbeb4f179cbfa028e38c85a45c4821432aa3aee342951639e69a3514a0bc2b",
+    "apps/api/src/guess-baike-automation.mjs": "28a150db13bff0655eef2e5ea9d87283ffff9e753d0acafc7cf52c7575aac2c3",
+    "apps/api/src/moderation-service.mjs": "c86d6ec8529b98df960869bda0d4f1dedd931fa8a57ae7064e21e6564c3bd2dc",
+    "apps/api/src/social-repository.mjs": "6a64e3d09c2c63b9eb1b83f8e4e58de4471798c12a20a86fcc268cd8519f51eb",
+    "apps/api/src/social-service.mjs": "405c5f44c0291b45f9bd0be36933277dff57a4094a8a871fbad3eecc0c7bc157",
+    "apps/api/src/public-profile-repository.mjs": "f44d76cc383d697f573c7b7d946c615a33cfbcb91100f7c8a2d3da0ebd00ac5d",
+    "apps/api/src/public-profile-service.mjs": "9720af1196a42c4e5b44cf37f86343034abc4ce171f08cf8054e765b73460e50",
+    "apps/api/src/built-in-works.mjs": "dc0ed8e2e77f1c6a8f4b39e28f366cec4bb1acca65bcd20f2d2cfb895ac0c18c",
+    "apps/api/src/mailer.mjs": "b1d33473cc6acb7d6263f3291e3abf1d06a46f8616bfa2da1242ef4788e40ebc",
+    "apps/api/src/analytics-repository.mjs": "906feaf06d1fb80b9af7961ee782d7aa799dee1c0ad90c68eda68c6e6db5ffbf",
+    "apps/api/src/analytics-service.mjs": "ad3776803e908368595a41eb1a3a1d7d4b6f61c8e35d6925dcdcef7f9ce3fa1b",
+    "apps/api/src/creator-feedback-service.mjs": "85c97f6f678cbd41da30effaf954956e0857e023b1d408675c7649d4e0c53268",
+    "apps/api/src/contribution-task-service.mjs": "dcee1d4ebc8eb844145c82ab483b61430c3bd76848480e6e51667ebdc0b242ec",
+    "apps/api/src/realtime-ticket-service.mjs": "89e08b163fd2a1a62bff862f2cedfc8d085d0a7fbb28b207815459cbc0e289a9",
+    "apps/api/src/redis-realtime-ticket-store.mjs": "16a1133b75d2c8050a79f424689862be8855f0bc375906eb61188a6af522acac",
+    "apps/api/src/multiplayer-room-repository.mjs": "743c80258aa1b22a9e6787a18ee08a7727df67dad915a19c718738ed1f27e360",
+    "apps/api/src/multiplayer-room-service.mjs": "b19dd5c0092ff9339031a055765540a97e8b16c27a2e5c740123e27f473b5997",
+    "apps/api/src/multiplayer-match-repository.mjs": "02df4c3dce95c1de3186394444a3271796cc0b490c31c1eec93ba714acdbbfc2",
+    "apps/api/src/multiplayer-match-service.mjs": "8d625f7f9481fb9591a19386cde5eb877438d32afa9470e3c4a21b2e0bfac2b2",
+    "packages/rules-sdk/src/index.mjs": "6f2d871cc0aefbcbce2608d5fc55c3904c8a5a33dbe5d93683506777619ad573",
+    "apps/api/src/redis-match-publisher.mjs": "fc790c0992edd1395bc2a00f719c0a00775b451b06b2ba4bf07fb7b39ad49ce1",
+    "apps/api/src/web-validation-runner.mjs": "bd8dcdabaa81c3e0d71396c89dd87448caf3f2074f36f4700bed0291df7da489",
+    "apps/api/src/storage-capacity-service.mjs": "d90733da05e12d46ac816349bfba08fe358eac82bdcc94f83ea6b2e4cfa8c420",
+    "apps/api/src/github-app-client.mjs": "fab9700305b6ac0b3b70584e44e751eb169d70a2dd3112cc59778acd12b343b4",
+    "apps/api/src/github-source-service.mjs": "64e6c315235899c2599fd64117cce997a4affe6ad664d18de6718b9fd9b3baf0",
+    "apps/api/src/multiplayer-rule-submission-repository.mjs": "46505d21f72a3ade68db95b44a2e94cc69ac0638d452f2df13520b5ca680a011",
+    "apps/api/src/multiplayer-rule-submission-service.mjs": "0a4f09ebb560cc51979a732cbde137132ce60c66b8c6549d701c7db3c16c4ad3",
+    "apps/api/src/source-build-repository.mjs": "e72352d59a53101392c0a69918a49aaae41f2ab615c43ac5da9b9248e876c095",
+    "apps/api/src/source-build-service.mjs": "76e7363f2593512afc6de5ce9ac93fede1d6bb262a377371785239369e23765a",
+    "apps/api/src/source-build-runner.mjs": "fff2df2214d33d819240161657b265a338586ddfeeb9351e41ad0b418a441320",
+    "apps/api/src/source-build-worker.mjs": "c623dcbf1e03028cfd65bc2006e3c714342eeb463f893cdc4e702c194605a10d",
+    "apps/api/src/multiplayer-rule-build-repository.mjs": "f8f83376f70621e61f7f032c31a22bab5f6a10112368816493ab51597c9f0670",
+    "apps/api/src/multiplayer-rule-build-worker.mjs": "e4eabbde8f3d6d538cef639f0a5933cd0d35da5480a644e4076ee05e6e232372",
+    "apps/api/src/rule-build-runner.mjs": "7782fbf86b527045e7e871abfd06b38acfec8bfac0084244f649e2287276c5fe",
+    "apps/api/src/creator-draft-repository.mjs": "72d0ad555dd91ccd6dea0980e348616b6f475dc1723e41ab0a7ab9e651507cee",
+    "apps/api/src/creator-draft-service.mjs": "f525300e349f426a3e1f2b0771eb1af12a3d3f0a68efdbc5ed4970da3592cbe6",
+    "apps/api/src/project-claim-service.mjs": "3dc069669c9a86a1d66b7c8ccc12abe71aa1339d682cdba17bd7ba2ff8f0aa43",
+    "apps/api/src/development-log-service.mjs": "731a59f81d8fcdc56a486cb9cf1758a6ede5d135e9976ae71c545c50dcd1df2b",
+    "apps/api/src/discovery-campaign-service.mjs": "d1aa92f9b9d0c8db63f9865b1ffbb1cf682516601e7d17162504edf366cba811",
+    "apps/api/src/blog-repository.mjs": "f10193530d7151ad88aabeb06e56574e7edb0faedde6710de673300a68d8f966",
+    "apps/api/src/blog-service.mjs": "65a0b721cbfdbda5f39761e25767cebbce7323caecdfb51f18507072f03fe10f",
+    "apps/api/src/agent-avatar-service.mjs": "fdcc37f2f69e7e865220dddb42d6b7e72518f0f7ad2cf5bde2a5887c08846663",
+    "apps/api/src/agent-blog-writer.mjs": "7e0c5ca9c8e1ac278951e94ee6bf626977c42e0055046f1468cbc9f0a0e57f83",
+    "apps/api/src/agent-blog-runtime-shadow.mjs": "0ce78126f7d5c071efe6d2f410e61086978091cbdc94d93fab65d99679bca550",
+    "apps/api/src/agent-blog-follow-up.mjs": "b9ff1de01bba12b9eb0f35f36e11932ede4fbb2bbdb140f117540aa4eee1410e",
+    "apps/api/src/agent-public-runtime-read-service.mjs": "5b66a5c0f6215210a5984dbc76d48fc0574bdb0e09165d3d2b06ac070a5ea797",
+    "apps/api/src/agent-capability-execution-service.mjs": "8788a36a86669e0acf0657a256bd181f44345833ab5f5e0e3a844bfcec7f08f6",
+    "apps/api/src/agent-capability-host-service.mjs": "c61443e78ad2312e3b6a1dff0d82655f781bf742b0ddec9ad22b3dc39c5e9a95",
+    "apps/api/src/agent-execution-node-access-service.mjs": "8b629764682a9fc7b99b9424d799b1f9541b3f0ea3a0456e922be2b3c10abb49",
+    "apps/api/src/agent-blog-publication-ownership.mjs": "2603d095f08cbdc521d8d3accb7303cad067867c64d42094b7c41ef229fead72",
+    "apps/api/src/agent-blog-public-runtime-preflight.mjs": "4c1620c4d3cff691cb89f0ac257d8ec4536fe813fb525eb210e094d8892a36da",
+    "apps/api/src/agent-blog-public-schedule.mjs": "e5eb4a860aee762ba8a497a87b98ee0eec61cf24d738c9e74b88771bca08eb71",
+    "apps/api/src/agent-blog-public-operations-service.mjs": "8a5dfef1f825d8b3373acddc7fb0dd62252f847eb165dc835e0afe209d58f0ac",
+    "apps/api/src/author-outreach-service.mjs": "44f2f5399e932f3b8fccf91773d139833f7896b89ea595c4f541304c39420bc7",
+    "apps/api/src/change-radar-fetcher.mjs": "f4a27d116e6719032a2f6c054264a231dd06c86bc23e46edc86d057987ebd121",
+    "apps/api/src/change-radar-service.mjs": "2d22fb6cf9f49a516ea2ae39f9725c4373f949f4c91eea2771ef6e7afe23d9a0",
+    "apps/api/src/research-topic-service.mjs": "0b0913421fe57906c83f785a1676377e4321b95f0d8d121c00f61ef3214e1d22",
+    "apps/api/src/research-feed-adapter.mjs": "b7763b1e267511d4c3bc2b57d8e3354af801f8b9e9d101edab6d312d04e6b2c7",
+    "apps/api/src/research-github-adapter.mjs": "fee2062280666187e78592dd9a1899e79f63f4869f5b593f81c19e5f54808509",
+    "apps/api/src/deepseek-search-adapter.mjs": "ed90c7411af349f49e1bb4f03d4ebdffa4129088d3d84dd1010cae8881cf0728",
+    "apps/api/src/deepseek-fetch-adapter.mjs": "1349818fac6266d0a12dbc68ef60e007fb56dbe0c44f5f18494b7efdb6e7fd92",
+    "apps/api/src/research-candidate-assessment-adapter.mjs": "67abebf90ba58e7c06f4cda981a00c04b6d9d411e11abaf62aea745eaeaa1a4e",
+    "apps/api/src/researcher-collaboration-service.mjs": "839a27788b80b95e30b66653a1bf606a33b5dfef8406a5030bedf7fee1bb89b6",
+    "apps/api/src/agent-interaction-tool-contracts.mjs": "40ae1cbbdca785964184291edbbe5ba203b88d3390cfb1d84bf879896f42f918",
+    "apps/api/src/agent-github-repository-tool.mjs": "9dc363f4796b9000d72858b0cbc171077182663befdf5e337d2f78842442f28e",
+    "apps/api/src/agent-memory-readonly-contracts.mjs": "ae892117a9f88ff1d026080cd058663e96d026b620abe5562a9411e838ea154c",
+    "apps/api/src/agent-tool-gateway.mjs": "0ca4f4d5bb72548386aea24fb6ec54698cebe51d07e056f4e783b08ddf8858cb",
+    "apps/api/src/agent-runtime-worker.mjs": "e303d9068453d5412a9237114bc4a53ca4d9f3d98013dfca447ead1d1e36d887",
+    "apps/api/src/agent-plugin-contract.mjs": "aae156ab1c14d55fe17fbb2e47f4fdfa963510392bf1879875793fbf1f07b7f4",
+    "apps/api/src/agent-blog-foundation-workflows.mjs": "6e674783297ff114de60bb9129d3b2e3939985c59d3a4eb1fa4f63c375c0df61",
+    "apps/api/src/agent-github-question.mjs": "1222016982f57ab12506fdb8ea0f701f5a08c323df35b7ee460ba9d1c78bacf0",
+    "apps/api/src/agent-interaction-github.mjs": "144ee2781ce22dc1d814ad42b6b4a0eb7d54b116c9d5970b7d11a06c43ba6769",
+    "apps/api/src/agent-blog-candidate-discovery.mjs": "1138c35143b11ae5afbd29603113f09df2b9b9163f833ebc9ed864eaa2d4eab3",
+    "apps/api/src/agent-blog-foundation-generation.mjs": "bc459b33284cb388092dd0e541afca9b21dd77cd51d20da398f2e78118391451",
+    "apps/api/src/agent-plugins/github/admission.mjs": "07cb8334570c8f90b1fc7df6e5cbbf6282f27d43eaea4b352b5d0e80036687f4",
+    "apps/api/src/agent-plugins/github/tools.mjs": "e8df41f628b3da965c9eeba666b51c4821991bc2da88ab6eb0ac634f486fdec4",
+    "apps/api/src/agent-plugins/github/runtime.mjs": "2dce832493493fe13910b33219d0b76dcfd69f6540efaea290ba09de44005846",
+    "apps/api/src/agent-github-research-runtime.mjs": "534b914366cd2992ca40ca2a9624fd6c65d53d5a0ab3c1afb1cc10b327343345",
+    "apps/api/src/agent-plugins/github/search.mjs": "0bd0ec7aeec713775fdaff1d13f6ba0200e385fce3da8477368b6b0b61b6a09b",
+    "apps/api/src/agent-plugins/banter/service.mjs": "6944feec20f99c62e036a136135dd701dad706b54049a6d527d47a0e6c298d6d",
+    "apps/api/src/app.mjs": "4534ae0f46410d650934519963ba503962801a1f623f2f39e6ed377ed83bd884",
+    "apps/api/src/agent-interaction-service.mjs": "84f105ed67296bcab670c806996a50abd44d53e15438ebf0d47903bd9eddbdc3",
+    "apps/api/src/agent-runtime-services.mjs": "908b9be5e10b7fa56eaaebd700e93e8205280b0a972a7227c058405690973a7c",
+    "apps/api/src/agent-unified-architecture.mjs": "2e8556d3b3f70f51106f42bffa92affff76c4e8fa0e18f94a13781912f03262f",
+    "apps/api/src/agent-interaction-runtime.mjs": "aeb1f5391ad14cae23af81f5cc6bf5249755831ceda0a0b3cef66ef644785726",
+    "apps/api/src/agent-channel-message-routes.mjs": "6486be8e294216ea14870efa0f1b623fc029a3858c1bef80b38e5170eed7803e",
+    "apps/api/src/agent-blog-automation.mjs": "4443c8ca88dad707341d8221acbba5f4c3bdcf78fd86e144bc5f8c3194cdf3d8",
+    "apps/api/src/agent-plugin-admin.mjs": "199641d3229c853da90eaac2c10f41cb6318c4a1cf6449cbb9cfdd56bb3ee076",
+    "apps/api/src/agent-public-account-routes.mjs": "092ac49299b3a639f0595963c4f85312e610c28af6c0b10bfc4d48ee56d0363b",
+    "apps/api/src/assistant-output.mjs": "6f0959a1ba312ef61e5968f63978dde250f2123736c3fe4bf0bb0df7824cf2f1",
+    "apps/api/src/agent-deepseek-provider-adapter.mjs": "d1c2fbb44940b250e01271d55f78563bcd4773909eff0f6bbd584b4e99698475",
+    "apps/api/src/agent-channel-protocol.mjs": "eba207bf178cfa1e24b66159bdec7f34c8180413edb85eeb768be213205e611d",
+    "apps/api/src/qq-admin-protocol.mjs": "8f89a0e3b21229dc236cf26151f1b3e39b1db4f5f51413f625694813c942e379",
+    "packages/agent-capabilities/src/public-index.mjs": "369b154911c50368222c0051640566d7d5f071bba1b8431091d674b2f3f5e3f0",
+    "packages/agent-capabilities/src/manifests/learning-content.mjs": "8dea64557787786a7ee7d0d035fe0675e6976baaf33d3609ce22e11ae010b852",
+    "packages/contracts/src/competition.mjs": "75a166db59a3dd0542391085bdfc3df14afe158d7476501c2f65c863b49d7a2d",
+    "packages/competition-rules/tile-merge-v1.mjs": "ce741f080820d1fd6519575baa0a73ef25e4d541a7dcaa156d4ddc57bbd1f93c",
+    "apps/api/src/save-maintenance-scope.mjs": "2403ad51b2d5d6e47be0df17951533f2c210a5906845ae54bd427ff5dd8db17c",
+    "apps/api/src/save-storage-protection.mjs": "cfcabdf109cebe679dd97e61d8e88dbe412db973a974ef3f4f302134713885ba",
+    "packages/web-game-sdk/src/sharing-protocol.mjs": "7fdb3fd66dac75ac26df660329ff44ecf8f1fec41533214433542d68fbdb4182",
+    "apps/api/src/practice/routes.mjs": "c02f55b71a92157a1af3beabe7c7b5e900afa337dbd5ae0b37acbdb75a1a7d3f",
+    "apps/api/src/researcher-qa-http-routes.mjs": "dd16cf110693948b0f307980dac1e730426b000929cbfbd2fcbaed8bda32bf02",
+    "apps/api/src/game-share-routes.mjs": "35f29822fdae5dc58b617c33c9e56420e4311c127597d552f65bf87118777af8",
+    "apps/api/src/competition-routes.mjs": "574999e40dd54d8da5c8bc230ac6d8562f486c79c09d0fe7a17280bca3df6588",
+    "apps/api/src/save-operations-routes.mjs": "01b66097997c7cef0858619b84cd36f403b9cab26d143e409ee2cc6bd72617a4",
+    "apps/api/src/save-library-routes.mjs": "bee33948c46046e62dbc69bb12264a16df1669bd428ddbcaf3d361fdde943ba6",
+    "apps/api/src/community-errors.mjs": "8070b1bf4f619b10d475b1c2ec3d1965273b91e19da0f98115bce3421ff031ca",
+    "apps/api/src/community-routes.mjs": "e51e67de87fc487cb5ec79dc3e38d974015f29797f1fea440d1a9a3f84d8f9e2",
+    "apps/api/src/game-save-routes.mjs": "7ebf5c1b91bf2de1c4eea2b02b96c1eab2f9e055c6cb3956bc0c5324daedf2d8",
+    "apps/api/src/game-session-routes.mjs": "bce1cf7e66b89172e3915f3fb0bfa5121b0085b86ed0e7ae2c7d22c324b61f50",
+    "apps/api/src/project-claim-routes.mjs": "ef9fd1703ff73bee9b64f635cc66597a5baae50f274e4cb61893596d0318a9ba",
+    "apps/api/src/work-share-card.mjs": "01a7988ad74c5cae7e55438e93e592fdb6b326ec8e23c4d5652e79adec5d7ced",
+    "apps/api/src/discovery-campaign-routes.mjs": "0fd79ae032fd48ab4776cfdf8c437a0645542cbd73d5170cadf1c4ba9962a4ca",
+    "apps/api/src/blog-contract.mjs": "a94c6b6df9c8fbb0a688d26ecfc3751320f90b4e768f84fcda5bbf002044cb56",
+    "apps/api/src/blog-routes.mjs": "1dc82c3c25cf0d9b30b098e13775dd833ac89f238aff2ba8d4fe3b3b62c86a97",
+    "apps/api/src/agent-qq-admin-routes.mjs": "ec2d81500385d74601c56d5b5ad922477734ce58d9c60257a5afeb29521bcede",
+    "apps/api/src/agent-capability-execution-routes.mjs": "7d5cd35c9a7f0732c4ae5610ddc3f9bfe32e83864a4c7615ebd094faeafcdf35",
+    "apps/api/src/agent-capability-host-routes.mjs": "60cb2cbeaf2c0ef70131495a150d3c88ffcb74fd7ab70606bc680d0f3fdba54f",
+    "apps/api/src/agent-execution-node-access-routes.mjs": "1b24799199f01f6dd5ffb07885b09c55606e97933887fb7ef09c4060131a12f4",
+    "apps/api/src/public-seo.mjs": "f8e3c440d7c82f949b9e25941c7d6524336db8e953d37ebaf681c14673a4f42a",
+    "apps/api/src/growth-content-renderer.mjs": "70ff54ed356b1f634d2444d6db8a84217e945384565281891f19e61cad074220",
+    "apps/api/src/author-outreach-routes.mjs": "c5ad4fbb5986b84548cf43a3fc72bf1c511c3fadc080e03c086be460703f786e",
+    "apps/api/src/agent-public-mcp-server.mjs": "1f83fa89111df0b1e5e9fe67111336cda7a66c43c4496cdbf9269a47f6c9ea77",
+    "apps/api/src/change-radar-mcp-server.mjs": "84fceeabe569417380d2f3d86dce909b3b876b468a01476d8710e31cfccd03aa",
+    "apps/api/src/agent-public-mcp-widget.mjs": "f56e2f25df8300785836574a2c67c3aab5bbe159e0b30d86ba2602ab5f4c2cd6",
+    "apps/api/src/change-radar-routes.mjs": "30147886af4aff4463e73b93755b0b649b7c1c85324f7d41de557308b3174a79",
+    "apps/api/src/research-topic-routes.mjs": "32d4a2deb51ed2cdfb351de4a825d47080ddd93112e5c4ee61736b7b78ac1f6d",
+    "apps/api/src/researcher-collaboration-routes.mjs": "a51c4133f43723be31064bf3c51379d321a5ea1befe7bd59468244e514f1d7f8",
+    "packages/contracts/src/schema.mjs": "74c9a3b28ea850577cc43c5846b9af45cd4308c9c773f768c9deb116e8d7d55c",
+    "apps/api/src/community-contract.mjs": "e675f85a6a82126b987d83856b6c3db8b7673820e57c4a25486e12e3eebd06ba",
+    "apps/api/src/catalog-policy.mjs": "7d6de8059af99e26ac3744b8f5574d50c5dcd2ea01a27cdf2312c7b77198fdba",
+    "apps/api/src/cover-processor.mjs": "6683a1e011247506ca8ee10d372517e3c45f9d7704699f27cd6139156abd7679",
+    "apps/api/src/web-package-policy.mjs": "4420eaae4d6f1247485e58371bea4889b303f8688620595b5e720730d500b217",
+    "apps/api/src/windows-exe-validator.mjs": "5cc4b23eba7909ec9cd79f280a00f672e51962ba7436807edc0f6a5ac994fd14",
+    "apps/api/src/catalog-presentation.mjs": "adf0ccdfc54f9640108d4f4d442c0f791bfbc874b9f1b85f040b99f5e64434a9",
+    "packages/platform-client/src/guess-baike-policy.mjs": "3303f7998335d818b8605d82322427446062c3d6b9ee6160b11d6d8bd04c65a9",
+    "apps/api/src/agent-disclosure.mjs": "dd474c88180dc3c2fcd69b995d7d927970e76453d1f1c7f20d2fd4e7882f1c6a",
+    "apps/api/src/work-leaderboard.mjs": "6ed8903fc6f222c13478688514a61fa0bbd02049c9da63786a6918d6b091f097",
+    "apps/api/src/social-errors.mjs": "49ea6157c781cf356523281fc7565d843c80a1ae1ea0e9b21743337a17a6e913",
+    "packages/multiplayer-protocol/src/index.mjs": "609902b2beb866395844e189d508ebd1aa1f64ca43bffa6d9a579590c5d48a71",
+    "apps/api/src/source-build-policy.mjs": "29dc24ae74f7e068109643655833ac7295ac028fae7d3a679b6f39ad8c917e02",
+    "apps/api/src/source-static-builder.mjs": "1fed2121884bbd4c2da72f07ee02299620e6a3f6d4dcb2e0bb044641ceb2427b",
+    "apps/api/src/rule-build-policy.mjs": "b96d19042f9debf2e44d46aa63710cbb2268143c76f3cb2c247df5bb15badac2",
+    "apps/api/src/rule-source-builder.mjs": "6f014fb917e9dca9a0dd77efad7eab0ab521750536117887c0961f9015d0388f",
+    "apps/api/src/creator-bingo-builder.mjs": "29c7e813140dca619a6831382a87eb0ba3aacbc008e02a344aa88dae3ea70d32",
+    "apps/api/src/researcher-qa-protocol/model-json.mjs": "5b28251a0bbf100b15c632255ac097538434c4714e6d316e65f7e0a0d2550102",
+    "apps/api/src/agent-blog-shadow-contract.mjs": "b4baf7e00926195b5385b2f821ca5739186c9918a406531d0135fa75aae688d4",
+    "apps/api/src/agent-blog-canary-acceptance.mjs": "a3da04abe04ef1443fa03c1e7967d277337999315cbc29aade6b3622d0355e33",
+    "apps/api/src/agent-blog-public-operations-readiness.mjs": "89708df886ce0c891fb8622e078d854efb1a3471d583392acb42a4f4a6e6dc8e",
+    "packages/agent-capabilities/src/execution.mjs": "b9ff29f40a0dc4635e01f4d36448c02ff486c47a775d6461439a7af101a52170",
+    "apps/api/src/agent-blog-public-admission.mjs": "b5e18b0483104bd01cc740f126c120f1704b82127f0e06e1f410711aab59768d",
+    "apps/api/src/agent-blog-private-schedule.mjs": "3172941b1f9bb8ef6235ed722d9bd5076209826f36276ac282cffb341174e58c",
+    "apps/api/src/change-radar-diff.mjs": "6d0e6487c0c135c66691f1683980d44dd2bf5ec259a10b59312a980eba8e7a85",
+    "apps/api/src/research-news-source-catalog.mjs": "4e6cf82e4cfb37fd4f58f9a25c2d8b638bc3f0b3bafe1fa997871c958348d044",
+    "apps/api/src/metric-unit-conversion.mjs": "70237dd281b52be05dd5848928e299c5731994f31a6d4a24525362bd2616b3e1",
+    "apps/api/src/agent-execution-context.mjs": "21b3e152d5a8d9e6dcc80fc25e87d7a772bcec017f6d9db002224448708b5a41",
+    "apps/api/src/agent-blog-public-runtime-manual-run.mjs": "674ccd24f8d839d7e1c9a0772523d3d5c44913eee811ca24eb83eba481e82df4",
+    "apps/api/src/agent-github-code-tool.mjs": "b3214e9b768bec2affa4e29ffad8eaa138ea5ca92f42e497e3496d48ef5e1579",
+    "apps/api/src/agent-blog-public-request-repository.mjs": "03b7ea6c36bb519f62cac959a8b87955d2872bc5517f5d8caeaecd43cca56e8b",
+    "apps/api/src/agent-blog-foundation-shadow.mjs": "131f9f94cbf1367ce51260e10d78d2807c478b052a17091d44e98160b89c5a16",
+    "apps/api/src/agent-blog-candidate-handoff.mjs": "06d3f06633f9ff781aff7a29a5c12bd2c3f34c7860465c78b372a08fe201e25e",
+    "apps/api/src/agent-github-repository-search-tool.mjs": "56deee10747d91c8d85414640b2f360755b7b3dfee01cc4a300174da21fb565d",
+    "apps/api/src/agent-blog-prompt.mjs": "a3f5c9f92819e9bb374a49989a2a1797e69daaaa59ec3c60bbb799eeaad063aa",
+    "apps/api/src/agent-github-repository-materials-tool.mjs": "bf34391cd073338aff08c46a83423bf2bd0e92dd7ea7a7ebd5b30eec6f0144fa",
+    "apps/api/src/agent-blog-private-canary-manual-run.mjs": "c59f2023d73cd3e46def5078d69295992601cf3434b054aa41c310598ea764df",
+    "apps/api/src/agent-blog-foundation-draft-repository.mjs": "3d5d48e9d1fdf882bf4bd6edf841c9c134c287c4f52379413dfe3d54f96fcd07",
+    "apps/api/src/agent-blog-foundation-draft.mjs": "c48c172379158798ea3efcad26d51e5826226f39dd777b5f4cbe83bd059d96a8",
+    "apps/api/src/agent-blog-foundation-publication-repository.mjs": "a470c7ce484de3cf7a2a75dd5cf641dcc7d3bb80c67951ce8a915e9d74db8535",
+    "apps/api/src/agent-blog-foundation-publication.mjs": "392df1e5925ef39466ff32d9e8eaa53bb56732f1d0429481ef44fa299c960fa7",
+    "apps/api/src/agent-research-evidence-repository.mjs": "043be14c657c91eab04f81a606f976e0ffb51749732251e355913e801315b3ff",
+    "apps/api/src/agent-channel-message-contracts.mjs": "f7fb5d034fa7942a75ca644b6078b9436ff5e2b643e10e24fc6cd60b39d7273e",
+    "apps/api/src/agent-shared-session-contracts.mjs": "b34cbb1dda687e278bd53a4f112fb466ec006e1b9e8a2d3dc29d66451b58e03b",
+    "apps/api/src/agent-memory-readonly-transaction.mjs": "2e908ddd7df91d19efa4d465596e0be3bc48bc66f9acbe7dee0069ed061509e2",
+    "apps/api/src/agent-article-images.mjs": "c766b039cf329b53829b64d6dfcc60395a82c47b6ef1161b431029830145d0cb",
+    "apps/api/src/agent-interaction-task-receipts.mjs": "5a0abe8f1f4bad4dffb311cb21eb3d88711a06b23b283eac3c6c1f3ed9b6c105",
+    "apps/api/src/agent-runtime-policy-service.mjs": "a11bc1201e94e7ffcfc5bf67df86d2e5aaa54a1fc4d1b4cbe7d92de113ad9e8f",
+    "apps/api/src/agent-provider-gateway-repository.mjs": "f0542790901e67c587184a3cb01ab63080f7b8d5b51313d7e836f91871aec2ab",
+    "apps/api/src/agent-provider-gateway.mjs": "8b6ce9643f7a0120de91bcdc7b1ae3df962d302f5ef6b137ef18bbcbc465fdb2",
+    "apps/api/src/agent-runtime-stage-artifact-repository.mjs": "ae6e4e118ba84f304d83c91b84a6567bdf0c7815619aef2b9dc3f1f182bce3da",
+    "apps/api/src/agent-shared-session-service.mjs": "8be838ea3ed9c454d557a503e6a934bf9a8a893fda382a37235d49d532cf7383",
+    "apps/api/src/agent-conversation-projection-service.mjs": "83aa239ebc721147d83d97ab62e070b66fa0535a9c696b2eae47df95cfd2246e",
+    "apps/api/src/agent-common-conversation-context.mjs": "0b0dcea105274aa7cc0145aea41e0e4a82fdd5a5835a9c0fd3ca79b277b775bd",
+    "apps/api/src/agent-shared-session-control.mjs": "9c3b335d218527e53c0f51c1478a75939d4d394f5841fe3d9e34cac5bd2568f1",
+    "apps/api/src/agent-shared-session-routes.mjs": "62705faf8accf6cd7a350f2da8039b18b643e0cfeede783b2c75f0fe0e99684d",
+    "apps/api/src/agent-conversation-task-context.mjs": "1ebdfe3c2e4f557d40a75df5b5fe4deadbbaf8d37f090663614874813ab41c5e",
+    "apps/api/src/agent-memory-readonly.mjs": "7f16f0431b72015172798a6ed84309c569002bfa225f9b29bbac778f8d2cb602",
+    "apps/api/src/agent-memory-management-service.mjs": "0689a097bff367219ea19604011cc8fd6157daeeb7fa1e34362315672140ce7e",
+    "apps/api/src/agent-context-service.mjs": "35bb852343f323ab1eab12cbab3954362ba10a12c7945d260e8b5675a8cede02",
+    "apps/api/src/agent-memory-governed-context.mjs": "6b4bb594a732ef305175e559f32830a261f3346f05380a10f9a820a187c076f1",
+    "apps/api/src/agent-memory-web-access.mjs": "1b42aee396a498f8cf94587fe3bee296bfc8730d7a4936acde096ade7cd8c344",
+    "apps/api/src/agent-memory-management-routes.mjs": "219c95cd4e307d01c4a1c9832b6208b158c874ebe27f5db845f0c907524cbb2a",
+    "apps/api/src/agent-interaction-conversation.mjs": "a8aa13b9ffb0d9fe8f1e88cad1e2892a4bf433c3a4c3622ae66723aca2dc4181",
+    "apps/api/src/agent-channel-message-service.mjs": "36bb686990f207aaef8998a4f79153e2cbde410ea93e9ee502c576796db13975",
+    "apps/api/src/agent-memory-chat-control.mjs": "2db6b5c8600600f4cc2d63a2766f5ce3616090892126d992ad3dd720966f6242",
+    "apps/api/src/agent-message-envelope.mjs": "b90c5f98fb7a127f352e0b97df3c901bf15840afa4999e81a4c237ed342cc64c",
+    "apps/api/src/agent-presentation-context.mjs": "adaf5a62c63d5a16e3ba3cefb49c781c1a988b4378ca50d0fbad32c54206eea0",
+    "apps/api/src/agent-interaction-worker.mjs": "2724e52e3158ca08d53f74aab3a78834f956f0a88dd5a6e8a5eee5c3b39d3e1e",
+    "apps/api/src/agent-channel-context-protocol.mjs": "362000991118000ba9ebcc072358c5abe0c69e1cd4b830f793517f9322a39194",
+    "packages/agent-capabilities/src/schema.mjs": "949f54f6447c777a5e976d9b0c1d362713ecfb44ed111956e3cec269270fbe9a",
+    "packages/agent-capabilities/src/manifests/official-tools.mjs": "52203cfef9f737c20b31ded7b6c3c2bc64c047f1b7ae86d5116b5bed3609e142",
+    "packages/agent-capabilities/src/registry.mjs": "114e3a1dbe0d4dabadacc0ebdc4787f58a80e9648a269b4d96566495b5ac1814",
+    "packages/agent-capabilities/src/public-view.mjs": "35f4708386f84bc040deff6de03d002b8afca65bc981b1df367471a90ce45d2c",
+    "packages/contracts/src/practice-schema.mjs": "930bdc9f72827bdce0dd277770a068c519d818ae295c2a80323fbd8c7d0cb8b5",
+    "apps/api/src/researcher-qa-ledger.mjs": "e6efeebf8aad3173b797276460610784aa6a42842fb47ecbdd66a1ec4a0934b3",
+    "apps/api/src/researcher-qa-protocol/qa-gateway-contract.mjs": "04461c514c89db444984f9ce45ff8ab1b67076911a4ce5965be037af6a5f8f6f",
+    "apps/api/src/researcher-qa-protocol/qa-gateway-control-contract.mjs": "396e8ce9fb602a4960ecee5c202e0750587470308e2b4f7e1f41fb3f647225cf",
+    "packages/contracts/src/competition-schema.mjs": "fc2d21df7e11f4fdea74b78914f6485990b08fecc6cb9741af32b7a00e893f94",
+    "apps/api/src/discovery-campaign-share-card.mjs": "15a7f88fae7b1ffe9bdf6584fe0a85110b2fa8c31562a6b2f8fbe57bc488a13f",
+    "apps/api/src/blog-seo.mjs": "908b210d59e840292de0f65a715b5c54660769d44c4620803aa0103af903601e",
+    "packages/practice-core/src/agent-context.mjs": "73b464ff97102e7d5846e511281f2275659a422f9942be99313471edfab8aed5",
+    "packages/contracts/src/save-operations-schema.mjs": "529a0a9e07a31ab260419faebb891bb52217e17e06853cdde51132da9f0793d4",
+    "packages/contracts/src/community-schema.mjs": "a173d0634a24001bcaa590131805c235d3e3ec7c8c5978b311d00ea0ff30a65d",
+    "apps/api/src/zip-buffer-writer.mjs": "62b153f126027eab4332cf58c82213ebc7b40531d917612de0760c3faf2150a8",
+    "packages/creator-tools/src/index.mjs": "90a88acde21eaf75888408bfed151d869c094a24ae0eaa4a72f4d07ba4995abf",
+    "apps/api/src/agent-provider-request.mjs": "cadebf6f0faca428315763b55b214dd9512a71dd9e7b817439ae1faaf679024c",
+    "apps/api/src/agent-blog-private-canary-preflight.mjs": "2cd2def7c87d6eff20ec2d514f18bcc21e920114766cdee29817f96c4456fde7",
+    "apps/api/src/agent-editorial-memory-repository.mjs": "38a843981de1497f5c1f70e43f6adcd2765d99f9782a9a5f78bea3581367c05f",
+    "apps/api/src/agent-source-adapter-contracts.mjs": "8a609af34da5e4f0270febf27eea84d677a8c1d0991a5fc4e3b768bb2dc3ce42",
+    "apps/api/src/agent-conversation-summary.mjs": "899d5dd8908cb2240b52674c70c2b5d01260d9d1005b2e69985894a7359acce9",
+    "apps/api/src/agent-memory-readonly-adapters.mjs": "2fa89d2e5edcffd34635fd56153564f5dab6f40f23889b9b4686a00d8081689c",
+    "apps/api/src/agent-memory-management-contracts.mjs": "ef07752115fd1d5ac031627ee5a01598dcc82002bfab3965fdf9799fd0d650f7",
+    "apps/api/src/researcher-qa-protocol/usage-receipt.mjs": "9e94c46201a51caa74af9ce1054f367018b3cd702c6cc73a55544590da7ccd81",
+    "packages/creator-tools/src/courseware.mjs": "083c438b3af53ca5f146dc0f3ee0f1677f146649c48d3163b399b2097eef4078",
+    "packages/creator-tools/src/courseware-toolkit.mjs": "c3ba41b574f6992126d64013926846571c0f59092d52078091182b678f81baf3",
+    "packages/creator-tools/src/creator-package.mjs": "9289f577083d1e142f57d8cc47a81f9f2b4d45516498cf382d6f73733bf8f219",
+    "packages/creator-tools/src/knowledge-map.mjs": "0fac4e2bbc70f2f28c8728cb8b961f843045bd8bcd0f6e5428b25166246a6c4f",
+    "packages/creator-tools/src/courseware-modules.mjs": "3482853e8770af366925df034cb3b71932c3fdede4ede9e6a0df94c38be22014",
+    "packages/courseware-runtime/src/index.mjs": "4def86050c8edc5cb9df361f3f35297ecad7a5172deb02723164ddd48a09b326",
+    "packages/courseware-runtime/src/browser-loader.mjs": "1404bd3a985ad2366a70628882d6b1ae7fba069e048e79eb97493b26abd82add",
+    "packages/courseware-runtime/src/module-contract.mjs": "38d272a5d5582731efb938f947347c45c56b9bc7fe38ce6dfe4d81ca662ba004",
+    "packages/courseware-runtime/src/module-lock.mjs": "46ed78d88d704baac8a33ccf5890620486e7897ea4ce9839dc5f7104c383c0a4",
+    "packages/courseware-runtime/src/runtime.mjs": "64d6cbf2860e5f47cb5c5be4acebc3ad3bda3c809c6bb0dec1a20019ccf2c2d4"
+  },
+  "reviewedSelectedSourceRevisions": [],
+  "reviewedHeldPublicReplacements": [
+    "apps/api/package.json"
+  ],
+  "checks": {
+    "workspaceImporters": 25,
+    "offlineFrozenLock": true,
+    "projectDeclaredPnpmVersion": "11.7.0",
+    "math": {
+      "tests": 4,
+      "cells": 36,
+      "scopes": 141,
+      "realGeneration": true,
+      "providerCalls": 0
+    },
+    "indexedStaticInputs": 139,
+    "staticFiles": 173,
+    "actualWebSourceInputs": 160,
+    "actualThirdPartyPackagesCheckedAgainstLock": 82,
+    "realManagement": {
+      "publicArtifactsDeliveredOverHttp": {
+        "files": 314,
+        "fonts": 60,
+        "staticFiles": 173,
+        "licenseFiles": 81
+      },
+      "restoredExistingAuthorizedConversation": true,
+      "realSessionBootstrap": true,
+      "preferenceConfirmedAndTraceable": true,
+      "preferenceRevoked": true,
+      "topicCreated": true,
+      "topicRenamed": true,
+      "reloadRetainedAnchorAndTopic": true,
+      "mobile390": true,
+      "topicClosed": true,
+      "otherAccountDenied": [
+        {
+          "path": "/v1/me/agent/sessions",
+          "status": 404
+        },
+        {
+          "path": "/v1/me/agent/memory/workspace",
+          "status": 404
+        },
+        {
+          "path": "/v1/me/agent/conversation-projection",
+          "status": 404
+        }
+      ],
+      "presentationPlugin": {
+        "defaultDisabled": true,
+        "refresh": true,
+        "qqNavigation": true,
+        "noMisleadingConnection": true,
+        "mobile390": true,
+        "nonOperatorDenied": 403
+      },
+      "formulaFontLoadedInBrowser": true,
+      "unrelatedAdminDenied": [
+        403,
+        404,
+        404
+      ],
+      "logoutClearedBrowserSession": true
+    },
+    "network": {
+      "service": "isolated-network",
+      "fetchAttempts": 2,
+      "deniedModelCatalogReads": 2,
+      "unexpectedFetchAttempts": 0,
+      "requestsSent": 0
+    }
+  },
+  "rawEvidence": [
+    {
+      "path": "E:/CodexData/build/Right/agent-public-lock-20261204-t3/acceptance.json",
+      "sha256": "32a197c9eb3c86df299a63f0db70ed8f67e9b857b33377730a86b6f00b58e563"
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-math-20261204-t2/acceptance.json",
+      "sha256": "a64c98bc0ee04fab6a0a34afca326d94e81f32d98716ea9d887b7a1aed89bf54"
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-static-20261204-t1/acceptance.json",
+      "sha256": "0465643b8b1ad6ede33325606e017de8c10bd8ba241102bcdc5f311f16e0e0ee"
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-web-20261204-t2/acceptance.json",
+      "sha256": "6f83f9e600780a78d6be4522d765b14c87cf02c6b56824be2a540d177e01f3ae"
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-build-browser-20261204-t2/acceptance.json",
+      "sha256": "119662e575306d7c3fcadfffb8923448bd066b272b85e4da4c91f725c8a81fe4"
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-toolchain-20261204/pnpm-11.7.0/provenance.json",
+      "sha256": "5a6dbaee6cf77f97908914677b7964f2ec0696016c6038d99404f415e561855d"
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-math-20261204-t2/tests.tap",
+      "sha256": "14a4b5dcb232c0a7ecb54d17fcccbfd94730e0ad3d44a54d27fba2862358e497"
+    }
+  ],
+  "priorClientProofLfSha256": "c6c8456557567b4daab70406051e564da0b682c7c8d3436a1e5c8ab55550ddc9",
+  "priorLifecycleProofLfSha256": "9b1cfcffcbb2aa4ebb5e83f4d0233b29344a1618b8c199ade90368a4e3960e3b",
+  "existingDependenciesChanged": false,
+  "existingServicesChanged": false,
+  "modelsInvoked": false,
+  "realQQUsed": false,
+  "papersEnabled": false,
+  "oldTasksRetried": false,
+  "onlineTouched": false,
+  "committed": false,
+  "pushed": false,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "notCovered": [
+    "clean final API/QQ/Web images and full package regression",
+    "cross-process publication fence, retained outbox and downgrade/rollback artifacts",
+    "live QQ/model on this public candidate and long endurance",
+    "new public standalone worker CLI startup review (not executed)"
+  ]
+}

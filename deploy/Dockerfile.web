@@ -1,69 +1,75 @@
-FROM node:22-bookworm-slim AS web-build
+ARG NODE_IMAGE=node:22-bookworm-slim
+ARG CADDY_OS_IMAGE=caddy:2-alpine
+ARG CADDY_BUILDER_IMAGE=caddy:2-builder-alpine
+ARG CADDY_BINARY_FROM=caddy-build
+FROM ${NODE_IMAGE} AS web-build
 ENV PNPM_HOME=/pnpm
 ENV PATH=$PNPM_HOME:$PATH
-RUN corepack enable
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY apps/api/package.json apps/api/package.json
+COPY apps/capability-executor/package.json apps/capability-executor/package.json
+COPY apps/desktop/package.json apps/desktop/package.json
+COPY apps/qq-channel/package.json apps/qq-channel/package.json
+COPY apps/realtime/package.json apps/realtime/package.json
 COPY apps/web/package.json apps/web/package.json
 COPY extensions/harness/package.json extensions/harness/package.json
 COPY extensions/vscode/package.json extensions/vscode/package.json
-COPY packages/platform-client/package.json packages/platform-client/package.json
-COPY packages/rules-sdk/package.json packages/rules-sdk/package.json
-COPY packages/web-game-sdk/package.json packages/web-game-sdk/package.json
+COPY packages/agent-capabilities/package.json packages/agent-capabilities/package.json
+COPY packages/contracts/package.json packages/contracts/package.json
+COPY packages/courseware-domain-packs/package.json packages/courseware-domain-packs/package.json
+COPY packages/courseware-embed-sdk/package.json packages/courseware-embed-sdk/package.json
+COPY packages/courseware-mission-engine/package.json packages/courseware-mission-engine/package.json
+COPY packages/courseware-mission-workbench/package.json packages/courseware-mission-workbench/package.json
+COPY packages/courseware-runtime/package.json packages/courseware-runtime/package.json
+COPY packages/courseware-ui-kit/package.json packages/courseware-ui-kit/package.json
+COPY packages/creator-tools/package.json packages/creator-tools/package.json
+COPY packages/host-contract/package.json packages/host-contract/package.json
 COPY packages/multiplayer-protocol/package.json packages/multiplayer-protocol/package.json
 COPY packages/platform-api-client/package.json packages/platform-api-client/package.json
-COPY packages/host-contract/package.json packages/host-contract/package.json
+COPY packages/platform-client/package.json packages/platform-client/package.json
 COPY packages/player-core/package.json packages/player-core/package.json
-COPY packages/creator-tools/package.json packages/creator-tools/package.json
-COPY packages/courseware-runtime/package.json packages/courseware-runtime/package.json
+COPY packages/rules-sdk/package.json packages/rules-sdk/package.json
+COPY packages/web-game-sdk/package.json packages/web-game-sdk/package.json
+RUN corepack enable && corepack prepare pnpm@11.7.0 --activate
 RUN pnpm install --frozen-lockfile --filter @gamehub/web... --filter gamehub-dsh-plugin... --filter @gamehub/creator-tools...
-COPY apps/web apps/web
-COPY packages/platform-client packages/platform-client
-COPY packages/rules-sdk packages/rules-sdk
-COPY packages/web-game-sdk packages/web-game-sdk
-COPY packages/multiplayer-protocol packages/multiplayer-protocol
-COPY packages/platform-api-client packages/platform-api-client
-COPY packages/host-contract packages/host-contract
-COPY packages/save-cache packages/save-cache
-COPY packages/player-core packages/player-core
-COPY packages/creator-tools packages/creator-tools
-COPY packages/courseware-runtime packages/courseware-runtime
-COPY packages/contracts/courseware packages/contracts/courseware
-COPY curricula curricula
-COPY extensions/harness extensions/harness
-COPY extensions/vscode extensions/vscode
-COPY plugins plugins
-COPY poc/m0 poc/m0
-COPY templates/multiplayer-turn-based templates/multiplayer-turn-based
-COPY templates/competition-score templates/competition-score
-COPY templates/courseware templates/courseware
-COPY docs/competition-creator-guide.zh-CN.md docs/competition-creator-guide.zh-CN.md
-COPY apps/api/src/zip-buffer-writer.mjs apps/api/src/zip-buffer-writer.mjs
-COPY scripts/build-competition-template.mjs scripts/build-competition-template.mjs
-COPY templates/creator-bingo templates/creator-bingo
-COPY .agents .agents
-COPY .claude-plugin .claude-plugin
-COPY scripts/build-extension.mjs scripts/build-extension.mjs
-COPY scripts/build-harness.mjs scripts/build-harness.mjs
-COPY scripts/esbuild-inline-css.mjs scripts/esbuild-inline-css.mjs
-COPY scripts/build-multiplayer-templates.mjs scripts/build-multiplayer-templates.mjs
-COPY scripts/build-agent-plugin.mjs scripts/build-agent-plugin.mjs
-COPY scripts/build-learning-library.mjs scripts/build-learning-library.mjs
-COPY scripts/creator-toolkit-cli.mjs scripts/creator-toolkit-cli.mjs
-COPY scripts/submit-creator-package.mjs scripts/submit-creator-package.mjs
-COPY scripts/package-vscode-extension.mjs scripts/package-vscode-extension.mjs
-COPY scripts/prepare-agent-downloads.mjs scripts/prepare-agent-downloads.mjs
-COPY scripts/zip-fixture.cjs scripts/zip-fixture.cjs
+COPY apps/web ./apps/web
+COPY packages ./packages
+COPY curricula ./curricula
+COPY extensions/harness ./extensions/harness
+COPY extensions/vscode ./extensions/vscode
+COPY plugins ./plugins
+COPY poc/m0 ./poc/m0
+COPY templates ./templates
+COPY docs/competition-creator-guide.zh-CN.md ./docs/competition-creator-guide.zh-CN.md
+COPY apps/api/src/zip-buffer-writer.mjs ./apps/api/src/zip-buffer-writer.mjs
+COPY .agents/plugins/marketplace.json ./.agents/plugins/marketplace.json
+COPY .claude-plugin/marketplace.json ./.claude-plugin/marketplace.json
+COPY scripts/build-extension.mjs scripts/build-harness.mjs scripts/esbuild-inline-css.mjs scripts/build-agent-plugin.mjs scripts/package-vscode-extension.mjs scripts/prepare-agent-downloads.mjs scripts/creator-toolkit-cli.mjs scripts/submit-creator-package.mjs scripts/zip-fixture.cjs scripts/build-learning-library.mjs scripts/build-multiplayer-templates.mjs scripts/build-competition-template.mjs scripts/prepare-agent-public-static.mjs scripts/build-agent-public-web-local.mjs ./scripts/
 ARG VITE_RUNTIME_DOMAIN
 ENV VITE_RUNTIME_DOMAIN=$VITE_RUNTIME_DOMAIN
-RUN node scripts/build-extension.mjs && node scripts/package-vscode-extension.mjs && node scripts/build-harness.mjs && npm pack ./extensions/harness --ignore-scripts --pack-destination ./artifacts --cache ./.runtime/npm-cache && node scripts/build-agent-plugin.mjs && node scripts/prepare-agent-downloads.mjs
-RUN pnpm --filter @gamehub/web build
+RUN node scripts/build-extension.mjs && node scripts/package-vscode-extension.mjs && node scripts/build-harness.mjs && npm pack ./extensions/harness --ignore-scripts --pack-destination ./artifacts --cache /tmp/public-npm-cache && node scripts/build-agent-plugin.mjs && node scripts/prepare-agent-downloads.mjs
+RUN node scripts/prepare-agent-public-static.mjs /public-build/static /app
+RUN node scripts/build-agent-public-web-local.mjs /app /public-build/dist /public-build/static /app/packages/platform-client/node_modules/katex
+RUN mv /public-build/dist/acceptance.json /public-build/acceptance.json
 
-FROM caddy:2-builder-alpine AS caddy-build
+FROM ${CADDY_BUILDER_IMAGE} AS caddy-build
 RUN xcaddy build --with github.com/caddy-dns/alidns@v1.0.29
-
-FROM caddy:2-alpine
-COPY --from=caddy-build /usr/bin/caddy /usr/bin/caddy
-COPY --from=web-build /app/apps/web/dist /srv/gamehub
+FROM ${CADDY_BINARY_FROM} AS caddy-binary
+FROM ${CADDY_OS_IMAGE} AS caddy-os
+FROM scratch AS runtime
+COPY --from=caddy-os /bin /bin
+COPY --from=caddy-os /sbin /sbin
+COPY --from=caddy-os /lib /lib
+COPY --from=caddy-os /usr /usr
+COPY --from=caddy-os /etc/passwd /etc/passwd
+COPY --from=caddy-os /etc/group /etc/group
+COPY --from=caddy-os /etc/ssl /etc/ssl
+COPY --from=caddy-binary /usr/bin/caddy /usr/bin/caddy
+COPY --from=web-build /public-build/dist/ /srv/gamehub/
+COPY --from=web-build /public-build/acceptance.json /usr/share/gamehub/public-build-acceptance.json
 COPY deploy/Caddyfile /etc/caddy/Caddyfile
-EXPOSE 80 443
+ENV PATH=/usr/bin:/bin:/usr/sbin:/sbin XDG_DATA_HOME=/data XDG_CONFIG_HOME=/config
+WORKDIR /srv
+EXPOSE 80 443 443/udp
+CMD ["caddy","run","--config","/etc/caddy/Caddyfile","--adapter","caddyfile"]

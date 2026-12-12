@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "agent-public-operational-audit-scope-followup-v1",
+  "date": "2026-12-08",
+  "result": "PUBLIC_OPERATIONAL_NEW_SOURCE_SCOPE_LOCAL_ACCEPTED",
+  "priorManifest": {
+    "path": "E:/CODE/Right/.codex-work/agent-main-nonpaper-candidate-20261203/docs/releases/agent-public-operational-audit-scope-revisions-20261208.json",
+    "sha256": "46161f27a867e941d4a7726a897ff90dcb09d214a90ad0d5bacc5d517209ec34"
+  },
+  "revision": {
+    "path": "scripts/verify-agent-public-audit-scope-local.mjs",
+    "previousLfSha256": "3fe2dc6e4d53659ad9bfb318e4e45ffe5908c7df25bbf45ad2cf7e39a5b34f8f",
+    "lfSha256": "9291e5e91c5fe5277caada874fac30eacec4cd5a7fb4b46f9f1560d8d929b8e5",
+    "reason": "construct the artificial unindexed helper through an explicit fresh-fixture path variable; do not misrepresent its output as an application dependency"
+  },
+  "proof": {
+    "path": "E:/CodexData/build/Right/agent-public-audit-new-source-scope-20261208-t3/acceptance.json",
+    "sha256": "9faf3a94c9d570e21e51e41b6208acf69db811a471806b528c9d27ed22e5f6d5"
+  },
+  "unindexedApplicationDependenciesStillBlocked": true,
+  "fixtureSourcesExecuted": false,
+  "selectionChanged": false,
+  "readyToMerge": false
+}

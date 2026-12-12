@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "agent-public-ci-source-bindings-v1",
+  "scope": "Exact CI control-file sources only; no application, authority or deployment changes.",
+  "baselineCommit": "0ba5d05efe7feb2e7e5e23888685229fd92b83cc",
+  "files": [
+    {
+      "path": ".github/workflows/public-agent-ci.yml",
+      "lfSha256": "aaeca5e2d6fd0c7932d09955dee146ce121f6de3b16b342c0413ff3dbaaeca14"
+    },
+    {
+      "path": ".github/ci/package.json",
+      "lfSha256": "c6c6aee700408cb5ae331639a433697097a8d951f79d050bf98b8747483eebc3"
+    },
+    {
+      "path": ".github/ci/package-lock.json",
+      "lfSha256": "642d5672321f1dd997af3e72a11e9be410cbb33e3c2751bd8d57bfac54f03e96"
+    },
+    {
+      "path": "scripts/run-agent-public-ci.mjs",
+      "lfSha256": "d205488acb6da6740c8a6b81ae21165c4e96c832d86a5db3769098a6df612cea"
+    },
+    {
+      "path": "scripts/register-agent-public-ci-dependency.mjs",
+      "lfSha256": "e5ec419ec88863b56440fffb8fbd777d18147c8bd9d0fc612eee9341c404edb3"
+    },
+    {
+      "path": "tests/platform/agent-public-ci.test.mjs",
+      "lfSha256": "478f9d052182865569faf39869cecb9fdd179f27847e95869420e2e53338fa9a"
+    }
+  ],
+  "verifier": {
+    "path": "scripts/verify-agent-main-nonpaper-candidate.mjs",
+    "previousCommit": "0ba5d05efe7feb2e7e5e23888685229fd92b83cc",
+    "previousLfSha256": "2c033f3fe2f3ca795ba68636a6fe39888a2d9b58f2bf92df7cf11dffd6220c3a",
+    "lfSha256": "18d8c9b2d2f9a3674465a96fd987a04414280d1c5134ec15ca0cf9d96db299b9"
+  },
+  "actions": {
+    "checkout": {
+      "repository": "actions/checkout",
+      "ref": "v6",
+      "commit": "d23441a48e516b6c34aea4fa41551a30e30af803"
+    },
+    "node": {
+      "repository": "actions/setup-node",
+      "ref": "v6",
+      "commit": "249970729cb0ef3589644e2896645e5dc5ba9c38"
+    }
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "nodeMajor": 22,
+  "sourceGateNativeExit": 2,
+  "sourceGateGrantsIntegrationAcceptance": false,
+  "sourceFiles": 798,
+  "originalMigrations": 69,
+  "excludedMigrations": 11,
+  "dependenciesInstalled": false,
+  "realProviderOrQQCalls": false,
+  "serviceOrDatabaseConnections": false,
+  "sourceOnly": true,
+  "behavioralAcceptanceGranted": false,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "ciTemporaryDependency": {
+    "package": "pg",
+    "version": "8.23.0",
+    "lockFile": ".github/ci/package-lock.json",
+    "installedOutsideCheckout": true,
+    "installationScriptsDisabled": true,
+    "localExistingDriverReused": true
+  }
+}

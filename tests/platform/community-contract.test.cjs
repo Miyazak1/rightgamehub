@@ -15,12 +15,18 @@ test('production community flags default off and image execution stays isolated'
   assert.equal(config.community.enabled,false);assert.equal(config.community.postingEnabled,false);assert.equal(config.community.imagesEnabled,false);
   assert.equal(config.community.executionMode,'isolated');
   const {createRuntime}=await import('../../apps/api/src/runtime.mjs');
-  const runtime=createRuntime({env:{NODE_ENV:'test',DATABASE_URL:'postgresql://unused',OTP_HMAC_KEY:'test-only'.repeat(8)},loadTrustedRules:false});
+  const {createApp}=await import('../../apps/api/src/app.mjs');
+  const unavailable=Object.assign(Error('UNIT_DATABASE_NOT_CONFIGURED'),{code:'UNIT_DATABASE_NOT_CONFIGURED'});
+  const database={pool:{query:async()=>{throw unavailable;},connect:async()=>{throw unavailable;}}};
+  const runtime=createRuntime({env:{NODE_ENV:'test',DATABASE_URL:'postgresql://unused',OTP_HMAC_KEY:'test-only'.repeat(8)},database,loadTrustedRules:false});
   t.after(()=>runtime.app.close());
-  const capabilities=await runtime.app.inject('/v1/community/capabilities');
+  // The real default startup guard stays active; this unit only tests disabled routes.
+  await assert.rejects(runtime.app.ready(),error=>error===unavailable);
+  const app=createApp(runtime);t.after(()=>app.close());
+  const capabilities=await app.inject('/v1/community/capabilities');
   assert.equal(capabilities.statusCode,200);
   assert.equal(capabilities.json().data.readEnabled,false);
-  const upload=await runtime.app.inject({method:'POST',url:'/v1/community/posts',payload:{title:'disabled'}});
+  const upload=await app.inject({method:'POST',url:'/v1/community/posts',payload:{title:'disabled'}});
   assert.equal(upload.statusCode,503);
   assert.equal(upload.json().error.code,'COMMUNITY_DISABLED');
 });

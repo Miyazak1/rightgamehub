@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "agent-public-cutover-acceptance-v1",
+  "date": "2026-12-11",
+  "result": "PUBLIC_CUTOVER_FULL_HOST_AND_ISOLATED_DATABASE_LOCAL_ACCEPTED",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "implementationAndVerificationLfSha256": {
+    "docs/releases/agent-public-cutover-readonly-controls-20261210.json": "06ab2a3e11c1aa42885d3ad338cef793d3059647c3c2ed02913b0fe594576028",
+    "docs/releases/agent-public-cutover-stage-spec-20261210.json": "cd5dfb30d369f6f65dde94f22448186fa355b8b5786681c5be18c92512ffbc72",
+    "scripts/agent-production-entry-window.mjs": "0e66772dda1eb48551fe8d65482f84308c6fa7037d59f9d15233999487c757d3",
+    "scripts/agent-public-compose-review-reader.mjs": "0bf6c3eb2ddfeb6d1a69aff369445bdcde9723c391735b8204e44ccc5f24db3a",
+    "scripts/agent-public-cutover-backup-operations.mjs": "9d3e07893fd996ac12f5e1331a13192bc2091ebd596fe2aea82e0f3abddb718b",
+    "scripts/agent-public-cutover-bundle.mjs": "639de330952212fdfa4a940c5654b8845ff751f14dcc23c07e5e5872c7adb3eb",
+    "scripts/agent-public-cutover-context-operations.mjs": "958e7675663285f0fbcc77ce627c0b3f064a5d853d710c2457b4cf8ce61e2de0",
+    "scripts/agent-public-cutover-context.mjs": "2d3e1df70b1187d7720c0108725a66f38f83bf7fc032369d181b17612d0b354f",
+    "scripts/agent-public-cutover-controls.mjs": "9440cd76bfba937d71d4aa3ad693cbbb58955cb24c656b9b57d8e39be39676bb",
+    "scripts/agent-public-cutover-lifecycle-operations.mjs": "93bfd948173b4766b4ba026986cda4461af9e2118fb0480c4526ee3e3bbd121e",
+    "scripts/agent-public-cutover-preparation-operations.mjs": "c6df40ca6c19faafac5eebf3046843a64d86665980ab92459152a41059c24a4a",
+    "scripts/agent-public-cutover-record-files.mjs": "fb262f6a5fd5c66e0a05134eefc445949dad1e5d4490cf3ea11b5c75b1e197e6",
+    "scripts/agent-public-cutover.mjs": "771f878909a3a9a4ba604ebb674615d18801688b1774ad5dbb22883b7826c11d",
+    "scripts/agent-public-historical-compose-context-contracts.mjs": "f20a646145f728fb1fa47dcbce4ed1b6fee5d711eb204b3f6f8a3cd3a662037b",
+    "scripts/agent-public-historical-outbox-classification.mjs": "905199242e362521061be164c4fa883c7f09e073b4ac4e708dff34410ab186aa",
+    "scripts/agent-public-historical-readonly-window-contracts.mjs": "b929ad41dcc675504303972d4a87d1b0bfe65c45c6d13ca38e1b6408e97eb10c",
+    "scripts/agent-public-historical-shared-entry-contracts.mjs": "a402216cc6be09edb4baa1acf1cff06934e748e45a79314990b7c2c237478cdd",
+    "scripts/agent-public-historical-window-proof-contracts.mjs": "a680d0e25bd77d27dca59ba4ea6909c24f541e44763e0b3c7528256ea6b19679",
+    "scripts/agent-public-release-common.mjs": "0ca1961aed3e0bb8f55f9822d33e77eebccfaa52f1ef7593f392af5c7cb85025",
+    "scripts/agent-public-tool-bundle.mjs": "bd2c081bb0aa1e035072c631384872147d94b732e21171bb333c58c62548956c",
+    "scripts/audit-generated-agent-files.mjs": "02b2cd3471c798d4f73dff10888393e5fb338c57df50ced10271f68665266c68",
+    "scripts/build-agent-staging-bundle.mjs": "5ba8ff7059895b6d98564b188c12fe9d125a9dcc9d718f4117d669615774a84a",
+    "scripts/generate-agent-cutover-files.mjs": "dbf3ba62499ad981c9721b259d56006cc3721f7f17c7184211f41b80987dd8e2",
+    "scripts/stage-agent-release.mjs": "c49860103a62184c9ff79caf51cc79e9c28c9729696400a5a7691b365fdb3d74",
+    "scripts/verify-agent-cutover-local.mjs": "400f1dde9db652719b13c39bb2bbdee4d5d70d822b38d66e1c6b0d97448195a7",
+    "tests/platform/agent-public-cutover-operations.test.mjs": "119dec64083fc8b92e74f1ab588e10459686252bdadb602f750eeea6a4bb7136",
+    "tests/platform/audit-generated-agent-files.test.mjs": "1a7fd564972b2c77a706208f959975b851daeb54c2deebfdab8965657fa282a4",
+    "tests/platform/fixtures/public-cutover-backend.mjs": "ca2fb2d149a876a2b17f6c3d6cafe5b3f793174fcc4bdcb343c187927c6f27e9",
+    "tests/platform/fixtures/public-cutover-driver.cjs": "8e8f88634d357bf0cf2b49e9fd0692d099834783f456dbc89ca29be382bcb492",
+    "tests/platform/generate-agent-cutover-files.test.mjs": "6cdf205df48320a21847cf451e6e0f729c104a7d8d5fc62e719565a947df36c4",
+    "scripts/verify-agent-main-nonpaper-candidate.mjs": "5f51bd1f6a4e26ca14015d83f7306d8486db31097c3f7570b8cfeac2f6fc5f5f",
+    "scripts/agent-public-selected-revisions.mjs": "bf905c5536f8a397a98fc32a1fa9d96d773a28c8724c819864b28f7c11702aa2",
+    "tests/platform/agent-public-selected-revisions.test.mjs": "69f31a38e9f00e9348fb6cc6e008bb85721bba03f241ea74decd15616cdabfc8"
+  },
+  "sourceReview": {
+    "path": "E:/CodexData/temp/agent-public-cutover-source-review-r2-20261211.json",
+    "sha256": "5f216bf0da196e3109030026054bc0d0092e5b696a0a5953ff9b90f556863bb5"
+  },
+  "originalMethodsPreserved": 24,
+  "unchangedNonConstructorMethods": 20,
+  "reviewedChangedMethods": [
+    "model: decode actual Compose dollar escaping",
+    "checkConfiguration: original execution inventory pattern as pinned control data",
+    "prepare: same original inventory pattern; persist complete 19-file public tool closure instead of copying held monolith"
+  ],
+  "constructorOnlyEmptyBaseSuperAdded": true,
+  "exactMainAndLockProtocolRetained": true,
+  "sourceClosure": 18,
+  "bundleEntries": 19,
+  "readonlyBusyGuardRows": 15,
+  "hostFixture": {
+    "path": "E:/CodexData/build/Right/agent-server-preflight/20261211-public-cutover-host-t7/process.json",
+    "sha256": "aeb8c43859461de72c0009d4e3ef83207063df08693145dc0494096d44de9149"
+  },
+  "linux": {
+    "tests": 15,
+    "pass": 15,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "actualDefaultCLIAndGeneratedUpgradeAndRollbackBashExecuted": true,
+  "realOSLocksAndUnknownSecondaryLeasePreserved": true,
+  "allHostDockerAndSQLResponsesInHostFixtureSynthetic": true,
+  "realQQModelsAndNativeLoginNotTested": true,
+  "fullDoubleBackupAndForwardCompletionAndExplicitAbortAndRollbackVerified": true,
+  "partialSchemaRefusesRollbackAndAbort": true,
+  "noDatabaseRestoreDuringRollback": true,
+  "existingQQDenialNotOverwritten": true,
+  "generationOnlyRecordRemainsExecutionLocked": true,
+  "nestedOrdinaryFileAndRootDirectoryAndChecksumGuardsTested": true,
+  "realDatabaseProof": {
+    "path": "E:/CodexData/build/Right/agent-server-preflight/20261211-public-cutover-real-pg-t2/verification.json",
+    "sha256": "9f51afa1b669832a8dd2a664953107f0a00ae75bcfd246d37a09734dc8ce0120"
+  },
+  "actualNewSyntheticDatabasesRestored": 2,
+  "corruptBackupRejected": true,
+  "originalContainerInventoryPreserved": true,
+  "stagingArchiveReview": {
+    "path": "E:/CodexData/build/Right/agent-server-preflight/20261211-public-cutover-staging-t2/review.json",
+    "sha256": "dffb00c542c4c5832916fdb48f03ce415fd2467227e42cf46d610cb663121257"
+  },
+  "stagingArchive": {
+    "path": "E:/CodexData/build/Right/agent-server-preflight/20261211-public-cutover-staging-t2/agent-staging-tools-r3.tar",
+    "sha256": "bf208dd73dc223dd557eced5be739c9b946937886b8da31940f41fbba5f365bf",
+    "bytes": 349696
+  },
+  "allArchiveModulesActuallyReadBack": true,
+  "rootEntriesImportedFromExtractedArchive": true,
+  "originalSevenImageExportReused": true,
+  "historicalImageAndMigrationCompatibilityNotCurrentApplicationAcceptance": true,
+  "sharedReadonlyReadersNotGivenLifecycleMethods": true,
+  "originalHeldMonolithAndSpecPathsRemainAbsent": true,
+  "sourceSpecProvenance": {
+    "path": "E:/CodexData/temp/agent-public-cutover-spec-provenance-20261210.json",
+    "sha256": "de01f1a32d1366e51ddb9299e03ef851692596574bd23e5f2aa2dd9807b58e72"
+  },
+  "failedFixtureAndPriorArchiveEvidenceRetained": true,
+  "verifierFollowup": {
+    "path": "scripts/verify-agent-main-nonpaper-candidate.mjs",
+    "previousLfSha256": "d8dd4eaf3388a259289d545f7e5452753ed3bb9838c1b9d0da7bf24d36364bb6",
+    "lfSha256": "5f51bd1f6a4e26ca14015d83f7306d8486db31097c3f7570b8cfeac2f6fc5f5f",
+    "onlyFifteenExactReviewPathsAdded": true,
+    "logicRelaxed": false
+  },
+  "currentFullSuiteStillRequired": true,
+  "onlineTouched": false,
+  "existingServicesRestarted": false,
+  "modelsInvoked": false,
+  "oldTasksRetried": false,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "generatedEntryTestReference": "Both private-record imports use the real exported CUTOVER_LAUNCHER_FILE producer constant. No source/held-root shim, scanner waiver or behavior assertion changed.",
+  "originalGeneratorAndAuditTestsRestoredVerbatim": [
+    "tests/platform/generate-agent-cutover-files.test.mjs",
+    "tests/platform/audit-generated-agent-files.test.mjs"
+  ],
+  "selectedRevisionCorrection": {
+    "previous": 79,
+    "current": 77,
+    "reason": "The two original test imports now resolve to the real public-migrated consumers, restoring their exact fixed-source bytes. They must use the unchanged-source path of the original gate, not a revision row. No inequality or source predicate waived.",
+    "failedGate": {
+      "path": "E:/CodexData/temp/agent-public-candidate-cutover-20261211-t1/process.json",
+      "sha256": "e2365efa98dc5ca898dc90816b5edb3974d985e05413d063fd49ae942c047fcf"
+    }
+  }
+}

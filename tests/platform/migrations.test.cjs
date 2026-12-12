@@ -4,7 +4,10 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const migrationDir = path.resolve(__dirname, '../../apps/api/migrations');
-const files = fs.readdirSync(migrationDir).filter(name => name.endsWith('.sql')).sort();
+const { readLegacyMainMigrationSet } = require('./support/agent-public-main-migrations.cjs');
+// Original assertions below still cover all 69 immutable main migrations.
+// The independent public default catalogue is validated by migration-runner.
+const files = readLegacyMainMigrationSet().map(record => record.name);
 const migrations = files.map(name => ({ name, sql: fs.readFileSync(path.join(migrationDir, name), 'utf8') }));
 
 test('M1 migrations are sequential, transactional and non-destructive', () => {

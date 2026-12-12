@@ -1,0 +1,50 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import os from 'node:os';import{createHash}from'node:crypto';import{pathToFileURL}from'node:url';import{spawnSync}from'node:child_process';
+import {assertScheduleWindow,performAuthorizedDeployment} from '../../scripts/agent-public-authorized-upgrade.mjs';
+import * as sequences from '../../scripts/agent-public-operator-sequences.mjs';
+import {AUTHORIZED_CONTROL_FILE,parseAuthorizedReadonlyControls} from '../../scripts/agent-public-authorized-controls.mjs';
+import {AUTHORIZED_TOOL_FILES,AUTHORIZED_LAUNCHER_FILE,authorizedToolBundle} from '../../scripts/agent-public-authorized-bundle.mjs';
+import {CUTOVER_LAUNCHER_FILE} from '../../scripts/agent-public-cutover-bundle.mjs';
+import {buildAuthorizedUpgradeCommand} from '../../scripts/build-authorized-upgrade-command.mjs';
+import {AUTHORIZED_FIXTURE_ROOT,AUTHORIZED_FIXTURE_RECORDS,initializeAuthorizedFixture,lockedFixtureSnapshot} from './fixtures/public-authorized-backend.mjs';
+const root=new URL('../../',import.meta.url),sha=b=>createHash('sha256').update(b).digest('hex'),temporary=()=>fs.mkdtempSync(path.join(os.tmpdir(),'public-authorized-'));
+
+test('wrapper uses the original pure schedule and ordered deployment contracts',()=>{assert.equal(assertScheduleWindow,sequences.assertScheduleWindow);assert.equal(performAuthorizedDeployment,sequences.performAuthorizedDeployment);});
+test('read-only desktop health probe is pinned data and tampering fails closed',()=>{
+ const bytes=fs.readFileSync(new URL(AUTHORIZED_CONTROL_FILE,root)),value=parseAuthorizedReadonlyControls(bytes);assert.equal(value.servicesRestarted,false);assert.equal(value.authorityGranted,false);assert(value.desktopReadyProbe.startsWith("fetch('http://127.0.0.1:3090/ready-desktop-business'"));assert.throws(()=>parseAuthorizedReadonlyControls(Buffer.concat([bytes,Buffer.from(' ')])),/AUTHORIZED_READONLY_CONTROLS_CHANGED/);
+});
+test('complete independent bundle imports without a historical executable',async()=>{
+ const directory=temporary(),rows=authorizedToolBundle({read:p=>fs.readFileSync(new URL(p,root))});assert.equal(AUTHORIZED_TOOL_FILES.length,25);assert.equal(rows.length,26);
+ for(const row of rows){const file=path.join(directory,row.path);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,row.bytes,{flag:'wx'});assert.equal(sha(fs.readFileSync(file)),row.sha256);}
+ const entry=await import(pathToFileURL(path.join(directory,AUTHORIZED_LAUNCHER_FILE)).href);assert.equal(typeof entry.deployAuthorized,'function');assert.equal(typeof entry.main,'function');assert(!fs.existsSync(path.join(directory,'agent-locked-tools-20261123-r1')));
+});
+test('builder checks every module and generates a full archive without executing its server command',()=>{
+ const directory=temporary(),built=buildAuthorizedUpgradeCommand({outDir:directory});assert.equal(built.serverCommandExecuted,false);assert.equal(built.bundleEntries,26);assert.equal(sha(fs.readFileSync(built.archive)),built.archiveSha256);
+ const shell=fs.readFileSync(built.output,'utf8');for(const required of ['sha256sum --check SHA256SUMS','flock -n 9','MOOYU_AUTHORIZED_RELEASE_LOCK=20261123','test ! -e','nice -n 10'])assert(shell.includes(required),required);
+ assert.throws(()=>buildAuthorizedUpgradeCommand({outDir:directory}),/FRESH_AUTHORIZED_TOOL_OUTPUT_REQUIRED/);
+});
+
+const host={skip:process.platform==='win32'||process.env.AGENT_PUBLIC_AUTHORIZED_FIXTURE!=='1'?'Requires the explicit isolated Linux host fixture':false};
+test('actual generated handoff preserves original locks, fails safely, then completes through public modules only',host,async()=>{
+ assert.equal(fs.readFileSync('/run/public-authorized-fixture','utf8'),'network-none-no-host-data');assert(!fs.existsSync('/var/run/docker.sock'));
+ const directory=temporary(),manifest=JSON.parse(fs.readFileSync('/legacy-release.json')),backend=await initializeAuthorizedFixture(directory,manifest,fs.readFileSync('/legacy-cutover.txt')),file=path.join(directory,'backend.private.json'),snapshot=lockedFixtureSnapshot(),protectedBefore=backend.protectedSnapshot();
+ const save=()=>fs.writeFileSync(file,JSON.stringify({...backend.state,participants:[...backend.state.participants]})),load=()=>{const saved=JSON.parse(fs.readFileSync(file));Object.assign(backend.state,saved,{participants:new Map(saved.participants)});},bin=path.join(directory,'bin');fs.mkdirSync(bin);save();
+ const driver=new URL('./fixtures/public-authorized-driver.cjs',import.meta.url).pathname;fs.writeFileSync(path.join(bin,'docker'),'#!/bin/sh\nexec '+JSON.stringify(process.execPath)+' '+JSON.stringify(driver)+' "$@"\n',{mode:0o700});
+ const preload=new URL('./fixtures/public-authorized-guard-register.mjs',import.meta.url).href,env={...process.env,PUBLIC_AUTHORIZED_DRIVER_ROOT:directory,NODE_OPTIONS:'--import='+preload,PATH:bin+':'+process.env.PATH,MOOYU_AUTHORIZED_RELEASE_LOCK:'20261123'},entry=new URL('../../scripts/agent-public-authorized-upgrade.mjs',import.meta.url).pathname;
+ const invoke=(exe,args,success=true,patch={})=>{const r=spawnSync(exe,args,{env:{...env,...patch},encoding:'utf8',timeout:360000,maxBuffer:8*1024**2});assert.equal(r.status===0,success,r.stdout+'\n'+r.stderr);load();assert.deepEqual(lockedFixtureSnapshot(),snapshot);assert.equal(backend.protectedSnapshot(),protectedBefore);return r;},cli=(success=false,patch={})=>invoke(process.execPath,[entry],success,patch),mutation=rows=>rows.some(a=>a.includes('stop')||a.includes('up')||a.includes('pg_dump'));
+ const lockedFile=path.join(AUTHORIZED_FIXTURE_ROOT,'agent-locked-tools-20261123-r1',CUTOVER_LAUNCHER_FILE);
+ assert(invoke(process.execPath,['--input-type=module','-e','await import('+JSON.stringify(pathToFileURL(lockedFile).href)+')'],false).stderr.includes('LOCKED_HISTORICAL_SOURCE_IMPORT_FORBIDDEN'));
+ let start=backend.state.operations.length;assert(cli(false,{MOOYU_AUTHORIZED_RELEASE_LOCK:'missing'}).stderr.includes('SHARED_RELEASE_LOCK_ENTRY_REQUIRED'));assert.equal(backend.state.operations.length,start);
+ const lease='/var/lock/mooyu-agent-plugin-cutover.lock';fs.mkdirSync(lease);fs.writeFileSync(lease+'/unknown.fixture','retain');cli();assert.equal(fs.readFileSync(lease+'/unknown.fixture','utf8'),'retain');assert.equal(backend.state.operations.length,start);fs.unlinkSync(lease+'/unknown.fixture');fs.rmdirSync(lease);
+ const lockedBytes=fs.readFileSync(lockedFile);fs.appendFileSync(lockedFile,'CORRUPTION_PROBE');const badLocked=cli();assert(badLocked.stderr.includes('AUDITED_TOOL_HASH_MISMATCH'),badLocked.stderr);assert.equal(backend.state.operations.length,start);fs.writeFileSync(lockedFile,lockedBytes);
+ for(const [mode,code]of [['active-work','RELEASE_WINDOW_BUSY'],['near-schedule','SCHEDULE_WINDOW_TOO_CLOSE_OR_OVERDUE'],['changed-allowlist','REVIEWED_QQ_ALLOWLIST_CHANGED'],['desktop-unhealthy','DESKTOP_NOT_READY']]){
+  backend.state.mode=mode;save();start=backend.state.operations.length;assert(cli().stderr.includes(code),mode);assert(!mutation(backend.state.operations.slice(start)),mode);assert(!fs.existsSync(lease));
+ }
+ backend.state.mode='backup-failure';save();start=backend.state.operations.length;const badBackup=cli();assert(badBackup.stderr.includes('"code":"DOCKER_OPERATION_FAILED"'),badBackup.stderr);assert(!backend.state.operations.slice(start).some(a=>a.includes('stop')||a.includes('up')));
+ const failed=fs.readdirSync(AUTHORIZED_FIXTURE_ROOT).filter(n=>n.startsWith('agent-authorized-upgrade-20261123-'));assert.equal(failed.length,1);const failure=JSON.parse(fs.readFileSync(path.join(AUTHORIZED_FIXTURE_ROOT,failed[0],'failure.private.json')));assert.equal(failure.automaticRetry,false);assert.equal(failure.automaticDatabaseRestore,false);assert.equal(failure.toolPhase,'prepared');assert(!fs.existsSync(path.join(AUTHORIZED_FIXTURE_ROOT,failed[0],'result.private.json')));
+ backend.state.mode='good';save();const built=buildAuthorizedUpgradeCommand({outDir:path.join(directory,'handoff')});fs.copyFileSync(built.archive,path.join(AUTHORIZED_FIXTURE_ROOT,path.basename(built.archive)));
+ const uploaded=path.join(AUTHORIZED_FIXTURE_ROOT,path.basename(built.archive)),archiveBytes=fs.readFileSync(uploaded);fs.appendFileSync(uploaded,'CORRUPTION_PROBE');start=backend.state.operations.length;const badArchive=invoke('bash',[built.output],false);assert(badArchive.stdout.includes('FAILED'),badArchive.stdout);assert.equal(backend.state.operations.length,start);fs.writeFileSync(uploaded,archiveBytes);
+ const output=invoke('bash',[built.output],true);assert(output.stdout.includes('AUTHORIZED_PLUGIN_UPGRADE_VERIFIED'));assert.equal(backend.state.catalog.length,166);assert.equal(backend.state.participants.get('123456'),false);for(const actor of ['495469022','52399347'])assert.equal(backend.state.participants.get(actor),true);assert(!fs.existsSync(lease));
+ const successes=fs.readdirSync(AUTHORIZED_FIXTURE_ROOT).filter(n=>n.startsWith('agent-authorized-upgrade-20261123-')&&fs.existsSync(path.join(AUTHORIZED_FIXTURE_ROOT,n,'result.private.json')));assert.equal(successes.length,1);const result=JSON.parse(fs.readFileSync(path.join(AUTHORIZED_FIXTURE_ROOT,successes[0],'result.private.json')));assert.equal(result.realQQAcceptanceStillRequired,true);assert.equal(result.budgetUsagePreserved,true);assert.equal(result.permissionsAndSchedulesPreserved,true);assert.equal(result.quiescedBackups.length,2);assert(result.quiescedBackups.every(v=>v.quiesced));
+ const imports=fs.readFileSync(directory+'/imports.jsonl','utf8').split('\n').filter(Boolean).map(JSON.parse);assert(imports.some(p=>p.includes('/scripts/authorized-agent-upgrade.mjs')));assert(imports.some(p=>p.includes('/scripts/agent-public-cutover.mjs')));assert(!imports.some(p=>p.startsWith('file:///www/backup/gamehub/agent-locked-tools-')||p.startsWith('file:///www/backup/gamehub/agent-cutover-files-')));
+ start=backend.state.operations.length;invoke('bash',[built.output],false);assert.equal(backend.state.operations.length,start);assert.equal(AUTHORIZED_FIXTURE_RECORDS.length,3);
+});

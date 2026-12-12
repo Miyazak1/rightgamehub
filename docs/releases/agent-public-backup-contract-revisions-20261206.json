@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "agent-public-backup-contract-revisions-v1",
+  "date": "2026-12-06",
+  "status": "pure-contract-units-accepted-full-operational-gate-pending",
+  "revisions": [
+    {
+      "path": "tests/platform/three-live-backups.test.mjs",
+      "previousGitBlob": "d9dc526bf50ac0a897ad3b164f9ed646766a5e80",
+      "previousLfSha256": "85d6a2244fce2eba07a65a574bf2de62a1ff32d6c073420ef0f85d881eb62b09",
+      "lfSha256": "a37a8ca68aaab8861f772ecef84485d47ab628c2131d7477e35936858fd12b1f"
+    },
+    {
+      "path": "scripts/generate-agent-cutover-files.mjs",
+      "previousGitBlob": "82ded0f82acba54dfdf00e502436fd106d9dbeb8",
+      "previousLfSha256": "2ef932036bf608a8279318939df25b6dee0c56fd07f71afae19e8ffd4f75cfc7",
+      "lfSha256": "ab1550cde31ce5f129651436b0487fbb562d2044f39a5b73f38b68f37f27e126"
+    }
+  ],
+  "newImplementationFiles": [
+    "scripts/agent-public-backup-contract.mjs"
+  ],
+  "historicalMixedBackupCLIStillHeld": true,
+  "actualBackupController": "scripts/agent-public-versioned-backup.mjs",
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "implementationLfSha256": {
+    "scripts/agent-public-backup-contract.mjs": "20a57a9d7f954e11714327f8327e35b2ac80eea451b2f6665a2032b0f309660a"
+  },
+  "unitProof": {
+    "path": "E:\\CodexData\\temp\\agent-public-operational-contract-units-20261206-t1\\tests.tap",
+    "sha256": "4cd2234dce5cdfe90ff266e6b1cec9fca2139477188043120d3e0e69e7da60ee",
+    "tests": 8,
+    "pass": 8,
+    "fail": 0
+  }
+}

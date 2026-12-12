@@ -13,10 +13,21 @@ export type SourceBuildState = "queued" | "preparing" | "building" | "packaging"
 export type CreatorStudio = "bingo" | "puzzle" | "story" | "world";
 export type CreatorDraftStatus = "active" | "archived" | "published";
 export type ProjectClaimStatus = "publisher" | "unclaimed" | "pending" | "verified" | "rejected" | "cancelled" | "disputed" | "suspended" | "revoked";
+export type AnalyticsEventType = "page_view" | "session_ping" | "work_view" | "download_start" | "download_complete" | "game_start" | "game_end";
+export type AnalyticsHostKind = "browser" | "mcp-app" | "cursor" | "vscode" | "code" | "harness" | "codex" | "claude" | "opencode" | "unknown";
+export type AnalyticsRoute = "discover" | "blog" | "learning" | "tools" | "library" | "social" | "creator" | "admin" | "work" | "play" | "auth" | "settings" | "profile" | "unknown";
+export type AnalyticsAttributionSource = "share_copy" | "share_system" | "readme" | "external" | "campaign";
 
 export type UIntString = `${number}`;
 export type UUID = string;
 
+export type PracticeStart = { subjectId: string; curriculumId: string; topicId: string; stageId?: string | null; difficultyId: "basic" | "medium" | "hard"; count: 3 | 5 | 10; language: "zh" | "en" };
+export type PracticeUpdate = { action: "save" | "check" | "submit"; expectedRevision: number; questionId?: string; answer?: string; elapsedSeconds?: number; currentIndex?: number };
+export type PracticeQuestion = { id: string; version: string; prompt: string; options: Array<{ id: string; text: string }>; answer: string | null; checked: boolean; elapsedSeconds: number; figure: { svg: string; caption: string } | null; correctAnswer?: string; explanation?: string; correct?: boolean };
+export type PracticeBatchSummary = { id: string; previousId: string | null; config: PracticeStart; status: "queued" | "preparing" | "ready" | "completed" | "failed"; createdAt: string; completedAt: string | null; answered: number; total: number; correct?: number };
+export type PracticeBatch = { id: string; previousId: string | null; config: PracticeStart; status: "queued" | "preparing" | "ready" | "completed" | "failed"; createdAt: string; completedAt: string | null; answered: number; total: number; correct?: number; revision: number; currentIndex: number; errorCode: string | null; items: Array<PracticeQuestion> };
+export type PracticeCatalog = { schemaVersion: number; subjects: Array<{ id: string; title: { "zh-CN": string; en: string } }>; stages: Array<{ id: string; title: { "zh-CN": string; en: string } }>; difficulties: Array<{ id: string; title: { "zh-CN": string; en: string } }>; curricula: Array<{ id: string; subjectId: string; stageIds: Array<string>; title: { "zh-CN": string; en: string }; version: string }>; topics: Array<{ id: string; subjectId: string; curriculumId: string; stageIds: Array<string>; parentId: string; title: { "zh-CN": string; en: string }; questionTypes: Array<string>; difficultyIds: Array<string> }>; ready: boolean; code: string | null; engineVersion: string; questionTypes: Array<string>; stageMappingReviewed: boolean; capabilities: { generation: boolean; independentAssessment: boolean; stepGrading: boolean } };
+export type PracticeHistory = { batches: Array<PracticeBatchSummary>; topics: Array<{ topicId: string; attempted: number; correct: number }>; wrong: Array<{ batchId: string; config: PracticeStart; question: PracticeQuestion }> };
 export type SaveHealthQuery = { afterWorkId?: string };
 export type SavePolicyParams = { policyId: string };
 export type SavePolicyControl = { id: string; workId: string; namespace: string; status: "draft" | "review" | "active" | "retired"; writesPaused: boolean; version: string; schemaMin: number; schemaMax: number; maxSlots: number; maxDocumentBytes: number; maxLiveBytes: number; maxHistoryBytes: number; historyVersions: number; historyDays: number };

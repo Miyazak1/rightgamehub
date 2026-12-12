@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "agent-public-contract-restoration-v1",
+  "result": "PUBLIC_CONTRACT_RESTORATION_SOURCE_LEVEL_ACCEPTED_FINAL_IMAGES_PENDING",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "files": [
+    {
+      "path": "packages/contracts/src/schema.mjs",
+      "sourceBlob": "55a9b91be616476429931869f7ca72d57ee8e4e0",
+      "sourceLfSha256": "a89c129c3c326cfc16cd83c3a6ac4faf25547cee060aa14170131d57b29d7e87",
+      "previousLfSha256": "74c9a3b28ea850577cc43c5846b9af45cd4308c9c773f768c9deb116e8d7d55c",
+      "currentLfSha256": "a89c129c3c326cfc16cd83c3a6ac4faf25547cee060aa14170131d57b29d7e87",
+      "paperBoundary": null
+    },
+    {
+      "path": "scripts/generate-contracts.mjs",
+      "sourceBlob": "53a0e0b60a19098735bf95c9570e4a683d7ca5d1",
+      "sourceLfSha256": "a3c03d6e316ba2edf795251fbeacc179d57a3d5fbb79e9d1588feef3c514634c",
+      "previousLfSha256": "163d7f2d4051658e34cfce2fbe9b9947e0cde1cd508c103e764cb80c21695be2",
+      "currentLfSha256": "a3c03d6e316ba2edf795251fbeacc179d57a3d5fbb79e9d1588feef3c514634c",
+      "paperBoundary": null
+    },
+    {
+      "path": "packages/contracts/generated/index.d.ts",
+      "sourceBlob": "1d32ca534aa3f8554437324441add613ce5bf0fb",
+      "sourceLfSha256": "aa6db9932805642a79e2c3a8001bdbba9ff98b4b8aabbef9f3a47e35a0d8a054",
+      "previousLfSha256": "7d7194c0e54db6a3f9984526caa3aa43dc1f5078830256133dec703cf4bb0f14",
+      "currentLfSha256": "aa6db9932805642a79e2c3a8001bdbba9ff98b4b8aabbef9f3a47e35a0d8a054",
+      "paperBoundary": null
+    },
+    {
+      "path": "packages/contracts/generated/openapi.json",
+      "sourceBlob": "1a7423a7a10204dbad571066147bcee2befeeb8a",
+      "sourceLfSha256": "d6d53b46ba4364ded30118281062b23a167bd2559629f2d3e0cc6cbd9c00f957",
+      "previousLfSha256": "5e1f33427886000d8acd696f02094423791cf6262841d6281a24fa20ad306373",
+      "currentLfSha256": "d6d53b46ba4364ded30118281062b23a167bd2559629f2d3e0cc6cbd9c00f957",
+      "paperBoundary": null
+    }
+  ],
+  "reason": "Default repository regression found analytics service referencing enums absent from the retained main contract. Fixed source already contains the public enums, session bootstrap and practice contract definitions.",
+  "existingPracticeSchemaUnchanged": true,
+  "existingServiceImplementationsUnchanged": true,
+  "generatedOutputsRestoredFromSameFixedSource": true,
+  "oldApiMethodsRemoved": false,
+  "permissionsModified": false,
+  "budgetsModified": false,
+  "schedulesModified": false,
+  "loginDataModified": false,
+  "oldLocksModified": false,
+  "papersEnabled": false,
+  "modelsInvoked": false,
+  "onlineTouched": false,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "restoredSourceRegressionTest": {
+    "path": "tests/platform/analytics-service.test.cjs",
+    "sourceBlob": "cf92cd71d221a228a78be282c6d6567d3a9a27a9",
+    "previousLfSha256": "e0d2e26662017000f81decbe0aefe333ce5dce708d229ddc364efe2c85c94e7c",
+    "currentLfSha256": "d82ac81b6e93dcba7295b6ece9292c2069a35aa5fa3e43f5b13a8e2bcc9f32ec",
+    "scope": "Exact fixed-source public analytics test; adds MCP-app learning/tools route coverage without removing the original checks."
+  },
+  "contractArtifactCheck": {
+    "command": "npm run contracts:check",
+    "nativeExit": 0,
+    "observedResult": "Contract artifacts are current.",
+    "evidence": "Native tool result in this chat; no separate raw log produced by that command.",
+    "rawStdout": {
+      "path": "E:/CodexData/temp/agent-public-current-contract-artifacts-20261211.stdout.txt",
+      "sha256": "70f2447907c0f54a3a1f354507a56585f13d619d7d3157f30e4ffe74138ac1a7"
+    }
+  },
+  "staticConsumerAudit": {
+    "path": "E:/CodexData/temp/agent-public-shared-contract-consumer-audit-20261211.json",
+    "sha256": "04ee639d26d8a842c113f0c67f00ea9af4870f0091bf03efe3ecd9c9d478d449"
+  },
+  "analyticsRegression": {
+    "path": "E:/CodexData/build/Right/agent-public-restored-analytics-source-20261211-t1/acceptance.json",
+    "sha256": "955285b7f42e1b4183bd00e209b9e3bada2ef86dfaa3c07b8f6c2bab1d23e069"
+  },
+  "finalImagesRequireRebuild": true,
+  "currentDefaultRepositorySuitesNotYetAccepted": false,
+  "completeDefaultRepositorySourceAcceptance": {
+    "path": "E:/CodexData/temp/agent-public-complete-default-regression-20261211-t1.json",
+    "sha256": "0b933796830ed5f055e28c28efb587e34060d5c4bdf7bea0626d8a6d9ebba9c1"
+  }
+}

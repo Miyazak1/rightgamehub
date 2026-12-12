@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "agent-public-historical-outbox-extraction-v1",
+  "date": "2026-12-09",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "origins": [
+    {
+      "path": "scripts/agent-server-cutover.mjs",
+      "sourceBlob": "3ad3412475c9ca010b07eb34e919880732490291",
+      "sourceLfSha256": "1dcbf5e2e9202867fec8f76de9f3f63b43585c87b27f1bcbd784cf8c352606b6"
+    },
+    {
+      "path": "scripts/qq-websocket-outbox-readonly.mjs",
+      "sourceBlob": "b7ef82de08a5294e7d320da50c8642d898d7ed94",
+      "sourceLfSha256": "b1cdd0f911309982f40324ee0368177dafa8e87d17e709054455427cf311faff"
+    }
+  ],
+  "parts": [
+    {
+      "name": "OUTBOX_WINDOW_SQL",
+      "sourcePath": "scripts/agent-server-cutover.mjs",
+      "sourceFragment": "OUTBOX_WINDOW_SQL=\"SELECT json_build_object('total',count(*),'retainedCompleted',count(*) FILTER (WHERE COALESCE(o.aggregate_type='stage' AND o.event_type='stage.available' AND o.status='pending' AND o.attempts=0 AND o.lease_until IS NULL AND o.lease_token IS NULL AND s.status='succeeded' AND r.status='succeeded' AND r.finished_at IS NOT NULL AND r.workflow_key IN ('blog.project.discovery-shadow','blog.project.single') AND o.payload_json->>'stageId'=s.id::text AND o.payload_json->>'runId'=r.id::text AND o.payload_json->>'stageKey'=s.stage_key,false))) FROM agent_runtime_outbox o LEFT JOIN agent_run_stages s ON o.aggregate_type='stage' AND s.id=o.aggregate_id LEFT JOIN agent_runs r ON r.id=s.run_id WHERE o.status<>'delivered'\"",
+      "prefix": "export const ",
+      "suffix": ";",
+      "sourceFragmentLfSha256": "8114d118df1fee841fbef91df77dbe1a4db8adfab4979bc9e3872611a6e75597"
+    },
+    {
+      "name": "outboxClassificationSQL",
+      "sourcePath": "scripts/qq-websocket-outbox-readonly.mjs",
+      "sourceFragment": "export function outboxClassificationSQL(windowSQL) {\n  const prefix = \"SELECT json_build_object('total',count(*),'retainedCompleted',count(*) FILTER (WHERE \";\n  const offset = windowSQL.indexOf(' FROM agent_runtime_outbox o');\n  if (!windowSQL.startsWith(prefix) || offset < 0 || !windowSQL.slice(0, offset).endsWith('))')) {\n    throw Error('EXACT_OUTBOX_GATE_REQUIRED');\n  }\n  const retained = windowSQL.slice(prefix.length, offset - 2);\n  const source = windowSQL.slice(offset);\n  if (!retained.startsWith('COALESCE(') || !retained.endsWith(',false)')\n    || /;|\\b(?:INSERT|UPDATE|DELETE|DROP|ALTER|CREATE|TRUNCATE|GRANT|REVOKE|COPY|CALL|DO|VACUUM|ANALYZE|SET|RESET)\\b/i.test(windowSQL)) {\n    throw Error('EXACT_OUTBOX_GATE_REQUIRED');\n  }\n  return `SELECT json_build_object(\n    'checkedAt',statement_timestamp(),'total',COALESCE(sum(n),0),\n    'retainedCompleted',COALESCE(sum(n) FILTER (WHERE shape->>'legacyRetained'='true'),0),\n    'blocking',COALESCE(sum(n) FILTER (WHERE shape->>'legacyRetained'='false'),0),\n    'classificationGroups',count(*),'groupsTruncated',count(*)>80,\n    'groups',COALESCE(jsonb_agg(shape||jsonb_build_object('count',n,'oldestCreatedAt',oldest,'newestCreatedAt',newest) ORDER BY rank) FILTER (WHERE rank<=80),'[]'::jsonb))\n  FROM (SELECT grouped.*,row_number() OVER (ORDER BY shape->>'legacyRetained',n DESC,shape::text) AS rank\n    FROM (SELECT shape,count(*) AS n,min(created_at) AS oldest,max(created_at) AS newest\n      FROM (SELECT o.created_at,jsonb_build_object(\n        'legacyRetained',${retained},\n        'aggregateType',o.aggregate_type,'eventType',o.event_type,'eventState',o.status,\n        'attempts',o.attempts,'maxAttempts',o.max_attempts,\n        'eventLeasePresent',o.lease_token IS NOT NULL OR o.lease_until IS NOT NULL,\n        'deliveredAtPresent',o.delivered_at IS NOT NULL,\n        'stagePresent',s.id IS NOT NULL,'stageState',s.status,'stageKey',s.stage_key,\n        'stageLeasePresent',s.lease_token IS NOT NULL OR s.lease_until IS NOT NULL,\n        'runPresent',r.id IS NOT NULL,'runState',r.status,'workflowKey',r.workflow_key,\n        'runFinished',r.finished_at IS NOT NULL,\n        'legacyWorkflow',COALESCE(r.workflow_key IN ('blog.project.discovery-shadow','blog.project.single'),false),\n        'payloadStageMatches',COALESCE(o.payload_json->>'stageId'=s.id::text,false),\n        'payloadRunMatches',COALESCE(o.payload_json->>'runId'=r.id::text,false),\n        'payloadStageKeyMatches',COALESCE(o.payload_json->>'stageKey'=s.stage_key,false)) AS shape\n        ${source}) classified GROUP BY shape) grouped) ranked`;\n}",
+      "prefix": "",
+      "suffix": "",
+      "sourceFragmentLfSha256": "c073afa985c987e814cdb5586884e0d4ab7c6814de89537f036a0c59aabce1e7"
+    },
+    {
+      "name": "collectOutboxClassification",
+      "sourcePath": "scripts/qq-websocket-outbox-readonly.mjs",
+      "sourceFragment": "export function collectOutboxClassification(reader, database, windowSQL, emit = console.log) {\n  const proof = JSON.parse(reader.sql(database, outboxClassificationSQL(windowSQL)));\n  const validCount = n => Number.isSafeInteger(n) && n >= 0;\n  if (!proof || typeof proof !== 'object'\n    || ![proof.total, proof.retainedCompleted, proof.blocking, proof.classificationGroups].every(validCount)\n    || proof.total !== proof.retainedCompleted + proof.blocking\n    || !Array.isArray(proof.groups) || proof.groups.length > 80\n    || proof.groupsTruncated !== (proof.classificationGroups > 80)\n    || proof.groups.length !== Math.min(proof.classificationGroups, 80)\n    || proof.groups.some(g => !validCount(g.count) || g.count === 0 || typeof g.legacyRetained !== 'boolean')\n    || (!proof.groupsTruncated && (proof.groups.reduce((sum, g) => sum + g.count, 0) !== proof.total\n      || proof.groups.filter(g => g.legacyRetained).reduce((sum, g) => sum + g.count, 0) !== proof.retainedCompleted))) {\n    throw Error('INVALID_OUTBOX_CLASSIFICATION');\n  }\n  emit(JSON.stringify({ section: 'outboxSummary', ...Object.fromEntries(Object.entries(proof).filter(([key]) => key !== 'groups')) }));\n  for (const group of proof.groups) emit(JSON.stringify({ section: 'outboxGroup', ...group }));\n  const result = {\n    result: 'QQ_WEBSOCKET_OUTBOX_CLASSIFICATION_READONLY_COMPLETE',\n    atomicOutboxSnapshot: true, releaseGateChanged: false, releaseWindowApproved: false,\n    eventsModified: false, eventsDispatched: false, tasksRetried: false,\n    servicesRestarted: false, configurationWritten: false, locksModified: false,\n    qqLoginOrQrRequested: false, rawMessagesOrCredentialsPrinted: false,\n  };\n  emit(JSON.stringify(result));\n  return { ...proof, ...result };\n}",
+      "prefix": "",
+      "suffix": "",
+      "sourceFragmentLfSha256": "2258539d5bf8b787d79f9364e7f8daf9b5e63a23b4dae5ae7d0c69ba82913f78"
+    }
+  ],
+  "header": "// Exact historical read-only classification contracts. No host entrypoint\n// is imported, and module loading performs no I/O or database queries.\n",
+  "modulePath": "scripts/agent-public-historical-outbox-classification.mjs",
+  "moduleLfSha256": "905199242e362521061be164c4fa883c7f09e073b4ac4e708dff34410ab186aa",
+  "privateHostEntrypointsRestored": false,
+  "wholeHistoricalModulesCopied": false,
+  "queriesExecutedByImport": false,
+  "executionAuthorized": false,
+  "fullRegressionAccepted": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

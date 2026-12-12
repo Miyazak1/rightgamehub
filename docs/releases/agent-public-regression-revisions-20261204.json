@@ -1,0 +1,178 @@
+{
+  "schemaVersion": "agent-public-regression-revisions-v1",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "status": "implementation-in-progress-not-accepted",
+  "revisions": [
+    {
+      "path": "tests/platform/support/researcher-qa-db.cjs",
+      "previousLfSha256": "f133bcbb6b967c0c701b5bf5a0a95030de782989b1f6164b027f6f89c284f6a7",
+      "previousGitBlob": "a03dda3e6aeb02feca0ed1176b0c661e6a29f4ed"
+    },
+    {
+      "path": "tests/platform/agent-production-entry.test.mjs",
+      "previousLfSha256": "3303625d7d3670abcb7569ea0ded0d8121b7a8722597de256878fc291a55e16f",
+      "previousGitBlob": "b9c7e8434ad0b31e04f2126f1fadbbc785cfeb0a"
+    },
+    {
+      "path": "apps/api/src/agent-public-composition.mjs",
+      "previousLfSha256": "516a9d5ca42aa78ddfb0dff8a2d040725cc4493ca7a5732edc7a1a55cf0bd095",
+      "previousGitBlob": "4dc9f184b0ae84e415095611f9a099b4ca6c5d28"
+    },
+    {
+      "path": "tests/platform/agent-plugin-runtime.test.mjs",
+      "previousLfSha256": "c2e78fc3eff3db2dcf5f398b39ce685eba46a67ad82abcf4476109a51acbd2da",
+      "previousGitBlob": "e46680ea632cd7cf0fa2ba03b80133aafcae0d8c"
+    },
+    {
+      "path": "scripts/verify-agent-public-default-docker-local.mjs",
+      "previousLfSha256": "6acf314bcf29e581b8df1ae764e3097d2548d49d7f20cd08b6769500fe4389d2",
+      "previousGitBlob": "c61194b3f9e2223147bdb6ebfd63f7ffdea3f524"
+    },
+    {
+      "path": "tests/platform/agent-context-v2-db.test.cjs",
+      "previousLfSha256": "7413d0f480b461c807142e3a660f6a5281b1f983d20099a22fb7242d0d3ac84e",
+      "previousGitBlob": "95ad3ba7e780b36d09f5081a1b92f0c1fa5bcab4"
+    },
+    {
+      "path": "tests/platform/agent-memory-lifecycle-db.test.cjs",
+      "previousLfSha256": "89ab6852a3a5c63fc3a6a2306ed444fa0bdf3277ce6d7e64ce5c4063842bfbea",
+      "previousGitBlob": "27d4fe3821060f630d0b02b0cc035192b15b6324"
+    },
+    {
+      "path": "tests/platform/agent-memory-migration-db.test.cjs",
+      "previousLfSha256": "64eeb5b869e260bcbb379a96dc61a1c00a3146f2ec0c3aa1c0a379c348536cd3",
+      "previousGitBlob": "6b0ca896ca1c26b3478b9b4343e419e8c9f04ba4"
+    },
+    {
+      "path": "tests/platform/agent-shared-release-db.test.cjs",
+      "previousLfSha256": "04793756f3068cbe2141721a1410b8778fd3e488d683c262a541ccd3c409bda0",
+      "previousGitBlob": "8e6515f1ad1078fb0fa6a1e9e3c0dc3223ff2b2c"
+    },
+    {
+      "path": "tests/platform/agent-original-image-export.test.mjs",
+      "previousGitBlob": "b68639842c00e4566e7602da6a940e2b8c9886fc",
+      "previousLfSha256": "71db840a2611112e7d8412a04fd0bc124799a7cfdbc1c40e59714d20080c47ed",
+      "reason": "Keep synthetic image-export disk fixtures independent from a bounded QA tmpfs; both sufficient and insufficient capacity are explicit mocks."
+    },
+    {
+      "path": "tests/platform/qq-observation-deadline.test.mjs",
+      "previousGitBlob": "55726f351f5f8e42787b51a23d25c54a0e0ca080",
+      "previousLfSha256": "df345734fbe0eef0242ff105a81f95c285bfdcf26c430b91b9ca2b5dbcc9a920",
+      "reason": "Allow ordinary cold Response initialization and host scheduling in the synthetic deadline fixture; keep quarter-budget fallback and the explicit total-deadline case unchanged."
+    }
+  ],
+  "files": [
+    {
+      "path": "tests/platform/fixtures/researcher-qa/qa-gateway-v1.json",
+      "kind": "unchanged-public-test-fixture",
+      "sourceBlob": "c5e58c2fb7370eb79eede94ab532607b82d7f508",
+      "lfSha256": "b202a305ee620580739042dcc6f5dc867aec17888cb3b787fc83437de84544e1"
+    },
+    {
+      "path": "tests/platform/fixtures/researcher-qa/qa-gateway-control-v1.json",
+      "kind": "unchanged-public-test-fixture",
+      "sourceBlob": "ea1ec2b31de5380ca69ed9576b3ce2180e8717c8",
+      "lfSha256": "da9a2d8ffc313c19e1d4f01dad7b050f879f1c78c33e2fbc1280bfb72057fdbe"
+    },
+    {
+      "path": "apps/qq-channel/src/schema.sql",
+      "kind": "unchanged-public-runtime-resource",
+      "sourceBlob": "2d3b383c6228738d7e084d39e278b0ef79d5cd9a",
+      "lfSha256": "9a9c11757651c2d339369d1b8c4335bb9210c057a8b81df67ed17c14524c2db0"
+    },
+    {
+      "path": "apps/qq-channel/src/control-schema.sql",
+      "kind": "unchanged-public-runtime-resource",
+      "sourceBlob": "1979b854f7b1ac712384b20f45bc2cbba258be5a",
+      "lfSha256": "270efba8eceaf3f96d6455f7b3d1137afb71aa084612e4e12a67cb8e600791e8"
+    },
+    {
+      "path": "apps/api/src/agent-runtime-read-service.mjs",
+      "kind": "reviewed-public-runtime-subset",
+      "sourceBlob": "2e5c71df259281eb81a5420eed20898e451933d2",
+      "sourceLfSha256": "8957829a169c17d209c40463aab08083b55ea07349a12fb3423b635817df87b9",
+      "lfSha256": "2fd785d7f27244c81e71342e3da26892d64c73a126e7e5595652cb28a127b715"
+    },
+    {
+      "path": "apps/api/src/agent-blog-public-runtime-compat.mjs",
+      "kind": "reviewed-public-runtime-subset",
+      "sourceBlob": "861920f6c6526e43efd1b60859bb7a013576dfd9",
+      "sourceLfSha256": "59d95df59df815368307fed5c92901c8b0c03fae43a9609aff3816a5ea05591f",
+      "lfSha256": "171ef341aebc2f043297d27e1cc17a3da02015e95ca2307546dc1c2c47ef245f"
+    },
+    {
+      "path": "apps/api/src/agent-blog-private-canary-runtime.mjs",
+      "kind": "reviewed-public-runtime-subset",
+      "sourceBlob": "d9c11ae47057b3d9205d8c988bf788d8b53d1d48",
+      "sourceLfSha256": "aa43953522031df4828a8337779df3d114e7f2b3964ec6f8f1a6db2a2682cd69",
+      "lfSha256": "09bc049cc40a331d807f8f786f7a68010b55bd1dfe8d18b551a28e59f22ffc28"
+    },
+    {
+      "path": "tests/platform/support/agent-production-permission-cases.cjs",
+      "kind": "reviewed-historical-authority-test-fixture",
+      "sourceBlob": "c964abe64e99d4a083f4b4c84c2c28e6f51ec44b",
+      "lfSha256": "e53e888221e3596d95de7fac8edd45f8068a3e1d8e5115177023a8fbf2735b78",
+      "sourceLfSha256": "c1fec936d13d3f6fde3100cea78f42cc77fc709e4100b5365ec26df0b980e499",
+      "historicalAuthorityFixtureOnly": true,
+      "registersRuntimeCapabilities": false
+    },
+    {
+      "path": "apps/api/src/agent-blog-private-canary-supervisor.mjs",
+      "kind": "unchanged-public-runtime-dependency",
+      "sourceBlob": "1ccf08e62b38fc86383a301497b7f76beafb1951",
+      "lfSha256": "dde5c6548a7ce49bc3f38ca4bb5229f244e1b5f526670092f975e81f4a85f390"
+    },
+    {
+      "path": "apps/api/src/agent-blog-public-resume-cli.mjs",
+      "kind": "unchanged-public-runtime-entry",
+      "sourceBlob": "4ea3b81c4bb9902fad2822e9f1af64d55401516c",
+      "lfSha256": "faf8fc32a899008927898814fb5241145ab43d403fdcc37decc1d73692d6901b"
+    },
+    {
+      "path": "apps/api/src/agent-blog-public-resume.mjs",
+      "kind": "unchanged-public-runtime-dependency",
+      "sourceBlob": "d14be725738ebd581f254d0e1c4a85c106a45e31",
+      "lfSha256": "9a512bc75ed39043952cbdc9cc0842a9c60888853dc0a150b6e27eacbebd6a3c"
+    },
+    {
+      "path": "apps/api/src/agent-blog-public-runtime-preflight-cli.mjs",
+      "kind": "unchanged-public-runtime-entry",
+      "sourceBlob": "a43363d73afb88444131362bc6591464e27123cf",
+      "lfSha256": "4b7a47f7d675733a9c5c5bcce3c0c90298d8ac8a4c265e9604a75546a1bab827"
+    },
+    {
+      "path": "apps/api/src/agent-blog-public-runtime-manual-run-cli.mjs",
+      "kind": "unchanged-public-runtime-entry",
+      "sourceBlob": "e864bba2885134a9ce44ce2b5f8d40e0e5babd02",
+      "lfSha256": "6bb4a027a0854ecc53155b3d72ae62b2e417c82bc897c8293061d0211fd942fa"
+    },
+    {
+      "path": "apps/api/src/agent-blog-public-schedule-worker-cli.mjs",
+      "kind": "unchanged-public-runtime-entry",
+      "sourceBlob": "bc10532c22b0ac65da9853f0318cc64b6ec78ebc",
+      "lfSha256": "6c95b44d16a686e3ec37fe8d993554840c91978cdc0c42aec6c3ad620b7deb71"
+    },
+    {
+      "path": "apps/api/src/agent-blog-public-schedule-cycle.mjs",
+      "kind": "unchanged-public-runtime-dependency",
+      "sourceBlob": "7322522b85c50aef780e3b9f3237f365eae2c3bb",
+      "lfSha256": "6c09582da140dae7c0fb8ca20ea5663caef41a66206cf7100d7ba933f4ac4d14"
+    },
+    {
+      "path": "docs/releases/agent-public-historical-authority-fixture-20261204.json",
+      "kind": "synthetic-historical-authority-data",
+      "sourceBlob": null,
+      "lfSha256": "eb87c36ec1684a92dd7797adfbb69e67bf37392a8b7958cc7b4af05ba440bb26",
+      "sourceArrayJsonSha256": "9f7a3807a731dd2d613b5f642d1a36b5bda0d48661cd1c703723275710586747"
+    }
+  ],
+  "newVerificationFiles": [
+    "tests/platform/agent-production-entry-db.test.cjs"
+  ],
+  "deployedPublicEntries": [
+    "apps/api/src/agent-blog-public-schedule-worker-cli.mjs",
+    "apps/api/src/agent-blog-public-runtime-manual-run-cli.mjs",
+    "apps/api/src/agent-blog-public-runtime-preflight-cli.mjs",
+    "apps/api/src/agent-blog-public-resume-cli.mjs"
+  ]
+}

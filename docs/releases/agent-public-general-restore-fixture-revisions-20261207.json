@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "agent-public-general-restore-fixture-revisions-v1",
+  "date": "2026-12-07",
+  "status": "syntax-checked-real-fixture-validation-pending",
+  "revision": {
+    "path": "scripts/verify-agent-database-restore-local.mjs",
+    "previousGitBlob": "bd9d8e8f3c6dec02d531a240f87228eeb49720ec",
+    "previousLfSha256": "8e3d162bd5d116b9c3fa0d5c003b46fc4579f441c12fd90c9bfdd0a333b1b587",
+    "lfSha256": "9cb8c8f1e67aff380bc761d095105ec215bcdd91e878efd462e92f537d225620"
+  },
+  "changes": [
+    "Use public restore modules instead of historical deployment context",
+    "Use pinned cached PG16/17 IDs",
+    "Use approved api archive label and matching evidence paths",
+    "Wait for real TCP SQL readiness instead of temporary bootstrap readiness",
+    "Register new restore target before start and compare existing container inventory"
+  ],
+  "oldFixtureDataCasesRetained": [
+    "duplicate COPY rows",
+    "bytea",
+    "jsonb",
+    "sequence state",
+    "database settings and CONNECT ACL",
+    "partitioned archive table",
+    "identity column",
+    "foreign key",
+    "named CHECK",
+    "view",
+    "PL/pgSQL trigger",
+    "RLS and policy",
+    "large object",
+    "owner and role ACL",
+    "tampered COPY data refused"
+  ],
+  "sourceUsesSyntheticSuperuser": true,
+  "ordinaryRoleApplicationRestoreCoveredSeparately": true,
+  "backupCredentialsNotCopied": true,
+  "existingTargetsRetained": true,
+  "onlineTouched": false,
+  "oldTasksRetried": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

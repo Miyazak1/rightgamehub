@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "agent-public-default-build-revisions-v1",
+  "status": "default-build-locally-accepted-release-integration-pending",
+  "revisions": [
+    {
+      "path": "packages/platform-client/package.json",
+      "previousLfSha256": "e66284ee58692b7a44d94cd850cb0c9bd1c1323185ac613ca873ab1447f45cb1",
+      "previousGitBlob": "86656f751203af67297acb4e15815083e76e9dcf",
+      "lfSha256": "9eec91e4c2009b18bba9dea29c69c9b04bbe42b1389eb9b6f8b78ae2c51887bc"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "previousLfSha256": "0e11dab4c6cbec49c7d5800e63e98fe4bae63303d42bcb2ea4be30f4b8b33778",
+      "previousGitBlob": "3c02acea08febe064b64f2b3ce9d193a2db3cbe1",
+      "lfSha256": "97aada32c5f44a86502bebc5fcc9385c1addac1b84fc831b8827e8e634ea355f"
+    },
+    {
+      "path": "packages/platform-client/src/PracticeMath.tsx",
+      "previousLfSha256": "c384585e20eaf858ebf53b5962be0a7bc255bf3f241afd1e44688ef620faf69f",
+      "previousGitBlob": "25cc33df01836a6d32ccf26940bed6d33a7145bc",
+      "lfSha256": "799275feb2da08793decf4f7ce3f2d43c69d8fa15082ceacfb38628cca0227b5"
+    },
+    {
+      "path": "scripts/esbuild-inline-css.mjs",
+      "previousLfSha256": "93e5e6456e958717de3f6d6934c5f43959128eab8076be5fce319da400e64f4d",
+      "previousGitBlob": "641c176f0054ac0e4003b205a5d7418fa4d84569",
+      "lfSha256": "b4cac2a7aa526c2d8447cdbdb20410092adf46b838a39a4b75fb9d302c5c05f4"
+    },
+    {
+      "path": ".dockerignore",
+      "previousLfSha256": "4c39d35516e6011f38460d154bcb14713843c5881ff12c8f146721c300a90dec",
+      "previousGitBlob": "ea026d4f86bba0fa4da7423d4bc20e03d1ab65c6",
+      "lfSha256": "9cee9784969dcb5af9dba89181728051808da225aa14b894139972b798dfc9dd"
+    },
+    {
+      "path": "deploy/Dockerfile.api",
+      "previousLfSha256": "a1dae209dbbb54d9e83a58b8ea7eba89ea58b124f3c717739fd4eb4ba989eb52",
+      "previousGitBlob": "028b44419c78ca2be27f348b99b6558c31e5d868",
+      "lfSha256": "002e56718388252c8df3b42a726873cbf8c181b742daeb67d3fc929319806642"
+    },
+    {
+      "path": "deploy/Dockerfile.web",
+      "previousLfSha256": "a8523fe9359c0932dca030959cee69215d75fb3ffeb8f23aeb8e4182cbbd2fa4",
+      "previousGitBlob": "86bf2bd29c9de5ee0a9143a922c5e5c6b169666a",
+      "lfSha256": "bfe6015219f86f89cb8641c9795af5a3887682b97b4aae8f7c6d183c89ac5efe"
+    }
+  ],
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "verificationRevisions": [
+    {
+      "path": "scripts/build-agent-public-web-local.mjs",
+      "previousLfSha256": "4ff8ecaa5c4c9b2bcc9a86bca6662f3d96c5f1ee6eca68f03ef51d13d78471ff",
+      "previousGitBlob": "38828fbf6828019df9695e6812c5285ab2b05c12",
+      "lfSha256": "85dfb543caa4e2d25544dcaad9a408feb436d9824dd5c69ce1214b698176ecb0"
+    },
+    {
+      "path": "scripts/verify-agent-public-client-local.mjs",
+      "previousLfSha256": "eea7a004e1edb2bd52b509afa0d80f46d689bb10051159f25bb7353ce0ac6726",
+      "previousGitBlob": "b44f9fadad43dea857a23aeadcf550f447d2a98c",
+      "lfSha256": "4e20fb17ee9c264131adee1d00e064c58ca1eaceccdf23e55efe1d10997fcfc4"
+    },
+    {
+      "path": "scripts/verify-agent-public-full-app-local.mjs",
+      "previousLfSha256": "2a8902f7af4b0a23e06b70ece226b6af4b0b706de494c48e50fe909cf42507bc",
+      "previousGitBlob": "83e174372c300ab5bc2f37cbf6c634cc79fab97d",
+      "lfSha256": "20b84863d2d80b746d424ae6e26b21479990aaa492c6a3e7dfceac11b8f5fea3"
+    },
+    {
+      "path": "scripts/verify-agent-public-images-local.mjs",
+      "previousLfSha256": "c2f7619f47af7c1be10b65d16aecfe666ccca0d43c1810a0f4201901b5d7997c",
+      "previousGitBlob": "187830565dfdf7fad6420363d0b57dda9f2756d1",
+      "lfSha256": "e1a8099e3245c71a907034c169fdc8d54afc0db9aad7e638d0f558f0b082d958"
+    }
+  ],
+  "newImplementationFiles": [
+    "deploy/Dockerfile.qq-channel",
+    "scripts/link-public-workspaces.mjs",
+    "scripts/prepare-agent-public-static.mjs"
+  ],
+  "newVerificationFiles": [
+    "scripts/verify-agent-public-default-docker-local.mjs",
+    "scripts/prepare-agent-public-default-image-proof.mjs",
+    "scripts/prepare-agent-public-packaged-web-local.mjs",
+    "tests/platform/agent-public-downloads-packaged.test.mjs",
+    "tests/platform/public-build-css.test.mjs"
+  ],
+  "reviewedSelectedSourceRevisions": [
+    "packages/platform-client/src/PracticeMath.tsx"
+  ]
+}

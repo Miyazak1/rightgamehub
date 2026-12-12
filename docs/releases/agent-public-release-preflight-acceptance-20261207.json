@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "agent-public-release-preflight-acceptance-v1",
+  "date": "2026-12-07",
+  "result": "PUBLIC_RELEASE_READONLY_PREFLIGHT_COMPONENT_ACCEPTED",
+  "image": "sha256:e553645994a429cd538d565b28c5da130e718dabc4a6d5c87443c2469b48a047",
+  "proof": {
+    "path": "E:/CodexData/build/Right/agent-public-release-preflight-20261207-t4/acceptance.json",
+    "sha256": "a629451f4e6d75d2bc6b57ec493a6c192158aea3ae0bd1e5175ed9aad8a158a8"
+  },
+  "verificationLfSha256": {
+    "scripts/agent-public-release-data-state.mjs": "4bbe19b73152b4e131016380566a880a3a5be02c0efc0b56a9f49ddc5e17318c",
+    "scripts/agent-public-release-preflight.mjs": "71da94957601c12a63805d3dcf2360d704939af01f0c8e115134a5fcc84d999a",
+    "scripts/verify-agent-public-release-preflight-local.mjs": "44c798ae8389eb0bb7fde8511d42b0865b4d6b0ed97b1bbcad126f5a8cceb8d3",
+    "tests/platform/agent-public-release-preflight-db.test.mjs": "b8ecfb25a21df47b0fd2e2697e8177ad33d7133fe37e891c5d2a0bdea760d2b2",
+    "tests/platform/agent-public-release-preflight.test.mjs": "3d7e0b7f22f908dbed4103bb1c011c01e5f31e1de56ac549219b569f7fc9be62"
+  },
+  "hostToolFileSha256": {
+    "scripts/agent-public-release-data-state.mjs": "4bbe19b73152b4e131016380566a880a3a5be02c0efc0b56a9f49ddc5e17318c",
+    "scripts/agent-public-release-preflight.mjs": "71da94957601c12a63805d3dcf2360d704939af01f0c8e115134a5fcc84d999a",
+    "scripts/agent-public-release-common.mjs": "0ca1961aed3e0bb8f55f9822d33e77eebccfaa52f1ef7593f392af5c7cb85025",
+    "apps/qq-channel/src/schema.sql": "9a9c11757651c2d339369d1b8c4335bb9210c057a8b81df67ed17c14524c2db0",
+    "apps/qq-channel/src/control-schema.sql": "270efba8eceaf3f96d6455f7b3d1137afb71aa084612e4e12a67cb8e600791e8",
+    "apps/qq-channel/src/agent-schema.sql": "9dec388f1c7aa21ea90cc3f520c42388f888194795bfb1b12df57276587a96bb"
+  },
+  "unitProof": {
+    "path": "E:/CodexData/temp/agent-public-release-preflight-units-20261207-t1/tests.tap",
+    "sha256": "00b16599614431553096573a3badfee24fd4dbd941b98c5ab7ddec4b2696bd2d",
+    "tests": 2,
+    "pass": 2,
+    "fail": 0
+  },
+  "databaseProofs": [
+    {
+      "postgres": "16",
+      "ordinaryRole": true,
+      "cases": [
+        "streaming-duplicate-custom-schema-sequence-no-row-disclosure",
+        "genuine-raw169-readonly-common-plan",
+        "deleted-duplicate-and-sequence-state-refused",
+        "custom-metadata-prefix-privilege-and-forgery-refused",
+        "bounded-stream-and-ungranted-visibility-refused",
+        "rls-and-foreign-visibility-refused",
+        "qq-work-and-imminent-schedule-blocked",
+        "empty-initialization-blocked-without-seeding",
+        "adopted-current-schema-noop-plan-and-exact-metadata-exclusion"
+      ],
+      "tapSha256": "95da58acaf507b81dcc8cdebc29e89772ee1c9897b98b5e645fbe992618c3a6c",
+      "auditedImports": 88,
+      "originalDataAndSequenceStatePreserved": true
+    },
+    {
+      "postgres": "17",
+      "ordinaryRole": true,
+      "cases": [
+        "streaming-duplicate-custom-schema-sequence-no-row-disclosure",
+        "genuine-raw169-readonly-common-plan",
+        "deleted-duplicate-and-sequence-state-refused",
+        "custom-metadata-prefix-privilege-and-forgery-refused",
+        "bounded-stream-and-ungranted-visibility-refused",
+        "rls-and-foreign-visibility-refused",
+        "qq-work-and-imminent-schedule-blocked",
+        "empty-initialization-blocked-without-seeding",
+        "adopted-current-schema-noop-plan-and-exact-metadata-exclusion"
+      ],
+      "tapSha256": "7315a25c721ede709fa365a25c9e772d0a9b4ddaa5c028b6e25c29c904ba4974",
+      "auditedImports": 88,
+      "originalDataAndSequenceStatePreserved": true
+    }
+  ],
+  "checks": {
+    "allUserSchemasAndDuplicateRows": true,
+    "exactCommonMetadataTableExclusion": true,
+    "sequenceValuesAndConfiguration": true,
+    "rolePrivilegesCompared": true,
+    "rlsAndMissingPrivilegesBlockedWithoutGrant": true,
+    "foreignTablesBlockedWithoutAccess": true,
+    "emptySourceInitializationBlockedBeforeSeeding": true,
+    "queuedWorkAndUpcomingSchedulesBlock": true,
+    "rawLegacy169AndCurrentCommonLineage": true,
+    "sourceValuesExcludedFromPublicReceipts": true,
+    "transactionRollbackAfterReadError": true
+  },
+  "priorRuns": [
+    {
+      "path": "E:/CodexData/build/Right/agent-public-release-preflight-20261207-t1/acceptance.json",
+      "sha256": "f02dcb8666b1a96d6a5dc0545570e6bc9a52871aada3f0e11d8dd643ef1a9426",
+      "accepted": false,
+      "reason": "API image intentionally lacks QQ schema fixture files"
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-release-preflight-20261207-t2/acceptance.json",
+      "sha256": "52c4b815270e7991364fa7080ca12624e5f9419c70f3bbdfb1248259711907a4",
+      "accepted": false,
+      "reason": "Permission denial was correct; QA expected wrong error category and did not clean its negative-case table"
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-release-preflight-20261207-t3/acceptance.json",
+      "sha256": "48996de708eb1b78caf95b11a987e7e1074c7e951a55319315748b420d0ad377",
+      "accepted": true,
+      "scope": "Prior twenty-case component proof before work-window binding and barrier descriptors"
+    }
+  ],
+  "executionAuthorized": false,
+  "writerBarrierRequired": true,
+  "sequenceSnapshotAtomic": false,
+  "crossDatabaseAtomic": false,
+  "schemaDefinitionsCoveredByDataFingerprint": false,
+  "schemaContractVerifiedSeparately": true,
+  "modelsInvoked": false,
+  "realQQUsed": false,
+  "onlineTouched": false,
+  "oldTasksRetried": false,
+  "existingServicesChanged": false,
+  "productionExecutionAdapterComplete": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

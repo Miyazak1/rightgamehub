@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "agent-public-controlled-handover-revisions-v1",
+  "status": "local-component-accepted-final-candidate-pending",
+  "revisions": [
+    {
+      "path": "scripts/agent-public-host-barrier.mjs",
+      "previousGitBlob": "422ad8a0edd0b88af88d7433d8a83be6d454e321",
+      "previousLfSha256": "86492ad650c7839af0144b9dc0c1ae99cd0a9655ec9b1cc4c670c87bb4d97561",
+      "lfSha256": "5f502845c45c067cb2af3e43600e2410df4fa76c9947ad9675cb8434ab27f933"
+    }
+  ],
+  "newImplementationFiles": [
+    "scripts/agent-public-controlled-handover.mjs"
+  ],
+  "newVerificationFiles": [
+    "tests/platform/agent-public-controlled-handover.test.mjs",
+    "scripts/verify-agent-public-controlled-handover-local.mjs"
+  ],
+  "implementationLfSha256": {
+    "scripts/agent-public-controlled-handover.mjs": "77feb320de3472a1add88a51ed35a6cbf4f58ba605c64e1a088035673c6fc1a0"
+  },
+  "verificationLfSha256": {
+    "tests/platform/agent-public-controlled-handover.test.mjs": "a1de2c3039dcc99752d6bf4b77d6748812efd024166c7fdfefcc0a680bfeb567",
+    "scripts/verify-agent-public-controlled-handover-local.mjs": "05c557c60682845f4851a5e90bd0e32c682601812bbebe779328d74fc5430c2e"
+  }
+}

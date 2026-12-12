@@ -1,0 +1,65 @@
+name: Public agent CI
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main, codex/agent-main-nonpaper-candidate-20261203]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: public-agent-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  critical-tests:
+    name: Contracts, authority and release guards
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the exact candidate with provenance history
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Use Node 22
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Prepare the locked test driver outside the checkout
+        run: |
+          mkdir "$RUNNER_TEMP/public-agent-deps"
+          cp .github/ci/package.json .github/ci/package-lock.json "$RUNNER_TEMP/public-agent-deps/"
+          cd "$RUNNER_TEMP/public-agent-deps"
+          npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check contracts and critical isolation tests without external services
+        env:
+          PUBLIC_AGENT_CI_PG_ENTRY: ${{ runner.temp }}/public-agent-deps/node_modules/pg/lib/index.js
+          TMPDIR: ${{ runner.temp }}
+          TMP: ${{ runner.temp }}
+          TEMP: ${{ runner.temp }}
+        run: node scripts/run-agent-public-ci.mjs tests "$RUNNER_TEMP/public-agent-tests"
+
+  source-boundary:
+    name: Exact source boundary (source-only)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the exact candidate with provenance history
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Use Node 22
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Verify exact source evidence and retain native exit 2 classification
+        run: node scripts/run-agent-public-ci.mjs source "$RUNNER_TEMP/public-agent-source"

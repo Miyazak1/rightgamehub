@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "agent-public-websocket-operator-acceptance-v1",
+  "date": "2026-12-10",
+  "result": "PUBLIC_WEBSOCKET_OWNER_OPERATOR_AND_LEGACY_REVIEW_PACKAGE_LOCAL_ACCEPTED",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "implementationAndVerificationLfSha256": {
+    "scripts/agent-public-websocket-owner.mjs": "dd3134ae9a73e29c40c6ef04c085b0455ef3d726fcaa1ea3502dc2fdc5a6a36b",
+    "tests/platform/agent-public-websocket-owner.test.mjs": "57d62162a12b9a270fbe9dd093ea6b390e8b2216d30022af9f84f20a5a9221c1",
+    "tests/platform/fixtures/public-websocket-operator-driver.cjs": "51472d3b0d64189cfa77dd538df9b658126bfb85f53e2cfdc15373dbf277a634",
+    "scripts/agent-public-gateway-mode-executor.mjs": "11b8a741d6bab195da98c056319136dce63feb905cbc6cdc0118d0931be2942f",
+    "scripts/verify-qq-ws-operations-local.mjs": "9f91883abc2e4b865cbba51623e7244a5b94bf361d4adc18a9fa4512cc56e65e",
+    "scripts/package-qq-websocket-release.mjs": "54f30c1ad84daf69442ee899a86f7f9c7553bbd9d6b00815c4cd0509021c41a8",
+    "scripts/verify-agent-main-nonpaper-candidate.mjs": "fcfb51af7db797507dd9315bd7bede156a076b6b841883209eb651fca8251202",
+    "scripts/agent-public-selected-revisions.mjs": "886ef8c8887dd00e835955e0c6b7c83b517542e9036cd49f8460dd68f4a987f9",
+    "tests/platform/agent-public-selected-revisions.test.mjs": "148b27f4a195c6486f3626af3985a4ecc6e0f800e2d64a624e90edcae6b055ea"
+  },
+  "sourceReview": {
+    "path": "E:/CodexData/temp/agent-public-websocket-source-review-v2-20261210.json",
+    "sha256": "f9c2624dc430394c66dad08099b0d08744acbc5f89ec6576351c2a1d73094fd2"
+  },
+  "actualVerifierCli": {
+    "path": "E:/CodexData/build/Right/agent-server-preflight/20261128/public-websocket-operations-cli-20261210-t1/result.json",
+    "sha256": "4801d1a8e51be9e0974b69db2facac8fac629118b1609e387a616370b9d117b1"
+  },
+  "actualPostgresTerminalWindow": {
+    "path": "E:/CodexData/build/Right/agent-server-preflight/20261128/public-websocket-operations-cli-20261210-t1/terminal-window-result.json",
+    "sha256": "53b127e9d48965dea636aef2946dc3060edd647ee40bb989042fbe7aa6906c8b"
+  },
+  "legacyReviewPackage": {
+    "path": "E:/CodexData/temp/agent-public-websocket-package-acceptance-20261210.json",
+    "sha256": "cc94789d043ba6398595b25a5c9f48b8157cc3f15699970371f16f264fbefbb1"
+  },
+  "sharedNativeModeRecheck": {
+    "path": "E:/CodexData/temp/agent-public-native-mode-repair-fixture-20261210-t5.json",
+    "sha256": "5b43e318f3ae707476fc8d113f8c1f37bc6ec8800a0416239877156139d5a327"
+  },
+  "sharedNativeSourceAndBuilderRecheck": {
+    "path": "E:/CodexData/temp/agent-public-native-mode-source-and-builder-v3-20261210.json",
+    "sha256": "e00847be07ceb987deb269b66912ee7a8ffabb278613b733e31868dcc4cae3b6"
+  },
+  "operatorClosure": 23,
+  "originalLinuxAssertCallsRetained": 38,
+  "newLinuxAssertionCalls": 15,
+  "originalTenCaseScopeRetainedWithTwoPortableCasesAdded": true,
+  "linuxOperations": {
+    "tests": 12,
+    "pass": 12,
+    "fail": 0,
+    "skipped": 0
+  },
+  "separateRealPostgresTerminalWindow": {
+    "tests": 1,
+    "pass": 1,
+    "fail": 0,
+    "skipped": 0
+  },
+  "originalWindowRows": 15,
+  "adoptedPublicWindowRows": 12,
+  "publicRowSelectionPreviouslyReviewedAndReverified": true,
+  "privateLedgerRowsNotRestored": true,
+  "allOriginalClosedFlagAndGuardianAttemptChecksRetained": true,
+  "sharedReaderRemainsReadonly": true,
+  "modeAndOwnerExecutorsBoundToSeparateFixedOverlays": true,
+  "nativeModeFlowAfterExecutorRefactor": {
+    "tests": 5,
+    "pass": 5,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "nativeGeneratedBodyAndDirectSourceRollbackSelfPathRetested": true,
+  "allProductionNamedDockerAndSystemctlRepliesSynthetic": true,
+  "realNativePatchBytesFromCachedImageButNoNativeProcessStarted": true,
+  "loginTarActuallyReadFromSyntheticFiles": true,
+  "qqDatabaseDumpBytesInOperatorFlowSynthetic": true,
+  "realPostgresNewReplyAcceptanceAndFoundation": true,
+  "realCooldownAndLongTermStabilityNotProven": true,
+  "historicalNativeQQEvidenceQualifiedAndNotCurrentHostToolingAcceptance": true,
+  "legacySchema166RefusalRetained": true,
+  "legacyReviewArtifactNotCurrentFullArchitectureRelease": true,
+  "packageUsesActualScopedProofsNotFabricatedAcceptanceInputs": true,
+  "full23SourceClosureAndAllTestDigestsRequired": true,
+  "threeNegativePackageProofsRejectedBeforeOutput": true,
+  "verifierFollowup": {
+    "path": "scripts/verify-agent-main-nonpaper-candidate.mjs",
+    "previousLfSha256": "0af392659c3d1820b82894b627e460702893e39de99fc0c8b8db50226ee7eed6",
+    "lfSha256": "fcfb51af7db797507dd9315bd7bede156a076b6b841883209eb651fca8251202",
+    "onlyFourExactReviewPathsAdded": true,
+    "logicRelaxed": false
+  },
+  "originalWholeUnitSuitePredatesThisFollowup": true,
+  "onlineTouched": false,
+  "existingServicesChanged": false,
+  "modelsInvoked": false,
+  "oldTasksRetried": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

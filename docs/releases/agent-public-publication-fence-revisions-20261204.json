@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "agent-public-publication-fence-revisions-v1",
+  "status": "local-component-accepted-final-candidate-pending",
+  "revisions": [
+    {
+      "path": "apps/api/src/agent-interaction-repository.mjs",
+      "previousLfSha256": "93606afc12a1fa190f1e99c6de1013205eb6309fb565346d5ab6351d7f4b8d63",
+      "previousGitBlob": "9f203a38245dea9fb26604cf1f4c3d6faba1b37f",
+      "lfSha256": "c28c103369dca070e3e3673d5f54f950e6d5289fcc710e91c7a9efbd228e9b81"
+    },
+    {
+      "path": "apps/api/src/agent-runtime-repository.mjs",
+      "previousLfSha256": "6c947ea6e42061d350dbcf1d939959e9b28b7b169be74bfc5ca084d2b5478ced",
+      "previousGitBlob": "3744ff6c974dfc3b234cad549c8811c82a5b8544",
+      "lfSha256": "7e42ae47fd823fa31a1d36dc311a60caeee03992e595d4495d7ade610e1fe501"
+    },
+    {
+      "path": "apps/api/src/agent-blog-public-schedule.mjs",
+      "previousLfSha256": "e5eb4a860aee762ba8a497a87b98ee0eec61cf24d738c9e74b88771bca08eb71",
+      "previousGitBlob": "c0e4e15e68950d5b17c72e1f5f47a2a082d0c289",
+      "lfSha256": "ec0207599aab06a99450afc77f263086b5b165e22b51e83f0c10f170e042a728"
+    },
+    {
+      "path": "apps/api/src/agent-blog-private-schedule.mjs",
+      "previousLfSha256": "3172941b1f9bb8ef6235ed722d9bd5076209826f36276ac282cffb341174e58c",
+      "previousGitBlob": "cb6fb44f6b43958a3b3cfccea00ea23228128220",
+      "lfSha256": "bb650cae5e5284d2c08a78c6e550ae5787094a3c26b4cdab5b8445e46dad8884"
+    },
+    {
+      "path": "apps/qq-channel/src/repository.mjs",
+      "previousLfSha256": "550d0c17b39b0a5f40c97e12a71ffa3d376affca62c27b23d7ee78b0e8c7702c",
+      "previousGitBlob": "1d29df1daa9fb9067c1948c9e4dc76de0de9ce44",
+      "lfSha256": "ea6b0f01b17c7c3e4471e531cc3af605296b389fff52c0c5bb471115e9399cfb"
+    },
+    {
+      "path": "deploy/Dockerfile.qq-channel",
+      "previousLfSha256": "ded5622d49c89a612685f13fd8e4d172c31424bf6e5beb1e37619d03e40a93a1",
+      "previousGitBlob": "60b18521c3d567d5a236b4ad45313d95244ed650",
+      "lfSha256": "27024133867ffe5200558c24714bb9e350903ed528d878f046bf68bf8e3c3b22"
+    },
+    {
+      "path": "apps/api/src/agent-public-startup-window.mjs",
+      "previousLfSha256": "087a30f24992618f00a62464a22f6513fea01a7f9f8a3df40b3222eed08427be",
+      "previousGitBlob": "0d36148ef310eaaa899ad01db8273e5f0297e853",
+      "lfSha256": "7d4db085d7bcf17a4f1ded8150e922b29d02549d344de24b2b40c046cd85e9ac"
+    },
+    {
+      "path": "apps/api/src/agent-runtime-worker-cli.mjs",
+      "previousLfSha256": "7ea1886d815e7e34d424eee269f86c71bfa6ed2ccebfacec6fbfdaa13908dd3e",
+      "previousGitBlob": "8230f340d5c0d7b8a7afd7bde424cd4a8f547386",
+      "lfSha256": "af9dad5d52db8c48ca94d3bffc8c0464923d8cfa53ccd56cfd6809bc535495c0"
+    },
+    {
+      "path": "apps/api/src/agent-blog-public-schedule-worker-cli.mjs",
+      "previousLfSha256": "6c95b44d16a686e3ec37fe8d993554840c91978cdc0c42aec6c3ad620b7deb71",
+      "previousGitBlob": "bc10532c22b0ac65da9853f0318cc64b6ec78ebc",
+      "lfSha256": "2ff78f6442c4012b62724912ec8d1d55df4bc39766d3caf441f5b1ae9e684af7"
+    },
+    {
+      "path": "apps/qq-channel/src/cli.mjs",
+      "previousGitBlob": "18e57fcd0ef120cdd0ac1bc939b82fc8c6dd67b0",
+      "previousLfSha256": "8d7276e6c11b921df057560381312a5a8d892db0f3a0d3ef135c693dcf57808d",
+      "lfSha256": "40e58e55837f274d2d4c2616cd15a91c4b763da9e06022d509883c932ddebd5a"
+    },
+    {
+      "path": "apps/api/src/database.mjs",
+      "previousGitBlob": "7b598ec439f61321381c1fda19a98730ad6c7646",
+      "previousLfSha256": "b7e9caf14f13352523fa31ab5522b49e67113904eac6dca50be465e92da002e7",
+      "lfSha256": "6fb197294ced3eb12badbf4562d6147471c4200ca20021d5a60e17acc5cfe853"
+    }
+  ],
+  "newImplementationFiles": [
+    "shared/publication-fence.mjs",
+    "apps/api/src/agent-public-outbox-window.mjs",
+    "apps/qq-channel/src/startup-window.mjs"
+  ],
+  "newVerificationFiles": [
+    "tests/platform/agent-public-publication-fence-db.test.cjs",
+    "scripts/verify-agent-public-publication-fence-local.mjs"
+  ],
+  "implementationLfSha256": {
+    "shared/publication-fence.mjs": "7793527b5d1e5ab0353f325e90f0bf4ded442f2f3fb723923c4a0838e4846975",
+    "apps/api/src/agent-public-outbox-window.mjs": "20051c54fbec296de0c37661e48c8272c12ed222ef52d0e9a8514fb63c00135a",
+    "apps/qq-channel/src/startup-window.mjs": "d63e29f9a0ce759bb88fa39f7b554c97f2786f4882f012a00552c25c7754188e"
+  },
+  "verificationLfSha256": {
+    "tests/platform/agent-public-publication-fence-db.test.cjs": "a9007a3ce59cf9043e5a3160353e9736817ae11cbc4b22c89848fdb4d37cca31",
+    "scripts/verify-agent-public-publication-fence-local.mjs": "c4d1659086a828379b01d18b34ea2993327b1c98ef4077e133fe31b1b4c5fb8e"
+  }
+}

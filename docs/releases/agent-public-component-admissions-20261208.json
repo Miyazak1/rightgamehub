@@ -1,0 +1,2564 @@
+{
+  "schemaVersion": "agent-public-component-admissions-v1",
+  "date": "2026-12-08",
+  "main": "7bbbbd1a1342789ba34d53f781228b3730a0fcd7",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "inventoryRaw": "{\n  \"result\": \"PUBLIC_CANDIDATE_ADMISSION_REVIEW_REQUIRED\",\n  \"main\": \"7bbbbd1a1342789ba34d53f781228b3730a0fcd7\",\n  \"source\": \"0521efdfba93ebeaa95e1f7989f30b18344b3c06\",\n  \"reviewedSourceRevisions\": {\n    \"historicalAnchors\": 52,\n    \"changedPaths\": 39,\n    \"reviewedRevisionReceipts\": 12,\n    \"behavioralAcceptanceGranted\": false,\n    \"readyToMerge\": false,\n    \"readyToDeploy\": false\n  },\n  \"applicationAdmissions\": {\n    \"applicationAndSchemaFiles\": 20,\n    \"components\": 4,\n    \"reviewedHeldReplacements\": 2,\n    \"fullRegressionAccepted\": false,\n    \"executionAuthorized\": false,\n    \"readyToMerge\": false,\n    \"readyToDeploy\": false\n  },\n  \"unreviewed\": [\n    {\n      \"path\": \"docs/agent-public-compatibility-qa-20261208.zh-CN.md\",\n      \"indexBlob\": \"dd8defe0633e134a30574b8412a1dd9d531883b3\"\n    },\n    {\n      \"path\": \"docs/agent-public-controlled-handover-20261205.zh-CN.md\",\n      \"indexBlob\": \"dcb8e7ab680d71a3b800702aeca5d9e11128c98a\"\n    },\n    {\n      \"path\": \"docs/agent-public-cutover-protocol-20261204.zh-CN.md\",\n      \"indexBlob\": \"e9b55476d46fb7aacfee9c6a42ea7fc14a04d199\"\n    },\n    {\n      \"path\": \"docs/agent-public-full-restore-20261206.zh-CN.md\",\n      \"indexBlob\": \"80ff5463f0134dc4149ff7a438f492b0cfb4209e\"\n    },\n    {\n      \"path\": \"docs/agent-public-guarded-compat-20261205.zh-CN.md\",\n      \"indexBlob\": \"654eafbae020d3d25d3049a6496f55471ba71142\"\n    },\n    {\n      \"path\": \"docs/agent-public-host-window-20261204.zh-CN.md\",\n      \"indexBlob\": \"719bde8542aeda7b7d4f0e48a73ddfa8f382971e\"\n    },\n    {\n      \"path\": \"docs/agent-public-manual-receive-recovery-20261208.zh-CN.md\",\n      \"indexBlob\": \"e38524aa48d8daa54ba095d882ddacd3991eb266\"\n    },\n    {\n      \"path\": \"docs/agent-public-operational-contracts-20261206.zh-CN.md\",\n      \"indexBlob\": \"cb0abba03243ffad54740569b2ca91d14c4fb04a\"\n    },\n    {\n      \"path\": \"docs/agent-public-promotion-20261204.zh-CN.md\",\n      \"indexBlob\": \"a6029641d3b81a99f0643e4994e58833c0777c83\"\n    },\n    {\n      \"path\": \"docs/agent-public-publication-fence-20261204.zh-CN.md\",\n      \"indexBlob\": \"bfc3093f2859a32578e94891f31870f749de6550\"\n    },\n    {\n      \"path\": \"docs/agent-public-qq-integration-20261206.zh-CN.md\",\n      \"indexBlob\": \"ab6d3989e3f7b038cee26593773599941bc893fa\"\n    },\n    {\n      \"path\": \"docs/agent-public-release-execution-20261207.zh-CN.md\",\n      \"indexBlob\": \"a1a23e39fccb1acc8f1ef881023524ac3614ad94\"\n    },\n    {\n      \"path\": \"docs/agent-public-release-plan-20261207.zh-CN.md\",\n      \"indexBlob\": \"37c6bbd8b409328da047e082dc4693173ca84530\"\n    },\n    {\n      \"path\": \"docs/agent-public-release-preflight-20261207.zh-CN.md\",\n      \"indexBlob\": \"8264159aee28a821ad6ed7a17c6175decbfb2d2c\"\n    },\n    {\n      \"path\": \"docs/agent-public-release-review-20261204.zh-CN.md\",\n      \"indexBlob\": \"28fead5a4a15582d20a9d1118b7795aa53b424a9\"\n    },\n    {\n      \"path\": \"docs/agent-public-remaining-work-20261206.zh-CN.md\",\n      \"indexBlob\": \"a8b712c70e5371ebb8f8eacbec2e9632e8ebcfe2\"\n    },\n    {\n      \"path\": \"docs/agent-public-replacement-profile-20261205.zh-CN.md\",\n      \"indexBlob\": \"761e981cd677c074eb699950df2a635eec34b183\"\n    },\n    {\n      \"path\": \"docs/agent-public-restore-diagnostic-20261208.zh-CN.md\",\n      \"indexBlob\": \"649d921d8e6ee4298c63f0bf552575a3c24d1fc9\"\n    },\n    {\n      \"path\": \"docs/agent-public-restore-identity-design-20261205.zh-CN.md\",\n      \"indexBlob\": \"b123e649b162c8d862f2282eee73b7bdd316dad9\"\n    },\n    {\n      \"path\": \"docs/agent-public-restored-contract-20261205.zh-CN.md\",\n      \"indexBlob\": \"3017a0af3da5a7848f0b24c2daef7e3219ebed32\"\n    },\n    {\n      \"path\": \"docs/agent-public-schema-handover-20261206.zh-CN.md\",\n      \"indexBlob\": \"e798a0e70b6f3a3234b161a7f134d0cbece1d1b0\"\n    },\n    {\n      \"path\": \"docs/agent-public-source-revision-review-20261208.zh-CN.md\",\n      \"indexBlob\": \"85c2d15bbfa22346ed15667760385cc23aa6f60d\"\n    },\n    {\n      \"path\": \"docs/agent-public-versioned-backup-20261204.zh-CN.md\",\n      \"indexBlob\": \"6084dcc6f88bd0d08c8b3cc77b803d8763f37918\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-backup-contract-revisions-20261206.json\",\n      \"indexBlob\": \"58baf10f0b3badb3f28294737ad6917a403fb10d\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-broad-regression-followup-20261204.json\",\n      \"indexBlob\": \"ed16658bf5ebbf1fe06456aebef3bd3ac7e6870f\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-broad-regression-review-20261204.json\",\n      \"indexBlob\": \"00a93679308018e8613e200e6b2416e30f6beb05\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-controlled-handover-acceptance-20261205.json\",\n      \"indexBlob\": \"db7901a10faae46faf0467a7f5250c4eeff7cc57\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-controlled-handover-revisions-20261205.json\",\n      \"indexBlob\": \"da85a19e348e29d76b8ac6e48408fceeab46b384\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-current-full-restore-acceptance-20261207.json\",\n      \"indexBlob\": \"4c92f14df64874afc47c4b16f55cb0bdde8ee5a4\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-current-image-regression-acceptance-20261207.json\",\n      \"indexBlob\": \"0c6d75ceff5fbc8deac3f9960f9a27d7239fc449\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-first-adoption-fault-acceptance-20261207.json\",\n      \"indexBlob\": \"73d4373216b5ce6199e1f224676d75aa0116ca8b\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-first-adoption-handover-acceptance-20261207.json\",\n      \"indexBlob\": \"4c9c89d04afe84c5316c03ea8f9821971ba733c8\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-first-adoption-handover-verification-20261206.json\",\n      \"indexBlob\": \"a11643f5c146697a13b1e293d9c8a9140ee739c4\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-first-adoption-source-initialization-revisions-20261207.json\",\n      \"indexBlob\": \"6b0ac2cda7b7517ec2b7e8031b29a20e9bc4b3dd\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-full-restore-revisions-20261205.json\",\n      \"indexBlob\": \"67b1b2050ab7783edd6ca526178a6460fb1200c5\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-general-restore-acceptance-20261207.json\",\n      \"indexBlob\": \"a17cb7dad472343e151d4694919bc1eb53227157\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-general-restore-fixture-revisions-20261207.json\",\n      \"indexBlob\": \"06cbac02c9a0893abd3921f8bf46029171331ef4\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-guarded-compat-acceptance-20261205.json\",\n      \"indexBlob\": \"1374ce002ba9353e61e641f9bfb1c8bffffd750d\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-guarded-compat-revisions-20261205.json\",\n      \"indexBlob\": \"bddacb8ef388895df402ebb1514b3706d2c75c6f\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-historical-authority-fixture-20261204.json\",\n      \"indexBlob\": \"6135ae54881025e4776743f6dc43d53098cbf720\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-historical-source-revisions-acceptance-20261208.json\",\n      \"indexBlob\": \"5fb4bac056a0be36405c8b4371bc1a4f6a879793\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-host-window-acceptance-20261204.json\",\n      \"indexBlob\": \"f159408f3f25eeef6e25aab2ba66c9c0c842471e\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-host-window-revisions-20261204.json\",\n      \"indexBlob\": \"4ce17d14eb697b9143c860914eec4ef5d74b3ed6\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-legacy-backup-test-revisions-20261208.json\",\n      \"indexBlob\": \"16e31df7714380fd003ad9f82efc4137e1a11ad1\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-main-baseline-readonly-20261206.json\",\n      \"indexBlob\": \"0b54d88798b2b78aa18ff213d1ff3834c7e4d67f\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-manual-receive-recovery-acceptance-20261208.json\",\n      \"indexBlob\": \"b45bf80fa95ce37953d896cd7d96040ed98abe11\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-native-gateway-contract-revisions-20261206.json\",\n      \"indexBlob\": \"1b4b55ccfeacc309257da4fd54d209d03d9751d6\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-operational-audit-scope-followup-20261208.json\",\n      \"indexBlob\": \"c716b5ab3e1b5c020b4014023d722ea28a24b6e6\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-operational-audit-scope-revisions-20261208.json\",\n      \"indexBlob\": \"17f0605d81f540d7bf7c81d86d81716740386f8c\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-operational-compatibility-revisions-20261204.json\",\n      \"indexBlob\": \"cc20cb99eb77be79b9c04b1700ce45c6d28b5955\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-operational-dependency-audit-r11-20261208.json\",\n      \"indexBlob\": \"d5cfd16a92331d445e44e9a228bc3a3f76bb2dbc\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-operational-dependency-audit-r12-20261208.json\",\n      \"indexBlob\": \"4d1e9436ed560c70d45c1e07ac9587979a0c52c8\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-operational-dependency-audit-r15-20261208.json\",\n      \"indexBlob\": \"62e0a4e4be42826c2d359881b163b28ce5f723f2\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-operational-dependency-audit-r16-20261208.json\",\n      \"indexBlob\": \"a8fc790edb6911ccfc2eedae20d8a12c77433c77\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-operational-dependency-audit-r4-20261206.json\",\n      \"indexBlob\": \"e6fb0c5573ec8b1f61fcc86ea14edf25660a577b\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-operational-dependency-audit-r7-20261207.json\",\n      \"indexBlob\": \"2ad61f22f58a72ee2c6a099329a40e72146c42db\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-operational-dependency-audit-r8-20261207.json\",\n      \"indexBlob\": \"5da91d4664dddb212e2bb51c450766e78d4f4f11\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-operational-dependency-audit-r9-20261208.json\",\n      \"indexBlob\": \"9966d4c5451355ce5081152357d15ecc258f5395\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-operational-index-review-20261208.json\",\n      \"indexBlob\": \"dd4ddacb3ed655f0b7f2cb062b7eed4185d50282\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-operational-index-review-r2-20261208.json\",\n      \"indexBlob\": \"69e64c4233b110d493391fc23c7d48627d00718b\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-operator-boundary-review-r10-20261208.json\",\n      \"indexBlob\": \"637dfb5350a0df9d0bb9430aea3a2844322e8f84\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-operator-boundary-review-r3-20261207.json\",\n      \"indexBlob\": \"1b0b00c325821d142ed94a8a0e6823b60e576830\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-operator-boundary-review-r4-20261207.json\",\n      \"indexBlob\": \"0a5022a286edebd620d86ebac9e4a3d719b3417b\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-operator-boundary-review-r5-20261208.json\",\n      \"indexBlob\": \"ffe59f178bd5ba8d2064754436eb2b2c78652103\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-operator-boundary-review-r6-20261208.json\",\n      \"indexBlob\": \"b64bd517935fa9975600072a8cd05e09a19ff12e\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-operator-boundary-review-r7-20261208.json\",\n      \"indexBlob\": \"a6e234fc002736ab4382fc86b7d4f76e766fb31c\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-operator-boundary-review-r9-20261208.json\",\n      \"indexBlob\": \"5d54a1ce7f5ace850f6d1e42e2d3315d4f1b974a\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-production-spec.example.json\",\n      \"indexBlob\": \"ed4b366303d961f597b568ac5d67d7f85c4c5531\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-publication-fence-packaged-acceptance-20261204.json\",\n      \"indexBlob\": \"8829e7cb90705dbfab262caa290cc0de35fb14c4\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-qq-exact-quote-acceptance-20261207.json\",\n      \"indexBlob\": \"954e4c180d01f82c5d79ee4370775e38b2cb397f\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-qq-integration-verification-20261206.json\",\n      \"indexBlob\": \"a33ac9f4befcf0907713cc316c7d865b918925a1\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-qq-restore-acceptance-20261206.json\",\n      \"indexBlob\": \"baa2d69aac42a83d9ee9025aba3a7db22c24dfbc\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-recovery-contract-revisions-20261207.json\",\n      \"indexBlob\": \"8edf558831685cb858f0136e0d2058a322cea015\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-release-environment-revisions-20261207.json\",\n      \"indexBlob\": \"1b22f5ce9969df2779449471e3ef2567fea27cd1\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-release-execution-acceptance-20261207.json\",\n      \"indexBlob\": \"1ee398852559eebb9e030029e505a62d42bf1777\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-release-pending-upgrade-acceptance-20261208.json\",\n      \"indexBlob\": \"2fe4290f20b55fe9a2d8dd6c21317c352134daf5\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-release-plan-acceptance-20261207.json\",\n      \"indexBlob\": \"452c339e9c32fa1b1f58ff000c6697535ae1100e\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-release-preflight-acceptance-20261207.json\",\n      \"indexBlob\": \"d86c1ad87d5ccbf5b690b140f468dddb713ecee9\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-release-review-acceptance-20261204.json\",\n      \"indexBlob\": \"6b02a120383db67e634b040cd29fd2f65d11cf2c\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-remote-main-readonly-20261204.json\",\n      \"indexBlob\": \"50c9675a0013d6bfdf48ef13512e6943d3266578\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-replacement-profile-acceptance-20261205.json\",\n      \"indexBlob\": \"6070d61ae349ead0ec1ca760ab540a05f535cb03\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-replacement-profile-revisions-20261204.json\",\n      \"indexBlob\": \"f76975a2bedb3785ce95c140f873be9a2b9c54f3\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-restore-auth-revalidation-20261207.json\",\n      \"indexBlob\": \"b46437e1c42d0eaeb1a08b60b80a03ed292fa3f0\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-restore-diagnostic-acceptance-20261208.json\",\n      \"indexBlob\": \"6267e06baae6387019d918983006140813e01331\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-restore-extraction-20261207.json\",\n      \"indexBlob\": \"8fb5b3c89c995f0ac4db38d798f5afe25cf2bc15\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-restore-extraction-acceptance-20261207.json\",\n      \"indexBlob\": \"bbd816c63132107da3fc145651efcc8b25959983\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-restore-extraction-source-bindings-20261208.json\",\n      \"indexBlob\": \"4fcabb70f22d616d6d8b93eb1353743384e76eeb\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-restore-git-source-revisions-20261208.json\",\n      \"indexBlob\": \"20cec6dc9abe47708215b7e90bf98750c328d5c4\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-restore-operation-revisions-20261207.json\",\n      \"indexBlob\": \"cd50c4e65d99ee145871bfbfbe8fbb13c77c80c6\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-schema-handover-acceptance-20261206.json\",\n      \"indexBlob\": \"abdc4fe5b2cc2ac1864dbd775a892c1cc51a226a\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-schema-handover-revisions-20261206.json\",\n      \"indexBlob\": \"bb82ee5e30aa0ce06812aff4cc732d63946dc0a7\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-source-revision-audit-r4-20261208.json\",\n      \"indexBlob\": \"01fcd3a079f1e0ebf4e91f84aaa8f4590e21d6fa\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-versioned-backup-acceptance-20261204.json\",\n      \"indexBlob\": \"e37dbde85cce713a52e3fceb72e709aa01430793\"\n    },\n    {\n      \"path\": \"docs/releases/agent-public-versioned-backup-revisions-20261204.json\",\n      \"indexBlob\": \"ec287b4df4fa66e7f673c0557919569ce1372bee\"\n    },\n    {\n      \"path\": \"scripts/agent-production-baseline-readonly.cjs\",\n      \"indexBlob\": \"b03152783107dc85c0faf032eb7f7ea34ab5a1a2\"\n    },\n    {\n      \"path\": \"scripts/agent-public-backup-contract.mjs\",\n      \"indexBlob\": \"b3c5262c801ad2dbcddcb6eb97b926a733e8f552\"\n    },\n    {\n      \"path\": \"scripts/agent-public-controlled-handover.mjs\",\n      \"indexBlob\": \"878718825aa243da43b1ef79a74ff639089281a4\"\n    },\n    {\n      \"path\": \"scripts/agent-public-database-window.mjs\",\n      \"indexBlob\": \"3db85e02944896fea5301967c19bb373dc3c797c\"\n    },\n    {\n      \"path\": \"scripts/agent-public-host-barrier.mjs\",\n      \"indexBlob\": \"a62c9feff27c3324674c1381e8ad74c15eb9738b\"\n    },\n    {\n      \"path\": \"scripts/agent-public-logical-restore.mjs\",\n      \"indexBlob\": \"c21f6f3edb214460fe3929f1e56882f74e37b543\"\n    },\n    {\n      \"path\": \"scripts/agent-public-manual-receive-recovery.mjs\",\n      \"indexBlob\": \"aac50c7799d05e8d0cdfdbe62a5f3c1fa4d0f0d3\"\n    },\n    {\n      \"path\": \"scripts/agent-public-native-gateway-contract.mjs\",\n      \"indexBlob\": \"ad73102dfc6b0ac38c504dda8ee0b20e1a2ecf2c\"\n    },\n    {\n      \"path\": \"scripts/agent-public-release-common.mjs\",\n      \"indexBlob\": \"a13837e4b414966f2c4ff327d6269de1648d48ea\"\n    },\n    {\n      \"path\": \"scripts/agent-public-release-connections.mjs\",\n      \"indexBlob\": \"ed9ed3e485413ced8b8bfa1a5e7380420e717855\"\n    },\n    {\n      \"path\": \"scripts/agent-public-release-data-state.mjs\",\n      \"indexBlob\": \"cd2ff3e08193030ce044b1323628e9d89cae138b\"\n    },\n    {\n      \"path\": \"scripts/agent-public-release-driver.mjs\",\n      \"indexBlob\": \"440b548ba432d111ffee289ffaa283c85154017c\"\n    },\n    {\n      \"path\": \"scripts/agent-public-release-execute.mjs\",\n      \"indexBlob\": \"a316cc1656b791c776e3fcfde20055f8a2f2d1b2\"\n    },\n    {\n      \"path\": \"scripts/agent-public-release-plan.mjs\",\n      \"indexBlob\": \"08f82ed5b7af28f7677bc9d6ec06c2360f1b38e6\"\n    },\n    {\n      \"path\": \"scripts/agent-public-release-preflight.mjs\",\n      \"indexBlob\": \"e13f1314ac737bda52cacec5fe46970aaf9775b6\"\n    },\n    {\n      \"path\": \"scripts/agent-public-release-probe.mjs\",\n      \"indexBlob\": \"5ce16594766934174a9a091b9cbafe5d35a3e39a\"\n    },\n    {\n      \"path\": \"scripts/agent-public-release-readiness.mjs\",\n      \"indexBlob\": \"bf28a616ff3ac29e6bc80ede6b1171b3923dde28\"\n    },\n    {\n      \"path\": \"scripts/agent-public-release-references.mjs\",\n      \"indexBlob\": \"e3f1b2330f5016020c5bbc8f9cdba14314aaab2c\"\n    },\n    {\n      \"path\": \"scripts/agent-public-release-review.mjs\",\n      \"indexBlob\": \"d8b87f674f29241e0d4ec52feb38ecc922af61e3\"\n    },\n    {\n      \"path\": \"scripts/agent-public-replacement-profile.mjs\",\n      \"indexBlob\": \"3a58a52b3b31fa2016883262e8c6bd592b3941c3\"\n    },\n    {\n      \"path\": \"scripts/agent-public-restore-diagnostic.mjs\",\n      \"indexBlob\": \"cb6cae9302e74dee235ef9f1f86dbff577fbca1b\"\n    },\n    {\n      \"path\": \"scripts/agent-public-restore-evidence.mjs\",\n      \"indexBlob\": \"a7aee3c152509b2257b55a96830b267e37eee928\"\n    },\n    {\n      \"path\": \"scripts/agent-public-restore-io.mjs\",\n      \"indexBlob\": \"bea37150c8b8979971f88a7280bd7d391e39a45c\"\n    },\n    {\n      \"path\": \"scripts/agent-public-transport-observation.mjs\",\n      \"indexBlob\": \"d117501a436def1de0f18de13a50e705a3c37b40\"\n    },\n    {\n      \"path\": \"scripts/agent-public-versioned-backup.mjs\",\n      \"indexBlob\": \"6e0f340923d988fd6d6a1bd2cba47eae9939d20d\"\n    },\n    {\n      \"path\": \"scripts/agent-server-readonly-probe.cjs\",\n      \"indexBlob\": \"9e4084808ae247fc3096b98f8d46840ad2c67e3d\"\n    },\n    {\n      \"path\": \"scripts/audit-agent-public-operational-dependencies-local.mjs\",\n      \"indexBlob\": \"5e654dbd9ba3c89c6b7a11765b5ca7a08644b761\"\n    },\n    {\n      \"path\": \"scripts/build-agent-public-release-driver-local.mjs\",\n      \"indexBlob\": \"d4261b6451bf99af2360fd7f5c70e14d5b19b68c\"\n    },\n    {\n      \"path\": \"scripts/diagnose-agent-public-handover-data-local.mjs\",\n      \"indexBlob\": \"83a9186b055ae09d90ef4ac6c1043792eada18bc\"\n    },\n    {\n      \"path\": \"scripts/generate-agent-public-check-reference-local.mjs\",\n      \"indexBlob\": \"5383b8ea82fac395d427ef44eea4f5337fe062e7\"\n    },\n    {\n      \"path\": \"scripts/generate-agent-public-restore-release-local.mjs\",\n      \"indexBlob\": \"1849033c6f162997f6ec181372ff46373437922c\"\n    },\n    {\n      \"path\": \"scripts/review-agent-public-operator-boundary-local.mjs\",\n      \"indexBlob\": \"1d8cc0aa0368b645fa4d4144e860e846acc139ac\"\n    },\n    {\n      \"path\": \"scripts/verify-agent-public-application-handover-local.mjs\",\n      \"indexBlob\": \"29868ae1831cc4ab661efdd2cb0017e7d417dd4b\"\n    },\n    {\n      \"path\": \"scripts/verify-agent-public-audit-scope-local.mjs\",\n      \"indexBlob\": \"a711b2191073f03f455f32a0d6761102287ec010\"\n    },\n    {\n      \"path\": \"scripts/verify-agent-public-check-equivalence-local.mjs\",\n      \"indexBlob\": \"e12ebeacab4933e586389fb6a39941343f344e56\"\n    },\n    {\n      \"path\": \"scripts/verify-agent-public-common-read-lock-local.mjs\",\n      \"indexBlob\": \"971b6a50a3b65c2acba5abea49a20244ad02ed6c\"\n    },\n    {\n      \"path\": \"scripts/verify-agent-public-compatibility-regression-local.mjs\",\n      \"indexBlob\": \"e90770c0ab4f603f57af2a5e8673140d53a2bfc6\"\n    },\n    {\n      \"path\": \"scripts/verify-agent-public-controlled-handover-local.mjs\",\n      \"indexBlob\": \"18a94c95510db6369f1c8b2513f055cfc8921b7f\"\n    },\n    {\n      \"path\": \"scripts/verify-agent-public-database-window-local.mjs\",\n      \"indexBlob\": \"a9b90b4f3b8a7351115e1ff44eca1b5046aba477\"\n    },\n    {\n      \"path\": \"scripts/verify-agent-public-evolution-regression-local.mjs\",\n      \"indexBlob\": \"fdb8cfffac5456acd5e7de7f21688670500276b8\"\n    },\n    {\n      \"path\": \"scripts/verify-agent-public-full-restore-local.mjs\",\n      \"indexBlob\": \"7c84a20162004bc6c71012cfe66682ece9fbca9d\"\n    },\n    {\n      \"path\": \"scripts/verify-agent-public-guarded-compat-local.mjs\",\n      \"indexBlob\": \"cfc28a2f1fc5afe8e03dac06c49b4525fbdb497e\"\n    },\n    {\n      \"path\": \"scripts/verify-agent-public-host-barrier-local.mjs\",\n      \"indexBlob\": \"d88610f1e6c9d167aef6bff2aa96a4795b3ccac4\"\n    },\n    {\n      \"path\": \"scripts/verify-agent-public-publication-fence-local.mjs\",\n      \"indexBlob\": \"54e741d194d3046a58143d7cc656ce1085631690\"\n    },\n    {\n      \"path\": \"scripts/verify-agent-public-qq-integration-local.mjs\",\n      \"indexBlob\": \"dc27b9a09f43e7aac54c79b006fe188745cae3d3\"\n    },\n    {\n      \"path\": \"scripts/verify-agent-public-qq-restore-local.mjs\",\n      \"indexBlob\": \"bb2571f7e43e2b086837b1e84055faf2a4d8d8ed\"\n    },\n    {\n      \"path\": \"scripts/verify-agent-public-release-connections-local.mjs\",\n      \"indexBlob\": \"8242a63dbe08079d58fcc719d73bbfba3d79736f\"\n    },\n    {\n      \"path\": \"scripts/verify-agent-public-release-execution-local.mjs\",\n      \"indexBlob\": \"53a7ccd5c543866a1f9380e5dacd9aefac186bce\"\n    },\n    {\n      \"path\": \"scripts/verify-agent-public-release-plan-local.mjs\",\n      \"indexBlob\": \"e830c35aa462a100384952d20fd92dc2fe6599f6\"\n    },\n    {\n      \"path\": \"scripts/verify-agent-public-release-preflight-local.mjs\",\n      \"indexBlob\": \"2ec4f02af4d7ab6eacd20d7f49d2bce882e173ec\"\n    },\n    {\n      \"path\": \"scripts/verify-agent-public-release-review-local.mjs\",\n      \"indexBlob\": \"7c5ee15b2f13ee656db2190ec7d0bc24c52809c2\"\n    },\n    {\n      \"path\": \"scripts/verify-agent-public-release-upgrade-local.mjs\",\n      \"indexBlob\": \"249b7836a4a15f6a410e600a9e5a0e8753d1c4bf\"\n    },\n    {\n      \"path\": \"scripts/verify-agent-public-replacement-profile-local.mjs\",\n      \"indexBlob\": \"7e28fbe16a53d228e91ad3ffd7dd30e4ca63f83b\"\n    },\n    {\n      \"path\": \"scripts/verify-agent-public-restore-diagnostic-local.mjs\",\n      \"indexBlob\": \"1fc678b8fc9c105151c9bd3c0c609b50eeb7f566\"\n    },\n    {\n      \"path\": \"scripts/verify-agent-public-restore-extraction-local.mjs\",\n      \"indexBlob\": \"fca5dd11f0947b9fc3fc1c728c2ab5fb4f249cab\"\n    },\n    {\n      \"path\": \"scripts/verify-agent-public-restore-identity-local.mjs\",\n      \"indexBlob\": \"5eb329fcbd09dfbc25ad2515e8e1362c677c39df\"\n    },\n    {\n      \"path\": \"scripts/verify-agent-public-versioned-backup-local.mjs\",\n      \"indexBlob\": \"a9f6c0ecc5bcf6817b268d017177b218f83a9d5e\"\n    },\n    {\n      \"path\": \"tests/platform/agent-common-check-equivalence-db.test.mjs\",\n      \"indexBlob\": \"763cf53e230ef0f39b22442bdfc18aa9db6d79de\"\n    },\n    {\n      \"path\": \"tests/platform/agent-common-check-equivalence.test.mjs\",\n      \"indexBlob\": \"525fb3c17c92ee82991b72d73905a6322c852128\"\n    },\n    {\n      \"path\": \"tests/platform/agent-common-read-lock-db.test.mjs\",\n      \"indexBlob\": \"ca6c918a143e2b8d68e98fa704c7d79f1642ddac\"\n    },\n    {\n      \"path\": \"tests/platform/agent-common-read-lock.test.mjs\",\n      \"indexBlob\": \"a221660c887b48037f494ff9e6a522b209e19895\"\n    },\n    {\n      \"path\": \"tests/platform/agent-common-restore-identity-db.test.mjs\",\n      \"indexBlob\": \"6f71f209cd12d0a8041072a247731f58a0610954\"\n    },\n    {\n      \"path\": \"tests/platform/agent-common-restore-identity.test.mjs\",\n      \"indexBlob\": \"f1a027dde16a83a205a8579403582a6b7c5414f6\"\n    },\n    {\n      \"path\": \"tests/platform/agent-common-restore-release-generate.test.mjs\",\n      \"indexBlob\": \"87a6145d925ecd5c28feba4b5b7314320445cf61\"\n    },\n    {\n      \"path\": \"tests/platform/agent-production-entry-db.test.cjs\",\n      \"indexBlob\": \"ead803c81ccfcc84c9ab8e8b72e062b174eee505\"\n    },\n    {\n      \"path\": \"tests/platform/agent-public-auth-activity-proof.mjs\",\n      \"indexBlob\": \"3b1d26cef3d486295b32035c0bd4f34199d2b09c\"\n    },\n    {\n      \"path\": \"tests/platform/agent-public-auth-activity-proof.test.mjs\",\n      \"indexBlob\": \"ad404fc76fea7c5dc73bd98713232001686bff0f\"\n    },\n    {\n      \"path\": \"tests/platform/agent-public-check-reference.test.mjs\",\n      \"indexBlob\": \"2672c807d7b875a52d36c7dbb29df29466b72184\"\n    },\n    {\n      \"path\": \"tests/platform/agent-public-controlled-handover.test.mjs\",\n      \"indexBlob\": \"1a0669786e2ed3156156940003830d5a1e709a03\"\n    },\n    {\n      \"path\": \"tests/platform/agent-public-database-window-db.test.mjs\",\n      \"indexBlob\": \"c298f02a534cace6030724f3a495df0d406a5f54\"\n    },\n    {\n      \"path\": \"tests/platform/agent-public-guarded-compat-db.test.mjs\",\n      \"indexBlob\": \"7453fc7279d54ebe6d226841bd403e8d0c6a7b35\"\n    },\n    {\n      \"path\": \"tests/platform/agent-public-handover-fixture-flags.mjs\",\n      \"indexBlob\": \"5d985186bb3f35601acdfe12ac16dfd1ed8f3bd5\"\n    },\n    {\n      \"path\": \"tests/platform/agent-public-handover-fixture-flags.test.mjs\",\n      \"indexBlob\": \"05bdc5dfba4842916616eda2ddf8437ef92bfcc7\"\n    },\n    {\n      \"path\": \"tests/platform/agent-public-handover-source-fixture.mjs\",\n      \"indexBlob\": \"40279de5432ce5aefbd9004ab1520832792f8999\"\n    },\n    {\n      \"path\": \"tests/platform/agent-public-host-barrier.test.mjs\",\n      \"indexBlob\": \"2f440d489976d308191dcc274626ad98aa87ec66\"\n    },\n    {\n      \"path\": \"tests/platform/agent-public-logical-restore.test.mjs\",\n      \"indexBlob\": \"a29be9cc53b9f6a275b3e8f100ec37ea396e9b2e\"\n    },\n    {\n      \"path\": \"tests/platform/agent-public-manual-receive-recovery.test.mjs\",\n      \"indexBlob\": \"1522c644c07fb0526c4a2a656c011df86ee504fa\"\n    },\n    {\n      \"path\": \"tests/platform/agent-public-promotion-db.test.mjs\",\n      \"indexBlob\": \"abbfff56bb6cf5931710590759babbd570eb3266\"\n    },\n    {\n      \"path\": \"tests/platform/agent-public-publication-fence-db.test.cjs\",\n      \"indexBlob\": \"bd4110d6108908cba313436f883f93bb48416efc\"\n    },\n    {\n      \"path\": \"tests/platform/agent-public-qq-import-audit.mjs\",\n      \"indexBlob\": \"49608d6da2b84604798a14fa9779bff8c86f2f8a\"\n    },\n    {\n      \"path\": \"tests/platform/agent-public-qq-integration-fixture.mjs\",\n      \"indexBlob\": \"e12038e346fb78163962a5b8fdc43721cb3d200a\"\n    },\n    {\n      \"path\": \"tests/platform/agent-public-qq-integration-seed.mjs\",\n      \"indexBlob\": \"f0947b2b8ed2d8a3c20b1029989757516d047107\"\n    },\n    {\n      \"path\": \"tests/platform/agent-public-qq-restore-fixture.mjs\",\n      \"indexBlob\": \"f23f16e7205596b44779d2d49dbe65831f5942ef\"\n    },\n    {\n      \"path\": \"tests/platform/agent-public-release-common.test.mjs\",\n      \"indexBlob\": \"89eb1a658bc6d0bd8c2bcc5b11a7e4567e0fe078\"\n    },\n    {\n      \"path\": \"tests/platform/agent-public-release-connections.test.mjs\",\n      \"indexBlob\": \"213daf2b6a31a587989630701bf2d39d9efd0a16\"\n    },\n    {\n      \"path\": \"tests/platform/agent-public-release-driver.test.mjs\",\n      \"indexBlob\": \"8aba8537ea8f1766cce29ffcec3ace2050071e4c\"\n    },\n    {\n      \"path\": \"tests/platform/agent-public-release-native-fixture.mjs\",\n      \"indexBlob\": \"db3d54c5ba9bc4a43a5591184b5245d549bb26ec\"\n    },\n    {\n      \"path\": \"tests/platform/agent-public-release-preflight-db.test.mjs\",\n      \"indexBlob\": \"828b19e984c5417d9895fe1a16193651f17e01d0\"\n    },\n    {\n      \"path\": \"tests/platform/agent-public-release-preflight.test.mjs\",\n      \"indexBlob\": \"8efc7318bd44430715677283534b23cd39407e6b\"\n    },\n    {\n      \"path\": \"tests/platform/agent-public-release-probe.test.mjs\",\n      \"indexBlob\": \"20fa510181b665586b86833dcbed2758eebd886e\"\n    },\n    {\n      \"path\": \"tests/platform/agent-public-release-readiness.test.mjs\",\n      \"indexBlob\": \"65f8e9164636df5ea3d5ae773926937fa7b794e8\"\n    },\n    {\n      \"path\": \"tests/platform/agent-public-release-references.test.mjs\",\n      \"indexBlob\": \"fb03b7b33ac0c6b594db3f37f3ec4873b229b70f\"\n    },\n    {\n      \"path\": \"tests/platform/agent-public-release-review.test.mjs\",\n      \"indexBlob\": \"820b55cf4926bf4a3c40f5688fb7b7a8642bb632\"\n    },\n    {\n      \"path\": \"tests/platform/agent-public-release-upgrade-seed.mjs\",\n      \"indexBlob\": \"e843a8ccdc0354cd4dc7bf1e84dfe9922d00397d\"\n    },\n    {\n      \"path\": \"tests/platform/agent-public-replacement-profile.test.mjs\",\n      \"indexBlob\": \"6af7e9dc681a5c05cc23108aee43f28c58400f74\"\n    },\n    {\n      \"path\": \"tests/platform/agent-public-restore-diagnostic.test.mjs\",\n      \"indexBlob\": \"a4020eea84dc358ad20458160b4aca718e60b002\"\n    },\n    {\n      \"path\": \"tests/platform/agent-public-restore-evidence.test.mjs\",\n      \"indexBlob\": \"f3635142eeabb9efdd0ac3a112e078b22f02375d\"\n    },\n    {\n      \"path\": \"tests/platform/agent-public-restore-fixture.mjs\",\n      \"indexBlob\": \"a3be790872c82c934cfc64b168ee4325f82c2b6e\"\n    },\n    {\n      \"path\": \"tests/platform/agent-public-restore-operation.test.mjs\",\n      \"indexBlob\": \"1754220d2a42a834b33ceef5ec24835b4d833e12\"\n    },\n    {\n      \"path\": \"tests/platform/agent-public-transport-observation.test.mjs\",\n      \"indexBlob\": \"24460ab06cbe0cc824873be00f6424d5f15fa841\"\n    },\n    {\n      \"path\": \"tests/platform/agent-public-unadopted-legacy-fixture.mjs\",\n      \"indexBlob\": \"262cc02933e602fbb9d704c0d62fc368a5b4582f\"\n    },\n    {\n      \"path\": \"tests/platform/agent-public-versioned-backup.test.mjs\",\n      \"indexBlob\": \"b58697be550c4fbac87ebd98ccadd77c8d782f9e\"\n    },\n    {\n      \"path\": \"tests/platform/fixtures/researcher-qa/qa-gateway-control-v1.json\",\n      \"indexBlob\": \"ea1ec2b31de5380ca69ed9576b3ce2180e8717c8\"\n    },\n    {\n      \"path\": \"tests/platform/fixtures/researcher-qa/qa-gateway-v1.json\",\n      \"indexBlob\": \"c5e58c2fb7370eb79eede94ab532607b82d7f508\"\n    },\n    {\n      \"path\": \"tests/platform/support/agent-production-permission-cases.cjs\",\n      \"indexBlob\": \"984ce09a46324cf935f29d48c8c535eab6199abb\"\n    }\n  ],\n  \"sourceRevisionDoesNotAdmitNewFiles\": true,\n  \"readyToMerge\": false,\n  \"readyToDeploy\": false,\n  \"onlineTouched\": false\n}\n",
+  "files": [
+    {
+      "path": "docs/agent-public-compatibility-qa-20261208.zh-CN.md",
+      "role": "review-document",
+      "indexBlob": "dd8defe0633e134a30574b8412a1dd9d531883b3",
+      "lfSha256": "d03ed0d449eb87dfc7bb19ea7ace185faba0d038b381826f071f082a8e647014",
+      "review": "Human review narrative for an explicitly retained public component. Its statements and caveats are preserved as documentation; the file cannot authorize execution or grant runtime/test acceptance."
+    },
+    {
+      "path": "docs/agent-public-controlled-handover-20261205.zh-CN.md",
+      "role": "review-document",
+      "indexBlob": "dcb8e7ab680d71a3b800702aeca5d9e11128c98a",
+      "lfSha256": "f010fbb4731fc4c6933dcf0494353494bca2c8a7bad9b886b361a9097af0d1f3",
+      "review": "Human review narrative for an explicitly retained public component. Its statements and caveats are preserved as documentation; the file cannot authorize execution or grant runtime/test acceptance."
+    },
+    {
+      "path": "docs/agent-public-cutover-protocol-20261204.zh-CN.md",
+      "role": "review-document",
+      "indexBlob": "e9b55476d46fb7aacfee9c6a42ea7fc14a04d199",
+      "lfSha256": "bf746b4c6df13fd6b30e4768c31ba866db4dd383571a4c5e0467e38a54085246",
+      "review": "Human review narrative for an explicitly retained public component. Its statements and caveats are preserved as documentation; the file cannot authorize execution or grant runtime/test acceptance."
+    },
+    {
+      "path": "docs/agent-public-full-restore-20261206.zh-CN.md",
+      "role": "review-document",
+      "indexBlob": "80ff5463f0134dc4149ff7a438f492b0cfb4209e",
+      "lfSha256": "89c61f71e7adf038a33dde7a1eda69245bccc10b0988e5dc0f2a8281f5a0b40f",
+      "review": "Human review narrative for an explicitly retained public component. Its statements and caveats are preserved as documentation; the file cannot authorize execution or grant runtime/test acceptance."
+    },
+    {
+      "path": "docs/agent-public-guarded-compat-20261205.zh-CN.md",
+      "role": "review-document",
+      "indexBlob": "654eafbae020d3d25d3049a6496f55471ba71142",
+      "lfSha256": "a1607cb357cd9f5fba04b96d690afb875673e428c1adaba432c58e25c1a5b235",
+      "review": "Human review narrative for an explicitly retained public component. Its statements and caveats are preserved as documentation; the file cannot authorize execution or grant runtime/test acceptance."
+    },
+    {
+      "path": "docs/agent-public-host-window-20261204.zh-CN.md",
+      "role": "review-document",
+      "indexBlob": "719bde8542aeda7b7d4f0e48a73ddfa8f382971e",
+      "lfSha256": "c01adef1d58aff040e04296e9281280d60c838f4434a3b02d8907c91344d1c4f",
+      "review": "Human review narrative for an explicitly retained public component. Its statements and caveats are preserved as documentation; the file cannot authorize execution or grant runtime/test acceptance."
+    },
+    {
+      "path": "docs/agent-public-manual-receive-recovery-20261208.zh-CN.md",
+      "role": "review-document",
+      "indexBlob": "e38524aa48d8daa54ba095d882ddacd3991eb266",
+      "lfSha256": "8bbdf487d7a3f490cf9097f6df88b0b07aa2b1d75ee9280a98738e0f112b192c",
+      "review": "Human review narrative for an explicitly retained public component. Its statements and caveats are preserved as documentation; the file cannot authorize execution or grant runtime/test acceptance."
+    },
+    {
+      "path": "docs/agent-public-operational-contracts-20261206.zh-CN.md",
+      "role": "review-document",
+      "indexBlob": "cb0abba03243ffad54740569b2ca91d14c4fb04a",
+      "lfSha256": "ee3199d4ceb3e3cb320ae2fbf39c77b365211809e1d5b6c0a7e90b445597941c",
+      "review": "Human review narrative for an explicitly retained public component. Its statements and caveats are preserved as documentation; the file cannot authorize execution or grant runtime/test acceptance."
+    },
+    {
+      "path": "docs/agent-public-promotion-20261204.zh-CN.md",
+      "role": "review-document",
+      "indexBlob": "a6029641d3b81a99f0643e4994e58833c0777c83",
+      "lfSha256": "a121beea0e9e16b3302dec082a3fea6f30f53505464ea6f90b6ad9f7a2e457ff",
+      "review": "Human review narrative for an explicitly retained public component. Its statements and caveats are preserved as documentation; the file cannot authorize execution or grant runtime/test acceptance."
+    },
+    {
+      "path": "docs/agent-public-publication-fence-20261204.zh-CN.md",
+      "role": "review-document",
+      "indexBlob": "bfc3093f2859a32578e94891f31870f749de6550",
+      "lfSha256": "6af0567a54688b8a4f963c6c2658d1bab3bf95056ac93f477db446511ebcfdb0",
+      "review": "Human review narrative for an explicitly retained public component. Its statements and caveats are preserved as documentation; the file cannot authorize execution or grant runtime/test acceptance."
+    },
+    {
+      "path": "docs/agent-public-qq-integration-20261206.zh-CN.md",
+      "role": "review-document",
+      "indexBlob": "ab6d3989e3f7b038cee26593773599941bc893fa",
+      "lfSha256": "eb1ca1eeb6feb9c4a7a89640bb8cd6ed893a48c35284c9d2da26658e339a1198",
+      "review": "Human review narrative for an explicitly retained public component. Its statements and caveats are preserved as documentation; the file cannot authorize execution or grant runtime/test acceptance."
+    },
+    {
+      "path": "docs/agent-public-release-execution-20261207.zh-CN.md",
+      "role": "review-document",
+      "indexBlob": "a1a23e39fccb1acc8f1ef881023524ac3614ad94",
+      "lfSha256": "6bf692a945a32110f9e12a53f41c160aaa1343ebcf6d3be288cc8a06fd2a92c7",
+      "review": "Human review narrative for an explicitly retained public component. Its statements and caveats are preserved as documentation; the file cannot authorize execution or grant runtime/test acceptance."
+    },
+    {
+      "path": "docs/agent-public-release-plan-20261207.zh-CN.md",
+      "role": "review-document",
+      "indexBlob": "37c6bbd8b409328da047e082dc4693173ca84530",
+      "lfSha256": "04ce577ea5643a33675ae3323d9e5fda4387ae04b9286b6af7f34b38a7817038",
+      "review": "Human review narrative for an explicitly retained public component. Its statements and caveats are preserved as documentation; the file cannot authorize execution or grant runtime/test acceptance."
+    },
+    {
+      "path": "docs/agent-public-release-preflight-20261207.zh-CN.md",
+      "role": "review-document",
+      "indexBlob": "8264159aee28a821ad6ed7a17c6175decbfb2d2c",
+      "lfSha256": "1ce9f00673fa8b239a7584177d33836d2127c6dc716c186357ea0541035bffdd",
+      "review": "Human review narrative for an explicitly retained public component. Its statements and caveats are preserved as documentation; the file cannot authorize execution or grant runtime/test acceptance."
+    },
+    {
+      "path": "docs/agent-public-release-review-20261204.zh-CN.md",
+      "role": "review-document",
+      "indexBlob": "28fead5a4a15582d20a9d1118b7795aa53b424a9",
+      "lfSha256": "480130e7204e4758ace52c02d8b1e8d3a71834516097b41de8b0ecfcdabfd53a",
+      "review": "Human review narrative for an explicitly retained public component. Its statements and caveats are preserved as documentation; the file cannot authorize execution or grant runtime/test acceptance."
+    },
+    {
+      "path": "docs/agent-public-remaining-work-20261206.zh-CN.md",
+      "role": "review-document",
+      "indexBlob": "bfd04105394d7bbd0e1b17e390428ca3f89c36ad",
+      "lfSha256": "6c6eac06134a92f54ee94aa79a00ae13bc848a356c8ee11206ccb4ccab843af2",
+      "documentRevision": {
+        "previousIndexBlob": "a8b712c70e5371ebb8f8eacbec2e9632e8ebcfe2",
+        "lfSha256": "6c6eac06134a92f54ee94aa79a00ae13bc848a356c8ee11206ccb4ccab843af2",
+        "review": "Only the current remaining-work and provenance review narrative is updated after the fixed inventory snapshot; no acceptance result is promoted."
+      },
+      "review": "Human review narrative for an explicitly retained public component. Its statements and caveats are preserved as documentation; the file cannot authorize execution or grant runtime/test acceptance."
+    },
+    {
+      "path": "docs/agent-public-replacement-profile-20261205.zh-CN.md",
+      "role": "review-document",
+      "indexBlob": "761e981cd677c074eb699950df2a635eec34b183",
+      "lfSha256": "038815f5180a2edfd118fc88a9fdadee1089a7f2412d01c896e1ec8f0b5ce1cf",
+      "review": "Human review narrative for an explicitly retained public component. Its statements and caveats are preserved as documentation; the file cannot authorize execution or grant runtime/test acceptance."
+    },
+    {
+      "path": "docs/agent-public-restore-diagnostic-20261208.zh-CN.md",
+      "role": "review-document",
+      "indexBlob": "649d921d8e6ee4298c63f0bf552575a3c24d1fc9",
+      "lfSha256": "4afc020cccc2533ad03c7d77941888f649d128b50c0f9a72913834b356433dc7",
+      "review": "Human review narrative for an explicitly retained public component. Its statements and caveats are preserved as documentation; the file cannot authorize execution or grant runtime/test acceptance."
+    },
+    {
+      "path": "docs/agent-public-restore-identity-design-20261205.zh-CN.md",
+      "role": "review-document",
+      "indexBlob": "b123e649b162c8d862f2282eee73b7bdd316dad9",
+      "lfSha256": "cb282c98f186fba1ef73cc46e1aa5d336036c4d3cc615354352b37905171be98",
+      "review": "Human review narrative for an explicitly retained public component. Its statements and caveats are preserved as documentation; the file cannot authorize execution or grant runtime/test acceptance."
+    },
+    {
+      "path": "docs/agent-public-restored-contract-20261205.zh-CN.md",
+      "role": "review-document",
+      "indexBlob": "3017a0af3da5a7848f0b24c2daef7e3219ebed32",
+      "lfSha256": "26016ce36823832544ceed2874f82d5422b0aea25bc12645a18acd183fa008eb",
+      "review": "Human review narrative for an explicitly retained public component. Its statements and caveats are preserved as documentation; the file cannot authorize execution or grant runtime/test acceptance."
+    },
+    {
+      "path": "docs/agent-public-schema-handover-20261206.zh-CN.md",
+      "role": "review-document",
+      "indexBlob": "e798a0e70b6f3a3234b161a7f134d0cbece1d1b0",
+      "lfSha256": "d9d020d4567359024d4d8013c4ab8b5372706fb6b812977ff584ae1f25afbec0",
+      "review": "Human review narrative for an explicitly retained public component. Its statements and caveats are preserved as documentation; the file cannot authorize execution or grant runtime/test acceptance."
+    },
+    {
+      "path": "docs/agent-public-source-revision-review-20261208.zh-CN.md",
+      "role": "review-document",
+      "indexBlob": "3c9af095bcd834c09c489078464a3d0342d6c89f",
+      "lfSha256": "1539b64926c2d520f37aeb03241f2794c8bec23b1df030477abd4b681622046a",
+      "documentRevision": {
+        "previousIndexBlob": "85c2d15bbfa22346ed15667760385cc23aa6f60d",
+        "lfSha256": "1539b64926c2d520f37aeb03241f2794c8bec23b1df030477abd4b681622046a",
+        "review": "Only the current remaining-work and provenance review narrative is updated after the fixed inventory snapshot; no acceptance result is promoted."
+      },
+      "review": "Human review narrative for an explicitly retained public component. Its statements and caveats are preserved as documentation; the file cannot authorize execution or grant runtime/test acceptance."
+    },
+    {
+      "path": "docs/agent-public-versioned-backup-20261204.zh-CN.md",
+      "role": "review-document",
+      "indexBlob": "6084dcc6f88bd0d08c8b3cc77b803d8763f37918",
+      "lfSha256": "c67a204c09f97f206228a59df9ecb358240f7e0eaf51e49b65a4f6f8beb904dc",
+      "review": "Human review narrative for an explicitly retained public component. Its statements and caveats are preserved as documentation; the file cannot authorize execution or grant runtime/test acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-backup-contract-revisions-20261206.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "58baf10f0b3badb3f28294737ad6917a403fb10d",
+      "lfSha256": "eaf6032dcb4b1fd08d84e0d32cb53d516767e26eec8dd1d9bc5a6322b70f1758",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-broad-regression-followup-20261204.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "ed16658bf5ebbf1fe06456aebef3bd3ac7e6870f",
+      "lfSha256": "d3fb461c25a144ff4d2f2da6a66f2babec34cd04a4719378a11b1867aa25e1c8",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-broad-regression-review-20261204.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "00a93679308018e8613e200e6b2416e30f6beb05",
+      "lfSha256": "953c2dcd52ac0fe41c5fd5cc21ca7771d63614f3081346855aaf29b60c72ef20",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-controlled-handover-acceptance-20261205.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "db7901a10faae46faf0467a7f5250c4eeff7cc57",
+      "lfSha256": "0cd6509349bf5e38a57ed8b689ff49ee201b284edd67b7f595f7973e02bb463a",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-controlled-handover-revisions-20261205.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "da85a19e348e29d76b8ac6e48408fceeab46b384",
+      "lfSha256": "c739f85d3f4a21629d68391525d7c30aeacce6eac1221a96af4d3fe05757bffd",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-current-full-restore-acceptance-20261207.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "4c92f14df64874afc47c4b16f55cb0bdde8ee5a4",
+      "lfSha256": "e10beb57474b0396287bfd0726bf0b00a84da58f33b5269f9e4da0cb9d9b81d6",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-current-image-regression-acceptance-20261207.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "0c6d75ceff5fbc8deac3f9960f9a27d7239fc449",
+      "lfSha256": "9af41925997cd31b5eee6c7ef46c1b96b44091c6be630c1bbd038540c482f7bc",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-first-adoption-fault-acceptance-20261207.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "73d4373216b5ce6199e1f224676d75aa0116ca8b",
+      "lfSha256": "e1ddd8870d4c03359c434d975a84375bf953477221bb4d971fec15726e67133d",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-first-adoption-handover-acceptance-20261207.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "4c9c89d04afe84c5316c03ea8f9821971ba733c8",
+      "lfSha256": "7ec8516d6fb32c2f011f62b7437ca0aa19fdb70368486d5cd72d7983df1ffd48",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-first-adoption-handover-verification-20261206.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "a11643f5c146697a13b1e293d9c8a9140ee739c4",
+      "lfSha256": "4efb1aeb69ba9015cb41286974560eff28a5d24d71d7bedccb8213c90f2de241",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-first-adoption-source-initialization-revisions-20261207.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "6b0ac2cda7b7517ec2b7e8031b29a20e9bc4b3dd",
+      "lfSha256": "377b82b31fe9efdc3873acfa9dcdf3dfe69ca0326c837c3a0dc00008525360f6",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-full-restore-revisions-20261205.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "67b1b2050ab7783edd6ca526178a6460fb1200c5",
+      "lfSha256": "99bab2b9c376765a14b5d6325bdae21945720dd86cfd9d6a45467d58e38fd70a",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-general-restore-acceptance-20261207.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "a17cb7dad472343e151d4694919bc1eb53227157",
+      "lfSha256": "534ec9e39c9d7d4177e529be0e18e7943432b2b76a498e08923a4e58f1d3d634",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-general-restore-fixture-revisions-20261207.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "06cbac02c9a0893abd3921f8bf46029171331ef4",
+      "lfSha256": "4064746546d9f9a591b4c5ee02c21df45a747b967118b842add0d5e97fcbd16e",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-guarded-compat-acceptance-20261205.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "1374ce002ba9353e61e641f9bfb1c8bffffd750d",
+      "lfSha256": "b3f7d793a50128802712e49107e25c5dc9d251f0078427221d7d1500a482d20a",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-guarded-compat-revisions-20261205.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "bddacb8ef388895df402ebb1514b3706d2c75c6f",
+      "lfSha256": "814282575b6998848eee38894dd00fb1a67f017a20c5abdbab531c637a0df896",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-historical-authority-fixture-20261204.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "6135ae54881025e4776743f6dc43d53098cbf720",
+      "lfSha256": "eb87c36ec1684a92dd7797adfbb69e67bf37392a8b7958cc7b4af05ba440bb26",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-historical-source-revisions-acceptance-20261208.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "5fb4bac056a0be36405c8b4371bc1a4f6a879793",
+      "lfSha256": "053f501e0e5fb9d053244958424018eaa8abc21d62b6102dd397c21e964ee585",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-host-window-acceptance-20261204.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "f159408f3f25eeef6e25aab2ba66c9c0c842471e",
+      "lfSha256": "62df4eacffcebc0e8f2bbcbf8f86f4c96e378c696166ab1080c65575c1e911dc",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-host-window-revisions-20261204.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "4ce17d14eb697b9143c860914eec4ef5d74b3ed6",
+      "lfSha256": "b5dfa99511d8f11b978fb8919160b58d6322b376cfd7268f10d000274295af5a",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-legacy-backup-test-revisions-20261208.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "16e31df7714380fd003ad9f82efc4137e1a11ad1",
+      "lfSha256": "1791f15b2b9b84238ecd3b7a2c58985d635c8ffc24b4aa3aca0c1a28f60cf0a8",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-main-baseline-readonly-20261206.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "0b54d88798b2b78aa18ff213d1ff3834c7e4d67f",
+      "lfSha256": "e2776b51969884c3f70d2fac686ad5b2182d50e21f7259780bb7b9f20fea053e",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-manual-receive-recovery-acceptance-20261208.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "b45bf80fa95ce37953d896cd7d96040ed98abe11",
+      "lfSha256": "3400cfbac93a647895130748f359bd25b2868f24b987b39587fa87258a21283b",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-native-gateway-contract-revisions-20261206.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "1b4b55ccfeacc309257da4fd54d209d03d9751d6",
+      "lfSha256": "a7f604b849d08d8a8b882078e3f3ad0d4727027ffcb241301bcc08f36606c308",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-operational-audit-scope-followup-20261208.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "c716b5ab3e1b5c020b4014023d722ea28a24b6e6",
+      "lfSha256": "c9f5bc922dfdfbfa0f92e7a86902d2048bff0958909d05fe34a9856e4d204dc9",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-operational-audit-scope-revisions-20261208.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "17f0605d81f540d7bf7c81d86d81716740386f8c",
+      "lfSha256": "46161f27a867e941d4a7726a897ff90dcb09d214a90ad0d5bacc5d517209ec34",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-operational-compatibility-revisions-20261204.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "cc20cb99eb77be79b9c04b1700ce45c6d28b5955",
+      "lfSha256": "1db4a252923c3a9e22c350557d83b155e0fd8d9cfd7f3e6256b0aae6a266c33d",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-operational-dependency-audit-r11-20261208.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "d5cfd16a92331d445e44e9a228bc3a3f76bb2dbc",
+      "lfSha256": "7919a25cc3138fae57e1416190c6699db8f432a2b5f58462299d6134bc06d227",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-operational-dependency-audit-r12-20261208.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "4d1e9436ed560c70d45c1e07ac9587979a0c52c8",
+      "lfSha256": "cf90d91c5d661ffba7bd8bc302cccf90734e47b30481799ee24105b8bcacee06",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-operational-dependency-audit-r15-20261208.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "62e0a4e4be42826c2d359881b163b28ce5f723f2",
+      "lfSha256": "d1499e6a810c1f69fd1fc72d58823952ee95ad3fd6e22f9096f18b46a8f19b2c",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-operational-dependency-audit-r16-20261208.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "a8fc790edb6911ccfc2eedae20d8a12c77433c77",
+      "lfSha256": "183d204c185610db1213e3a73fa1c86090cb35b9e96ba21a8407a6e210f47ff4",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-operational-dependency-audit-r4-20261206.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "e6fb0c5573ec8b1f61fcc86ea14edf25660a577b",
+      "lfSha256": "4781d09f0bfaa40f0ecc0cbbc570a5c5aa8f06bb3832b0a7a5ba6a98e7ec9966",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-operational-dependency-audit-r7-20261207.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "2ad61f22f58a72ee2c6a099329a40e72146c42db",
+      "lfSha256": "7af3024fd5c50c6411584fb3c9df77116a17000882533bc2349bbf3769c63b7f",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-operational-dependency-audit-r8-20261207.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "5da91d4664dddb212e2bb51c450766e78d4f4f11",
+      "lfSha256": "27acc9ecd6cc2333e1c6b7ccdb1286d1757351ed0b537c37ffac31fd38ea295e",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-operational-dependency-audit-r9-20261208.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "9966d4c5451355ce5081152357d15ecc258f5395",
+      "lfSha256": "4daa2847c546de452b0479dbd6f13d70c2a4afa531294e084040a651677cf21c",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-operational-index-review-20261208.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "dd4ddacb3ed655f0b7f2cb062b7eed4185d50282",
+      "lfSha256": "f23ad8bf2195b90fd026e9227801c71a96fdee9bce016950f05bf4e34cc4d699",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-operational-index-review-r2-20261208.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "69e64c4233b110d493391fc23c7d48627d00718b",
+      "lfSha256": "c3febb13511621ed930b0fbbbec66e11a7df8ddb991e31e97addc6424ae06148",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-operator-boundary-review-r10-20261208.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "637dfb5350a0df9d0bb9430aea3a2844322e8f84",
+      "lfSha256": "9d05a77bc54dfdb3ddc71e2fa6a46cbb155d09a41b11b84fe8dd877a10d96c17",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-operator-boundary-review-r3-20261207.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "1b0b00c325821d142ed94a8a0e6823b60e576830",
+      "lfSha256": "5c01176716a3b33bd388b903a6a2fa52739813fea1c75f6d8b70eb232c57a31b",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-operator-boundary-review-r4-20261207.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "0a5022a286edebd620d86ebac9e4a3d719b3417b",
+      "lfSha256": "af1d013dc4db7dab03909f8c4463e5ec955833fbea0a071a31ad8958e0e59024",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-operator-boundary-review-r5-20261208.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "ffe59f178bd5ba8d2064754436eb2b2c78652103",
+      "lfSha256": "77e9494d2e0f536e161bc1b0d0dc73ce82ca765cdcc5600887f81455d695869a",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-operator-boundary-review-r6-20261208.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "b64bd517935fa9975600072a8cd05e09a19ff12e",
+      "lfSha256": "ef8d3fdeeee8c2169a5130fb3ca144734bea38fffa93f3f0b482c9250abdfe04",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-operator-boundary-review-r7-20261208.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "a6e234fc002736ab4382fc86b7d4f76e766fb31c",
+      "lfSha256": "a52cff6a75c821801bb85d32b241a82f92a264e2da0886822143f65293652a44",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-operator-boundary-review-r9-20261208.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "5d54a1ce7f5ace850f6d1e42e2d3315d4f1b974a",
+      "lfSha256": "4afdd1d72944dee3cdafa60a21a8f422ae6f7a0754bf83f70bbda3b55a40c8fc",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-production-spec.example.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "ed4b366303d961f597b568ac5d67d7f85c4c5531",
+      "lfSha256": "f260a93bec575f569ccb814004bcd4b9c1f1a5a7ece21f575ce4192523dd07bd",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-publication-fence-packaged-acceptance-20261204.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "8829e7cb90705dbfab262caa290cc0de35fb14c4",
+      "lfSha256": "53dfd1ed7b1dd5a199dced3fde167933eb149ab83fc3acd7e642b82770bae0ec",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-qq-exact-quote-acceptance-20261207.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "954e4c180d01f82c5d79ee4370775e38b2cb397f",
+      "lfSha256": "0f5b58f322172493f2e850c07b5fbda3200d47452794864ea2738c049e5cf230",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-qq-integration-verification-20261206.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "a33ac9f4befcf0907713cc316c7d865b918925a1",
+      "lfSha256": "2027632d77e95f39a1b96ad3df463a254e5b0be61b647d4162b06c8858471f3d",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-qq-restore-acceptance-20261206.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "baa2d69aac42a83d9ee9025aba3a7db22c24dfbc",
+      "lfSha256": "5c0660d3e53f848cefbc5beef6b821393fd1b6eb4b2b33afa9ee47a1535894a8",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-recovery-contract-revisions-20261207.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "8edf558831685cb858f0136e0d2058a322cea015",
+      "lfSha256": "4e284fda1b9a4b3e67fb999026c505fa1f747fa83ec137ef664f77a769438c6c",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-release-environment-revisions-20261207.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "1b22f5ce9969df2779449471e3ef2567fea27cd1",
+      "lfSha256": "ae9dc93779c5db946dfd6c09c9c7242bcf58a88bd441c4f032909ff5852c1063",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-release-execution-acceptance-20261207.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "1ee398852559eebb9e030029e505a62d42bf1777",
+      "lfSha256": "2acb110533d56c790912865b91e1dff92d520543290b3e1a2381c61af0711d7e",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-release-pending-upgrade-acceptance-20261208.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "2fe4290f20b55fe9a2d8dd6c21317c352134daf5",
+      "lfSha256": "bd2b768c6b4946b047acaa778fa7d6c58887692a72c590592958a7d7e4f34629",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-release-plan-acceptance-20261207.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "452c339e9c32fa1b1f58ff000c6697535ae1100e",
+      "lfSha256": "79146cbb85487a62937028a488d08516f3f6669cea8169f6cc0053fab554c98e",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-release-preflight-acceptance-20261207.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "d86c1ad87d5ccbf5b690b140f468dddb713ecee9",
+      "lfSha256": "3d8536fb959c582eee3861372f8f480d5c11a62b865b13735fe8ca8ac8bf0c5d",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-release-review-acceptance-20261204.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "6b02a120383db67e634b040cd29fd2f65d11cf2c",
+      "lfSha256": "1a88e8371344d31f01eafa7db04bf57303e53fc193f7d9014f288511567dc5cd",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-remote-main-readonly-20261204.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "50c9675a0013d6bfdf48ef13512e6943d3266578",
+      "lfSha256": "5f6ed70acf5cf07f94ce1eb9315b0ba3af5532a3ea44cc88ad8abc2f8d6a118c",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-replacement-profile-acceptance-20261205.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "6070d61ae349ead0ec1ca760ab540a05f535cb03",
+      "lfSha256": "d0f1f96e043638c40eeb43489c1aaa2942cb36207bcbba1c05cccab58e072225",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-replacement-profile-revisions-20261204.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "f76975a2bedb3785ce95c140f873be9a2b9c54f3",
+      "lfSha256": "2ded37cb8d56459db0b41ceed10d3134c1616f461fe470abd851a47b96e5150f",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-restore-auth-revalidation-20261207.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "b46437e1c42d0eaeb1a08b60b80a03ed292fa3f0",
+      "lfSha256": "5896e6e0d3f4375bb3b83b503910d9eb9ee45d3d32da031e34c306d1521e570b",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-restore-diagnostic-acceptance-20261208.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "6267e06baae6387019d918983006140813e01331",
+      "lfSha256": "e08e43e589bcaf4927023e0f24eca8d2e72802100a349d27e15cf43cb50c582b",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-restore-extraction-20261207.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "8fb5b3c89c995f0ac4db38d798f5afe25cf2bc15",
+      "lfSha256": "b0044d876872abff6b8e37311f01fdc25c95b7718590febf5c435101973fe8e2",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-restore-extraction-acceptance-20261207.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "bbd816c63132107da3fc145651efcc8b25959983",
+      "lfSha256": "d089b8edd70819092a24179406d23232a1b4bb037abd9dcf996a57ed8de4abde",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-restore-extraction-source-bindings-20261208.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "4fcabb70f22d616d6d8b93eb1353743384e76eeb",
+      "lfSha256": "3a243d9efb98eae1404bf00b1190cbf378bfe783d6cdab884a34c04bbe61ea8b",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-restore-git-source-revisions-20261208.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "20cec6dc9abe47708215b7e90bf98750c328d5c4",
+      "lfSha256": "56e222f910377b4b8d501edf79d27201fa9e740b8c0c37a69dcebfbb0c748143",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-restore-operation-revisions-20261207.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "cd50c4e65d99ee145871bfbfbe8fbb13c77c80c6",
+      "lfSha256": "d562be43aa2e40bd95e69f6321281f636af888d2f9054901b5466c49de98afd6",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-schema-handover-acceptance-20261206.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "abdc4fe5b2cc2ac1864dbd775a892c1cc51a226a",
+      "lfSha256": "5047aba4b61495ab4fa832106ebbed30f6cec25a8f8d87d6caa4e1347f137512",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-schema-handover-revisions-20261206.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "bb82ee5e30aa0ce06812aff4cc732d63946dc0a7",
+      "lfSha256": "04618ca35418ff2652f4614b1d3a9adf5f7711bcafe49e37e6854eabad944ffa",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-source-revision-audit-r4-20261208.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "01fcd3a079f1e0ebf4e91f84aaa8f4590e21d6fa",
+      "lfSha256": "71d6bb7ca15357fb5be19f671bef8cc7ef78f7fd705b9a7715c2988deebba978",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-versioned-backup-acceptance-20261204.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "e37dbde85cce713a52e3fceb72e709aa01430793",
+      "lfSha256": "f99f5321fa9dad673811729c3a2ffd64b7dcf560bcb0a4af7be335b810c8e74c",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "docs/releases/agent-public-versioned-backup-revisions-20261204.json",
+      "role": "evidence-or-reference",
+      "indexBlob": "ec287b4df4fa66e7f673c0557919569ce1372bee",
+      "lfSha256": "66389766da36fd19d7be783996acfb2c126e60d8db6d2ae1a32eaabf14233ed0",
+      "review": "Existing component evidence, historical failed attempt, diagnostic inventory or inert reference data. Preserve its original result and scope; file admission does not convert a pending/failed result into acceptance."
+    },
+    {
+      "path": "scripts/agent-production-baseline-readonly.cjs",
+      "role": "reviewed-readonly-projection",
+      "indexBlob": "b03152783107dc85c0faf032eb7f7ea34ab5a1a2",
+      "lfSha256": "2348416ef1da0c88223c4e856437c4d0d871309766fff16a3e4efca44d02b237",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-release-review-acceptance-20261204.json",
+        "lfSha256": "1a88e8371344d31f01eafa7db04bf57303e53fc193f7d9014f288511567dc5cd",
+        "lookup": [
+          "publicReadonlySubsets",
+          "0",
+          "lfSha256"
+        ],
+        "sourcePathLookup": [
+          "publicReadonlySubsets",
+          "0",
+          "path"
+        ],
+        "recordedScope": "LOCAL_PUBLIC_RELEASE_METADATA_COMPONENT_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (LOCAL_PUBLIC_RELEASE_METADATA_COMPONENT_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance. The held-source replacement is independently checked as the exact two-query removal or unchanged historical-array data reference.",
+      "origin": {
+        "kind": "reviewed-public-subset",
+        "sourceBlob": "22eea48a262e09a7c18e65393fdaf087b451b856",
+        "sourceLfSha256": "130f91ab708555ee398478e5b03b6afe83e764a85a6a9e51b0693a10191944cc"
+      },
+      "projectionData": {
+        "path": "docs/releases/agent-public-operational-compatibility-revisions-20261204.json",
+        "lfSha256": "1db4a252923c3a9e22c350557d83b155e0fd8d9cfd7f3e6256b0aae6a266c33d"
+      }
+    },
+    {
+      "path": "scripts/agent-public-backup-contract.mjs",
+      "role": "public-host-contract",
+      "indexBlob": "b3c5262c801ad2dbcddcb6eb97b926a733e8f552",
+      "lfSha256": "20a57a9d7f954e11714327f8327e35b2ac80eea451b2f6665a2032b0f309660a",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-backup-contract-revisions-20261206.json",
+        "lfSha256": "eaf6032dcb4b1fd08d84e0d32cb53d516767e26eec8dd1d9bc5a6322b70f1758",
+        "lookup": [
+          "implementationLfSha256",
+          "scripts/agent-public-backup-contract.mjs"
+        ],
+        "recordedScope": "pure-contract-units-accepted-full-operational-gate-pending",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (pure-contract-units-accepted-full-operational-gate-pending); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/agent-public-controlled-handover.mjs",
+      "role": "public-host-contract",
+      "indexBlob": "878718825aa243da43b1ef79a74ff639089281a4",
+      "lfSha256": "e827db43b551b30640043d0f43b00e9257503acdfcd8b026010b2c4e55fbf485",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-release-pending-upgrade-acceptance-20261208.json",
+        "lfSha256": "bd2b768c6b4946b047acaa778fa7d6c58887692a72c590592958a7d7e4f34629",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/agent-public-controlled-handover.mjs"
+        ],
+        "recordedScope": "PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/agent-public-database-window.mjs",
+      "role": "public-host-contract",
+      "indexBlob": "3db85e02944896fea5301967c19bb373dc3c797c",
+      "lfSha256": "753ca3753c1c2a9e18388c83900d90f1a63204123888a4e83f45a618f0233b77",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-release-pending-upgrade-acceptance-20261208.json",
+        "lfSha256": "bd2b768c6b4946b047acaa778fa7d6c58887692a72c590592958a7d7e4f34629",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/agent-public-database-window.mjs"
+        ],
+        "recordedScope": "PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/agent-public-host-barrier.mjs",
+      "role": "public-host-contract",
+      "indexBlob": "a62c9feff27c3324674c1381e8ad74c15eb9738b",
+      "lfSha256": "5f502845c45c067cb2af3e43600e2410df4fa76c9947ad9675cb8434ab27f933",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-release-pending-upgrade-acceptance-20261208.json",
+        "lfSha256": "bd2b768c6b4946b047acaa778fa7d6c58887692a72c590592958a7d7e4f34629",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/agent-public-host-barrier.mjs"
+        ],
+        "recordedScope": "PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/agent-public-logical-restore.mjs",
+      "role": "public-host-contract",
+      "indexBlob": "c21f6f3edb214460fe3929f1e56882f74e37b543",
+      "lfSha256": "b56ee7866f91e922f000af93a13dd40c0427e8ffcdc7b294879520c8c420c3e5",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-restore-diagnostic-acceptance-20261208.json",
+        "lfSha256": "e08e43e589bcaf4927023e0f24eca8d2e72802100a349d27e15cf43cb50c582b",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/agent-public-logical-restore.mjs"
+        ],
+        "recordedScope": "PUBLIC_READONLY_RESTORE_DIAGNOSTIC_MIGRATION_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_READONLY_RESTORE_DIAGNOSTIC_MIGRATION_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/agent-public-manual-receive-recovery.mjs",
+      "role": "public-host-contract",
+      "indexBlob": "aac50c7799d05e8d0cdfdbe62a5f3c1fa4d0f0d3",
+      "lfSha256": "51bd5fcca8a45aac084a41756094dae796f9a45c6e6e46bed98fbca57f7a5935",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-manual-receive-recovery-acceptance-20261208.json",
+        "lfSha256": "3400cfbac93a647895130748f359bd25b2868f24b987b39587fa87258a21283b",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/agent-public-manual-receive-recovery.mjs"
+        ],
+        "recordedScope": "PUBLIC_MANUAL_RECEIVE_RECOVERY_CONTRACT_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_MANUAL_RECEIVE_RECOVERY_CONTRACT_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/agent-public-native-gateway-contract.mjs",
+      "role": "public-host-contract",
+      "indexBlob": "ad73102dfc6b0ac38c504dda8ee0b20e1a2ecf2c",
+      "lfSha256": "e72c2077339f7a2449ab92428919955f00893edb95efb71f5e6a697ff0696c85",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-native-gateway-contract-revisions-20261206.json",
+        "lfSha256": "a7f604b849d08d8a8b882078e3f3ad0d4727027ffcb241301bcc08f36606c308",
+        "lookup": [
+          "implementationLfSha256",
+          "scripts/agent-public-native-gateway-contract.mjs"
+        ],
+        "recordedScope": "pure-contract-units-and-isolated-compose-accepted-full-operator-gate-pending",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (pure-contract-units-and-isolated-compose-accepted-full-operator-gate-pending); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/agent-public-release-common.mjs",
+      "role": "public-host-contract",
+      "indexBlob": "a13837e4b414966f2c4ff327d6269de1648d48ea",
+      "lfSha256": "0ca1961aed3e0bb8f55f9822d33e77eebccfaa52f1ef7593f392af5c7cb85025",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-restore-diagnostic-acceptance-20261208.json",
+        "lfSha256": "e08e43e589bcaf4927023e0f24eca8d2e72802100a349d27e15cf43cb50c582b",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/agent-public-release-common.mjs"
+        ],
+        "recordedScope": "PUBLIC_READONLY_RESTORE_DIAGNOSTIC_MIGRATION_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_READONLY_RESTORE_DIAGNOSTIC_MIGRATION_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/agent-public-release-connections.mjs",
+      "role": "public-host-contract",
+      "indexBlob": "ed9ed3e485413ced8b8bfa1a5e7380420e717855",
+      "lfSha256": "d1c91e5eea1a1125bda3dfcb1f5820c27b15cfd4f0f571493e83a74e0dbc75a8",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-release-pending-upgrade-acceptance-20261208.json",
+        "lfSha256": "bd2b768c6b4946b047acaa778fa7d6c58887692a72c590592958a7d7e4f34629",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/agent-public-release-connections.mjs"
+        ],
+        "recordedScope": "PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/agent-public-release-data-state.mjs",
+      "role": "public-host-contract",
+      "indexBlob": "cd2ff3e08193030ce044b1323628e9d89cae138b",
+      "lfSha256": "4bbe19b73152b4e131016380566a880a3a5be02c0efc0b56a9f49ddc5e17318c",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-release-pending-upgrade-acceptance-20261208.json",
+        "lfSha256": "bd2b768c6b4946b047acaa778fa7d6c58887692a72c590592958a7d7e4f34629",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/agent-public-release-data-state.mjs"
+        ],
+        "recordedScope": "PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/agent-public-release-driver.mjs",
+      "role": "public-host-contract",
+      "indexBlob": "440b548ba432d111ffee289ffaa283c85154017c",
+      "lfSha256": "81ed044de68939d9f2bfe047892be0d208efc1d5cf85e669ed5681c19225b8c3",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-release-pending-upgrade-acceptance-20261208.json",
+        "lfSha256": "bd2b768c6b4946b047acaa778fa7d6c58887692a72c590592958a7d7e4f34629",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/agent-public-release-driver.mjs"
+        ],
+        "recordedScope": "PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/agent-public-release-execute.mjs",
+      "role": "public-host-contract",
+      "indexBlob": "a316cc1656b791c776e3fcfde20055f8a2f2d1b2",
+      "lfSha256": "bc1152d62b8c064b2e9c966ee6a565027d322ca5d9773f00ed7ead62b8e1b833",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-release-pending-upgrade-acceptance-20261208.json",
+        "lfSha256": "bd2b768c6b4946b047acaa778fa7d6c58887692a72c590592958a7d7e4f34629",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/agent-public-release-execute.mjs"
+        ],
+        "recordedScope": "PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/agent-public-release-plan.mjs",
+      "role": "public-host-contract",
+      "indexBlob": "08f82ed5b7af28f7677bc9d6ec06c2360f1b38e6",
+      "lfSha256": "a49e5ed689cff25a429eec02946b42e05a4ee319751f1e4c2895976cec111ff6",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-release-pending-upgrade-acceptance-20261208.json",
+        "lfSha256": "bd2b768c6b4946b047acaa778fa7d6c58887692a72c590592958a7d7e4f34629",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/agent-public-release-plan.mjs"
+        ],
+        "recordedScope": "PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/agent-public-release-preflight.mjs",
+      "role": "public-host-contract",
+      "indexBlob": "e13f1314ac737bda52cacec5fe46970aaf9775b6",
+      "lfSha256": "71da94957601c12a63805d3dcf2360d704939af01f0c8e115134a5fcc84d999a",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-release-pending-upgrade-acceptance-20261208.json",
+        "lfSha256": "bd2b768c6b4946b047acaa778fa7d6c58887692a72c590592958a7d7e4f34629",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/agent-public-release-preflight.mjs"
+        ],
+        "recordedScope": "PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/agent-public-release-probe.mjs",
+      "role": "public-host-contract",
+      "indexBlob": "5ce16594766934174a9a091b9cbafe5d35a3e39a",
+      "lfSha256": "6edec1e5269b12f4c0709b0c7390e5eccb198bfc881b369c3df8a66462ed06ef",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-release-pending-upgrade-acceptance-20261208.json",
+        "lfSha256": "bd2b768c6b4946b047acaa778fa7d6c58887692a72c590592958a7d7e4f34629",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/agent-public-release-probe.mjs"
+        ],
+        "recordedScope": "PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/agent-public-release-readiness.mjs",
+      "role": "public-host-contract",
+      "indexBlob": "bf28a616ff3ac29e6bc80ede6b1171b3923dde28",
+      "lfSha256": "a0cd643db77b9a635343c9822af9c738804f887acc35dc6a129dd2bfa00728d3",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-release-pending-upgrade-acceptance-20261208.json",
+        "lfSha256": "bd2b768c6b4946b047acaa778fa7d6c58887692a72c590592958a7d7e4f34629",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/agent-public-release-readiness.mjs"
+        ],
+        "recordedScope": "PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/agent-public-release-references.mjs",
+      "role": "public-host-contract",
+      "indexBlob": "e3f1b2330f5016020c5bbc8f9cdba14314aaab2c",
+      "lfSha256": "ef4d1251c66839b61252cac50ece629636b5e34528d051ea147d541218491618",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-release-pending-upgrade-acceptance-20261208.json",
+        "lfSha256": "bd2b768c6b4946b047acaa778fa7d6c58887692a72c590592958a7d7e4f34629",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/agent-public-release-references.mjs"
+        ],
+        "recordedScope": "PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/agent-public-release-review.mjs",
+      "role": "public-host-contract",
+      "indexBlob": "d8b87f674f29241e0d4ec52feb38ecc922af61e3",
+      "lfSha256": "63be520b72357e9bc2fead28fc557b0345ee050d41c9e05de3592f774ccdc508",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-release-pending-upgrade-acceptance-20261208.json",
+        "lfSha256": "bd2b768c6b4946b047acaa778fa7d6c58887692a72c590592958a7d7e4f34629",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/agent-public-release-review.mjs"
+        ],
+        "recordedScope": "PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/agent-public-replacement-profile.mjs",
+      "role": "public-host-contract",
+      "indexBlob": "3a58a52b3b31fa2016883262e8c6bd592b3941c3",
+      "lfSha256": "91b9eea781931b263a779d138cf1610e9516656f92ea1350eb9ff90e806703d1",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-release-pending-upgrade-acceptance-20261208.json",
+        "lfSha256": "bd2b768c6b4946b047acaa778fa7d6c58887692a72c590592958a7d7e4f34629",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/agent-public-replacement-profile.mjs"
+        ],
+        "recordedScope": "PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/agent-public-restore-diagnostic.mjs",
+      "role": "public-host-contract",
+      "indexBlob": "cb6cae9302e74dee235ef9f1f86dbff577fbca1b",
+      "lfSha256": "00613674c750d6206a645327f64343c0abe05fa2d98af257be1b62363fe84e8c",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-restore-diagnostic-acceptance-20261208.json",
+        "lfSha256": "e08e43e589bcaf4927023e0f24eca8d2e72802100a349d27e15cf43cb50c582b",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/agent-public-restore-diagnostic.mjs"
+        ],
+        "recordedScope": "PUBLIC_READONLY_RESTORE_DIAGNOSTIC_MIGRATION_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_READONLY_RESTORE_DIAGNOSTIC_MIGRATION_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/agent-public-restore-evidence.mjs",
+      "role": "public-host-contract",
+      "indexBlob": "a7aee3c152509b2257b55a96830b267e37eee928",
+      "lfSha256": "a5b816a5381153e7a60cad48f7703e2420fe8e0d736ec51a0caf82d92d7a8edd",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-restore-diagnostic-acceptance-20261208.json",
+        "lfSha256": "e08e43e589bcaf4927023e0f24eca8d2e72802100a349d27e15cf43cb50c582b",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/agent-public-restore-evidence.mjs"
+        ],
+        "recordedScope": "PUBLIC_READONLY_RESTORE_DIAGNOSTIC_MIGRATION_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_READONLY_RESTORE_DIAGNOSTIC_MIGRATION_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/agent-public-restore-io.mjs",
+      "role": "public-host-contract",
+      "indexBlob": "bea37150c8b8979971f88a7280bd7d391e39a45c",
+      "lfSha256": "b678cd366011268fe34efdb7c3160975f2f7d67c94a89d69de5aa531d26628a9",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-restore-diagnostic-acceptance-20261208.json",
+        "lfSha256": "e08e43e589bcaf4927023e0f24eca8d2e72802100a349d27e15cf43cb50c582b",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/agent-public-restore-io.mjs"
+        ],
+        "recordedScope": "PUBLIC_READONLY_RESTORE_DIAGNOSTIC_MIGRATION_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_READONLY_RESTORE_DIAGNOSTIC_MIGRATION_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/agent-public-transport-observation.mjs",
+      "role": "public-host-contract",
+      "indexBlob": "d117501a436def1de0f18de13a50e705a3c37b40",
+      "lfSha256": "8ad0d6a5d03739da822126276db6a1827dcbe7609dbbe3b29fcd44e71b6920b4",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-recovery-contract-revisions-20261207.json",
+        "lfSha256": "4e284fda1b9a4b3e67fb999026c505fa1f747fa83ec137ef664f77a769438c6c",
+        "lookup": [
+          "implementationLfSha256",
+          "scripts/agent-public-transport-observation.mjs"
+        ],
+        "recordedScope": "public-recovery-units-accepted-operator-boundary-pending",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (public-recovery-units-accepted-operator-boundary-pending); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/agent-public-versioned-backup.mjs",
+      "role": "public-host-contract",
+      "indexBlob": "6e0f340923d988fd6d6a1bd2cba47eae9939d20d",
+      "lfSha256": "77e0a4251004a3c27d9275b4371a1e4c2758debc68aaffdd1ec5f2f6a066583a",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-release-pending-upgrade-acceptance-20261208.json",
+        "lfSha256": "bd2b768c6b4946b047acaa778fa7d6c58887692a72c590592958a7d7e4f34629",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/agent-public-versioned-backup.mjs"
+        ],
+        "recordedScope": "PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/agent-server-readonly-probe.cjs",
+      "role": "reviewed-readonly-projection",
+      "indexBlob": "9e4084808ae247fc3096b98f8d46840ad2c67e3d",
+      "lfSha256": "9cfaf7ee9d05cef1e54ac18cdf0d31d00978990013f4101164cc30bbf3b69c67",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-release-review-acceptance-20261204.json",
+        "lfSha256": "1a88e8371344d31f01eafa7db04bf57303e53fc193f7d9014f288511567dc5cd",
+        "lookup": [
+          "publicReadonlySubsets",
+          "1",
+          "lfSha256"
+        ],
+        "sourcePathLookup": [
+          "publicReadonlySubsets",
+          "1",
+          "path"
+        ],
+        "recordedScope": "LOCAL_PUBLIC_RELEASE_METADATA_COMPONENT_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (LOCAL_PUBLIC_RELEASE_METADATA_COMPONENT_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance. The held-source replacement is independently checked as the exact two-query removal or unchanged historical-array data reference.",
+      "origin": {
+        "kind": "reviewed-public-subset",
+        "sourceBlob": "839a74bf50bf634da03748e577ab3489da044da1",
+        "sourceLfSha256": "4cd895878c18e662871a23e05a583a03b9dacdeec0db2b5662935134c5d2e608"
+      },
+      "projectionData": {
+        "path": "docs/releases/agent-public-operational-compatibility-revisions-20261204.json",
+        "lfSha256": "1db4a252923c3a9e22c350557d83b155e0fd8d9cfd7f3e6256b0aae6a266c33d"
+      }
+    },
+    {
+      "path": "scripts/audit-agent-public-operational-dependencies-local.mjs",
+      "role": "local-verifier",
+      "indexBlob": "5e654dbd9ba3c89c6b7a11765b5ca7a08644b761",
+      "lfSha256": "6d508af1037d5d4a86bdabdd7333308f0de6a08e81811f2d99256a5c499d376d",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-operational-audit-scope-revisions-20261208.json",
+        "lfSha256": "46161f27a867e941d4a7726a897ff90dcb09d214a90ad0d5bacc5d517209ec34",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/audit-agent-public-operational-dependencies-local.mjs"
+        ],
+        "recordedScope": "PUBLIC_OPERATIONAL_NEW_SOURCE_SCOPE_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_OPERATIONAL_NEW_SOURCE_SCOPE_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/build-agent-public-release-driver-local.mjs",
+      "role": "local-verifier",
+      "indexBlob": "d4261b6451bf99af2360fd7f5c70e14d5b19b68c",
+      "lfSha256": "6fcec67b33b17af3d04d63e7bef8194bf62d1b6325b068e49941a62963eef027",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-release-plan-acceptance-20261207.json",
+        "lfSha256": "79146cbb85487a62937028a488d08516f3f6669cea8169f6cc0053fab554c98e",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/build-agent-public-release-driver-local.mjs"
+        ],
+        "recordedScope": "PUBLIC_RELEASE_PRIVATE_PLAN_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_RELEASE_PRIVATE_PLAN_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/diagnose-agent-public-handover-data-local.mjs",
+      "role": "local-verifier",
+      "indexBlob": "83a9186b055ae09d90ef4ac6c1043792eada18bc",
+      "lfSha256": "6d4c7b3052fe9b8d31312e687cbe924a49636ef6eb05b05dc8fc7c575ae30700",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-schema-handover-revisions-20261206.json",
+        "lfSha256": "04618ca35418ff2652f4614b1d3a9adf5f7711bcafe49e37e6854eabad944ffa",
+        "lookup": [
+          "verificationLfSha256",
+          "scripts/diagnose-agent-public-handover-data-local.mjs"
+        ],
+        "recordedScope": "real-api-consumer-schema-upgrade-and-guarded-fallback-component-accepted",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (real-api-consumer-schema-upgrade-and-guarded-fallback-component-accepted); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/generate-agent-public-check-reference-local.mjs",
+      "role": "local-verifier",
+      "indexBlob": "5383b8ea82fac395d427ef44eea4f5337fe062e7",
+      "lfSha256": "6e78b0b92faf9a8e9def4a4758c94e0e14bb6e54db7331d0fc06da673dcdf6c5",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-restored-contract-revisions-20261205.json",
+        "lfSha256": "b6e5349ad51810e91d7a97aa87344e674c04b22c315d7ff870ce22271151e2d2",
+        "lookup": [
+          "verificationLfSha256",
+          "scripts/generate-agent-public-check-reference-local.mjs"
+        ],
+        "recordedScope": "comparison-component-accepted-restore-identity-still-blocked",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (comparison-component-accepted-restore-identity-still-blocked); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/generate-agent-public-restore-release-local.mjs",
+      "role": "local-verifier",
+      "indexBlob": "1849033c6f162997f6ec181372ff46373437922c",
+      "lfSha256": "53217caba2c318ddecacb135fae8209e3a692ea0542982f27d8484f724741268",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-restore-identity-revisions-20261205.json",
+        "lfSha256": "bb1fd4b62e584b6aa2e6c82bce862ef5a7b7cac55625bb7179cdb6750b6b00a5",
+        "lookup": [
+          "verificationLfSha256",
+          "scripts/generate-agent-public-restore-release-local.mjs"
+        ],
+        "recordedScope": "identity-protocol-and-full-api-restore-accepted-host-integration-pending",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (identity-protocol-and-full-api-restore-accepted-host-integration-pending); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/review-agent-public-operator-boundary-local.mjs",
+      "role": "local-verifier",
+      "indexBlob": "1d8cc0aa0368b645fa4d4144e860e846acc139ac",
+      "lfSha256": "b63440dce6a5f3d1bcbaa5eee655926acced42af9bd3a28ac5c57ff37290361e",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-operational-audit-scope-revisions-20261208.json",
+        "lfSha256": "46161f27a867e941d4a7726a897ff90dcb09d214a90ad0d5bacc5d517209ec34",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/review-agent-public-operator-boundary-local.mjs"
+        ],
+        "recordedScope": "PUBLIC_OPERATIONAL_NEW_SOURCE_SCOPE_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_OPERATIONAL_NEW_SOURCE_SCOPE_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/verify-agent-public-application-handover-local.mjs",
+      "role": "local-verifier",
+      "indexBlob": "29868ae1831cc4ab661efdd2cb0017e7d417dd4b",
+      "lfSha256": "dd57e622632f5818fdb2133017e82d4a329600d1e342f5e610a942e9a5716c50",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-first-adoption-fault-acceptance-20261207.json",
+        "lfSha256": "e1ddd8870d4c03359c434d975a84375bf953477221bb4d971fec15726e67133d",
+        "lookup": [
+          "verificationFileSha256",
+          "scripts/verify-agent-public-application-handover-local.mjs"
+        ],
+        "recordedScope": "RAW_LEGACY169_COMMIT_REPLY_LOSS_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (RAW_LEGACY169_COMMIT_REPLY_LOSS_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/verify-agent-public-audit-scope-local.mjs",
+      "role": "local-verifier",
+      "indexBlob": "a711b2191073f03f455f32a0d6761102287ec010",
+      "lfSha256": "9291e5e91c5fe5277caada874fac30eacec4cd5a7fb4b46f9f1560d8d929b8e5",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-operational-audit-scope-followup-20261208.json",
+        "lfSha256": "c9f5bc922dfdfbfa0f92e7a86902d2048bff0958909d05fe34a9856e4d204dc9",
+        "lookup": [
+          "revision",
+          "lfSha256"
+        ],
+        "sourcePathLookup": [
+          "revision",
+          "path"
+        ],
+        "recordedScope": "PUBLIC_OPERATIONAL_NEW_SOURCE_SCOPE_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_OPERATIONAL_NEW_SOURCE_SCOPE_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/verify-agent-public-check-equivalence-local.mjs",
+      "role": "local-verifier",
+      "indexBlob": "e12ebeacab4933e586389fb6a39941343f344e56",
+      "lfSha256": "aee58a71a438c746c3db2c7350b6fc61a55be80e6636bce34a93e6ada938bb00",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-restored-contract-revisions-20261205.json",
+        "lfSha256": "b6e5349ad51810e91d7a97aa87344e674c04b22c315d7ff870ce22271151e2d2",
+        "lookup": [
+          "verificationLfSha256",
+          "scripts/verify-agent-public-check-equivalence-local.mjs"
+        ],
+        "recordedScope": "comparison-component-accepted-restore-identity-still-blocked",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (comparison-component-accepted-restore-identity-still-blocked); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/verify-agent-public-common-read-lock-local.mjs",
+      "role": "local-verifier",
+      "indexBlob": "971b6a50a3b65c2acba5abea49a20244ad02ed6c",
+      "lfSha256": "d0bb43056d3f09a63b57030d49e7a01855f4a3edf84f1f0aea0fba206fc23773",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-common-read-lock-revisions-20261206.json",
+        "lfSha256": "cef938cff6e1aa9498ca9eb71fd47fcf68daef1f33b7f559ad304bc12e060699",
+        "lookup": [
+          "verificationLfSha256",
+          "scripts/verify-agent-public-common-read-lock-local.mjs"
+        ],
+        "recordedScope": "database-and-real-default-process-concurrency-accepted",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (database-and-real-default-process-concurrency-accepted); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/verify-agent-public-compatibility-regression-local.mjs",
+      "role": "local-verifier",
+      "indexBlob": "e90770c0ab4f603f57af2a5e8673140d53a2bfc6",
+      "lfSha256": "e5d8fad947cef4d67c6318fcaedc46eb884c6fd9657f4759422e4b99bf4c8421",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-compatibility-qa-revisions-acceptance-20261208.json",
+        "lfSha256": "e0823e5d8af801a1f0feb3b299c4c777b22d5d833069dcbb448e8d857aeaa87e",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/verify-agent-public-compatibility-regression-local.mjs"
+        ],
+        "recordedScope": "PUBLIC_COMPATIBILITY_QA_REVISIONS_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_COMPATIBILITY_QA_REVISIONS_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/verify-agent-public-controlled-handover-local.mjs",
+      "role": "local-verifier",
+      "indexBlob": "18a94c95510db6369f1c8b2513f055cfc8921b7f",
+      "lfSha256": "05c557c60682845f4851a5e90bd0e32c682601812bbebe779328d74fc5430c2e",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-controlled-handover-revisions-20261205.json",
+        "lfSha256": "c739f85d3f4a21629d68391525d7c30aeacce6eac1221a96af4d3fe05757bffd",
+        "lookup": [
+          "verificationLfSha256",
+          "scripts/verify-agent-public-controlled-handover-local.mjs"
+        ],
+        "recordedScope": "local-component-accepted-final-candidate-pending",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (local-component-accepted-final-candidate-pending); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/verify-agent-public-database-window-local.mjs",
+      "role": "local-verifier",
+      "indexBlob": "a9b90b4f3b8a7351115e1ff44eca1b5046aba477",
+      "lfSha256": "a79e7e184704447a9bd5db8297570f38fea71a9a54b2fda817b02720deb5bc45",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-host-window-revisions-20261204.json",
+        "lfSha256": "b5dfa99511d8f11b978fb8919160b58d6322b376cfd7268f10d000274295af5a",
+        "lookup": [
+          "lfSha256",
+          "scripts/verify-agent-public-database-window-local.mjs"
+        ],
+        "recordedScope": "local-components-accepted-full-protocol-pending",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (local-components-accepted-full-protocol-pending); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/verify-agent-public-evolution-regression-local.mjs",
+      "role": "local-verifier",
+      "indexBlob": "fdb8cfffac5456acd5e7de7f21688670500276b8",
+      "lfSha256": "6dae93abcad3ab2dbca01a879a75fc0dd108554d4040e86821941d6affcb4673",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-restore-identity-revisions-20261205.json",
+        "lfSha256": "bb1fd4b62e584b6aa2e6c82bce862ef5a7b7cac55625bb7179cdb6750b6b00a5",
+        "lookup": [
+          "verificationLfSha256",
+          "scripts/verify-agent-public-evolution-regression-local.mjs"
+        ],
+        "recordedScope": "identity-protocol-and-full-api-restore-accepted-host-integration-pending",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (identity-protocol-and-full-api-restore-accepted-host-integration-pending); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/verify-agent-public-full-restore-local.mjs",
+      "role": "local-verifier",
+      "indexBlob": "7c84a20162004bc6c71012cfe66682ece9fbca9d",
+      "lfSha256": "882f172bc055c9d8f461c798f6867c38ba731bcf1f22bb159865432b73531f6e",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-current-full-restore-acceptance-20261207.json",
+        "lfSha256": "e10beb57474b0396287bfd0726bf0b00a84da58f33b5269f9e4da0cb9d9b81d6",
+        "lookup": [
+          "sourceFileSha256",
+          "scripts/verify-agent-public-full-restore-local.mjs"
+        ],
+        "recordedScope": "CURRENT_PUBLIC_API_FULL_RESTORE_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (CURRENT_PUBLIC_API_FULL_RESTORE_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/verify-agent-public-guarded-compat-local.mjs",
+      "role": "local-verifier",
+      "indexBlob": "cfc28a2f1fc5afe8e03dac06c49b4525fbdb497e",
+      "lfSha256": "975cb54f7daf52c11bc75ebf33646dae6a4f011e74787ff5657ca5e31e843ad0",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-guarded-compat-revisions-20261205.json",
+        "lfSha256": "814282575b6998848eee38894dd00fb1a67f017a20c5abdbab531c637a0df896",
+        "lookup": [
+          "verificationLfSha256",
+          "scripts/verify-agent-public-guarded-compat-local.mjs"
+        ],
+        "recordedScope": "local-component-accepted-final-candidate-pending",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (local-component-accepted-final-candidate-pending); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/verify-agent-public-host-barrier-local.mjs",
+      "role": "local-verifier",
+      "indexBlob": "d88610f1e6c9d167aef6bff2aa96a4795b3ccac4",
+      "lfSha256": "b1965d60a3d71fd508f98ec78e00f946ce230cf87bc56adc761bd0cd5ed5c743",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-host-window-revisions-20261204.json",
+        "lfSha256": "b5dfa99511d8f11b978fb8919160b58d6322b376cfd7268f10d000274295af5a",
+        "lookup": [
+          "lfSha256",
+          "scripts/verify-agent-public-host-barrier-local.mjs"
+        ],
+        "recordedScope": "local-components-accepted-full-protocol-pending",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (local-components-accepted-full-protocol-pending); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/verify-agent-public-publication-fence-local.mjs",
+      "role": "local-verifier",
+      "indexBlob": "54e741d194d3046a58143d7cc656ce1085631690",
+      "lfSha256": "d3c4fe966a856d95c7a834af015ea3f21ae57994534732fecc69bccdf074e552",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-promotion-acceptance-20261204.json",
+        "lfSha256": "56addde979a8759a197b3e8488e3fbe8d79beb65c0d0dfe4453869b3e13b6652",
+        "lookup": [
+          "revisionLfSha256",
+          "scripts/verify-agent-public-publication-fence-local.mjs"
+        ],
+        "recordedScope": "LOCAL_PUBLIC_CONSUMER_FIRST_PROMOTION_COMPONENT_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (LOCAL_PUBLIC_CONSUMER_FIRST_PROMOTION_COMPONENT_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/verify-agent-public-qq-integration-local.mjs",
+      "role": "local-verifier",
+      "indexBlob": "dc27b9a09f43e7aac54c79b006fe188745cae3d3",
+      "lfSha256": "901a9393d932305ec8c5c6cdac56151520a99cade85ff4b905ed48d4a68ce1b3",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-qq-exact-quote-acceptance-20261207.json",
+        "lfSha256": "0f5b58f322172493f2e850c07b5fbda3200d47452794864ea2738c049e5cf230",
+        "lookup": [
+          "verificationFileSha256",
+          "scripts/verify-agent-public-qq-integration-local.mjs"
+        ],
+        "recordedScope": "PUBLIC_QQ_EXACT_QUOTE_ROUNDTRIP_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_QQ_EXACT_QUOTE_ROUNDTRIP_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/verify-agent-public-qq-restore-local.mjs",
+      "role": "local-verifier",
+      "indexBlob": "bb2571f7e43e2b086837b1e84055faf2a4d8d8ed",
+      "lfSha256": "3fa78db057c3acb18caa183314459ed1169768e3edd7ac44df77f6176bb71523",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-current-qq-restore-acceptance-20261207.json",
+        "lfSha256": "9b9cb0a55d4b778095991559c9b69ff2baf91b32385926a3b8e459e5e01a1c2b",
+        "lookup": [
+          "revision",
+          "lfSha256"
+        ],
+        "sourcePathLookup": [
+          "revision",
+          "path"
+        ],
+        "recordedScope": "CURRENT_PUBLIC_QQ_FULL_RESTORE_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (CURRENT_PUBLIC_QQ_FULL_RESTORE_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/verify-agent-public-release-connections-local.mjs",
+      "role": "local-verifier",
+      "indexBlob": "8242a63dbe08079d58fcc719d73bbfba3d79736f",
+      "lfSha256": "26b12933cd77cfb0ffac778d1a703bb132d4f5e5e10757910cf15f0939655ce0",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-release-plan-acceptance-20261207.json",
+        "lfSha256": "79146cbb85487a62937028a488d08516f3f6669cea8169f6cc0053fab554c98e",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/verify-agent-public-release-connections-local.mjs"
+        ],
+        "recordedScope": "PUBLIC_RELEASE_PRIVATE_PLAN_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_RELEASE_PRIVATE_PLAN_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/verify-agent-public-release-execution-local.mjs",
+      "role": "local-verifier",
+      "indexBlob": "53a7ccd5c543866a1f9380e5dacd9aefac186bce",
+      "lfSha256": "db6700c15d1aee7508aedc1d04675df8bcd4debd4b939f674d2e56cbd759fd66",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-release-execution-acceptance-20261207.json",
+        "lfSha256": "2acb110533d56c790912865b91e1dff92d520543290b3e1a2381c61af0711d7e",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/verify-agent-public-release-execution-local.mjs"
+        ],
+        "recordedScope": "PUBLIC_RELEASE_EXECUTION_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_RELEASE_EXECUTION_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/verify-agent-public-release-plan-local.mjs",
+      "role": "local-verifier",
+      "indexBlob": "e830c35aa462a100384952d20fd92dc2fe6599f6",
+      "lfSha256": "778f4e64b283a5559df0529ee0bdc86011a499c897e3db78a77a79e6e74efb93",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-release-plan-acceptance-20261207.json",
+        "lfSha256": "79146cbb85487a62937028a488d08516f3f6669cea8169f6cc0053fab554c98e",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/verify-agent-public-release-plan-local.mjs"
+        ],
+        "recordedScope": "PUBLIC_RELEASE_PRIVATE_PLAN_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_RELEASE_PRIVATE_PLAN_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/verify-agent-public-release-preflight-local.mjs",
+      "role": "local-verifier",
+      "indexBlob": "2ec4f02af4d7ab6eacd20d7f49d2bce882e173ec",
+      "lfSha256": "91b36b9a03e717ee88543d27934e770dbb3ed747d9894a1dcd3a1f0e33197d77",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-release-plan-acceptance-20261207.json",
+        "lfSha256": "79146cbb85487a62937028a488d08516f3f6669cea8169f6cc0053fab554c98e",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/verify-agent-public-release-preflight-local.mjs"
+        ],
+        "recordedScope": "PUBLIC_RELEASE_PRIVATE_PLAN_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_RELEASE_PRIVATE_PLAN_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/verify-agent-public-release-review-local.mjs",
+      "role": "local-verifier",
+      "indexBlob": "7c5ee15b2f13ee656db2190ec7d0bc24c52809c2",
+      "lfSha256": "67e3ef958b31d291449d3f9875d3407578c8ac76f79629642075d33d9517090b",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-replacement-profile-revisions-20261204.json",
+        "lfSha256": "2ded37cb8d56459db0b41ceed10d3134c1616f461fe470abd851a47b96e5150f",
+        "lookup": [
+          "revisions",
+          "3",
+          "lfSha256"
+        ],
+        "sourcePathLookup": [
+          "revisions",
+          "3",
+          "path"
+        ],
+        "recordedScope": "local-component-accepted-final-candidate-pending",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (local-component-accepted-final-candidate-pending); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/verify-agent-public-release-upgrade-local.mjs",
+      "role": "local-verifier",
+      "indexBlob": "249b7836a4a15f6a410e600a9e5a0e8753d1c4bf",
+      "lfSha256": "ab68d135037a0072f3a134a09fce92431b0ef943c26cc1d18cee391b8efef3fe",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-release-pending-upgrade-acceptance-20261208.json",
+        "lfSha256": "bd2b768c6b4946b047acaa778fa7d6c58887692a72c590592958a7d7e4f34629",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/verify-agent-public-release-upgrade-local.mjs"
+        ],
+        "recordedScope": "PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/verify-agent-public-replacement-profile-local.mjs",
+      "role": "local-verifier",
+      "indexBlob": "7e28fbe16a53d228e91ad3ffd7dd30e4ca63f83b",
+      "lfSha256": "3d42e50ca6b31f597ae2933ef97eed534819b026e60fc6aafdf237be0dcbe827",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-replacement-profile-revisions-20261204.json",
+        "lfSha256": "2ded37cb8d56459db0b41ceed10d3134c1616f461fe470abd851a47b96e5150f",
+        "lookup": [
+          "verificationLfSha256",
+          "scripts/verify-agent-public-replacement-profile-local.mjs"
+        ],
+        "recordedScope": "local-component-accepted-final-candidate-pending",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (local-component-accepted-final-candidate-pending); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/verify-agent-public-restore-diagnostic-local.mjs",
+      "role": "local-verifier",
+      "indexBlob": "1fc678b8fc9c105151c9bd3c0c609b50eeb7f566",
+      "lfSha256": "399be8f771288299dc45f6f59acd60d3f583e657b941273b6f3d536c799f3aac",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-restore-diagnostic-acceptance-20261208.json",
+        "lfSha256": "e08e43e589bcaf4927023e0f24eca8d2e72802100a349d27e15cf43cb50c582b",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "scripts/verify-agent-public-restore-diagnostic-local.mjs"
+        ],
+        "recordedScope": "PUBLIC_READONLY_RESTORE_DIAGNOSTIC_MIGRATION_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_READONLY_RESTORE_DIAGNOSTIC_MIGRATION_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/verify-agent-public-restore-extraction-local.mjs",
+      "role": "local-verifier",
+      "indexBlob": "fca5dd11f0947b9fc3fc1c728c2ab5fb4f249cab",
+      "lfSha256": "8d752f23a88e16b8fe4c2f2a4894c861e803b40a60768383a8daeb2be744941a",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-restore-git-source-revisions-20261208.json",
+        "lfSha256": "56e222f910377b4b8d501edf79d27201fa9e740b8c0c37a69dcebfbb0c748143",
+        "lookup": [
+          "revisions",
+          "0",
+          "lfSha256"
+        ],
+        "sourcePathLookup": [
+          "revisions",
+          "0",
+          "path"
+        ],
+        "recordedScope": "PUBLIC_RESTORE_EXTRACTOR_GIT_SOURCE_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_RESTORE_EXTRACTOR_GIT_SOURCE_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/verify-agent-public-restore-identity-local.mjs",
+      "role": "local-verifier",
+      "indexBlob": "5eb329fcbd09dfbc25ad2515e8e1362c677c39df",
+      "lfSha256": "b7b84f24f0291133d6017cf19255cae2dec95bbebfc7cdf47b7b0bbaa347395e",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-restore-identity-revisions-20261205.json",
+        "lfSha256": "bb1fd4b62e584b6aa2e6c82bce862ef5a7b7cac55625bb7179cdb6750b6b00a5",
+        "lookup": [
+          "verificationLfSha256",
+          "scripts/verify-agent-public-restore-identity-local.mjs"
+        ],
+        "recordedScope": "identity-protocol-and-full-api-restore-accepted-host-integration-pending",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (identity-protocol-and-full-api-restore-accepted-host-integration-pending); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "scripts/verify-agent-public-versioned-backup-local.mjs",
+      "role": "local-verifier",
+      "indexBlob": "a9f6c0ecc5bcf6817b268d017177b218f83a9d5e",
+      "lfSha256": "90dbc0d69bd3dbe4afa73455928ff94ef804679c61046b51e76c926a07d97b73",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-versioned-backup-revisions-20261204.json",
+        "lfSha256": "66389766da36fd19d7be783996acfb2c126e60d8db6d2ae1a32eaabf14233ed0",
+        "lookup": [
+          "lfSha256",
+          "scripts/verify-agent-public-versioned-backup-local.mjs"
+        ],
+        "recordedScope": "local-component-accepted-full-protocol-pending",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (local-component-accepted-full-protocol-pending); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-common-check-equivalence-db.test.mjs",
+      "role": "test",
+      "indexBlob": "763cf53e230ef0f39b22442bdfc18aa9db6d79de",
+      "lfSha256": "703a2c631259d31bd651f587cf48af4f361437f8d7f2e56e36dab71721467e5e",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-restored-contract-revisions-20261205.json",
+        "lfSha256": "b6e5349ad51810e91d7a97aa87344e674c04b22c315d7ff870ce22271151e2d2",
+        "lookup": [
+          "verificationLfSha256",
+          "tests/platform/agent-common-check-equivalence-db.test.mjs"
+        ],
+        "recordedScope": "comparison-component-accepted-restore-identity-still-blocked",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (comparison-component-accepted-restore-identity-still-blocked); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-common-check-equivalence.test.mjs",
+      "role": "test",
+      "indexBlob": "525fb3c17c92ee82991b72d73905a6322c852128",
+      "lfSha256": "184844d40f2029b33eeee9a3361c777406f668fe574eb3613693ca16d7e35a0e",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-restored-contract-revisions-20261205.json",
+        "lfSha256": "b6e5349ad51810e91d7a97aa87344e674c04b22c315d7ff870ce22271151e2d2",
+        "lookup": [
+          "verificationLfSha256",
+          "tests/platform/agent-common-check-equivalence.test.mjs"
+        ],
+        "recordedScope": "comparison-component-accepted-restore-identity-still-blocked",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (comparison-component-accepted-restore-identity-still-blocked); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-common-read-lock-db.test.mjs",
+      "role": "test",
+      "indexBlob": "ca6c918a143e2b8d68e98fa704c7d79f1642ddac",
+      "lfSha256": "f40d711fad6bce9a2103a98940859d7da4beac1fabca6f0a83acbc10adabdbb1",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-common-read-lock-revisions-20261206.json",
+        "lfSha256": "cef938cff6e1aa9498ca9eb71fd47fcf68daef1f33b7f559ad304bc12e060699",
+        "lookup": [
+          "verificationLfSha256",
+          "tests/platform/agent-common-read-lock-db.test.mjs"
+        ],
+        "recordedScope": "database-and-real-default-process-concurrency-accepted",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (database-and-real-default-process-concurrency-accepted); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-common-read-lock.test.mjs",
+      "role": "test",
+      "indexBlob": "a221660c887b48037f494ff9e6a522b209e19895",
+      "lfSha256": "8227e9970891bbd158c4a14cc5c6c30d5782362f6382fc17cde9763ad08dfbc3",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-common-read-lock-revisions-20261206.json",
+        "lfSha256": "cef938cff6e1aa9498ca9eb71fd47fcf68daef1f33b7f559ad304bc12e060699",
+        "lookup": [
+          "verificationLfSha256",
+          "tests/platform/agent-common-read-lock.test.mjs"
+        ],
+        "recordedScope": "database-and-real-default-process-concurrency-accepted",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (database-and-real-default-process-concurrency-accepted); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-common-restore-identity-db.test.mjs",
+      "role": "test",
+      "indexBlob": "6f71f209cd12d0a8041072a247731f58a0610954",
+      "lfSha256": "d4d4bd16a8c675ffe92f4a878ea82ba7ea391c5a4b21ddd2ca6dc2061218815d",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-restore-identity-revisions-20261205.json",
+        "lfSha256": "bb1fd4b62e584b6aa2e6c82bce862ef5a7b7cac55625bb7179cdb6750b6b00a5",
+        "lookup": [
+          "verificationLfSha256",
+          "tests/platform/agent-common-restore-identity-db.test.mjs"
+        ],
+        "recordedScope": "identity-protocol-and-full-api-restore-accepted-host-integration-pending",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (identity-protocol-and-full-api-restore-accepted-host-integration-pending); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-common-restore-identity.test.mjs",
+      "role": "test",
+      "indexBlob": "f1a027dde16a83a205a8579403582a6b7c5414f6",
+      "lfSha256": "4fd64227b8ffd256fb363dbe4f47f8d9c57e0a81a83bff17c1e06a72cbe79908",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-restore-identity-revisions-20261205.json",
+        "lfSha256": "bb1fd4b62e584b6aa2e6c82bce862ef5a7b7cac55625bb7179cdb6750b6b00a5",
+        "lookup": [
+          "verificationLfSha256",
+          "tests/platform/agent-common-restore-identity.test.mjs"
+        ],
+        "recordedScope": "identity-protocol-and-full-api-restore-accepted-host-integration-pending",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (identity-protocol-and-full-api-restore-accepted-host-integration-pending); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-common-restore-release-generate.test.mjs",
+      "role": "test",
+      "indexBlob": "87a6145d925ecd5c28feba4b5b7314320445cf61",
+      "lfSha256": "29ac87fc7d671b9a75f6eb53eb4708c9ae13f4ac42afaa2b817c320391b4c82b",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-restore-identity-revisions-20261205.json",
+        "lfSha256": "bb1fd4b62e584b6aa2e6c82bce862ef5a7b7cac55625bb7179cdb6750b6b00a5",
+        "lookup": [
+          "verificationLfSha256",
+          "tests/platform/agent-common-restore-release-generate.test.mjs"
+        ],
+        "recordedScope": "identity-protocol-and-full-api-restore-accepted-host-integration-pending",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (identity-protocol-and-full-api-restore-accepted-host-integration-pending); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-production-entry-db.test.cjs",
+      "role": "test",
+      "indexBlob": "ead803c81ccfcc84c9ab8e8b72e062b174eee505",
+      "lfSha256": "63d6ec812876224a5ac6f38906ed135278f62873f272516d6a10e0e6220e84f4",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-compatibility-qa-revisions-acceptance-20261208.json",
+        "lfSha256": "e0823e5d8af801a1f0feb3b299c4c777b22d5d833069dcbb448e8d857aeaa87e",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/agent-production-entry-db.test.cjs"
+        ],
+        "recordedScope": "PUBLIC_COMPATIBILITY_QA_REVISIONS_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_COMPATIBILITY_QA_REVISIONS_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-public-auth-activity-proof.mjs",
+      "role": "fixture",
+      "indexBlob": "3b1d26cef3d486295b32035c0bd4f34199d2b09c",
+      "lfSha256": "c40bbc8b280cec1b0c1cb4c40c9358b9e17a6bcd1f3549c30711f7a6f0b8dff1",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-current-full-restore-acceptance-20261207.json",
+        "lfSha256": "e10beb57474b0396287bfd0726bf0b00a84da58f33b5269f9e4da0cb9d9b81d6",
+        "lookup": [
+          "sourceFileSha256",
+          "tests/platform/agent-public-auth-activity-proof.mjs"
+        ],
+        "recordedScope": "CURRENT_PUBLIC_API_FULL_RESTORE_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (CURRENT_PUBLIC_API_FULL_RESTORE_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-public-auth-activity-proof.test.mjs",
+      "role": "test",
+      "indexBlob": "ad404fc76fea7c5dc73bd98713232001686bff0f",
+      "lfSha256": "1efe31d7f2387e79defe5053d9205498bb63e6ce87e011cf76501526c264333e",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-schema-handover-revisions-20261206.json",
+        "lfSha256": "04618ca35418ff2652f4614b1d3a9adf5f7711bcafe49e37e6854eabad944ffa",
+        "lookup": [
+          "verificationLfSha256",
+          "tests/platform/agent-public-auth-activity-proof.test.mjs"
+        ],
+        "recordedScope": "real-api-consumer-schema-upgrade-and-guarded-fallback-component-accepted",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (real-api-consumer-schema-upgrade-and-guarded-fallback-component-accepted); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-public-check-reference.test.mjs",
+      "role": "test",
+      "indexBlob": "2672c807d7b875a52d36c7dbb29df29466b72184",
+      "lfSha256": "c0958d728d9eab31b404468649071ef3021e89d7f484f0a3597de5e1514a5f00",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-restored-contract-revisions-20261205.json",
+        "lfSha256": "b6e5349ad51810e91d7a97aa87344e674c04b22c315d7ff870ce22271151e2d2",
+        "lookup": [
+          "verificationLfSha256",
+          "tests/platform/agent-public-check-reference.test.mjs"
+        ],
+        "recordedScope": "comparison-component-accepted-restore-identity-still-blocked",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (comparison-component-accepted-restore-identity-still-blocked); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-public-controlled-handover.test.mjs",
+      "role": "test",
+      "indexBlob": "1a0669786e2ed3156156940003830d5a1e709a03",
+      "lfSha256": "3926b4b8d4d100d19e7f59fd6d475b2e8d0865269ab59f055bd2e879dc1271cb",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-release-execution-acceptance-20261207.json",
+        "lfSha256": "2acb110533d56c790912865b91e1dff92d520543290b3e1a2381c61af0711d7e",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/agent-public-controlled-handover.test.mjs"
+        ],
+        "recordedScope": "PUBLIC_RELEASE_EXECUTION_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_RELEASE_EXECUTION_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-public-database-window-db.test.mjs",
+      "role": "test",
+      "indexBlob": "c298f02a534cace6030724f3a495df0d406a5f54",
+      "lfSha256": "6ec5fb774c41d653af08f6adaaaf20a11f268d7868c8aa9b85712aae3b7aee6d",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-host-window-revisions-20261204.json",
+        "lfSha256": "b5dfa99511d8f11b978fb8919160b58d6322b376cfd7268f10d000274295af5a",
+        "lookup": [
+          "lfSha256",
+          "tests/platform/agent-public-database-window-db.test.mjs"
+        ],
+        "recordedScope": "local-components-accepted-full-protocol-pending",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (local-components-accepted-full-protocol-pending); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-public-guarded-compat-db.test.mjs",
+      "role": "test",
+      "indexBlob": "7453fc7279d54ebe6d226841bd403e8d0c6a7b35",
+      "lfSha256": "c6b8d1ca8d0243f8d202cd93a911d61b6350c755f599d1a71441a300589ee059",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-guarded-compat-revisions-20261205.json",
+        "lfSha256": "814282575b6998848eee38894dd00fb1a67f017a20c5abdbab531c637a0df896",
+        "lookup": [
+          "verificationLfSha256",
+          "tests/platform/agent-public-guarded-compat-db.test.mjs"
+        ],
+        "recordedScope": "local-component-accepted-final-candidate-pending",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (local-component-accepted-final-candidate-pending); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-public-handover-fixture-flags.mjs",
+      "role": "fixture",
+      "indexBlob": "5d985186bb3f35601acdfe12ac16dfd1ed8f3bd5",
+      "lfSha256": "8b0660ca1fc3a5a7a7cfcc4194a01111021bdc3835bfc7505912e598f7d6edaa",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-first-adoption-fault-acceptance-20261207.json",
+        "lfSha256": "e1ddd8870d4c03359c434d975a84375bf953477221bb4d971fec15726e67133d",
+        "lookup": [
+          "verificationFileSha256",
+          "tests/platform/agent-public-handover-fixture-flags.mjs"
+        ],
+        "recordedScope": "RAW_LEGACY169_COMMIT_REPLY_LOSS_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (RAW_LEGACY169_COMMIT_REPLY_LOSS_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-public-handover-fixture-flags.test.mjs",
+      "role": "test",
+      "indexBlob": "05bdc5dfba4842916616eda2ddf8437ef92bfcc7",
+      "lfSha256": "8a0932565caf4ed2fb35ebc5f74c745dbd74b50377de5b8f8d1308ab70a7decd",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-first-adoption-handover-verification-20261206.json",
+        "lfSha256": "4efb1aeb69ba9015cb41286974560eff28a5d24d71d7bedccb8213c90f2de241",
+        "lookup": [
+          "verificationLfSha256",
+          "tests/platform/agent-public-handover-fixture-flags.test.mjs"
+        ],
+        "recordedScope": "syntax-and-options-checked-real-combination-pending",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (syntax-and-options-checked-real-combination-pending); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-public-handover-source-fixture.mjs",
+      "role": "fixture",
+      "indexBlob": "40279de5432ce5aefbd9004ab1520832792f8999",
+      "lfSha256": "21e3efc448b271992b154dcc350a862d3578b75962187ba5acc8d2dd60bbd8b0",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-first-adoption-fault-acceptance-20261207.json",
+        "lfSha256": "e1ddd8870d4c03359c434d975a84375bf953477221bb4d971fec15726e67133d",
+        "lookup": [
+          "verificationFileSha256",
+          "tests/platform/agent-public-handover-source-fixture.mjs"
+        ],
+        "recordedScope": "RAW_LEGACY169_COMMIT_REPLY_LOSS_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (RAW_LEGACY169_COMMIT_REPLY_LOSS_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-public-host-barrier.test.mjs",
+      "role": "test",
+      "indexBlob": "2f440d489976d308191dcc274626ad98aa87ec66",
+      "lfSha256": "568c1c2b7fbb0c4fa4d3d442c2547448293ac1ff7db6ce08fc569742e98bf253",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-host-window-revisions-20261204.json",
+        "lfSha256": "b5dfa99511d8f11b978fb8919160b58d6322b376cfd7268f10d000274295af5a",
+        "lookup": [
+          "lfSha256",
+          "tests/platform/agent-public-host-barrier.test.mjs"
+        ],
+        "recordedScope": "local-components-accepted-full-protocol-pending",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (local-components-accepted-full-protocol-pending); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-public-logical-restore.test.mjs",
+      "role": "test",
+      "indexBlob": "a29be9cc53b9f6a275b3e8f100ec37ea396e9b2e",
+      "lfSha256": "fce2a4efca6cad7d27b34c60287cc9ff7de87c9f29ce6e8d807d33424f80064c",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-restore-extraction-acceptance-20261207.json",
+        "lfSha256": "d089b8edd70819092a24179406d23232a1b4bb037abd9dcf996a57ed8de4abde",
+        "lookup": [
+          "verificationLfSha256",
+          "tests/platform/agent-public-logical-restore.test.mjs"
+        ],
+        "recordedScope": "PUBLIC_RESTORE_EXTRACTION_AND_UNIT_CONTRACTS_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_RESTORE_EXTRACTION_AND_UNIT_CONTRACTS_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-public-manual-receive-recovery.test.mjs",
+      "role": "test",
+      "indexBlob": "1522c644c07fb0526c4a2a656c011df86ee504fa",
+      "lfSha256": "9e2d897d4b2bfb8f1617435d8338ba1f1544d5cb42b56ee2f7eef40fd3160a69",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-manual-receive-recovery-acceptance-20261208.json",
+        "lfSha256": "3400cfbac93a647895130748f359bd25b2868f24b987b39587fa87258a21283b",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/agent-public-manual-receive-recovery.test.mjs"
+        ],
+        "recordedScope": "PUBLIC_MANUAL_RECEIVE_RECOVERY_CONTRACT_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_MANUAL_RECEIVE_RECOVERY_CONTRACT_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-public-promotion-db.test.mjs",
+      "role": "test",
+      "indexBlob": "abbfff56bb6cf5931710590759babbd570eb3266",
+      "lfSha256": "f2bfafb7830f89a417e8171e87255ce32a70e132f6f12424d3c050dcb10d1646",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-promotion-acceptance-20261204.json",
+        "lfSha256": "56addde979a8759a197b3e8488e3fbe8d79beb65c0d0dfe4453869b3e13b6652",
+        "lookup": [
+          "verificationLfSha256",
+          "tests/platform/agent-public-promotion-db.test.mjs"
+        ],
+        "recordedScope": "LOCAL_PUBLIC_CONSUMER_FIRST_PROMOTION_COMPONENT_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (LOCAL_PUBLIC_CONSUMER_FIRST_PROMOTION_COMPONENT_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-public-publication-fence-db.test.cjs",
+      "role": "test",
+      "indexBlob": "bd4110d6108908cba313436f883f93bb48416efc",
+      "lfSha256": "a9007a3ce59cf9043e5a3160353e9736817ae11cbc4b22c89848fdb4d37cca31",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-publication-fence-acceptance-20261204.json",
+        "lfSha256": "382603f9ff5500c0606421cef327b8f7ebb79292eda0c8a0bc06f17b96e5c432",
+        "lookup": [
+          "verificationLfSha256",
+          "tests/platform/agent-public-publication-fence-db.test.cjs"
+        ],
+        "recordedScope": "LOCAL_PUBLIC_PUBLICATION_FENCE_COMPONENT_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (LOCAL_PUBLIC_PUBLICATION_FENCE_COMPONENT_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-public-qq-import-audit.mjs",
+      "role": "fixture",
+      "indexBlob": "49608d6da2b84604798a14fa9779bff8c86f2f8a",
+      "lfSha256": "93caa778e0258760802eb83e07b822887ea3e5dd43db8959f8c8156c4960a003",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-current-qq-restore-acceptance-20261207.json",
+        "lfSha256": "9b9cb0a55d4b778095991559c9b69ff2baf91b32385926a3b8e459e5e01a1c2b",
+        "lookup": [
+          "sourceFileSha256",
+          "tests/platform/agent-public-qq-import-audit.mjs"
+        ],
+        "recordedScope": "CURRENT_PUBLIC_QQ_FULL_RESTORE_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (CURRENT_PUBLIC_QQ_FULL_RESTORE_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-public-qq-integration-fixture.mjs",
+      "role": "fixture",
+      "indexBlob": "e12038e346fb78163962a5b8fdc43721cb3d200a",
+      "lfSha256": "d5d6577bea57ac2388cf3051273de162ac591006fa829325e0deb38bbf93b322",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-qq-exact-quote-acceptance-20261207.json",
+        "lfSha256": "0f5b58f322172493f2e850c07b5fbda3200d47452794864ea2738c049e5cf230",
+        "lookup": [
+          "verificationLfSha256",
+          "tests/platform/agent-public-qq-integration-fixture.mjs"
+        ],
+        "recordedScope": "PUBLIC_QQ_EXACT_QUOTE_ROUNDTRIP_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_QQ_EXACT_QUOTE_ROUNDTRIP_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-public-qq-integration-seed.mjs",
+      "role": "fixture",
+      "indexBlob": "f0947b2b8ed2d8a3c20b1029989757516d047107",
+      "lfSha256": "aad3128a602c09273010d295138b8fca9eab4ed3c87c8c6eee597e16db115410",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-qq-exact-quote-acceptance-20261207.json",
+        "lfSha256": "0f5b58f322172493f2e850c07b5fbda3200d47452794864ea2738c049e5cf230",
+        "lookup": [
+          "verificationFileSha256",
+          "tests/platform/agent-public-qq-integration-seed.mjs"
+        ],
+        "recordedScope": "PUBLIC_QQ_EXACT_QUOTE_ROUNDTRIP_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_QQ_EXACT_QUOTE_ROUNDTRIP_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-public-qq-restore-fixture.mjs",
+      "role": "fixture",
+      "indexBlob": "f23f16e7205596b44779d2d49dbe65831f5942ef",
+      "lfSha256": "b6b8e3d5c409c9204e245737b279079b172dd577fc8881db24019dc0346b2608",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-current-qq-restore-acceptance-20261207.json",
+        "lfSha256": "9b9cb0a55d4b778095991559c9b69ff2baf91b32385926a3b8e459e5e01a1c2b",
+        "lookup": [
+          "sourceFileSha256",
+          "tests/platform/agent-public-qq-restore-fixture.mjs"
+        ],
+        "recordedScope": "CURRENT_PUBLIC_QQ_FULL_RESTORE_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (CURRENT_PUBLIC_QQ_FULL_RESTORE_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-public-release-common.test.mjs",
+      "role": "test",
+      "indexBlob": "89eb1a658bc6d0bd8c2bcc5b11a7e4567e0fe078",
+      "lfSha256": "ad4cbc7683ec08d8a25f5edc566a8270ffdcf86e513fae6f4a577c05d6c4617e",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-replacement-profile-revisions-20261204.json",
+        "lfSha256": "2ded37cb8d56459db0b41ceed10d3134c1616f461fe470abd851a47b96e5150f",
+        "lookup": [
+          "revisions",
+          "2",
+          "lfSha256"
+        ],
+        "sourcePathLookup": [
+          "revisions",
+          "2",
+          "path"
+        ],
+        "recordedScope": "local-component-accepted-final-candidate-pending",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (local-component-accepted-final-candidate-pending); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-public-release-connections.test.mjs",
+      "role": "test",
+      "indexBlob": "213daf2b6a31a587989630701bf2d39d9efd0a16",
+      "lfSha256": "05c71bef6e7b825c9c6aa807e600cceb2f27215d83ee79719e11b815460a9246",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-release-execution-acceptance-20261207.json",
+        "lfSha256": "2acb110533d56c790912865b91e1dff92d520543290b3e1a2381c61af0711d7e",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/agent-public-release-connections.test.mjs"
+        ],
+        "recordedScope": "PUBLIC_RELEASE_EXECUTION_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_RELEASE_EXECUTION_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-public-release-driver.test.mjs",
+      "role": "test",
+      "indexBlob": "8aba8537ea8f1766cce29ffcec3ace2050071e4c",
+      "lfSha256": "bb0d981d5e8d0afc623d60f6e9d58e245873b03afecd7df38f1de765016c52d6",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-release-execution-acceptance-20261207.json",
+        "lfSha256": "2acb110533d56c790912865b91e1dff92d520543290b3e1a2381c61af0711d7e",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/agent-public-release-driver.test.mjs"
+        ],
+        "recordedScope": "PUBLIC_RELEASE_EXECUTION_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_RELEASE_EXECUTION_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-public-release-native-fixture.mjs",
+      "role": "fixture",
+      "indexBlob": "db3d54c5ba9bc4a43a5591184b5245d549bb26ec",
+      "lfSha256": "56497910b5805496751f968abfc2771d344494afd23e505267fd297d26e0766e",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-release-pending-upgrade-acceptance-20261208.json",
+        "lfSha256": "bd2b768c6b4946b047acaa778fa7d6c58887692a72c590592958a7d7e4f34629",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/agent-public-release-native-fixture.mjs"
+        ],
+        "recordedScope": "PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-public-release-preflight-db.test.mjs",
+      "role": "test",
+      "indexBlob": "828b19e984c5417d9895fe1a16193651f17e01d0",
+      "lfSha256": "d65559dd08c0a48b70da78d855c600c0e271119e3be79c5fa96862ed2605e391",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-release-plan-acceptance-20261207.json",
+        "lfSha256": "79146cbb85487a62937028a488d08516f3f6669cea8169f6cc0053fab554c98e",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/agent-public-release-preflight-db.test.mjs"
+        ],
+        "recordedScope": "PUBLIC_RELEASE_PRIVATE_PLAN_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_RELEASE_PRIVATE_PLAN_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-public-release-preflight.test.mjs",
+      "role": "test",
+      "indexBlob": "8efc7318bd44430715677283534b23cd39407e6b",
+      "lfSha256": "3d7e0b7f22f908dbed4103bb1c011c01e5f31e1de56ac549219b569f7fc9be62",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-release-execution-acceptance-20261207.json",
+        "lfSha256": "2acb110533d56c790912865b91e1dff92d520543290b3e1a2381c61af0711d7e",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/agent-public-release-preflight.test.mjs"
+        ],
+        "recordedScope": "PUBLIC_RELEASE_EXECUTION_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_RELEASE_EXECUTION_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-public-release-probe.test.mjs",
+      "role": "test",
+      "indexBlob": "20fa510181b665586b86833dcbed2758eebd886e",
+      "lfSha256": "a980fead7505c649e8f3112d1b701e0d107d4306d5d92c2f374e08adfaee11da",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-release-execution-acceptance-20261207.json",
+        "lfSha256": "2acb110533d56c790912865b91e1dff92d520543290b3e1a2381c61af0711d7e",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/agent-public-release-probe.test.mjs"
+        ],
+        "recordedScope": "PUBLIC_RELEASE_EXECUTION_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_RELEASE_EXECUTION_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-public-release-readiness.test.mjs",
+      "role": "test",
+      "indexBlob": "65f8e9164636df5ea3d5ae773926937fa7b794e8",
+      "lfSha256": "2a24ef38a5e6a8c832ac73cd9377dce6de6d1ed773fe443d5d57d88fae3f8a4a",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-release-execution-acceptance-20261207.json",
+        "lfSha256": "2acb110533d56c790912865b91e1dff92d520543290b3e1a2381c61af0711d7e",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/agent-public-release-readiness.test.mjs"
+        ],
+        "recordedScope": "PUBLIC_RELEASE_EXECUTION_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_RELEASE_EXECUTION_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-public-release-references.test.mjs",
+      "role": "test",
+      "indexBlob": "fb03b7b33ac0c6b594db3f37f3ec4873b229b70f",
+      "lfSha256": "d3e395d7cad85688d1b023c2b8eddb1a486e3e63d2ab82af8ae6fa665119d0eb",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-release-execution-acceptance-20261207.json",
+        "lfSha256": "2acb110533d56c790912865b91e1dff92d520543290b3e1a2381c61af0711d7e",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/agent-public-release-references.test.mjs"
+        ],
+        "recordedScope": "PUBLIC_RELEASE_EXECUTION_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_RELEASE_EXECUTION_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-public-release-review.test.mjs",
+      "role": "test",
+      "indexBlob": "820b55cf4926bf4a3c40f5688fb7b7a8642bb632",
+      "lfSha256": "7b2dec57270d939be14268c1f9e66c3446b0d9d3c8d85b48e7f3be7af437f614",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-release-execution-acceptance-20261207.json",
+        "lfSha256": "2acb110533d56c790912865b91e1dff92d520543290b3e1a2381c61af0711d7e",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/agent-public-release-review.test.mjs"
+        ],
+        "recordedScope": "PUBLIC_RELEASE_EXECUTION_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_RELEASE_EXECUTION_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-public-release-upgrade-seed.mjs",
+      "role": "fixture",
+      "indexBlob": "e843a8ccdc0354cd4dc7bf1e84dfe9922d00397d",
+      "lfSha256": "1ef71ca171292023ea54dcdd79e4035c1530e8107bcd405efbdc2acfab55a804",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-release-pending-upgrade-acceptance-20261208.json",
+        "lfSha256": "bd2b768c6b4946b047acaa778fa7d6c58887692a72c590592958a7d7e4f34629",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/agent-public-release-upgrade-seed.mjs"
+        ],
+        "recordedScope": "PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-public-replacement-profile.test.mjs",
+      "role": "test",
+      "indexBlob": "6af7e9dc681a5c05cc23108aee43f28c58400f74",
+      "lfSha256": "bc963a436fd1ada9e1812d6af9111c1a30e01fd0df2c09c291a6d19b0395df20",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-release-execution-acceptance-20261207.json",
+        "lfSha256": "2acb110533d56c790912865b91e1dff92d520543290b3e1a2381c61af0711d7e",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/agent-public-replacement-profile.test.mjs"
+        ],
+        "recordedScope": "PUBLIC_RELEASE_EXECUTION_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_RELEASE_EXECUTION_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-public-restore-diagnostic.test.mjs",
+      "role": "test",
+      "indexBlob": "a4020eea84dc358ad20458160b4aca718e60b002",
+      "lfSha256": "b68fb1a7fde747a919dccaad411f1285d484083e7d8dfe2f1b99b6ed0d1bf120",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-restore-diagnostic-acceptance-20261208.json",
+        "lfSha256": "e08e43e589bcaf4927023e0f24eca8d2e72802100a349d27e15cf43cb50c582b",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/agent-public-restore-diagnostic.test.mjs"
+        ],
+        "recordedScope": "PUBLIC_READONLY_RESTORE_DIAGNOSTIC_MIGRATION_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_READONLY_RESTORE_DIAGNOSTIC_MIGRATION_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-public-restore-evidence.test.mjs",
+      "role": "test",
+      "indexBlob": "f3635142eeabb9efdd0ac3a112e078b22f02375d",
+      "lfSha256": "aeab12ce06d8d8114975f89b073ff936d2e952d45244a32d612cc40459731221",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-restore-diagnostic-acceptance-20261208.json",
+        "lfSha256": "e08e43e589bcaf4927023e0f24eca8d2e72802100a349d27e15cf43cb50c582b",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/agent-public-restore-evidence.test.mjs"
+        ],
+        "recordedScope": "PUBLIC_READONLY_RESTORE_DIAGNOSTIC_MIGRATION_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_READONLY_RESTORE_DIAGNOSTIC_MIGRATION_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-public-restore-fixture.mjs",
+      "role": "fixture",
+      "indexBlob": "a3be790872c82c934cfc64b168ee4325f82c2b6e",
+      "lfSha256": "5f3343bf2494d258b4750c8ca714b3ef3f1461b6275ad2b9aad029f030a84de2",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-current-full-restore-acceptance-20261207.json",
+        "lfSha256": "e10beb57474b0396287bfd0726bf0b00a84da58f33b5269f9e4da0cb9d9b81d6",
+        "lookup": [
+          "sourceFileSha256",
+          "tests/platform/agent-public-restore-fixture.mjs"
+        ],
+        "recordedScope": "CURRENT_PUBLIC_API_FULL_RESTORE_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (CURRENT_PUBLIC_API_FULL_RESTORE_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-public-restore-operation.test.mjs",
+      "role": "test",
+      "indexBlob": "1754220d2a42a834b33ceef5ec24835b4d833e12",
+      "lfSha256": "9755ae983960cd9769a6c4bf6dc0a62704585da32557fc196633011c5e01438f",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-restore-extraction-acceptance-20261207.json",
+        "lfSha256": "d089b8edd70819092a24179406d23232a1b4bb037abd9dcf996a57ed8de4abde",
+        "lookup": [
+          "verificationLfSha256",
+          "tests/platform/agent-public-restore-operation.test.mjs"
+        ],
+        "recordedScope": "PUBLIC_RESTORE_EXTRACTION_AND_UNIT_CONTRACTS_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_RESTORE_EXTRACTION_AND_UNIT_CONTRACTS_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-public-transport-observation.test.mjs",
+      "role": "test",
+      "indexBlob": "24460ab06cbe0cc824873be00f6424d5f15fa841",
+      "lfSha256": "ee273bd32bfa86f69c4881cc80059628010f3ba6145173def919eadf47641b10",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-recovery-contract-revisions-20261207.json",
+        "lfSha256": "4e284fda1b9a4b3e67fb999026c505fa1f747fa83ec137ef664f77a769438c6c",
+        "lookup": [
+          "verificationLfSha256",
+          "tests/platform/agent-public-transport-observation.test.mjs"
+        ],
+        "recordedScope": "public-recovery-units-accepted-operator-boundary-pending",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (public-recovery-units-accepted-operator-boundary-pending); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-public-unadopted-legacy-fixture.mjs",
+      "role": "fixture",
+      "indexBlob": "262cc02933e602fbb9d704c0d62fc368a5b4582f",
+      "lfSha256": "55e37912e8a8b8a1190747e69d7db13410372383738b49fe646ee6344464fee1",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-release-pending-upgrade-acceptance-20261208.json",
+        "lfSha256": "bd2b768c6b4946b047acaa778fa7d6c58887692a72c590592958a7d7e4f34629",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/agent-public-unadopted-legacy-fixture.mjs"
+        ],
+        "recordedScope": "PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_RELEASE_PENDING_UPGRADE_AND_POSTCOMMIT_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/agent-public-versioned-backup.test.mjs",
+      "role": "test",
+      "indexBlob": "b58697be550c4fbac87ebd98ccadd77c8d782f9e",
+      "lfSha256": "e0781e30f3a2c51d509a6724e195c7d1d6b5e183f0142df41c1b102d49eca937",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-legacy-backup-test-revisions-20261208.json",
+        "lfSha256": "1791f15b2b9b84238ecd3b7a2c58985d635c8ffc24b4aa3aca0c1a28f60cf0a8",
+        "lookup": [
+          "implementationAndVerificationLfSha256",
+          "tests/platform/agent-public-versioned-backup.test.mjs"
+        ],
+        "recordedScope": "PUBLIC_BACKUP_HISTORICAL_TEST_MIGRATION_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_BACKUP_HISTORICAL_TEST_MIGRATION_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/fixtures/researcher-qa/qa-gateway-control-v1.json",
+      "role": "fixture",
+      "indexBlob": "ea1ec2b31de5380ca69ed9576b3ce2180e8717c8",
+      "lfSha256": "da9a2d8ffc313c19e1d4f01dad7b050f879f1c78c33e2fbc1280bfb72057fdbe",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-compatibility-qa-revisions-acceptance-20261208.json",
+        "lfSha256": "e0823e5d8af801a1f0feb3b299c4c777b22d5d833069dcbb448e8d857aeaa87e",
+        "lookup": [
+          "originalProtocolFixtures",
+          "1",
+          "lfSha256"
+        ],
+        "sourcePathLookup": [
+          "originalProtocolFixtures",
+          "1",
+          "path"
+        ],
+        "recordedScope": "PUBLIC_COMPATIBILITY_QA_REVISIONS_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_COMPATIBILITY_QA_REVISIONS_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/fixtures/researcher-qa/qa-gateway-v1.json",
+      "role": "fixture",
+      "indexBlob": "c5e58c2fb7370eb79eede94ab532607b82d7f508",
+      "lfSha256": "b202a305ee620580739042dcc6f5dc867aec17888cb3b787fc83437de84544e1",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-compatibility-qa-revisions-acceptance-20261208.json",
+        "lfSha256": "e0823e5d8af801a1f0feb3b299c4c777b22d5d833069dcbb448e8d857aeaa87e",
+        "lookup": [
+          "originalProtocolFixtures",
+          "0",
+          "lfSha256"
+        ],
+        "sourcePathLookup": [
+          "originalProtocolFixtures",
+          "0",
+          "path"
+        ],
+        "recordedScope": "PUBLIC_COMPATIBILITY_QA_REVISIONS_LOCAL_ACCEPTED",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (PUBLIC_COMPATIBILITY_QA_REVISIONS_LOCAL_ACCEPTED); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance."
+    },
+    {
+      "path": "tests/platform/support/agent-production-permission-cases.cjs",
+      "role": "fixture",
+      "indexBlob": "984ce09a46324cf935f29d48c8c535eab6199abb",
+      "lfSha256": "e53e888221e3596d95de7fac8edd45f8068a3e1d8e5115177023a8fbf2735b78",
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-regression-revisions-20261204.json",
+        "lfSha256": "07d84aecedec96b07146d2d491afdf65dd164fefb80bfce5666c2af2947a6300",
+        "lookup": [
+          "files",
+          "7",
+          "lfSha256"
+        ],
+        "sourcePathLookup": [
+          "files",
+          "7",
+          "path"
+        ],
+        "recordedScope": "implementation-in-progress-not-accepted",
+        "scope": "source-bytes-only"
+      },
+      "review": "Exact current indexed source bytes match the specified field of the existing component record. Preserve that record scope (implementation-in-progress-not-accepted); this admission does not start the tool/test or assert complete behavior/whole-regression acceptance. The held-source replacement is independently checked as the exact two-query removal or unchanged historical-array data reference.",
+      "origin": {
+        "kind": "reviewed-public-subset",
+        "sourceBlob": "c964abe64e99d4a083f4b4c84c2c28e6f51ec44b",
+        "sourceLfSha256": "c1fec936d13d3f6fde3100cea78f42cc77fc709e4100b5365ec26df0b980e499"
+      },
+      "projectionData": {
+        "path": "docs/releases/agent-public-historical-authority-fixture-20261204.json",
+        "lfSha256": "eb87c36ec1684a92dd7797adfbb69e67bf37392a8b7958cc7b4af05ba440bb26"
+      }
+    }
+  ],
+  "reviewedHeldPublicReplacements": [
+    "scripts/agent-production-baseline-readonly.cjs",
+    "scripts/agent-server-readonly-probe.cjs",
+    "tests/platform/support/agent-production-permission-cases.cjs"
+  ],
+  "scope": "File provenance only for the exact frozen 199-file refused inventory. Every executable/helper resource has a specific indexed source witness. Documentation/evidence cannot attest new executable content or widen the recorded test scope.",
+  "executionAuthorized": false,
+  "fullRegressionAccepted": false,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "componentRevision": {
+    "path": "docs/releases/agent-public-inventory-environment-revision-20261211.json",
+    "lfSha256": "8afc90636c11bcabf934a4f83c82c66c17ee7760ac841a2a2713df4213e131c3"
+  },
+  "hostBarrierRevision": {
+    "path": "docs/releases/agent-public-host-barrier-concurrency-revision-20261211.json",
+    "lfSha256": "f1fef0d4623a6c6830a4e39c925f4ef11a64bc6e513a35b33462e46be0d84cc5",
+    "scope": "source-bytes-only"
+  }
+}

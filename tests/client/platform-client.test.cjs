@@ -189,6 +189,25 @@ test('API client submits analytics and reads administrator and creator overviews
   assert.ok(requests.every(item => item.init.headers.Authorization === 'Bearer analytics-token'));
 });
 
+test('API client bootstraps a stale browser session without triggering its normal 401 refresh path', async () => {
+  const { createApiClient } = await import('../../packages/platform-api-client/src/index.mjs');
+  const requests = [];
+  const client = createApiClient({
+    getAccessToken: () => 'expired-access',
+    getRefreshToken: () => 'unused-by-request-layer',
+    fetchImpl: async (url, init) => {
+      requests.push({ url, init });
+      return Response.json({ data: { authenticated: false, profile: null, tokens: null } });
+    },
+  });
+  const result = await client.bootstrapSession('refresh-token');
+  assert.equal(result.data.authenticated, false);
+  assert.equal(requests.length, 1);
+  assert.match(requests[0].url, /\/v1\/auth\/session$/u);
+  assert.equal(requests[0].init.headers.Authorization, 'Bearer expired-access');
+  assert.deepEqual(JSON.parse(requests[0].init.body), { refreshToken: 'refresh-token' });
+});
+
 test('creator insights, README badges and work sharing use stable public links', async () => {
   const [source, messages] = await Promise.all([
     fs.readFile('packages/platform-client/src/App.jsx', 'utf8'),
@@ -290,6 +309,10 @@ test('web entry activates the complete platform client for the MCP App route', a
   assert.match(source, /createBrowserHostAdapter\(\{ host: 'mcp-app', surface: 'mcp-app', openExternal: openMcpExternal \}\)/u);
   assert.match(source, /gamehub\/navigation\.openExternal/u);
   assert.match(source, /routing=\{isMcpApp \? 'embedded' : 'history'\}/u);
+  assert.match(source, /vite:preloadError/u);
+  assert.match(source, /event\.preventDefault\(\)/u);
+  assert.match(source, /globalThis\.location\.reload\(\)/u);
+  assert.match(source, /页面版本已经更新/u);
 });
 
 test('MCP App authentication uses the supported browser client kind', async () => {
@@ -774,7 +797,7 @@ test('API client exposes staged multiplayer rule submission and administrative r
   await client.listAdminMultiplayerRuleSubmissions('queue',20);
   await client.reviewAdminMultiplayerRuleSubmission(submissionId,{ action: 'start' });
   await client.downloadAdminMultiplayerRuleBuild(submissionId);
-  assert.deepEqual(requests.map(item => item.init.method),['POST','GET','POST','POST','GET','POST',undefined]);
+  assert.deepEqual(requests.map(item => item.init.method),['POST','GET','POST','POST','GET','POST','GET']);
   assert.ok(requests.every(item => item.init.headers.Authorization === 'Bearer rules-token'));
   assert.ok(requests[0].init.headers['Idempotency-Key']);
   assert.ok(requests[3].init.headers['Idempotency-Key']);

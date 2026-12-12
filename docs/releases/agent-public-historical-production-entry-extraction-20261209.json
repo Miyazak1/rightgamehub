@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "agent-public-historical-production-entry-extraction-v1",
+  "date": "2026-12-09",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "origins": [
+    {
+      "path": "scripts/agent-server-cutover.mjs",
+      "sourceBlob": "3ad3412475c9ca010b07eb34e919880732490291",
+      "sourceLfSha256": "1dcbf5e2e9202867fec8f76de9f3f63b43585c87b27f1bcbd784cf8c352606b6"
+    },
+    {
+      "path": "scripts/agent-production-entry-release-plan.mjs",
+      "sourceBlob": "b20c8e701395af749c9cd497ddeebb7cb59da9ba",
+      "sourceLfSha256": "8080ea3811d911e12674b0325ce928d8c58d7f03af1b1735d3e58d2062630b59"
+    },
+    {
+      "path": "scripts/migrate-agent-memory-only.mjs",
+      "sourceBlob": "c3317ee815cb3aa7d744f1a8b485d2ac68b919b4",
+      "sourceLfSha256": "bca6288a53f30ab02a56efcda692e66d5ed4012e5ccf142ccbcaf522a11c4a96"
+    }
+  ],
+  "parts": [
+    {
+      "name": "PAPER_KEYS",
+      "sourcePath": "scripts/agent-server-cutover.mjs",
+      "sourceFragment": "PAPER_KEYS=['PAPER_STUDY_ENABLED','PAPER_STUDY_WORKER_ENABLED','PAPER_STUDY_MODELS_ENABLED','PAPER_STUDY_PUBLISH_ENABLED','AGENT_PAPER_SEMANTIC_ENABLED','AGENT_PAPER_RESEARCH_WORKER_ENABLED']",
+      "prefix": "export const ",
+      "suffix": ";",
+      "sourceFragmentLfSha256": "59b44cc63df29be74a64ceef32dc36e165877c532ed80ad5f10c6e304fd31006"
+    },
+    {
+      "name": "quote",
+      "sourcePath": "scripts/agent-production-entry-release-plan.mjs",
+      "sourceFragment": "quote=x=>\"'\"+x.replaceAll(\"'\",\"'\\\\''\")+\"'\"",
+      "prefix": "const ",
+      "suffix": ";",
+      "sourceFragmentLfSha256": "0e2f5c301ba51c77f00eb285018e290dffc6b00206750214cda116c606782bbe"
+    },
+    {
+      "name": "assertEntryPermissionCompatibility",
+      "sourcePath": "scripts/agent-production-entry-release-plan.mjs",
+      "sourceFragment": "export function assertEntryPermissionCompatibility(manifest){\n const p=manifest.acceptance?.productionPermissions;\n if(manifest.entryAuthority!=='existing-domain-entry-v1'||manifest.automaticGrants!==false\n  ||p?.result!=='AGENT_PRODUCTION_PERMISSION_COMPATIBILITY_ACCEPTED'||p.existingGrantCount!==9||p.tools!==8||p.automaticGrants!==false)throw Error('ENTRY_PERMISSION_COMPATIBILITY_PROOF_REQUIRED');\n}",
+      "prefix": "",
+      "suffix": "",
+      "sourceFragmentLfSha256": "feb09b7967543464b4efa01cb90c826468c949964c93ff684db42685df419fd9"
+    },
+    {
+      "name": "entryOverlay",
+      "sourcePath": "scripts/agent-production-entry-release-plan.mjs",
+      "sourceFragment": "export function entryOverlay(role,service,image,mode,retainedEnvironment={}){\n if(!['api','executor','qq','web'].includes(role)||!['unified','guarded-compat'].includes(mode)||!/^sha256:[a-f0-9]{64}$/.test(image))throw Error('ENTRY_OVERLAY_INVALID');\n const changes=['api','executor'].includes(role)?{AGENT_UNIFIED_ARCHITECTURE_MODE:mode,...Object.fromEntries(PAPER_KEYS.map(k=>[k,'false']))}:role==='qq'?{QQ_AGENT_CONTEXT_ENABLED:'true'}:{};\n return{services:{[service]:{image,...(Object.keys(retainedEnvironment).length||Object.keys(changes).length?{environment:{...retainedEnvironment,...changes}}:{})}}};\n}",
+      "prefix": "",
+      "suffix": "",
+      "sourceFragmentLfSha256": "699bef84adcea8d2b249b3301a80fedaf5194fab552f75aeb3ea6e333972ae1e"
+    },
+    {
+      "name": "releaseCommands",
+      "sourcePath": "scripts/agent-production-entry-release-plan.mjs",
+      "sourceFragment": "export function releaseCommands(roles,record,tool,node=process.execPath){\n const command=(r,tail,overlay='target')=>['docker',...r.compose.args,'-f',path.join(record,overlay+'-'+r.role+'.json'),...tail].map(quote).join(' ');\n const check=[node,tool,'check',record].map(quote).join(' '),byRole=n=>roles.find(r=>r.role===n);\n const header='#!/usr/bin/env bash\\nset -euo pipefail\\numask 077\\n'+check+'\\n';\n const stop=['qq','executor','api'].map(n=>command(byRole(n),['stop','--timeout','60',byRole(n).compose.service]));\n const migrate=command(byRole('api'),['run','--rm','--no-deps','--pull','never',byRole('api').compose.service,'node','scripts/migrate-agent-memory-only.mjs']);\n const bootstrap=command(byRole('api'),['run','--rm','--no-deps','--pull','never',byRole('api').compose.service,'node','apps/api/src/agent-interaction-bootstrap-cli.mjs']);\n const up=overlay=>['api','executor','qq','web'].map(n=>command(byRole(n),['up','-d','--no-build','--no-deps','--pull','never',byRole(n).compose.service],overlay));\n const compatBootstrap=command(byRole('api'),['run','--rm','--no-deps','--pull','never',byRole('api').compose.service,'node','apps/api/src/agent-interaction-bootstrap-cli.mjs'],'compat');\n const backup=['bash',path.join(record,'backup.review-only.sh')].map(quote).join(' ');\n const compatibility=header+stop.join('\\n')+'\\n'+backup+'\\n'+check+'\\n'+compatBootstrap+'\\n'+up('compat').join('\\n')+'\\n'+check+'\\n';\n return{upgrade:header+stop.join('\\n')+'\\n'+backup+'\\n'+check+'\\n'+migrate+'\\n'+bootstrap+'\\n'+up('target').join('\\n')+'\\n'+check+'\\n',compatibility:compatibility.replaceAll(quote('check'),quote('check-compat'))};\n}",
+      "prefix": "",
+      "suffix": "",
+      "sourceFragmentLfSha256": "8c3bcf97eaeb03dbf14a7b4539a2844c2264df20e836d8b66426ab4d4db7ff34"
+    },
+    {
+      "name": "checkMemoryMigrationCatalog",
+      "sourcePath": "scripts/migrate-agent-memory-only.mjs",
+      "sourceFragment": "export function checkMemoryMigrationCatalog(catalog,rows){\n if(catalog.length!==167||catalog.at(-1).name!=='0167_agent_memory_lifecycle.sql'||![166,167].includes(rows.length))throw Error('ENTRY_SCHEMA_BASELINE_REVIEW_REQUIRED');\n const known=new Map(rows.map(x=>[x.version,x.checksum_sha256]));\n for(const m of catalog.slice(0,rows.length))if(known.get(m.version)!==m.checksum)throw Error('ENTRY_SCHEMA_CHECKSUM_MISMATCH');\n return rows.length===167;\n}",
+      "prefix": "",
+      "suffix": "",
+      "sourceFragmentLfSha256": "1d8c8ab4d19e32e86c2c610d8050c94bf97fb97b9fb1693a1b40953435ef243f"
+    }
+  ],
+  "header": "// Exact historical release review contracts; command strings are inert output.\n// No host entrypoint, migration runner or grant writer is imported or executed.\nimport path from 'node:path';\n",
+  "modulePath": "scripts/agent-public-historical-production-entry-contracts.mjs",
+  "moduleLfSha256": "91659e4173931aba202e11bc39c2b48d1690eb53cdd3d71aeb7f873659bf8776",
+  "testRevision": {
+    "path": "tests/platform/agent-production-release.test.mjs",
+    "sourceBlob": "8abe95085adc20e512f8ba396b17d69f3753581b",
+    "previousLfSha256": "c29b69d99db341b469b797b50132ba38366546721a648abc88da5e40b1daf06f",
+    "lfSha256": "b06d54e3020c0b187bef12305b8254f0ae3683f3f9b28d406c118a7bdff4d688",
+    "importReplacements": [
+      {
+        "from": "../../scripts/migrate-agent-memory-only.mjs",
+        "to": "../../scripts/agent-public-historical-production-entry-contracts.mjs"
+      },
+      {
+        "from": "../../scripts/agent-production-entry-release-plan.mjs",
+        "to": "../../scripts/agent-public-historical-production-entry-contracts.mjs"
+      }
+    ],
+    "change": "Only two import paths change; all original compatibility, permission, closed-feature, catalog checksum, command scope, failure and no-replay assertions remain byte-identical."
+  },
+  "privateHostEntrypointsRestored": false,
+  "wholeHistoricalModulesCopied": false,
+  "executionAuthorized": false,
+  "fullRegressionAccepted": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

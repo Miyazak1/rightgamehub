@@ -1,0 +1,1386 @@
+{
+  "schemaVersion": "agent-public-historical-release-review-acceptance-v1",
+  "date": "2026-12-09",
+  "result": "PUBLIC_HISTORICAL_SOURCE_REVIEW_AND_GUARDIAN_CONTRACTS_ACCEPTED",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "implementationAndVerificationLfSha256": {
+    "scripts/verify-agent-main-nonpaper-candidate.mjs": "cd113d90cd5d74a53894c3b472393994866f45e5d45f614364266b865d5d5367",
+    "scripts/agent-public-operator-contract-admissions.mjs": "82fd5b9aa9237421cddc12eb7025ac321838c12e7c97128bdd681ae896552757",
+    "scripts/agent-public-historical-release-source-fixtures.mjs": "68dc0df4dd42f2b2ef77eda8eddf2fd1e1dcdb0b51657859098b671c9106fb3a",
+    "tests/helpers/agent-historical-release-sources.mjs": "4febd48cb97c12ad1c15737db072f37c0375e8cc167acbd0b43c8e4e93a9c5d3",
+    "docs/releases/agent-public-historical-release-source-fixture-20261209.json": "a70c83f730e8bb22245750ecb11dab92f3d14758f2569e5b487156420eaa7e87",
+    "scripts/agent-public-historical-independent-release-contracts.mjs": "71dd7d8fba36b997d7febfb7b9f591436d15a0cc786e5437e391d25db04409c9",
+    "docs/releases/agent-public-historical-independent-release-extraction-20261209.json": "471ab960b0f66615e75f833de14d98a239dd1718e7f64054d72b33801bd35707",
+    "scripts/agent-public-historical-release-format-contracts.mjs": "e1798ced6addbc6c4600eff9c143bc9b5a8270d61f82c5e869dd0480ac1eac5f",
+    "docs/releases/agent-public-historical-release-format-extraction-20261209.json": "f0bde5bcd5954f29e2ce7b944dddb57ca7638c9b7d1f3269ed08830b409d6db6",
+    "scripts/build-github-plan-format-release.mjs": "9a51e143957a3b580044286bc8521026a4d936100b72e403f107148885cd9e65",
+    "scripts/build-qq-group-ready-release.mjs": "309e9182f4a0bf232fef0d1e9fb8b17453102b0136a134e2a03841a7cc369a79",
+    "tests/platform/agent-public-historical-release-sources.test.mjs": "acac2ee8dec443c49dcca3981896ae1b974c808d7f9d6106258422968ab5f814",
+    "tests/platform/github-search-scopes-release.test.mjs": "351a9a6e9a6a64dd08438c73876edc49d4e29c3f0cb7511562c118700a232fe8",
+    "tests/platform/qq-group-worker-release.test.mjs": "107ca9a61681fe5bd14425f637fc423f20826a301172f64d82f5e8a644170799",
+    "tests/platform/qq-independent-release.test.mjs": "db1f32925b906aebbec7f7341c7d2a9b08937186fecff5355639c60cc38c76d7",
+    "tests/platform/agent-public-operator-contract-admissions.test.mjs": "573f2d05be8ce123e6c50dbdabc0def825956e63ee956f9dcb0bc45c12214ac5",
+    "tests/platform/qq-plugin-stability.test.mjs": "c32a985b3751cf890750fba9bf3fc278b801d74fce11372b39f0870f7a42c76f"
+  },
+  "wholeHistoricalSourcesCopiedAsData": true,
+  "sourceDataFiles": 3,
+  "sourceOrigins": [
+    {
+      "path": "scripts/update-github-search-online.mjs",
+      "sourceBlob": "a173e6de5aa9cf0e2e9857c1460b3238f112d1ab",
+      "lfSha256": "efe4ceddcfa22c9b0eaaf9884b3f02a864a2943191ceb6e3663ce2e5aebd9c83"
+    },
+    {
+      "path": "scripts/recover-qq-auth-client.mjs",
+      "sourceBlob": "8597c8b2d6901896d6ed492229648a6af93858b2",
+      "lfSha256": "4eceb265ede94eaa2f1664d3d18ada379fe322931d250d9f897614079b249361"
+    },
+    {
+      "path": "scripts/deploy-qq-independent-plugin.mjs",
+      "sourceBlob": "8516816afd43e93112736c4efc4d6c894325bbd6",
+      "lfSha256": "6e5a51b83b4046664947b049f4578fe6a9bcec79bfd665cc6591b9119d856969"
+    }
+  ],
+  "fixedActualGitBodiesMatched": true,
+  "historicalEntrypointsImported": false,
+  "sourceStringsExecutedAsModules": false,
+  "sourceStringsOnlySyntaxCheckedOrSpecificPureRollbackFunctionInspected": true,
+  "originalHistoricalTestFiles": [
+    "tests/platform/github-search-scopes-release.test.mjs",
+    "tests/platform/qq-group-worker-release.test.mjs",
+    "tests/platform/qq-plugin-stability.test.mjs",
+    "tests/platform/qq-independent-release.test.mjs"
+  ],
+  "originalHistoricalTestCases": 32,
+  "originalTestBodiesMatchFixedGitAfterOnlySourceReadAndPureImportRetargeting": true,
+  "sourceDataGuardCases": 6,
+  "exactIndependentDeclarations": 7,
+  "windows": {
+    "proof": {
+      "path": "E:/CodexData/temp/agent-public-historical-release-review-20261209-t4.windows.tap",
+      "sha256": "6e6983052a05bb42c32c4256686bc627b46237f50fe3f5ac5569bdcfe54fb45d"
+    },
+    "tests": 32,
+    "pass": 32,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "excludedFile": "qq-plugin-stability uses ws from the existing Linux QA image; no dependency installation or node_modules change was made."
+  },
+  "linux": {
+    "proof": {
+      "path": "E:/CodexData/temp/agent-public-historical-release-review-20261209-t4.linux.tap",
+      "sha256": "d743ae0ae209d65014da22fee34e977aa34069a4dc3a52d94220a16192e5caa4"
+    },
+    "tests": 54,
+    "pass": 54,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "image": "sha256:2f9c09ebab0ee74ac91a463dcefc2c985cc9c1d2e14a6ab98ac322be16b65354",
+    "imageMetadata": {
+      "path": "E:/CodexData/build/Right/agent-public-regression-20261209-t8/image.json",
+      "sha256": "79846bd702e64451cb96f48fdff77fdb55366c78f17f73227a87d54fc5bf252d"
+    },
+    "readOnlyFixtureOverlay": [
+      "scripts/verify-agent-main-nonpaper-candidate.mjs",
+      "scripts/agent-public-operator-contract-admissions.mjs",
+      "scripts/agent-public-historical-release-source-fixtures.mjs",
+      "tests/helpers/agent-historical-release-sources.mjs",
+      "docs/releases/agent-public-historical-release-source-fixture-20261209.json",
+      "scripts/agent-public-historical-independent-release-contracts.mjs",
+      "docs/releases/agent-public-historical-independent-release-extraction-20261209.json",
+      "scripts/agent-public-historical-release-format-contracts.mjs",
+      "docs/releases/agent-public-historical-release-format-extraction-20261209.json",
+      "scripts/build-github-plan-format-release.mjs",
+      "scripts/build-qq-group-ready-release.mjs",
+      "tests/platform/agent-public-historical-release-sources.test.mjs",
+      "tests/platform/github-search-scopes-release.test.mjs",
+      "tests/platform/qq-group-worker-release.test.mjs",
+      "tests/platform/qq-independent-release.test.mjs",
+      "tests/platform/agent-public-operator-contract-admissions.test.mjs",
+      "tests/platform/qq-plugin-stability.test.mjs"
+    ],
+    "network": "none"
+  },
+  "firstRestrictedWindowsAttempt": {
+    "exitCode": 1,
+    "tests": 17,
+    "pass": 12,
+    "fail": 5,
+    "reason": "Four existing Bash syntax cases could not initialize Git Bash in the restricted environment (3221225794); the plugin file could not resolve ws in this sparse worktree. Initial raw TAP was not captured; full tool output remains in the chat. The elevated Windows subset and isolated Linux complete scope are separate observations."
+  },
+  "actualLegacyBuilderDependenciesStillPending": true,
+  "currentPublicReleaseBehaviorAcceptedByTheseHistoricalTests": false,
+  "existingServicesChanged": false,
+  "applicationSourceChanged": false,
+  "onlineTouched": false,
+  "modelsInvoked": false,
+  "oldTasksRetried": false,
+  "fullRegressionAccepted": false,
+  "candidateGateIntegrationPending": true,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "previousArtifactWriterFailure": {
+    "windowsTap": "E:/CodexData/temp/agent-public-historical-release-review-20261209-t3.windows.tap",
+    "linuxTap": "E:/CodexData/temp/agent-public-historical-release-review-20261209-t3.linux.tap",
+    "reason": "Both test processes passed and source/container guards completed, but the proof writer retained create-exclusive mode for an intentionally versioned record update. Prior proof was preserved before updating; original passing TAPs remain unchanged."
+  },
+  "previousReviewProof": {
+    "path": "E:/CodexData/temp/agent-public-historical-release-review-before-format-extraction-20261209.json",
+    "sha256": "a327b5a26bed1a3416ba043419c23a8aab3b52a7886cf836221a85c953aebfce"
+  },
+  "formatExtraction": {
+    "modulePath": "scripts/agent-public-historical-release-format-contracts.mjs",
+    "manifestPath": "docs/releases/agent-public-historical-release-format-extraction-20261209.json",
+    "exactDeclarations": 4,
+    "builderExportsIdentityMatched": true,
+    "selectedBuilderFacadeModulesImported": true,
+    "actualLegacyBuilderFunctionsInvoked": false
+  },
+  "builderFacadeBodiesUnchangedExceptPureDeclarationsMoved": true,
+  "actualLegacyBuilderFunctionsInvoked": false,
+  "historicalEntrypointsImportedQualification": "The three held executable deployment inputs are never imported. Existing selected builder facades were imported only for export identity checks; their build functions were never invoked.",
+  "finalCombinedLinux": {
+    "path": "E:/CodexData/temp/agent-public-historical-release-final-linux-controls-20261209-t1.json",
+    "sha256": "c11fb60943c46db29fa13be77cadc631726ec9add8511aeff191d09d8afe67c9"
+  },
+  "finalCombinedLinuxCases": 250,
+  "finalCombinedSourceByteAndContainerAuditPassed": true,
+  "originalWholeUnitProbe": {
+    "proof": {
+      "path": "E:/CodexData/build/Right/agent-public-regression-probe-20261210-t1/probe.json",
+      "sha256": "06aa22f910a9b2a29ed79dee8b20038b58d261b0b21b88a44bd03ac8d97e4c86"
+    },
+    "files": 82,
+    "tests": 363,
+    "pass": 354,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 9,
+    "image": "sha256:bc4a2d50fbd4867b01fce7dbdd7e3688a93339e146051bcbf651cb07b5a47f45"
+  },
+  "originalSkipSupplementaryEvidence": {
+    "classification": {
+      "path": "E:/CodexData/temp/agent-public-regression-skips-20261210-t1.json",
+      "sha256": "6c3ae10edb65ff691e667e86ee37f021906d1614a08e8922755a02400bf661da"
+    },
+    "originalProbeStillReportsNineSkips": true,
+    "originalSkippedCases": 9,
+    "previousSevenOriginalSkipCasesRetained": true,
+    "newOptInCases": 2,
+    "uniqueSkippedCasesWithSupplementaryPassingEvidence": 8,
+    "cases": [
+      {
+        "title": "explicit real-model local acceptance: current and quoted nonces remain distinct through V2",
+        "file": "tests/platform/agent-channel-real-model.test.cjs",
+        "skipExpression": "!live",
+        "callee": "test",
+        "testCodeSha256": "07b4ae6210c9098e03e6ee5abb48d00f5f261b560948e57ec243074292389ba6",
+        "status": "not-executed-live-model-opt-in",
+        "proof": null,
+        "scope": "No fresh model call, budget reset or ledger change; no live acceptance granted."
+      },
+      {
+        "title": "public recovery reads pinned historical records without executing their code and retains all live guards",
+        "file": "tests/platform/agent-recovery-drill.test.mjs",
+        "sourceFileLfSha256": "b0bd89f943fc353c581249b30e5e64757e4b509f47ffa0f7e5b8bafdc8ba7852",
+        "skipExpression": "process.env.AGENT_PUBLIC_RECOVERY_CONTEXT_FIXTURE!=='1'",
+        "status": "accepted-in-separate-original-case-fixture",
+        "proof": {
+          "path": "E:/CodexData/temp/agent-public-recovery-host-context-20261209-t6.json",
+          "sha256": "853ad25eab900cca1244fa1b85939c3c707f0c93b633941cdb18f487c22f91c9"
+        },
+        "scope": "Actual Linux root context with private synthetic old records, canary modules and mock Docker only; four original/new cases passed, one newly skipped original-file case covered."
+      },
+      {
+        "title": "compatible switch preserves credentials and mounts, rejects drift, and rolls back interrupted cutovers",
+        "file": "tests/platform/qq-compatible-switch.test.cjs",
+        "skipExpression": "!python",
+        "callee": "test",
+        "testCodeSha256": "6450fd093b982302c6967c47778d2ee0432558a41c2a4dae7e17280014956da3",
+        "status": "accepted-in-separate-original-case-fixture",
+        "proof": {
+          "path": "E:/CodexData/temp/agent-public-skipped-compat-docker-20261209-t1.json",
+          "sha256": "e40ab57027471aac5fa9d6123121c09f777f621205d5313f89609c480ea3b338"
+        },
+        "scope": "Original unchanged Python/Compose/profile cases against two exact historical helpers and a cached image whose gateway application never starts; only fresh synthetic login directories."
+      },
+      {
+        "title": "actual Compose rendering keeps the token literal and replaces old image defaults and login mount",
+        "file": "tests/platform/qq-compatible-switch.test.cjs",
+        "skipExpression": "!python||process.env.QQ_COMPAT_TEST_DOCKER!=='1'",
+        "callee": "test",
+        "testCodeSha256": "0574e78ed9f1689cda31c0cd378cdbd10ea0c15a04e3a7a7c6b05e1f76df0886",
+        "status": "accepted-in-separate-original-case-fixture",
+        "proof": {
+          "path": "E:/CodexData/temp/agent-public-skipped-compat-docker-20261209-t1.json",
+          "sha256": "e40ab57027471aac5fa9d6123121c09f777f621205d5313f89609c480ea3b338"
+        },
+        "scope": "Original unchanged Python/Compose/profile cases against two exact historical helpers and a cached image whose gateway application never starts; only fresh synthetic login directories."
+      },
+      {
+        "title": "compatible profile merge preserves native and legacy files and rejects conflicting identities",
+        "file": "tests/platform/qq-compatible-switch.test.cjs",
+        "skipExpression": "!python||process.env.QQ_COMPAT_TEST_DOCKER!=='1'",
+        "callee": "test",
+        "testCodeSha256": "4833ec40302254542c521046682cd6d5c9e2e0d4594ef1696db209815089813a",
+        "status": "accepted-in-separate-original-case-fixture",
+        "proof": {
+          "path": "E:/CodexData/temp/agent-public-skipped-compat-docker-20261209-t1.json",
+          "sha256": "e40ab57027471aac5fa9d6123121c09f777f621205d5313f89609c480ea3b338"
+        },
+        "scope": "Original unchanged Python/Compose/profile cases against two exact historical helpers and a cached image whose gateway application never starts; only fresh synthetic login directories."
+      },
+      {
+        "title": "incident and recent SQL execute against isolated PostgreSQL; read-only collection leaves records unchanged",
+        "file": "tests/platform/qq-message-route-readonly.test.mjs",
+        "skipExpression": "process.env.QQ_ROUTE_SQL_ISOLATED!=='1'",
+        "callee": "test",
+        "testCodeSha256": "f598a1cd2cbde79c9ff5c1eedcbb10b09299d2d3c4c8fc85b2c723b9624cdb5d",
+        "status": "accepted-in-separate-original-case-fixture",
+        "proof": {
+          "path": "E:/CodexData/temp/agent-public-skipped-route-sql-20261209-t1.json",
+          "sha256": "b2759ddc82b2c605c242bd01036ebc89911957844d0553061ca682d60969a6e5"
+        },
+        "scope": "Original unchanged test and current indexed schemas against a new network-none PostgreSQL fixture, with all diagnostic SQL in read-only transactions."
+      },
+      {
+        "title": "Linux host guardian persists its circuit breaker, fully verifies backups and starts only the same simulated gateway",
+        "file": "tests/platform/qq-plugin-guardian-linux.test.mjs",
+        "skipExpression": "process.platform!=='linux'||process.getuid?.()!==0",
+        "callee": "test",
+        "testCodeSha256": "5d276b3f2b4460bc48a4461a6915e5e6a2ba51518b80e37f68c64b02969907db",
+        "status": "accepted-in-separate-original-case-fixture",
+        "proof": {
+          "path": "E:/CodexData/temp/agent-public-skipped-guardian-20261209-t3.json",
+          "sha256": "a68e2936da2db188dccd49ed95c1a45f31cae16d6b0b39387be75c9b2c704c0f"
+        },
+        "scope": "Original unchanged Linux root test with simulated Docker, temporary locks and small synthetic archives; not a production backup-capacity benchmark."
+      },
+      {
+        "title": "generated current commands execute with private synthetic records and refuse changed sources before any Docker read",
+        "file": "tests/platform/qq-websocket-window-readonly.test.mjs",
+        "sourceFileLfSha256": "296a355632ef165ac881f432024b82f4c8bf98037477028199d964b3d710c992",
+        "skipExpression": "process.env.AGENT_PUBLIC_WS_READONLY_FIXTURE!=='1'",
+        "status": "accepted-in-separate-original-case-fixture",
+        "proof": {
+          "path": "E:/CodexData/temp/agent-public-current-ws-readonly-20261210-t1.json",
+          "sha256": "4bbb445dbfc15c41db72bd2160af4f01c6f3339b05174d8b8a508cf9bc9a37f2"
+        },
+        "scope": "Actual current shared-loader Bash in isolated Linux with six pinned sources and mock Docker; all nine cases passed again. Not a live QQ test."
+      },
+      {
+        "title": "actual pinned original modules receive only the isolation filter and heartbeat advertisement",
+        "file": "tests/platform/scheduler-interaction-compat.test.mjs",
+        "skipExpression": "!process.env.MOOYU_TEST_ORIGINAL_SCHEDULER_SOURCE",
+        "callee": "test",
+        "testCodeSha256": "09cb99c7019b7b621daada772f1fa72a1e2876848ea5f7d986876d33214df407",
+        "status": "accepted-in-separate-original-case-fixture",
+        "proof": {
+          "path": "E:/CodexData/temp/agent-public-skipped-scheduler-source-20261209-t1.json",
+          "sha256": "fbea14a6ff25fddd6a848429bb27f1da0f8650a2b5a4851c0b7e695c56f2e678"
+        },
+        "scope": "Original unchanged test using two exact Git blobs only as text patch inputs; no scheduler application or SQL execution."
+      }
+    ],
+    "remainingLiveModelCaseNotRun": true,
+    "realModelCalls": 0,
+    "originalBudgetsAndLedgersUnchanged": true,
+    "existingServicesChanged": false,
+    "onlineTouched": false,
+    "oldTasksRetried": false,
+    "wholeCandidateAccepted": false
+  },
+  "recoveryHostContext": {
+    "result": "PUBLIC_RECOVERY_HOST_CONTEXT_ISOLATED_ACCEPTED",
+    "proof": {
+      "path": "E:/CodexData/temp/agent-public-recovery-host-context-20261209-t6.json",
+      "sha256": "853ad25eab900cca1244fa1b85939c3c707f0c93b633941cdb18f487c22f91c9"
+    },
+    "tap": {
+      "path": "E:/CodexData/temp/agent-public-recovery-host-context-20261209-t6.tap",
+      "sha256": "c363d40e467e6089931871fae91f2ed9302fc9e91dc07f0fd0942121c7132518"
+    },
+    "implementationAndVerificationLfSha256": {
+      "scripts/agent-recovery-drill-common.mjs": "38fc089987bb179c0d4d1b82490d820e5463699ad051469d67b694d0e8a7acad",
+      "tests/platform/agent-recovery-drill.test.mjs": "b0bd89f943fc353c581249b30e5e64757e4b509f47ffa0f7e5b8bafdc8ba7852"
+    },
+    "revisions": [
+      {
+        "path": "scripts/agent-recovery-drill-common.mjs",
+        "previousIndexBlob": "a11c5b1d29ed084f27719a998881cb00f8b683a7",
+        "previousLfSha256": "537af3dea501d6baaef096cf1f722b5b773b0c381d1ac16a88a20019f9d36795",
+        "lfSha256": "38fc089987bb179c0d4d1b82490d820e5463699ad051469d67b694d0e8a7acad"
+      },
+      {
+        "path": "tests/platform/agent-recovery-drill.test.mjs",
+        "previousIndexBlob": "2742b1bcc559aeda154b084aa063d2f816d29067",
+        "previousLfSha256": "475c87345628237e45383a49f2bd9a0a24ade8a57a7fb77304c419642488b47a",
+        "lfSha256": "b0bd89f943fc353c581249b30e5e64757e4b509f47ffa0f7e5b8bafdc8ba7852"
+      }
+    ],
+    "onlyReviewedHostImportChanges": true,
+    "originalThreeTestBodiesUnchanged": true,
+    "newCaseOptIn": "AGENT_PUBLIC_RECOVERY_CONTEXT_FIXTURE=1 plus Linux root and an isolated /run marker",
+    "tests": 4,
+    "pass": 4,
+    "fail": 0,
+    "skipped": 0,
+    "oldReleaseModulesNotExecuted": true,
+    "pinnedOldFilesAndSourceDigestsRetained": true,
+    "hostRecordFormatAndFixedIncidentScopeUnchanged": true,
+    "publicWindowRows": 12,
+    "closedPaperRowsExcluded": 3,
+    "allServiceAuthorityAndOldLockRejectionsRetained": true,
+    "defaultBroadRegressionNotRerunAfterThisRevision": false,
+    "realDatabaseOrQQOrModelUsed": false,
+    "existingServicesChanged": false,
+    "onlineTouched": false,
+    "oldTasksRetried": false,
+    "remainingLegacyOperatorDependencyRoots": 9,
+    "readyToMerge": false,
+    "readyToDeploy": false,
+    "publicTouchedTablesExactlyWhitelisted": 23,
+    "originalDataRecheckFailureRetained": {
+      "path": "E:/CodexData/temp/agent-public-historical-release-final-data-20261209-t3.tap",
+      "sha256": "c26dd8c1a2c106ac2a7e7df2b982096ffed999888ab410d25625c5c0ea539c6e"
+    },
+    "tableWhitelistCorrectionFailureRetained": {
+      "path": "E:/CodexData/temp/agent-public-recovery-host-context-20261209-t5.tap",
+      "sha256": "0a4685252cc0cab65505207536b5d0063a907ddc7775fcbb8c6316161280747e"
+    },
+    "scopeQualification": "The original data guard rejected private table identifiers in a negative test. The negative scan rule remains unchanged; the test now asserts the complete exact whitelist of 23 public tables actually referenced by the existing context and completed-read-only-work predicate. No fixture SQL or product predicate was relaxed."
+  },
+  "previousRecoveryHostContext": [
+    {
+      "result": "PUBLIC_RECOVERY_HOST_CONTEXT_ISOLATED_ACCEPTED",
+      "proof": {
+        "path": "E:/CodexData/temp/agent-public-recovery-host-context-20261209-t4.json",
+        "sha256": "3991e19ab9d70fe6845163bebfc091933f1010f48432911cb5f368f5e718146f"
+      },
+      "tap": {
+        "path": "E:/CodexData/temp/agent-public-recovery-host-context-20261209-t4.tap",
+        "sha256": "b064d42816c0463682a1ded0e912931a6ffa7e3266dcf84719403edada3f6ae5"
+      },
+      "implementationAndVerificationLfSha256": {
+        "scripts/agent-recovery-drill-common.mjs": "38fc089987bb179c0d4d1b82490d820e5463699ad051469d67b694d0e8a7acad",
+        "tests/platform/agent-recovery-drill.test.mjs": "3fa668f102893e66c5514260c0e14a9dfc6319acde1af290b506b224e8e3ecde"
+      },
+      "revisions": [
+        {
+          "path": "scripts/agent-recovery-drill-common.mjs",
+          "previousIndexBlob": "a11c5b1d29ed084f27719a998881cb00f8b683a7",
+          "previousLfSha256": "537af3dea501d6baaef096cf1f722b5b773b0c381d1ac16a88a20019f9d36795",
+          "lfSha256": "38fc089987bb179c0d4d1b82490d820e5463699ad051469d67b694d0e8a7acad"
+        },
+        {
+          "path": "tests/platform/agent-recovery-drill.test.mjs",
+          "previousIndexBlob": "2742b1bcc559aeda154b084aa063d2f816d29067",
+          "previousLfSha256": "475c87345628237e45383a49f2bd9a0a24ade8a57a7fb77304c419642488b47a",
+          "lfSha256": "3fa668f102893e66c5514260c0e14a9dfc6319acde1af290b506b224e8e3ecde"
+        }
+      ],
+      "onlyReviewedHostImportChanges": true,
+      "originalThreeTestBodiesUnchanged": true,
+      "newCaseOptIn": "AGENT_PUBLIC_RECOVERY_CONTEXT_FIXTURE=1 plus Linux root and an isolated /run marker",
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "oldReleaseModulesNotExecuted": true,
+      "pinnedOldFilesAndSourceDigestsRetained": true,
+      "hostRecordFormatAndFixedIncidentScopeUnchanged": true,
+      "publicWindowRows": 12,
+      "closedPaperRowsExcluded": 3,
+      "allServiceAuthorityAndOldLockRejectionsRetained": true,
+      "defaultBroadRegressionNotRerunAfterThisRevision": true,
+      "realDatabaseOrQQOrModelUsed": false,
+      "existingServicesChanged": false,
+      "onlineTouched": false,
+      "oldTasksRetried": false,
+      "remainingLegacyOperatorDependencyRoots": 9,
+      "readyToMerge": false,
+      "readyToDeploy": false
+    }
+  ],
+  "currentWebsocketReadonly": {
+    "result": "PUBLIC_CURRENT_WEBSOCKET_READONLY_ENTRYPOINTS_ISOLATED_ACCEPTED",
+    "proof": {
+      "path": "E:/CodexData/temp/agent-public-current-ws-readonly-20261210-t3.json",
+      "sha256": "5f62e755c40590f6fb41cd53fbc7b0925a506bd963bed5a0a70870c43ed09bd2"
+    },
+    "implementationAndVerificationLfSha256": {
+      "scripts/qq-websocket-window-readonly.mjs": "49f2ce53098cf970d241bf3d2f0b5062213c0da98a245822296d2024b30a84f5",
+      "scripts/qq-websocket-outbox-readonly.mjs": "de71896fa06733ad2845ba12a24eb8bcf93c61d8b9bdac3f54d7ff305dd9afed",
+      "tests/platform/qq-websocket-window-readonly.test.mjs": "296a355632ef165ac881f432024b82f4c8bf98037477028199d964b3d710c992",
+      "scripts/agent-public-readonly-command.mjs": "399b9d047e227d1db76ae5a08fcfd3d3ead2b79a62bd5849ab6ccaffbee0e313"
+    },
+    "originalWindowThreeTestBodiesUnchanged": true,
+    "originalOutboxThreeTestBodiesUnchanged": true,
+    "currentGeneratedBashActuallyExecuted": true,
+    "originalClassificationSqlAndFunctionIdentitiesUnchanged": true,
+    "currentPublicClosurePinned": 6,
+    "releaseDirectoryProvidedExplicitly": true,
+    "legacyDateSpecificReleaseRootNotRequired": true,
+    "noOldHostModuleImport": true,
+    "sourceDriftEvenAfterRebuildingChecksumManifestRejected": true,
+    "symlinksAndWritableSourcesRejected": true,
+    "publicReadOnlyAdapterReused": true,
+    "windows": {
+      "tests": 9,
+      "pass": 8,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 1
+    },
+    "linux": {
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "initialRestrictedBashAttempt": {
+      "nativeExit": 1,
+      "tests": 9,
+      "pass": 5,
+      "fail": 3,
+      "skipped": 1,
+      "reason": "Sandbox denied Git Bash; unchanged tests passed in the subsequent elevated Windows and isolated Linux runs.",
+      "evidence": "tool result retained in this chat; no independent raw TAP artifact was written by that first command"
+    },
+    "existingServicesChanged": false,
+    "onlineTouched": false,
+    "modelsInvoked": false,
+    "oldTasksRetried": false,
+    "fullRegressionAccepted": false,
+    "readyToMerge": false,
+    "readyToDeploy": false,
+    "defaultBroadRegressionNotRerunAfterThisRevision": true,
+    "sharedFixedViewLoaderUsed": true,
+    "sourceClosureIndependentlyAudited": {
+      "path": "E:/CodexData/temp/agent-public-readonly-source-closure-20261210-r3.json",
+      "sha256": "7247828b5f12503cef0299533fb9c2c56d053db000da1cea43c11e4b089e5a66"
+    }
+  },
+  "previousOriginalWholeUnitProbes": [
+    {
+      "proof": {
+        "path": "E:/CodexData/build/Right/agent-public-regression-probe-20261209-t6/probe.json",
+        "sha256": "46604e0a79904122226b978815f548f2ad243d2ab60d638b251ce9b1a6a39f4b"
+      },
+      "files": 82,
+      "tests": 359,
+      "pass": 352,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 7,
+      "image": "sha256:7112caafc9c171f0c20dd4963bea568b096b4183dd1e09541c4cdced2ce3aebf"
+    },
+    {
+      "proof": {
+        "path": "E:/CodexData/build/Right/agent-public-regression-probe-20261209-t7/probe.json",
+        "sha256": "a210263e943cdf7ebc9f12e7fd73776d35fafdd079a9a5e461cdafcd351ce7c6"
+      },
+      "files": 82,
+      "tests": 363,
+      "pass": 354,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 9,
+      "image": "sha256:0ce43f7266f63242bbc7da857c67e19e31e59be506a83fb8d19b2af15ed45627"
+    }
+  ],
+  "previousOriginalSkipSupplementaryEvidence": [
+    {
+      "classification": {
+        "path": "E:/CodexData/temp/agent-public-regression-skips-20261209-t6.json",
+        "sha256": "f33357761bbce55d27729f9d39b0eda864c65c7fcf13845aa620f437bd920527"
+      },
+      "originalProbeStillReportsSevenSkips": true,
+      "originalSkippedCases": 7,
+      "uniqueSkippedCasesWithSupplementaryPassingEvidence": 6,
+      "cases": [
+        {
+          "title": "explicit real-model local acceptance: current and quoted nonces remain distinct through V2",
+          "file": "tests/platform/agent-channel-real-model.test.cjs",
+          "skipExpression": "!live",
+          "callee": "test",
+          "testCodeSha256": "07b4ae6210c9098e03e6ee5abb48d00f5f261b560948e57ec243074292389ba6",
+          "status": "not-executed-live-model-opt-in",
+          "proof": null,
+          "scope": "No fresh model call, budget reset or ledger change; no live acceptance granted."
+        },
+        {
+          "title": "compatible profile merge preserves native and legacy files and rejects conflicting identities",
+          "file": "tests/platform/qq-compatible-switch.test.cjs",
+          "skipExpression": "!python||process.env.QQ_COMPAT_TEST_DOCKER!=='1'",
+          "callee": "test",
+          "testCodeSha256": "4833ec40302254542c521046682cd6d5c9e2e0d4594ef1696db209815089813a",
+          "status": "accepted-in-separate-original-case-fixture",
+          "proof": {
+            "path": "E:/CodexData/temp/agent-public-skipped-compat-docker-20261209-t1.json",
+            "sha256": "e40ab57027471aac5fa9d6123121c09f777f621205d5313f89609c480ea3b338"
+          },
+          "scope": "Original unchanged Python/Compose/profile cases against two exact historical helpers and a cached image whose gateway application never starts; only fresh synthetic login directories."
+        },
+        {
+          "title": "actual Compose rendering keeps the token literal and replaces old image defaults and login mount",
+          "file": "tests/platform/qq-compatible-switch.test.cjs",
+          "skipExpression": "!python||process.env.QQ_COMPAT_TEST_DOCKER!=='1'",
+          "callee": "test",
+          "testCodeSha256": "0574e78ed9f1689cda31c0cd378cdbd10ea0c15a04e3a7a7c6b05e1f76df0886",
+          "status": "accepted-in-separate-original-case-fixture",
+          "proof": {
+            "path": "E:/CodexData/temp/agent-public-skipped-compat-docker-20261209-t1.json",
+            "sha256": "e40ab57027471aac5fa9d6123121c09f777f621205d5313f89609c480ea3b338"
+          },
+          "scope": "Original unchanged Python/Compose/profile cases against two exact historical helpers and a cached image whose gateway application never starts; only fresh synthetic login directories."
+        },
+        {
+          "title": "compatible switch preserves credentials and mounts, rejects drift, and rolls back interrupted cutovers",
+          "file": "tests/platform/qq-compatible-switch.test.cjs",
+          "skipExpression": "!python",
+          "callee": "test",
+          "testCodeSha256": "6450fd093b982302c6967c47778d2ee0432558a41c2a4dae7e17280014956da3",
+          "status": "accepted-in-separate-original-case-fixture",
+          "proof": {
+            "path": "E:/CodexData/temp/agent-public-skipped-compat-docker-20261209-t1.json",
+            "sha256": "e40ab57027471aac5fa9d6123121c09f777f621205d5313f89609c480ea3b338"
+          },
+          "scope": "Original unchanged Python/Compose/profile cases against two exact historical helpers and a cached image whose gateway application never starts; only fresh synthetic login directories."
+        },
+        {
+          "title": "incident and recent SQL execute against isolated PostgreSQL; read-only collection leaves records unchanged",
+          "file": "tests/platform/qq-message-route-readonly.test.mjs",
+          "skipExpression": "process.env.QQ_ROUTE_SQL_ISOLATED!=='1'",
+          "callee": "test",
+          "testCodeSha256": "f598a1cd2cbde79c9ff5c1eedcbb10b09299d2d3c4c8fc85b2c723b9624cdb5d",
+          "status": "accepted-in-separate-original-case-fixture",
+          "proof": {
+            "path": "E:/CodexData/temp/agent-public-skipped-route-sql-20261209-t1.json",
+            "sha256": "b2759ddc82b2c605c242bd01036ebc89911957844d0553061ca682d60969a6e5"
+          },
+          "scope": "Original unchanged test and current indexed schemas against a new network-none PostgreSQL fixture, with all diagnostic SQL in read-only transactions."
+        },
+        {
+          "title": "Linux host guardian persists its circuit breaker, fully verifies backups and starts only the same simulated gateway",
+          "file": "tests/platform/qq-plugin-guardian-linux.test.mjs",
+          "skipExpression": "process.platform!=='linux'||process.getuid?.()!==0",
+          "callee": "test",
+          "testCodeSha256": "5d276b3f2b4460bc48a4461a6915e5e6a2ba51518b80e37f68c64b02969907db",
+          "status": "accepted-in-separate-original-case-fixture",
+          "proof": {
+            "path": "E:/CodexData/temp/agent-public-skipped-guardian-20261209-t3.json",
+            "sha256": "a68e2936da2db188dccd49ed95c1a45f31cae16d6b0b39387be75c9b2c704c0f"
+          },
+          "scope": "Original unchanged Linux root test with simulated Docker, temporary locks and small synthetic archives; not a production backup-capacity benchmark."
+        },
+        {
+          "title": "actual pinned original modules receive only the isolation filter and heartbeat advertisement",
+          "file": "tests/platform/scheduler-interaction-compat.test.mjs",
+          "skipExpression": "!process.env.MOOYU_TEST_ORIGINAL_SCHEDULER_SOURCE",
+          "callee": "test",
+          "testCodeSha256": "09cb99c7019b7b621daada772f1fa72a1e2876848ea5f7d986876d33214df407",
+          "status": "accepted-in-separate-original-case-fixture",
+          "proof": {
+            "path": "E:/CodexData/temp/agent-public-skipped-scheduler-source-20261209-t1.json",
+            "sha256": "fbea14a6ff25fddd6a848429bb27f1da0f8650a2b5a4851c0b7e695c56f2e678"
+          },
+          "scope": "Original unchanged test using two exact Git blobs only as text patch inputs; no scheduler application or SQL execution."
+        }
+      ],
+      "remainingLiveModelCaseNotRun": true,
+      "realModelCalls": 0,
+      "originalBudgetsAndLedgersUnchanged": true,
+      "sourceWorktreeChanged": false,
+      "existingServicesChanged": false,
+      "onlineTouched": false,
+      "oldTasksRetried": false,
+      "wholeCandidateAccepted": false
+    },
+    {
+      "classification": {
+        "path": "E:/CodexData/temp/agent-public-regression-skips-20261209-t7.json",
+        "sha256": "8a818ce14a2d35e7fd86e1e529d0f71ef06e677b3b75fb31da946dd5b99366d5"
+      },
+      "originalProbeStillReportsNineSkips": true,
+      "originalSkippedCases": 9,
+      "previousSevenOriginalSkipCasesRetained": true,
+      "newOptInCases": 2,
+      "uniqueSkippedCasesWithSupplementaryPassingEvidence": 8,
+      "cases": [
+        {
+          "title": "explicit real-model local acceptance: current and quoted nonces remain distinct through V2",
+          "file": "tests/platform/agent-channel-real-model.test.cjs",
+          "skipExpression": "!live",
+          "callee": "test",
+          "testCodeSha256": "07b4ae6210c9098e03e6ee5abb48d00f5f261b560948e57ec243074292389ba6",
+          "status": "not-executed-live-model-opt-in",
+          "proof": null,
+          "scope": "No fresh model call, budget reset or ledger change; no live acceptance granted."
+        },
+        {
+          "title": "public recovery reads pinned historical records without executing their code and retains all live guards",
+          "file": "tests/platform/agent-recovery-drill.test.mjs",
+          "sourceFileLfSha256": "b0bd89f943fc353c581249b30e5e64757e4b509f47ffa0f7e5b8bafdc8ba7852",
+          "skipExpression": "process.env.AGENT_PUBLIC_RECOVERY_CONTEXT_FIXTURE!=='1'",
+          "status": "accepted-in-separate-original-case-fixture",
+          "proof": {
+            "path": "E:/CodexData/temp/agent-public-recovery-host-context-20261209-t6.json",
+            "sha256": "853ad25eab900cca1244fa1b85939c3c707f0c93b633941cdb18f487c22f91c9"
+          },
+          "scope": "Actual Linux root context with private synthetic old records, canary modules and mock Docker only; four original/new cases passed, one newly skipped original-file case covered."
+        },
+        {
+          "title": "compatible switch preserves credentials and mounts, rejects drift, and rolls back interrupted cutovers",
+          "file": "tests/platform/qq-compatible-switch.test.cjs",
+          "skipExpression": "!python",
+          "callee": "test",
+          "testCodeSha256": "6450fd093b982302c6967c47778d2ee0432558a41c2a4dae7e17280014956da3",
+          "status": "accepted-in-separate-original-case-fixture",
+          "proof": {
+            "path": "E:/CodexData/temp/agent-public-skipped-compat-docker-20261209-t1.json",
+            "sha256": "e40ab57027471aac5fa9d6123121c09f777f621205d5313f89609c480ea3b338"
+          },
+          "scope": "Original unchanged Python/Compose/profile cases against two exact historical helpers and a cached image whose gateway application never starts; only fresh synthetic login directories."
+        },
+        {
+          "title": "actual Compose rendering keeps the token literal and replaces old image defaults and login mount",
+          "file": "tests/platform/qq-compatible-switch.test.cjs",
+          "skipExpression": "!python||process.env.QQ_COMPAT_TEST_DOCKER!=='1'",
+          "callee": "test",
+          "testCodeSha256": "0574e78ed9f1689cda31c0cd378cdbd10ea0c15a04e3a7a7c6b05e1f76df0886",
+          "status": "accepted-in-separate-original-case-fixture",
+          "proof": {
+            "path": "E:/CodexData/temp/agent-public-skipped-compat-docker-20261209-t1.json",
+            "sha256": "e40ab57027471aac5fa9d6123121c09f777f621205d5313f89609c480ea3b338"
+          },
+          "scope": "Original unchanged Python/Compose/profile cases against two exact historical helpers and a cached image whose gateway application never starts; only fresh synthetic login directories."
+        },
+        {
+          "title": "compatible profile merge preserves native and legacy files and rejects conflicting identities",
+          "file": "tests/platform/qq-compatible-switch.test.cjs",
+          "skipExpression": "!python||process.env.QQ_COMPAT_TEST_DOCKER!=='1'",
+          "callee": "test",
+          "testCodeSha256": "4833ec40302254542c521046682cd6d5c9e2e0d4594ef1696db209815089813a",
+          "status": "accepted-in-separate-original-case-fixture",
+          "proof": {
+            "path": "E:/CodexData/temp/agent-public-skipped-compat-docker-20261209-t1.json",
+            "sha256": "e40ab57027471aac5fa9d6123121c09f777f621205d5313f89609c480ea3b338"
+          },
+          "scope": "Original unchanged Python/Compose/profile cases against two exact historical helpers and a cached image whose gateway application never starts; only fresh synthetic login directories."
+        },
+        {
+          "title": "incident and recent SQL execute against isolated PostgreSQL; read-only collection leaves records unchanged",
+          "file": "tests/platform/qq-message-route-readonly.test.mjs",
+          "skipExpression": "process.env.QQ_ROUTE_SQL_ISOLATED!=='1'",
+          "callee": "test",
+          "testCodeSha256": "f598a1cd2cbde79c9ff5c1eedcbb10b09299d2d3c4c8fc85b2c723b9624cdb5d",
+          "status": "accepted-in-separate-original-case-fixture",
+          "proof": {
+            "path": "E:/CodexData/temp/agent-public-skipped-route-sql-20261209-t1.json",
+            "sha256": "b2759ddc82b2c605c242bd01036ebc89911957844d0553061ca682d60969a6e5"
+          },
+          "scope": "Original unchanged test and current indexed schemas against a new network-none PostgreSQL fixture, with all diagnostic SQL in read-only transactions."
+        },
+        {
+          "title": "Linux host guardian persists its circuit breaker, fully verifies backups and starts only the same simulated gateway",
+          "file": "tests/platform/qq-plugin-guardian-linux.test.mjs",
+          "skipExpression": "process.platform!=='linux'||process.getuid?.()!==0",
+          "callee": "test",
+          "testCodeSha256": "5d276b3f2b4460bc48a4461a6915e5e6a2ba51518b80e37f68c64b02969907db",
+          "status": "accepted-in-separate-original-case-fixture",
+          "proof": {
+            "path": "E:/CodexData/temp/agent-public-skipped-guardian-20261209-t3.json",
+            "sha256": "a68e2936da2db188dccd49ed95c1a45f31cae16d6b0b39387be75c9b2c704c0f"
+          },
+          "scope": "Original unchanged Linux root test with simulated Docker, temporary locks and small synthetic archives; not a production backup-capacity benchmark."
+        },
+        {
+          "title": "generated current commands execute with private synthetic records and refuse changed sources before any Docker read",
+          "file": "tests/platform/qq-websocket-window-readonly.test.mjs",
+          "sourceFileLfSha256": "296a355632ef165ac881f432024b82f4c8bf98037477028199d964b3d710c992",
+          "skipExpression": "process.env.AGENT_PUBLIC_WS_READONLY_FIXTURE!=='1'",
+          "status": "accepted-in-separate-original-case-fixture",
+          "proof": {
+            "path": "E:/CodexData/temp/agent-public-current-ws-readonly-20261210-t1.json",
+            "sha256": "4bbb445dbfc15c41db72bd2160af4f01c6f3339b05174d8b8a508cf9bc9a37f2"
+          },
+          "scope": "Actual current shared-loader Bash in isolated Linux with six pinned sources and mock Docker; all nine cases passed again. Not a live QQ test."
+        },
+        {
+          "title": "actual pinned original modules receive only the isolation filter and heartbeat advertisement",
+          "file": "tests/platform/scheduler-interaction-compat.test.mjs",
+          "skipExpression": "!process.env.MOOYU_TEST_ORIGINAL_SCHEDULER_SOURCE",
+          "callee": "test",
+          "testCodeSha256": "09cb99c7019b7b621daada772f1fa72a1e2876848ea5f7d986876d33214df407",
+          "status": "accepted-in-separate-original-case-fixture",
+          "proof": {
+            "path": "E:/CodexData/temp/agent-public-skipped-scheduler-source-20261209-t1.json",
+            "sha256": "fbea14a6ff25fddd6a848429bb27f1da0f8650a2b5a4851c0b7e695c56f2e678"
+          },
+          "scope": "Original unchanged test using two exact Git blobs only as text patch inputs; no scheduler application or SQL execution."
+        }
+      ],
+      "remainingLiveModelCaseNotRun": true,
+      "realModelCalls": 0,
+      "originalBudgetsAndLedgersUnchanged": true,
+      "existingServicesChanged": false,
+      "onlineTouched": false,
+      "oldTasksRetried": false,
+      "wholeCandidateAccepted": false
+    }
+  ],
+  "previousCurrentWebsocketReadonly": [
+    {
+      "result": "PUBLIC_CURRENT_WEBSOCKET_READONLY_ENTRYPOINTS_ISOLATED_ACCEPTED",
+      "proof": {
+        "path": "E:/CodexData/temp/agent-public-current-ws-readonly-20261209-t2.json",
+        "sha256": "99364af05c94be8863b501f0968ebe1dbecffe3006cd0ec6130ae1de7aaa0ddc"
+      },
+      "implementationAndVerificationLfSha256": {
+        "scripts/qq-websocket-window-readonly.mjs": "3133465bc63d0918bd28bcd1e1f9ba8d5ceabd72ee4d88a1406bfe779dbca0f1",
+        "scripts/qq-websocket-outbox-readonly.mjs": "de71896fa06733ad2845ba12a24eb8bcf93c61d8b9bdac3f54d7ff305dd9afed",
+        "tests/platform/qq-websocket-window-readonly.test.mjs": "661481e5cdc1b7e1183ad5993b0029497e2bbdd8d197cb77759e63743866f430"
+      },
+      "originalWindowThreeTestBodiesUnchanged": true,
+      "originalOutboxThreeTestBodiesUnchanged": true,
+      "currentGeneratedBashActuallyExecuted": true,
+      "originalClassificationSqlAndFunctionIdentitiesUnchanged": true,
+      "currentPublicClosurePinned": 6,
+      "releaseDirectoryProvidedExplicitly": true,
+      "legacyDateSpecificReleaseRootNotRequired": true,
+      "noOldHostModuleImport": true,
+      "sourceDriftEvenAfterRebuildingChecksumManifestRejected": true,
+      "symlinksAndWritableSourcesRejected": true,
+      "publicReadOnlyAdapterReused": true,
+      "windows": {
+        "tests": 9,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 1
+      },
+      "linux": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "initialRestrictedBashAttempt": {
+        "nativeExit": 1,
+        "tests": 9,
+        "pass": 5,
+        "fail": 3,
+        "skipped": 1,
+        "reason": "Sandbox denied Git Bash; unchanged tests passed in the subsequent elevated Windows and isolated Linux runs.",
+        "evidence": "tool result retained in this chat; no independent raw TAP artifact was written by that first command"
+      },
+      "existingServicesChanged": false,
+      "onlineTouched": false,
+      "modelsInvoked": false,
+      "oldTasksRetried": false,
+      "fullRegressionAccepted": false,
+      "readyToMerge": false,
+      "readyToDeploy": false,
+      "defaultBroadRegressionNotRerunAfterThisRevision": false
+    },
+    {
+      "result": "PUBLIC_CURRENT_WEBSOCKET_READONLY_ENTRYPOINTS_ISOLATED_ACCEPTED",
+      "proof": {
+        "path": "E:/CodexData/temp/agent-public-current-ws-readonly-20261210-t1.json",
+        "sha256": "4bbb445dbfc15c41db72bd2160af4f01c6f3339b05174d8b8a508cf9bc9a37f2"
+      },
+      "implementationAndVerificationLfSha256": {
+        "scripts/qq-websocket-window-readonly.mjs": "49f2ce53098cf970d241bf3d2f0b5062213c0da98a245822296d2024b30a84f5",
+        "scripts/qq-websocket-outbox-readonly.mjs": "de71896fa06733ad2845ba12a24eb8bcf93c61d8b9bdac3f54d7ff305dd9afed",
+        "tests/platform/qq-websocket-window-readonly.test.mjs": "296a355632ef165ac881f432024b82f4c8bf98037477028199d964b3d710c992",
+        "scripts/agent-public-readonly-command.mjs": "ea310e11489aa515a5849fc86c9bb9424fb0188976c862065846bda5712a713c"
+      },
+      "originalWindowThreeTestBodiesUnchanged": true,
+      "originalOutboxThreeTestBodiesUnchanged": true,
+      "currentGeneratedBashActuallyExecuted": true,
+      "originalClassificationSqlAndFunctionIdentitiesUnchanged": true,
+      "currentPublicClosurePinned": 6,
+      "releaseDirectoryProvidedExplicitly": true,
+      "legacyDateSpecificReleaseRootNotRequired": true,
+      "noOldHostModuleImport": true,
+      "sourceDriftEvenAfterRebuildingChecksumManifestRejected": true,
+      "symlinksAndWritableSourcesRejected": true,
+      "publicReadOnlyAdapterReused": true,
+      "windows": {
+        "tests": 9,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 1
+      },
+      "linux": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "initialRestrictedBashAttempt": {
+        "nativeExit": 1,
+        "tests": 9,
+        "pass": 5,
+        "fail": 3,
+        "skipped": 1,
+        "reason": "Sandbox denied Git Bash; unchanged tests passed in the subsequent elevated Windows and isolated Linux runs.",
+        "evidence": "tool result retained in this chat; no independent raw TAP artifact was written by that first command"
+      },
+      "existingServicesChanged": false,
+      "onlineTouched": false,
+      "modelsInvoked": false,
+      "oldTasksRetried": false,
+      "fullRegressionAccepted": false,
+      "readyToMerge": false,
+      "readyToDeploy": false,
+      "defaultBroadRegressionNotRerunAfterThisRevision": false,
+      "sharedFixedViewLoaderUsed": true,
+      "sourceClosureIndependentlyAudited": {
+        "path": "E:/CodexData/temp/agent-public-readonly-source-closure-20261210.json",
+        "sha256": "c4a6aade2f5fbb1010c7a7f912c0916b6be0a69aef61729b2c6cb93343493994"
+      }
+    },
+    {
+      "result": "PUBLIC_CURRENT_WEBSOCKET_READONLY_ENTRYPOINTS_ISOLATED_ACCEPTED",
+      "proof": {
+        "path": "E:/CodexData/temp/agent-public-current-ws-readonly-20261210-t2.json",
+        "sha256": "e183eed4964951307ed385d6764b12b862d90820914b35fc248979ffca54c3eb"
+      },
+      "implementationAndVerificationLfSha256": {
+        "scripts/qq-websocket-window-readonly.mjs": "49f2ce53098cf970d241bf3d2f0b5062213c0da98a245822296d2024b30a84f5",
+        "scripts/qq-websocket-outbox-readonly.mjs": "de71896fa06733ad2845ba12a24eb8bcf93c61d8b9bdac3f54d7ff305dd9afed",
+        "tests/platform/qq-websocket-window-readonly.test.mjs": "296a355632ef165ac881f432024b82f4c8bf98037477028199d964b3d710c992",
+        "scripts/agent-public-readonly-command.mjs": "399b9d047e227d1db76ae5a08fcfd3d3ead2b79a62bd5849ab6ccaffbee0e313"
+      },
+      "originalWindowThreeTestBodiesUnchanged": true,
+      "originalOutboxThreeTestBodiesUnchanged": true,
+      "currentGeneratedBashActuallyExecuted": true,
+      "originalClassificationSqlAndFunctionIdentitiesUnchanged": true,
+      "currentPublicClosurePinned": 6,
+      "releaseDirectoryProvidedExplicitly": true,
+      "legacyDateSpecificReleaseRootNotRequired": true,
+      "noOldHostModuleImport": true,
+      "sourceDriftEvenAfterRebuildingChecksumManifestRejected": true,
+      "symlinksAndWritableSourcesRejected": true,
+      "publicReadOnlyAdapterReused": true,
+      "windows": {
+        "tests": 9,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 1
+      },
+      "linux": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "initialRestrictedBashAttempt": {
+        "nativeExit": 1,
+        "tests": 9,
+        "pass": 5,
+        "fail": 3,
+        "skipped": 1,
+        "reason": "Sandbox denied Git Bash; unchanged tests passed in the subsequent elevated Windows and isolated Linux runs.",
+        "evidence": "tool result retained in this chat; no independent raw TAP artifact was written by that first command"
+      },
+      "existingServicesChanged": false,
+      "onlineTouched": false,
+      "modelsInvoked": false,
+      "oldTasksRetried": false,
+      "fullRegressionAccepted": false,
+      "readyToMerge": false,
+      "readyToDeploy": false,
+      "defaultBroadRegressionNotRerunAfterThisRevision": true,
+      "sharedFixedViewLoaderUsed": true,
+      "sourceClosureIndependentlyAudited": {
+        "path": "E:/CodexData/temp/agent-public-readonly-source-closure-20261210-r2.json",
+        "sha256": "b395e205024d24d0b9450e12b25e9553bec8003408191c914d0a9df343295346"
+      }
+    }
+  ],
+  "nativeObservationAndSharedLoader": {
+    "result": "PUBLIC_NATIVE_AND_SHARED_READONLY_SOURCE_REVIEWED",
+    "proof": {
+      "path": "docs/releases/agent-public-worker-observation-acceptance-20261210.json",
+      "sha256": "cc36fca3f1b3bc087dad84917167f33a8d0bf646f6ef3933c7e1c98b245840a5"
+    },
+    "implementationAndVerificationLfSha256": {
+      "scripts/agent-public-native-mode-reader.mjs": "1b36cd03a1e4292ad9690cdb81b986bd37faf0c54b97e3080a594bb4d3a22b38",
+      "scripts/agent-public-native-observation.mjs": "5644e34465948029cc52bf45897fb790cf7ac81daeb345d8a2320c8d4f51f07e",
+      "scripts/agent-public-readonly-command.mjs": "399b9d047e227d1db76ae5a08fcfd3d3ead2b79a62bd5849ab6ccaffbee0e313",
+      "tests/platform/agent-public-native-observation.test.mjs": "5f880b3b0614b31878d333448820638af04c1345fdcc5d6dbf7227ef0745e0b8",
+      "scripts/build-napcat-mode-readonly-command.mjs": "22244751c18cc93a1b06340367d973790c7d6e1d7c2ab61159fa76964774ec66",
+      "scripts/verify-napcat-multiprocess-isolated.mjs": "6c52c31379250329176bdbf03637253449464aee73709df0fa919f33ba79a667",
+      "scripts/qq-websocket-window-readonly.mjs": "49f2ce53098cf970d241bf3d2f0b5062213c0da98a245822296d2024b30a84f5",
+      "tests/platform/qq-websocket-window-readonly.test.mjs": "296a355632ef165ac881f432024b82f4c8bf98037477028199d964b3d710c992",
+      "scripts/agent-public-selected-revisions.mjs": "886ef8c8887dd00e835955e0c6b7c83b517542e9036cd49f8460dd68f4a987f9",
+      "tests/platform/agent-public-selected-revisions.test.mjs": "148b27f4a195c6486f3626af3985a4ecc6e0f800e2d64a624e90edcae6b055ea"
+    },
+    "nativeProof": {
+      "path": "E:/CodexData/temp/agent-public-domain-native-fixtures-20261210-t4.json",
+      "sha256": "e97108d19f6d14e1b1c6630cf9249c0b9aead78d4b43ed5ddb77b6b0d4262dbf"
+    },
+    "sharedQQProof": {
+      "path": "E:/CodexData/temp/agent-public-current-ws-readonly-20261210-t3.json",
+      "sha256": "5f62e755c40590f6fb41cd53fbc7b0925a506bd963bed5a0a70870c43ed09bd2"
+    },
+    "sourceClosureProof": {
+      "path": "E:/CodexData/temp/agent-public-readonly-source-closure-20261210-r3.json",
+      "sha256": "7247828b5f12503cef0299533fb9c2c56d053db000da1cea43c11e4b089e5a66"
+    },
+    "windows": {
+      "tests": 8,
+      "pass": 7,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 1
+    },
+    "linux": {
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "sharedQQWindows": {
+      "tests": 9,
+      "pass": 8,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 1
+    },
+    "sharedQQLinux": {
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "exactOldProcessProbePreserved": true,
+    "isolatedSmokeBodyUnchangedExceptImport": true,
+    "originalWindowThreeTestBodiesUnchanged": true,
+    "currentGeneratedNativeBashActuallyExecuted": true,
+    "actualBuilderCliFreshOutputsCompared": true,
+    "publicClosures": {
+      "window": 6,
+      "outbox": 6,
+      "nativeMode": 17
+    },
+    "historicalHostModulesExecuted": false,
+    "retainedOperationScope": "Read-only verification of the retained Nov24 mode record; not a repair, login, current publication approval or new restore.",
+    "explicitReleaseRootAndAccountRequired": true,
+    "backupsCheckedUsingPriorReceiptsAndCurrentBytes": true,
+    "newArchiveDecodePerformed": false,
+    "fixturesSynthetic": true,
+    "network": "none",
+    "hostDataOrDockerSocketMounted": false,
+    "existingServicesChanged": false,
+    "onlineTouched": false,
+    "modelsInvoked": false,
+    "oldTasksRetried": false,
+    "currentOriginalWholeUnitProbePending": true,
+    "fullRegressionAccepted": false,
+    "readyToMerge": false,
+    "readyToDeploy": false,
+    "currentOriginalWholeUnitProbe": {
+      "proof": {
+        "path": "E:/CodexData/build/Right/agent-public-regression-probe-20261210-t1/probe.json",
+        "sha256": "06aa22f910a9b2a29ed79dee8b20038b58d261b0b21b88a44bd03ac8d97e4c86"
+      },
+      "files": 82,
+      "tests": 363,
+      "pass": 354,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 9,
+      "image": "sha256:bc4a2d50fbd4867b01fce7dbdd7e3688a93339e146051bcbf651cb07b5a47f45"
+    },
+    "originalSuiteDoesNotIncludeSeparateEightNativeTests": true,
+    "currentDomainAndNativeCombinedLinux": {
+      "tests": 13,
+      "pass": 13,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "composeModelSourceReview": {
+      "path": "E:/CodexData/temp/agent-public-worker-projection-and-package-20261210.json",
+      "sha256": "a3a536692d1c11d44bc303a7a480cf2cc7ba85218d6bb04186ceae8b04f12f9a"
+    },
+    "currentNativeModeRepairFollowup": {
+      "path": "docs/releases/agent-public-native-mode-repair-acceptance-20261210.json",
+      "sha256": "d264d58e0ea08c345c752eaaaf9e449639ac8688d9777cd6b2cff01a83016bd8"
+    },
+    "unchangedMetadataReaderRuntimeProofRetained": true
+  },
+  "previousNativeObservationAndSharedLoader": [
+    {
+      "result": "PUBLIC_NATIVE_AND_SHARED_READONLY_SOURCE_REVIEWED",
+      "proof": {
+        "path": "E:/CodexData/temp/agent-public-native-shared-source-review-20261210.json",
+        "sha256": "291abb162b4570517040d105ea3bd3b6f7f147e8a82243f227e6c1007cbc8eff"
+      },
+      "implementationAndVerificationLfSha256": {
+        "scripts/agent-public-native-mode-reader.mjs": "c6d5d2fad080979c956320e7c4fb14c33a9dc652117f3050f76b3cd590ecdf42",
+        "scripts/agent-public-native-observation.mjs": "5644e34465948029cc52bf45897fb790cf7ac81daeb345d8a2320c8d4f51f07e",
+        "scripts/agent-public-readonly-command.mjs": "ea310e11489aa515a5849fc86c9bb9424fb0188976c862065846bda5712a713c",
+        "tests/platform/agent-public-native-observation.test.mjs": "5f880b3b0614b31878d333448820638af04c1345fdcc5d6dbf7227ef0745e0b8",
+        "scripts/build-napcat-mode-readonly-command.mjs": "22244751c18cc93a1b06340367d973790c7d6e1d7c2ab61159fa76964774ec66",
+        "scripts/verify-napcat-multiprocess-isolated.mjs": "6c52c31379250329176bdbf03637253449464aee73709df0fa919f33ba79a667",
+        "scripts/qq-websocket-window-readonly.mjs": "49f2ce53098cf970d241bf3d2f0b5062213c0da98a245822296d2024b30a84f5",
+        "tests/platform/qq-websocket-window-readonly.test.mjs": "296a355632ef165ac881f432024b82f4c8bf98037477028199d964b3d710c992",
+        "scripts/agent-public-selected-revisions.mjs": "84f4ec83c4e7ba0a43ef8021bafd206e83027099d2c867e8834e952f6720d21f",
+        "tests/platform/agent-public-selected-revisions.test.mjs": "32fc8238d5567906104ffd621563c8dbf8a2d86d49cfb1fd46e2d449db268491"
+      },
+      "nativeProof": {
+        "path": "E:/CodexData/temp/agent-public-native-observation-20261210-t3.json",
+        "sha256": "9289855e0e6e7e14e3ae3144e96a9e67b291d4efa2c51653cbfceab584e9327e"
+      },
+      "sharedQQProof": {
+        "path": "E:/CodexData/temp/agent-public-current-ws-readonly-20261210-t1.json",
+        "sha256": "4bbb445dbfc15c41db72bd2160af4f01c6f3339b05174d8b8a508cf9bc9a37f2"
+      },
+      "sourceClosureProof": {
+        "path": "E:/CodexData/temp/agent-public-readonly-source-closure-20261210.json",
+        "sha256": "c4a6aade2f5fbb1010c7a7f912c0916b6be0a69aef61729b2c6cb93343493994"
+      },
+      "windows": {
+        "tests": 8,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 1
+      },
+      "linux": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "sharedQQWindows": {
+        "tests": 9,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 1
+      },
+      "sharedQQLinux": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exactOldProcessProbePreserved": true,
+      "isolatedSmokeBodyUnchangedExceptImport": true,
+      "originalWindowThreeTestBodiesUnchanged": true,
+      "currentGeneratedNativeBashActuallyExecuted": true,
+      "actualBuilderCliFreshOutputsCompared": true,
+      "publicClosures": {
+        "window": 6,
+        "outbox": 6,
+        "nativeMode": 15
+      },
+      "historicalHostModulesExecuted": false,
+      "retainedOperationScope": "Read-only verification of the retained Nov24 mode record; not a repair, login, current publication approval or new restore.",
+      "explicitReleaseRootAndAccountRequired": true,
+      "backupsCheckedUsingPriorReceiptsAndCurrentBytes": true,
+      "newArchiveDecodePerformed": false,
+      "fixturesSynthetic": true,
+      "network": "none",
+      "hostDataOrDockerSocketMounted": false,
+      "existingServicesChanged": false,
+      "onlineTouched": false,
+      "modelsInvoked": false,
+      "oldTasksRetried": false,
+      "currentOriginalWholeUnitProbePending": false,
+      "fullRegressionAccepted": false,
+      "readyToMerge": false,
+      "readyToDeploy": false,
+      "currentOriginalWholeUnitProbe": {
+        "proof": {
+          "path": "E:/CodexData/build/Right/agent-public-regression-probe-20261210-t1/probe.json",
+          "sha256": "06aa22f910a9b2a29ed79dee8b20038b58d261b0b21b88a44bd03ac8d97e4c86"
+        },
+        "files": 82,
+        "tests": 363,
+        "pass": 354,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 9,
+        "image": "sha256:bc4a2d50fbd4867b01fce7dbdd7e3688a93339e146051bcbf651cb07b5a47f45"
+      },
+      "originalSuiteDoesNotIncludeSeparateEightNativeTests": true
+    },
+    {
+      "result": "PUBLIC_NATIVE_AND_SHARED_READONLY_SOURCE_REVIEWED",
+      "proof": {
+        "path": "docs/releases/agent-public-domain-diagnostic-readers-acceptance-20261210.json",
+        "sha256": "096eb93e4c1ece47c65235c467979b2ea2dbe27c6ec6198d27206e0724d497a4"
+      },
+      "implementationAndVerificationLfSha256": {
+        "scripts/agent-public-native-mode-reader.mjs": "1b36cd03a1e4292ad9690cdb81b986bd37faf0c54b97e3080a594bb4d3a22b38",
+        "scripts/agent-public-native-observation.mjs": "5644e34465948029cc52bf45897fb790cf7ac81daeb345d8a2320c8d4f51f07e",
+        "scripts/agent-public-readonly-command.mjs": "399b9d047e227d1db76ae5a08fcfd3d3ead2b79a62bd5849ab6ccaffbee0e313",
+        "tests/platform/agent-public-native-observation.test.mjs": "5f880b3b0614b31878d333448820638af04c1345fdcc5d6dbf7227ef0745e0b8",
+        "scripts/build-napcat-mode-readonly-command.mjs": "22244751c18cc93a1b06340367d973790c7d6e1d7c2ab61159fa76964774ec66",
+        "scripts/verify-napcat-multiprocess-isolated.mjs": "6c52c31379250329176bdbf03637253449464aee73709df0fa919f33ba79a667",
+        "scripts/qq-websocket-window-readonly.mjs": "49f2ce53098cf970d241bf3d2f0b5062213c0da98a245822296d2024b30a84f5",
+        "tests/platform/qq-websocket-window-readonly.test.mjs": "296a355632ef165ac881f432024b82f4c8bf98037477028199d964b3d710c992",
+        "scripts/agent-public-selected-revisions.mjs": "613eef3a2c17ee5532cd5d2487fbe79f08f6c7b58974d02a170bdafb45e5d9d4",
+        "tests/platform/agent-public-selected-revisions.test.mjs": "aecb60262e58ca37839e3ee5b0198cdff2cf99fadffe54a4e85593781b28a93c"
+      },
+      "nativeProof": {
+        "path": "E:/CodexData/temp/agent-public-domain-native-fixtures-20261210-t2.json",
+        "sha256": "44f125d14aa07390f32604592fdd2aa3cc80cb43813d9c72f6a5b7eb2e8bd3ac"
+      },
+      "sharedQQProof": {
+        "path": "E:/CodexData/temp/agent-public-current-ws-readonly-20261210-t2.json",
+        "sha256": "e183eed4964951307ed385d6764b12b862d90820914b35fc248979ffca54c3eb"
+      },
+      "sourceClosureProof": {
+        "path": "E:/CodexData/temp/agent-public-readonly-source-closure-20261210-r2.json",
+        "sha256": "b395e205024d24d0b9450e12b25e9553bec8003408191c914d0a9df343295346"
+      },
+      "windows": {
+        "tests": 8,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 1
+      },
+      "linux": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "sharedQQWindows": {
+        "tests": 9,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 1
+      },
+      "sharedQQLinux": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exactOldProcessProbePreserved": true,
+      "isolatedSmokeBodyUnchangedExceptImport": true,
+      "originalWindowThreeTestBodiesUnchanged": true,
+      "currentGeneratedNativeBashActuallyExecuted": true,
+      "actualBuilderCliFreshOutputsCompared": true,
+      "publicClosures": {
+        "window": 6,
+        "outbox": 6,
+        "nativeMode": 16
+      },
+      "historicalHostModulesExecuted": false,
+      "retainedOperationScope": "Read-only verification of the retained Nov24 mode record; not a repair, login, current publication approval or new restore.",
+      "explicitReleaseRootAndAccountRequired": true,
+      "backupsCheckedUsingPriorReceiptsAndCurrentBytes": true,
+      "newArchiveDecodePerformed": false,
+      "fixturesSynthetic": true,
+      "network": "none",
+      "hostDataOrDockerSocketMounted": false,
+      "existingServicesChanged": false,
+      "onlineTouched": false,
+      "modelsInvoked": false,
+      "oldTasksRetried": false,
+      "currentOriginalWholeUnitProbePending": true,
+      "fullRegressionAccepted": false,
+      "readyToMerge": false,
+      "readyToDeploy": false,
+      "currentOriginalWholeUnitProbe": {
+        "proof": {
+          "path": "E:/CodexData/build/Right/agent-public-regression-probe-20261210-t1/probe.json",
+          "sha256": "06aa22f910a9b2a29ed79dee8b20038b58d261b0b21b88a44bd03ac8d97e4c86"
+        },
+        "files": 82,
+        "tests": 363,
+        "pass": 354,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 9,
+        "image": "sha256:bc4a2d50fbd4867b01fce7dbdd7e3688a93339e146051bcbf651cb07b5a47f45"
+      },
+      "originalSuiteDoesNotIncludeSeparateEightNativeTests": true,
+      "currentDomainAndNativeCombinedLinux": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "result": "PUBLIC_NATIVE_AND_SHARED_READONLY_SOURCE_REVIEWED",
+      "proof": {
+        "path": "docs/releases/agent-public-worker-observation-acceptance-20261210.json",
+        "sha256": "cc36fca3f1b3bc087dad84917167f33a8d0bf646f6ef3933c7e1c98b245840a5"
+      },
+      "implementationAndVerificationLfSha256": {
+        "scripts/agent-public-native-mode-reader.mjs": "1b36cd03a1e4292ad9690cdb81b986bd37faf0c54b97e3080a594bb4d3a22b38",
+        "scripts/agent-public-native-observation.mjs": "5644e34465948029cc52bf45897fb790cf7ac81daeb345d8a2320c8d4f51f07e",
+        "scripts/agent-public-readonly-command.mjs": "399b9d047e227d1db76ae5a08fcfd3d3ead2b79a62bd5849ab6ccaffbee0e313",
+        "tests/platform/agent-public-native-observation.test.mjs": "5f880b3b0614b31878d333448820638af04c1345fdcc5d6dbf7227ef0745e0b8",
+        "scripts/build-napcat-mode-readonly-command.mjs": "22244751c18cc93a1b06340367d973790c7d6e1d7c2ab61159fa76964774ec66",
+        "scripts/verify-napcat-multiprocess-isolated.mjs": "6c52c31379250329176bdbf03637253449464aee73709df0fa919f33ba79a667",
+        "scripts/qq-websocket-window-readonly.mjs": "49f2ce53098cf970d241bf3d2f0b5062213c0da98a245822296d2024b30a84f5",
+        "tests/platform/qq-websocket-window-readonly.test.mjs": "296a355632ef165ac881f432024b82f4c8bf98037477028199d964b3d710c992",
+        "scripts/agent-public-selected-revisions.mjs": "b1ded5b317e6b82804d7117de24d8ddf4d825aa4353ddaeb8716acf3bf436e0e",
+        "tests/platform/agent-public-selected-revisions.test.mjs": "bc9d8787535dd339f328695683d121d40dee9e8e6cc7aacf479d43b4b7a3b3ad"
+      },
+      "nativeProof": {
+        "path": "E:/CodexData/temp/agent-public-domain-native-fixtures-20261210-t4.json",
+        "sha256": "e97108d19f6d14e1b1c6630cf9249c0b9aead78d4b43ed5ddb77b6b0d4262dbf"
+      },
+      "sharedQQProof": {
+        "path": "E:/CodexData/temp/agent-public-current-ws-readonly-20261210-t3.json",
+        "sha256": "5f62e755c40590f6fb41cd53fbc7b0925a506bd963bed5a0a70870c43ed09bd2"
+      },
+      "sourceClosureProof": {
+        "path": "E:/CodexData/temp/agent-public-readonly-source-closure-20261210-r3.json",
+        "sha256": "7247828b5f12503cef0299533fb9c2c56d053db000da1cea43c11e4b089e5a66"
+      },
+      "windows": {
+        "tests": 8,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 1
+      },
+      "linux": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "sharedQQWindows": {
+        "tests": 9,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 1
+      },
+      "sharedQQLinux": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exactOldProcessProbePreserved": true,
+      "isolatedSmokeBodyUnchangedExceptImport": true,
+      "originalWindowThreeTestBodiesUnchanged": true,
+      "currentGeneratedNativeBashActuallyExecuted": true,
+      "actualBuilderCliFreshOutputsCompared": true,
+      "publicClosures": {
+        "window": 6,
+        "outbox": 6,
+        "nativeMode": 17
+      },
+      "historicalHostModulesExecuted": false,
+      "retainedOperationScope": "Read-only verification of the retained Nov24 mode record; not a repair, login, current publication approval or new restore.",
+      "explicitReleaseRootAndAccountRequired": true,
+      "backupsCheckedUsingPriorReceiptsAndCurrentBytes": true,
+      "newArchiveDecodePerformed": false,
+      "fixturesSynthetic": true,
+      "network": "none",
+      "hostDataOrDockerSocketMounted": false,
+      "existingServicesChanged": false,
+      "onlineTouched": false,
+      "modelsInvoked": false,
+      "oldTasksRetried": false,
+      "currentOriginalWholeUnitProbePending": true,
+      "fullRegressionAccepted": false,
+      "readyToMerge": false,
+      "readyToDeploy": false,
+      "currentOriginalWholeUnitProbe": {
+        "proof": {
+          "path": "E:/CodexData/build/Right/agent-public-regression-probe-20261210-t1/probe.json",
+          "sha256": "06aa22f910a9b2a29ed79dee8b20038b58d261b0b21b88a44bd03ac8d97e4c86"
+        },
+        "files": 82,
+        "tests": 363,
+        "pass": 354,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 9,
+        "image": "sha256:bc4a2d50fbd4867b01fce7dbdd7e3688a93339e146051bcbf651cb07b5a47f45"
+      },
+      "originalSuiteDoesNotIncludeSeparateEightNativeTests": true,
+      "currentDomainAndNativeCombinedLinux": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "composeModelSourceReview": {
+        "path": "E:/CodexData/temp/agent-public-worker-projection-and-package-20261210.json",
+        "sha256": "a3a536692d1c11d44bc303a7a480cf2cc7ba85218d6bb04186ceae8b04f12f9a"
+      }
+    }
+  ],
+  "domainDiagnosticReaders": {
+    "proof": {
+      "path": "docs/releases/agent-public-domain-diagnostic-readers-acceptance-20261210.json",
+      "sha256": "096eb93e4c1ece47c65235c467979b2ea2dbe27c6ec6198d27206e0724d497a4"
+    },
+    "originalWholeUnitSuitePredatesThisFollowup": true,
+    "readyToMerge": false,
+    "readyToDeploy": false
+  },
+  "workerObservationFollowup": {
+    "path": "docs/releases/agent-public-worker-observation-acceptance-20261210.json",
+    "sha256": "cc36fca3f1b3bc087dad84917167f33a8d0bf646f6ef3933c7e1c98b245840a5"
+  },
+  "nativeModeRepairFollowup": {
+    "path": "docs/releases/agent-public-native-mode-repair-acceptance-20261210.json",
+    "sha256": "d264d58e0ea08c345c752eaaaf9e449639ac8688d9777cd6b2cff01a83016bd8"
+  },
+  "websocketOwnerOperatorFollowup": {
+    "path": "docs/releases/agent-public-websocket-operator-acceptance-20261210.json",
+    "sha256": "43bea6e3576280a65b2fef464124ea713cc0f1ceda4efcd40fdfa285c13dcc90"
+  },
+  "schedulerCompatibilityFollowup": {
+    "path": "docs/releases/agent-public-scheduler-compat-acceptance-20261210.json",
+    "sha256": "768abadf2d291257a62762f08f436cfb27abba644d5afb2d65c14f5e8ef76973"
+  },
+  "qqAuthAndGroupCompatibilityFollowup": {
+    "path": "docs/releases/agent-public-qq-auth-group-acceptance-20261210.json",
+    "sha256": "628581e88d7886891cd799e3bc1c6a86413541076e11bbda73a0fd1d7c565136"
+  },
+  "previousGroupBuilderSource": {
+    "path": "scripts/build-qq-group-ready-release.mjs",
+    "lfSha256": "30157d617fcb79e8fabf9a11050d1660b8b146ede253850dc973cf800a73d19d",
+    "qualification": "Before public full-closure and actual indexed tests followup; prior scoped proofs retained."
+  },
+  "githubUpdaterCompatibilityFollowup": {
+    "path": "docs/releases/agent-public-github-updater-acceptance-20261210.json",
+    "sha256": "99cedc2abe96d98fb762f3b72ba7312d2df58e2a821d149ec12da622ce899b8d"
+  },
+  "previousGitHubBuilderSource": {
+    "path": "scripts/build-github-plan-format-release.mjs",
+    "lfSha256": "4c926a67abb2dccd97fb0b7d52662cfd10e6945584263e029722c549f11001e4",
+    "qualification": "Before the complete public host-tool closure and explicitly qualified retained-image tooling mode; historical scoped proofs remain retained."
+  }
+}

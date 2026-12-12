@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "agent-public-production-spec-v1",
+  "roles": {
+    "api": "gamehub-production-api-1",
+    "executor": "gamehub-production-agent-interactions-1",
+    "qq": "mooyu-qq-worker-1",
+    "web": "gamehub-production-web-1"
+  },
+  "writers": [
+    "gamehub-production-api-1",
+    "gamehub-production-agent-interactions-1",
+    "mooyu-qq-worker-1",
+    "gamehub-production-agent-blog-public-scheduler-1"
+  ],
+  "databases": {
+    "api": "gamehub-production-postgres-1",
+    "qq": "mooyu-qq-postgres-1"
+  },
+  "gateway": "mooyu-qq-napcat-1",
+  "loginVolume": "REPLACE_WITH_VERIFIED_EXISTING_LOGIN_VOLUME",
+  "closedServices": [
+    "REPLACE_WITH_FIRST_EXISTING_CLOSED_SERVICE",
+    "REPLACE_WITH_SECOND_EXISTING_CLOSED_SERVICE"
+  ],
+  "oldLocks": [
+    "/REPLACE_WITH_FIRST_EXISTING_LOCK/state.private.json",
+    "/REPLACE_WITH_SECOND_EXISTING_LOCK/state.private.json",
+    "/REPLACE_WITH_THIRD_EXISTING_LOCK/state.private.json"
+  ]
+}

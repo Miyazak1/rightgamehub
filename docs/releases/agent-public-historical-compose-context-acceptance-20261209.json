@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "agent-public-historical-compose-context-acceptance-v1",
+  "date": "2026-12-09",
+  "result": "PUBLIC_HISTORICAL_COMPOSE_CONTEXT_CALLBACK_FIXTURE_ACCEPTED",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "implementationAndVerificationLfSha256": {
+    "scripts/agent-public-historical-compose-context-contracts.mjs": "f20a646145f728fb1fa47dcbce4ed1b6fee5d711eb204b3f6f8a3cd3a662037b",
+    "docs/releases/agent-public-historical-compose-context-extraction-20261209.json": "5cd1deed92bf6e6ba545ca9ae571a7488d1e8c654b7fd69eab5fcf904bd95d83",
+    "tests/platform/agent-shared-release-compose-context.test.mjs": "d0f35acc0dba0404395a1ad0f74ee2fd635e755e27c98e3ef5ca38fc816d57f2",
+    "scripts/agent-public-compose-review-reader.mjs": "0bf6c3eb2ddfeb6d1a69aff369445bdcde9723c391735b8204e44ccc5f24db3a",
+    "tests/platform/agent-public-compose-review-reader.test.mjs": "9de93ec57d1f85850e79164402d66196a19258262d01fcde5d99fff808501ef3"
+  },
+  "fixedGitOriginsVerified": 2,
+  "exactDeclarations": 17,
+  "reviewedDeclarationRevisions": 2,
+  "hostToolPins": 7,
+  "allHostToolPinTamperingRejected": true,
+  "originalContextAndComposeDriftAssertionsRetained": true,
+  "testRevisionStrengthensOriginalThreePinsToSeven": true,
+  "explicitCallbackOnly": true,
+  "defaultHostRunner": false,
+  "readerGuardCases": 6,
+  "windows": {
+    "proof": {
+      "path": "E:/CodexData/temp/agent-public-compose-context-windows-20261209-t2.tap",
+      "sha256": "d4f7b35fcaf465f7b853eaffd0a87859762bc50364ce94562468672267d3483e"
+    },
+    "tests": 12,
+    "pass": 11,
+    "fail": 0,
+    "skipped": 1,
+    "skipReason": "Original Linux-only host fixture remains platform-specific."
+  },
+  "linux": {
+    "proof": {
+      "path": "E:/CodexData/temp/agent-public-compose-context-linux-20261209-t2.tap",
+      "sha256": "75c2fe7a09d98a3fc16b3d1f32e52b42e3c21efdba1b6af23d032ae4d67baa9b"
+    },
+    "tests": 12,
+    "pass": 12,
+    "fail": 0,
+    "skipped": 0,
+    "image": "sha256:5384a4af8488c5af6a6f4544f3a46e415e7a998901a211950ac5bc15cb937f0b",
+    "network": "none",
+    "readOnlyFixtureOverlay": [
+      "scripts/agent-public-compose-review-reader.mjs",
+      "scripts/agent-public-historical-compose-context-contracts.mjs",
+      "tests/platform/agent-public-compose-review-reader.test.mjs",
+      "tests/platform/agent-shared-release-compose-context.test.mjs"
+    ]
+  },
+  "hostToolLfSha256": {
+    "scripts/agent-public-historical-compose-context-contracts.mjs": "f20a646145f728fb1fa47dcbce4ed1b6fee5d711eb204b3f6f8a3cd3a662037b",
+    "scripts/agent-public-compose-review-reader.mjs": "0bf6c3eb2ddfeb6d1a69aff369445bdcde9723c391735b8204e44ccc5f24db3a",
+    "scripts/agent-public-historical-readonly-window-contracts.mjs": "b929ad41dcc675504303972d4a87d1b0bfe65c45c6d13ca38e1b6408e97eb10c",
+    "scripts/agent-public-historical-outbox-classification.mjs": "905199242e362521061be164c4fa883c7f09e073b4ac4e708dff34410ab186aa",
+    "scripts/agent-public-historical-window-proof-contracts.mjs": "a680d0e25bd77d27dca59ba4ea6909c24f541e44763e0b3c7528256ea6b19679",
+    "scripts/agent-public-historical-shared-entry-contracts.mjs": "a402216cc6be09edb4baa1acf1cff06934e748e45a79314990b7c2c237478cdd",
+    "scripts/agent-production-entry-window.mjs": "0e66772dda1eb48551fe8d65482f84308c6fa7037d59f9d15233999487c757d3"
+  },
+  "historicalCommandStringsNotCurrentDeploymentCommands": true,
+  "commandStringsExecuted": false,
+  "realDockerComposeUsedByCallbackFixture": false,
+  "liveDatabaseQueriesExecuted": false,
+  "hostEntrypointInvoked": false,
+  "applicationSourceChanged": false,
+  "privateHostEntrypointsRestored": false,
+  "existingServicesChanged": false,
+  "onlineTouched": false,
+  "modelsInvoked": false,
+  "oldTasksRetried": false,
+  "fullRegressionAccepted": false,
+  "candidateGateIntegrationPending": true,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "previousScopedProof": {
+    "path": "E:/CodexData/temp/agent-public-compose-context-before-empty-read-20261209.json",
+    "sha256": "fc4054e5011ec4608a5b024b39d6b3e43b979a952c6bdf73c37f405b9c31667b"
+  },
+  "integratedControls": {
+    "linux": {
+      "path": "E:/CodexData/temp/agent-public-compose-context-integrated-linux-20261209-t2.json",
+      "sha256": "3e4a232582afd52806e8185516845671e5e465e512cea52baec5b4d69bbc75d3"
+    },
+    "windows": {
+      "path": "E:/CodexData/temp/agent-public-compose-context-integrated-windows-20261209-t2.json",
+      "sha256": "393119b089b3c044037ed9c3836ae2a5d0d333314c382835642d7f1bc07ba28a"
+    },
+    "linuxCases": 212,
+    "linuxPass": 212,
+    "windowsCases": 212,
+    "windowsPass": 211,
+    "windowsOriginalLinuxSkip": 1
+  },
+  "currentPublicRealMetadataFixture": {
+    "proof": {
+      "path": "E:/CodexData/build/Right/agent-public-compose-metadata-20261209-t1/acceptance.json",
+      "sha256": "dcfd97b39b33783c10c113147df08834ae79072a63c0537811fde1a1ba611d69"
+    },
+    "realDockerAndCompose": true,
+    "simulatedApplicationProcesses": true,
+    "realDatabaseUsed": false,
+    "realQQLoginUsed": false,
+    "realModelCalls": 0,
+    "executionCommandsGenerated": false,
+    "existingServicesChanged": false
+  },
+  "originalWholeSuiteProbe": {
+    "proof": {
+      "path": "E:/CodexData/build/Right/agent-public-regression-probe-20261209-t5/probe.json",
+      "sha256": "ee979d0f42eb7f86ae4515a4dda1411aced18ef9c98a045ac307f526fe14eacc"
+    },
+    "files": 82,
+    "tests": 356,
+    "pass": 342,
+    "fail": 7,
+    "skipped": 7
+  }
+}

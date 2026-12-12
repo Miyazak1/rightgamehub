@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-07",
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "onlineTouched": false,
+  "oldTasksRetried": false,
+  "existingServicesRestarted": false,
+  "schemaVersion": "agent-public-restore-auth-revalidation-v1",
+  "status": "auth-boundary-units-accepted-current-image-full-restore-running",
+  "priorFailure": {
+    "path": "E:/CodexData/build/Right/agent-public-full-restore-20261207-t1/acceptance.json",
+    "sha256": "5b3fa21634a4590a9e608925c476ad5a12dbcd296c635d24b41416487ee296a3",
+    "completedApplicationCases": 1,
+    "logicalRestoreComparisonsAccepted": 2,
+    "existingServicesChanged": true,
+    "accepted": false
+  },
+  "verificationLfSha256": {
+    "scripts/verify-agent-public-full-restore-local.mjs": "882f172bc055c9d8f461c798f6867c38ba731bcf1f22bb159865432b73531f6e",
+    "tests/platform/agent-public-restore-fixture.mjs": "5f3343bf2494d258b4750c8ca714b3ef3f1461b6275ad2b9aad029f030a84de2",
+    "tests/platform/agent-public-auth-activity-proof.mjs": "c40bbc8b280cec1b0c1cb4c40c9358b9e17a6bcd1f3549c30711f7a6f0b8dff1"
+  },
+  "unitProof": {
+    "path": "E:\\CodexData\\temp\\agent-public-restore-auth-units-20261207-t1\\tests.tap",
+    "sha256": "34693f98d3f3d2b638b61f504852b401ed5202de36ce1d7ab6703b7aef62a32f",
+    "tests": 2,
+    "pass": 2,
+    "fail": 0,
+    "skipped": 0
+  },
+  "rules": {
+    "exactAuthenticatedGrantIds": 2,
+    "allowedFields": [
+      "last_seen_at"
+    ],
+    "maximumAuthenticationWindowMilliseconds": 60000,
+    "allOtherRowsAndFieldsExact": true,
+    "sourceDataStillExact": true,
+    "globalExistingContainerGuardRetained": true
+  },
+  "publicRestoreModulePath": "scripts/agent-public-logical-restore.mjs",
+  "newRunDirectory": "E:/CodexData/build/Right/agent-public-full-restore-20261207-t2",
+  "priorTargetsAndRecordsRetained": true,
+  "priorFailedRunReclassified": false
+}

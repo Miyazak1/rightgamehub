@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "agent-public-historical-window-proof-extraction-v1",
+  "date": "2026-12-09",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "origins": [
+    {
+      "path": "scripts/agent-server-cutover.mjs",
+      "sourceBlob": "3ad3412475c9ca010b07eb34e919880732490291",
+      "sourceLfSha256": "1dcbf5e2e9202867fec8f76de9f3f63b43585c87b27f1bcbd784cf8c352606b6"
+    }
+  ],
+  "parts": [
+    {
+      "name": "fail",
+      "sourcePath": "scripts/agent-server-cutover.mjs",
+      "sourceFragment": "fail=code=>{throw Error(code);}",
+      "prefix": "const ",
+      "suffix": ";",
+      "sourceFragmentLfSha256": "f51a5ec5cea5a7792b31f8fd618abce5de8b122eca06f589071c64080ab59fbb"
+    },
+    {
+      "name": "uuid",
+      "sourcePath": "scripts/agent-server-cutover.mjs",
+      "sourceFragment": "uuid=v=>/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(v??'')",
+      "prefix": "const ",
+      "suffix": ";",
+      "sourceFragmentLfSha256": "77cfc75d07b8033a796b5b1fe4302797c083eb42260d6c175bf9054b7f196f9a"
+    },
+    {
+      "name": "assessOutboxWindow",
+      "sourcePath": "scripts/agent-server-cutover.mjs",
+      "sourceFragment": "export function assessOutboxWindow(proof){\n if(!proof||!Number.isSafeInteger(proof.total)||!Number.isSafeInteger(proof.retainedCompleted)||proof.total<0||proof.retainedCompleted<0||proof.retainedCompleted>proof.total)fail('INVALID_OUTBOX_WINDOW_PROOF');\n return{total:proof.total,retainedCompleted:proof.retainedCompleted,blocking:proof.total-proof.retainedCompleted,eventsModified:false};\n}",
+      "prefix": "",
+      "suffix": "",
+      "sourceFragmentLfSha256": "d06e456e042c1427c32642bc3116ec2c4f4d3ee683aaea121f2d239ed05a288a"
+    },
+    {
+      "name": "legacyQQParticipantStatements",
+      "sourcePath": "scripts/agent-server-cutover.mjs",
+      "sourceFragment": "export function legacyQQParticipantStatements(agentId,policies){\n if(!uuid(agentId)||!Array.isArray(policies)||policies.length!==1||typeof policies[0].enabled!=='boolean'||!Array.isArray(policies[0].allowedUsers)||policies[0].allowedUsers.length===0||policies[0].allowedUsers.some(v=>typeof v!=='string'||!/^\\d{5,20}$/.test(v))||new Set(policies[0].allowedUsers).size!==policies[0].allowedUsers.length)fail('LEGACY_QQ_ALLOWLIST_REVIEW_REQUIRED');\n // Existing denials/revisions are authoritative. This adds no capability grant,\n // administrator role or group policy and never overwrites an existing actor.\n return policies[0].allowedUsers.map(actor=>`INSERT INTO agent_channel_participants(agent_user_id,channel,actor_ref,can_invoke,status,updated_by_user_id) SELECT user_id,'qq','${actor}',${policies[0].enabled?'true':'false'},'active',operator_user_id FROM agent_accounts WHERE user_id='${agentId}' ON CONFLICT(agent_user_id,channel,actor_ref) DO NOTHING`);\n}",
+      "prefix": "",
+      "suffix": "",
+      "sourceFragmentLfSha256": "7b74a06c3b174ae336652108ef46b6c633609b7bfb5b7d72a1f5127c13b618fa"
+    }
+  ],
+  "header": "// Exact pure outbox evidence and existing QQ participant adoption contracts.\n// This module returns evidence or SQL only; importing it performs no I/O.\n",
+  "modulePath": "scripts/agent-public-historical-window-proof-contracts.mjs",
+  "moduleLfSha256": "a680d0e25bd77d27dca59ba4ea6909c24f541e44763e0b3c7528256ea6b19679",
+  "testRevision": {
+    "path": "tests/platform/outbox-window-proof.test.mjs",
+    "sourceBlob": "a3d95a90672e40a373066bb66cfd0a49b7c26a38",
+    "previousLfSha256": "4d75ae7c3d24ab9df9922b78eac6b2fe28edd85f0330c72cbb924aa9e6da8ce6",
+    "lfSha256": "e3ddf78d83f5034bebe3ede73bef800a1efe20082368d48655db4632e15d3ea7",
+    "previousImport": "../../scripts/agent-server-cutover.mjs",
+    "change": "Only the import changes; both original test bodies and all malformed proof, allowlist, duplicate, denial/revision and no-extra-grant assertions remain byte-identical."
+  },
+  "privateHostEntrypointsRestored": false,
+  "wholeHistoricalModulesCopied": false,
+  "executionAuthorized": false,
+  "fullRegressionAccepted": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

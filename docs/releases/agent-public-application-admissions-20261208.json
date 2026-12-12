@@ -1,0 +1,610 @@
+{
+  "schemaVersion": "agent-public-application-admissions-v1",
+  "date": "2026-12-08",
+  "main": "7bbbbd1a1342789ba34d53f781228b3730a0fcd7",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "scope": "Exact source/index provenance admission for the twenty application/schema paths rejected by the previous total-gate snapshot. Existing component proof scopes are preserved; behavioral acceptance is not widened.",
+  "files": [
+    {
+      "path": "apps/api/common-schema/check-equivalence-contract.json",
+      "component": "schema-recovery",
+      "indexBlob": "d147c39a897bae116eade24b766aa7d655e64351",
+      "lfSha256": "fe2f9dea88a66d06fc06120aa7fc7c6f4b7cc232fec3f4bc95afc99f6038790c",
+      "origin": {
+        "kind": "new-public-file"
+      },
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-restored-contract-revisions-20261205.json",
+        "lfSha256": "b6e5349ad51810e91d7a97aa87344e674c04b22c315d7ff870ce22271151e2d2",
+        "lookup": [
+          "dataLfSha256",
+          "apps/api/common-schema/check-equivalence-contract.json"
+        ],
+        "scope": "source-bytes-only"
+      },
+      "review": "Existing explicitly bound check-equivalence/restore-identity public unit. Original catalog and history stay intact; explicit identity binding is required. The existing ordinary-role comparison and restore proofs remain limited to their recorded component scope."
+    },
+    {
+      "path": "apps/api/common-schema/units/common-0093-restore-identity.sql",
+      "component": "schema-recovery",
+      "indexBlob": "3ace003fe7dfa4f73bbb51efd22bfeca9c44c857",
+      "lfSha256": "47213b88369a0c0e8ad87b61b5f6637c1234dedbc994a7acf04713a2ce98aa67",
+      "origin": {
+        "kind": "new-public-file"
+      },
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-restore-identity-acceptance-20261206.json",
+        "lfSha256": "b16970bf43713c724fafc7a07df8473ddf429db7f905b9a2c10fb571390e9d03",
+        "lookup": [
+          "implementationLfSha256",
+          "apps/api/common-schema/units/common-0093-restore-identity.sql"
+        ],
+        "scope": "source-bytes-only"
+      },
+      "review": "Existing explicitly bound check-equivalence/restore-identity public unit. Original catalog and history stay intact; explicit identity binding is required. The existing ordinary-role comparison and restore proofs remain limited to their recorded component scope."
+    },
+    {
+      "path": "apps/api/src/agent-blog-private-canary-runtime.mjs",
+      "component": "public-runtime-compat",
+      "indexBlob": "60e7340fe59759c17b1119d87b8d63b3b3d8e6fd",
+      "lfSha256": "09bc049cc40a331d807f8f786f7a68010b55bd1dfe8d18b551a28e59f22ffc28",
+      "origin": {
+        "kind": "reviewed-public-subset",
+        "sourceBlob": "d9c11ae47057b3d9205d8c988bf788d8b53d1d48",
+        "sourceLfSha256": "aa43953522031df4828a8337779df3d114e7f2b3964ec6f8f1a6db2a2682cd69"
+      },
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-compatibility-qa-revisions-acceptance-20261208.json",
+        "lfSha256": "e0823e5d8af801a1f0feb3b299c4c777b22d5d833069dcbb448e8d857aeaa87e",
+        "lookup": [
+          "packagedImportLfSha256",
+          "apps/api/src/agent-blog-private-canary-runtime.mjs"
+        ],
+        "scope": "source-bytes-only"
+      },
+      "review": "Reviewed public-only source subset: retain the public workflow/read-service facade, reuse the neutral kernel and plugin ports, remove excluded domain factories and queries, and preserve explicit enable checks and owned-pool lifecycle. Actual-import/construction evidence does not claim a live scheduled/manual workflow run."
+    },
+    {
+      "path": "apps/api/src/agent-blog-private-canary-supervisor.mjs",
+      "component": "public-runtime-compat",
+      "indexBlob": "1ccf08e62b38fc86383a301497b7f76beafb1951",
+      "lfSha256": "dde5c6548a7ce49bc3f38ca4bb5229f244e1b5f526670092f975e81f4a85f390",
+      "origin": {
+        "kind": "unchanged-source",
+        "sourceBlob": "1ccf08e62b38fc86383a301497b7f76beafb1951",
+        "sourceLfSha256": "dde5c6548a7ce49bc3f38ca4bb5229f244e1b5f526670092f975e81f4a85f390"
+      },
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-compatibility-qa-revisions-acceptance-20261208.json",
+        "lfSha256": "e0823e5d8af801a1f0feb3b299c4c777b22d5d833069dcbb448e8d857aeaa87e",
+        "lookup": [
+          "packagedImportLfSha256",
+          "apps/api/src/agent-blog-private-canary-supervisor.mjs"
+        ],
+        "scope": "source-bytes-only"
+      },
+      "review": "The existing public runtime dependency or explicit CLI is unchanged from the fixed source commit. Preserve its enable checks, actor/run scope and public workflow behavior; admitting the file does not invoke the CLI, enable a plan or authorize publication."
+    },
+    {
+      "path": "apps/api/src/agent-blog-public-resume-cli.mjs",
+      "component": "public-runtime-compat",
+      "indexBlob": "4ea3b81c4bb9902fad2822e9f1af64d55401516c",
+      "lfSha256": "faf8fc32a899008927898814fb5241145ab43d403fdcc37decc1d73692d6901b",
+      "origin": {
+        "kind": "unchanged-source",
+        "sourceBlob": "4ea3b81c4bb9902fad2822e9f1af64d55401516c",
+        "sourceLfSha256": "faf8fc32a899008927898814fb5241145ab43d403fdcc37decc1d73692d6901b"
+      },
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-regression-revisions-20261204.json",
+        "lfSha256": "07d84aecedec96b07146d2d491afdf65dd164fefb80bfce5666c2af2947a6300",
+        "lookup": [
+          "files",
+          "9",
+          "lfSha256"
+        ],
+        "sourcePathLookup": [
+          "files",
+          "9",
+          "path"
+        ],
+        "scope": "source-bytes-only"
+      },
+      "review": "The existing public runtime dependency or explicit CLI is unchanged from the fixed source commit. Preserve its enable checks, actor/run scope and public workflow behavior; admitting the file does not invoke the CLI, enable a plan or authorize publication."
+    },
+    {
+      "path": "apps/api/src/agent-blog-public-resume.mjs",
+      "component": "public-runtime-compat",
+      "indexBlob": "d14be725738ebd581f254d0e1c4a85c106a45e31",
+      "lfSha256": "9a512bc75ed39043952cbdc9cc0842a9c60888853dc0a150b6e27eacbebd6a3c",
+      "origin": {
+        "kind": "unchanged-source",
+        "sourceBlob": "d14be725738ebd581f254d0e1c4a85c106a45e31",
+        "sourceLfSha256": "9a512bc75ed39043952cbdc9cc0842a9c60888853dc0a150b6e27eacbebd6a3c"
+      },
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-regression-revisions-20261204.json",
+        "lfSha256": "07d84aecedec96b07146d2d491afdf65dd164fefb80bfce5666c2af2947a6300",
+        "lookup": [
+          "files",
+          "10",
+          "lfSha256"
+        ],
+        "sourcePathLookup": [
+          "files",
+          "10",
+          "path"
+        ],
+        "scope": "source-bytes-only"
+      },
+      "review": "The existing public runtime dependency or explicit CLI is unchanged from the fixed source commit. Preserve its enable checks, actor/run scope and public workflow behavior; admitting the file does not invoke the CLI, enable a plan or authorize publication."
+    },
+    {
+      "path": "apps/api/src/agent-blog-public-runtime-compat.mjs",
+      "component": "public-runtime-compat",
+      "indexBlob": "ef33ed509861a632e12bf0b5ed2916fd8eba279b",
+      "lfSha256": "171ef341aebc2f043297d27e1cc17a3da02015e95ca2307546dc1c2c47ef245f",
+      "origin": {
+        "kind": "reviewed-public-subset",
+        "sourceBlob": "861920f6c6526e43efd1b60859bb7a013576dfd9",
+        "sourceLfSha256": "59d95df59df815368307fed5c92901c8b0c03fae43a9609aff3816a5ea05591f"
+      },
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-compatibility-qa-revisions-acceptance-20261208.json",
+        "lfSha256": "e0823e5d8af801a1f0feb3b299c4c777b22d5d833069dcbb448e8d857aeaa87e",
+        "lookup": [
+          "packagedImportLfSha256",
+          "apps/api/src/agent-blog-public-runtime-compat.mjs"
+        ],
+        "scope": "source-bytes-only"
+      },
+      "review": "Reviewed public-only source subset: retain the public workflow/read-service facade, reuse the neutral kernel and plugin ports, remove excluded domain factories and queries, and preserve explicit enable checks and owned-pool lifecycle. Actual-import/construction evidence does not claim a live scheduled/manual workflow run."
+    },
+    {
+      "path": "apps/api/src/agent-blog-public-runtime-manual-run-cli.mjs",
+      "component": "public-runtime-compat",
+      "indexBlob": "e864bba2885134a9ce44ce2b5f8d40e0e5babd02",
+      "lfSha256": "6bb4a027a0854ecc53155b3d72ae62b2e417c82bc897c8293061d0211fd942fa",
+      "origin": {
+        "kind": "unchanged-source",
+        "sourceBlob": "e864bba2885134a9ce44ce2b5f8d40e0e5babd02",
+        "sourceLfSha256": "6bb4a027a0854ecc53155b3d72ae62b2e417c82bc897c8293061d0211fd942fa"
+      },
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-regression-revisions-20261204.json",
+        "lfSha256": "07d84aecedec96b07146d2d491afdf65dd164fefb80bfce5666c2af2947a6300",
+        "lookup": [
+          "files",
+          "12",
+          "lfSha256"
+        ],
+        "sourcePathLookup": [
+          "files",
+          "12",
+          "path"
+        ],
+        "scope": "source-bytes-only"
+      },
+      "review": "The existing public runtime dependency or explicit CLI is unchanged from the fixed source commit. Preserve its enable checks, actor/run scope and public workflow behavior; admitting the file does not invoke the CLI, enable a plan or authorize publication."
+    },
+    {
+      "path": "apps/api/src/agent-blog-public-runtime-preflight-cli.mjs",
+      "component": "public-runtime-compat",
+      "indexBlob": "a43363d73afb88444131362bc6591464e27123cf",
+      "lfSha256": "4b7a47f7d675733a9c5c5bcce3c0c90298d8ac8a4c265e9604a75546a1bab827",
+      "origin": {
+        "kind": "unchanged-source",
+        "sourceBlob": "a43363d73afb88444131362bc6591464e27123cf",
+        "sourceLfSha256": "4b7a47f7d675733a9c5c5bcce3c0c90298d8ac8a4c265e9604a75546a1bab827"
+      },
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-regression-revisions-20261204.json",
+        "lfSha256": "07d84aecedec96b07146d2d491afdf65dd164fefb80bfce5666c2af2947a6300",
+        "lookup": [
+          "files",
+          "11",
+          "lfSha256"
+        ],
+        "sourcePathLookup": [
+          "files",
+          "11",
+          "path"
+        ],
+        "scope": "source-bytes-only"
+      },
+      "review": "The existing public runtime dependency or explicit CLI is unchanged from the fixed source commit. Preserve its enable checks, actor/run scope and public workflow behavior; admitting the file does not invoke the CLI, enable a plan or authorize publication."
+    },
+    {
+      "path": "apps/api/src/agent-blog-public-schedule-cycle.mjs",
+      "component": "public-runtime-compat",
+      "indexBlob": "7322522b85c50aef780e3b9f3237f365eae2c3bb",
+      "lfSha256": "6c09582da140dae7c0fb8ca20ea5663caef41a66206cf7100d7ba933f4ac4d14",
+      "origin": {
+        "kind": "unchanged-source",
+        "sourceBlob": "7322522b85c50aef780e3b9f3237f365eae2c3bb",
+        "sourceLfSha256": "6c09582da140dae7c0fb8ca20ea5663caef41a66206cf7100d7ba933f4ac4d14"
+      },
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-regression-revisions-20261204.json",
+        "lfSha256": "07d84aecedec96b07146d2d491afdf65dd164fefb80bfce5666c2af2947a6300",
+        "lookup": [
+          "files",
+          "14",
+          "lfSha256"
+        ],
+        "sourcePathLookup": [
+          "files",
+          "14",
+          "path"
+        ],
+        "scope": "source-bytes-only"
+      },
+      "review": "The existing public runtime dependency or explicit CLI is unchanged from the fixed source commit. Preserve its enable checks, actor/run scope and public workflow behavior; admitting the file does not invoke the CLI, enable a plan or authorize publication."
+    },
+    {
+      "path": "apps/api/src/agent-blog-public-schedule-worker-cli.mjs",
+      "component": "public-runtime-compat",
+      "indexBlob": "f4827e79af24b100cc7112c081ccc9e978f5a098",
+      "lfSha256": "2ff78f6442c4012b62724912ec8d1d55df4bc39766d3caf441f5b1ae9e684af7",
+      "origin": {
+        "kind": "reviewed-source-revision",
+        "sourceBlob": "bc10532c22b0ac65da9853f0318cc64b6ec78ebc",
+        "sourceLfSha256": "6c95b44d16a686e3ec37fe8d993554840c91978cdc0c42aec6c3ad620b7deb71"
+      },
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-publication-fence-acceptance-20261204.json",
+        "lfSha256": "382603f9ff5500c0606421cef327b8f7ebb79292eda0c8a0bc06f17b96e5c432",
+        "lookup": [
+          "revisionLfSha256",
+          "apps/api/src/agent-blog-public-schedule-worker-cli.mjs"
+        ],
+        "scope": "source-bytes-only"
+      },
+      "review": "Retain the original public schedule worker with the explicit publication startup window and interruption/drain changes from its reviewed revision. Existing schedule activation uses preserveExisting; no worker is started by this admission."
+    },
+    {
+      "path": "apps/api/src/agent-common-check-equivalence.mjs",
+      "component": "schema-recovery",
+      "indexBlob": "74f13f5d031ba2e83591e4cef10fe02c36aad0cd",
+      "lfSha256": "a282beb1d489fff128b46501f5a5efe9ec2b14b430c71b20b6c91a545f4855db",
+      "origin": {
+        "kind": "new-public-file"
+      },
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-compatibility-qa-revisions-acceptance-20261208.json",
+        "lfSha256": "e0823e5d8af801a1f0feb3b299c4c777b22d5d833069dcbb448e8d857aeaa87e",
+        "lookup": [
+          "packagedImportLfSha256",
+          "apps/api/src/agent-common-check-equivalence.mjs"
+        ],
+        "scope": "source-bytes-only"
+      },
+      "review": "Existing explicitly bound check-equivalence/restore-identity public unit. Original catalog and history stay intact; explicit identity binding is required. The existing ordinary-role comparison and restore proofs remain limited to their recorded component scope."
+    },
+    {
+      "path": "apps/api/src/agent-common-restore-identity.mjs",
+      "component": "schema-recovery",
+      "indexBlob": "824ec478a5be4269d0cbf5360f6961266bf4cfbf",
+      "lfSha256": "8536a7d885ffdfc4f5d98ce49add3fe6acf4c83dda0b96fc50ad3170b717a5e5",
+      "origin": {
+        "kind": "new-public-file"
+      },
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-compatibility-qa-revisions-acceptance-20261208.json",
+        "lfSha256": "e0823e5d8af801a1f0feb3b299c4c777b22d5d833069dcbb448e8d857aeaa87e",
+        "lookup": [
+          "packagedImportLfSha256",
+          "apps/api/src/agent-common-restore-identity.mjs"
+        ],
+        "scope": "source-bytes-only"
+      },
+      "review": "Existing explicitly bound check-equivalence/restore-identity public unit. Original catalog and history stay intact; explicit identity binding is required. The existing ordinary-role comparison and restore proofs remain limited to their recorded component scope."
+    },
+    {
+      "path": "apps/api/src/agent-public-outbox-window.mjs",
+      "component": "publication-fence",
+      "indexBlob": "cf1bb9fa5384202cc8b56318d8f4b7d5964d2e95",
+      "lfSha256": "20051c54fbec296de0c37661e48c8272c12ed222ef52d0e9a8514fb63c00135a",
+      "origin": {
+        "kind": "new-public-file"
+      },
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-compatibility-qa-revisions-acceptance-20261208.json",
+        "lfSha256": "e0823e5d8af801a1f0feb3b299c4c777b22d5d833069dcbb448e8d857aeaa87e",
+        "lookup": [
+          "packagedImportLfSha256",
+          "apps/api/src/agent-public-outbox-window.mjs"
+        ],
+        "scope": "source-bytes-only"
+      },
+      "review": "Existing cooperative publication fence and startup admission revision. Stable authority and original terminal rows are retained, and uncertain database cleanup destroys the connection. This does not enable a worker or replay retained tasks."
+    },
+    {
+      "path": "apps/api/src/agent-runtime-read-service.mjs",
+      "component": "public-runtime-compat",
+      "indexBlob": "bb9c37e76fb38c347b9ce7c4079ad75e2601972b",
+      "lfSha256": "2fd785d7f27244c81e71342e3da26892d64c73a126e7e5595652cb28a127b715",
+      "origin": {
+        "kind": "reviewed-public-subset",
+        "sourceBlob": "2e5c71df259281eb81a5420eed20898e451933d2",
+        "sourceLfSha256": "8957829a169c17d209c40463aab08083b55ea07349a12fb3423b635817df87b9"
+      },
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-regression-revisions-20261204.json",
+        "lfSha256": "07d84aecedec96b07146d2d491afdf65dd164fefb80bfce5666c2af2947a6300",
+        "lookup": [
+          "files",
+          "4",
+          "lfSha256"
+        ],
+        "sourcePathLookup": [
+          "files",
+          "4",
+          "path"
+        ],
+        "scope": "source-bytes-only"
+      },
+      "review": "Reviewed public-only source subset: retain the public workflow/read-service facade, reuse the neutral kernel and plugin ports, remove excluded domain factories and queries, and preserve explicit enable checks and owned-pool lifecycle. Actual-import/construction evidence does not claim a live scheduled/manual workflow run."
+    },
+    {
+      "path": "apps/api/src/database.mjs",
+      "component": "publication-fence",
+      "indexBlob": "160e4657dd2cf1c1ac27a884d4d926f6170e8f98",
+      "lfSha256": "6fb197294ced3eb12badbf4562d6147471c4200ca20021d5a60e17acc5cfe853",
+      "origin": {
+        "kind": "reviewed-source-revision",
+        "sourceBlob": "7b598ec439f61321381c1fda19a98730ad6c7646",
+        "sourceLfSha256": "b7e9caf14f13352523fa31ab5522b49e67113904eac6dca50be465e92da002e7"
+      },
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-compatibility-qa-revisions-acceptance-20261208.json",
+        "lfSha256": "e0823e5d8af801a1f0feb3b299c4c777b22d5d833069dcbb448e8d857aeaa87e",
+        "lookup": [
+          "packagedImportLfSha256",
+          "apps/api/src/database.mjs"
+        ],
+        "scope": "source-bytes-only"
+      },
+      "review": "Existing cooperative publication fence and startup admission revision. Stable authority and original terminal rows are retained, and uncertain database cleanup destroys the connection. This does not enable a worker or replay retained tasks."
+    },
+    {
+      "path": "apps/qq-channel/src/control-schema.sql",
+      "component": "qq-runtime-resources",
+      "indexBlob": "1979b854f7b1ac712384b20f45bc2cbba258be5a",
+      "lfSha256": "270efba8eceaf3f96d6455f7b3d1137afb71aa084612e4e12a67cb8e600791e8",
+      "origin": {
+        "kind": "unchanged-source",
+        "sourceBlob": "1979b854f7b1ac712384b20f45bc2cbba258be5a",
+        "sourceLfSha256": "270efba8eceaf3f96d6455f7b3d1137afb71aa084612e4e12a67cb8e600791e8"
+      },
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-regression-revisions-20261204.json",
+        "lfSha256": "07d84aecedec96b07146d2d491afdf65dd164fefb80bfce5666c2af2947a6300",
+        "lookup": [
+          "files",
+          "3",
+          "lfSha256"
+        ],
+        "sourcePathLookup": [
+          "files",
+          "3",
+          "path"
+        ],
+        "scope": "source-bytes-only"
+      },
+      "review": "The exact original QQ runtime SQL resource is retained byte-for-byte from the fixed source commit. Current-image PG16/17 logical restore proves recorded policy, login revision, history and quote metadata preservation, without starting the native gateway."
+    },
+    {
+      "path": "apps/qq-channel/src/schema.sql",
+      "component": "qq-runtime-resources",
+      "indexBlob": "2d3b383c6228738d7e084d39e278b0ef79d5cd9a",
+      "lfSha256": "9a9c11757651c2d339369d1b8c4335bb9210c057a8b81df67ed17c14524c2db0",
+      "origin": {
+        "kind": "unchanged-source",
+        "sourceBlob": "2d3b383c6228738d7e084d39e278b0ef79d5cd9a",
+        "sourceLfSha256": "9a9c11757651c2d339369d1b8c4335bb9210c057a8b81df67ed17c14524c2db0"
+      },
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-regression-revisions-20261204.json",
+        "lfSha256": "07d84aecedec96b07146d2d491afdf65dd164fefb80bfce5666c2af2947a6300",
+        "lookup": [
+          "files",
+          "2",
+          "lfSha256"
+        ],
+        "sourcePathLookup": [
+          "files",
+          "2",
+          "path"
+        ],
+        "scope": "source-bytes-only"
+      },
+      "review": "The exact original QQ runtime SQL resource is retained byte-for-byte from the fixed source commit. Current-image PG16/17 logical restore proves recorded policy, login revision, history and quote metadata preservation, without starting the native gateway."
+    },
+    {
+      "path": "apps/qq-channel/src/startup-window.mjs",
+      "component": "publication-fence",
+      "indexBlob": "5061dace027f0e6a8654de0a41022adddde63be2",
+      "lfSha256": "d63e29f9a0ce759bb88fa39f7b554c97f2786f4882f012a00552c25c7754188e",
+      "origin": {
+        "kind": "new-public-file"
+      },
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-publication-fence-acceptance-20261204.json",
+        "lfSha256": "382603f9ff5500c0606421cef327b8f7ebb79292eda0c8a0bc06f17b96e5c432",
+        "lookup": [
+          "implementationLfSha256",
+          "apps/qq-channel/src/startup-window.mjs"
+        ],
+        "scope": "source-bytes-only"
+      },
+      "review": "Existing cooperative publication fence and startup admission revision. Stable authority and original terminal rows are retained, and uncertain database cleanup destroys the connection. This does not enable a worker or replay retained tasks."
+    },
+    {
+      "path": "shared/publication-fence.mjs",
+      "component": "publication-fence",
+      "indexBlob": "ded28a6d6fbfd71a46af991e629cdec446585f7d",
+      "lfSha256": "7793527b5d1e5ab0353f325e90f0bf4ded442f2f3fb723923c4a0838e4846975",
+      "origin": {
+        "kind": "new-public-file"
+      },
+      "sourceWitness": {
+        "path": "docs/releases/agent-public-publication-fence-acceptance-20261204.json",
+        "lfSha256": "382603f9ff5500c0606421cef327b8f7ebb79292eda0c8a0bc06f17b96e5c432",
+        "lookup": [
+          "implementationLfSha256",
+          "shared/publication-fence.mjs"
+        ],
+        "scope": "source-bytes-only"
+      },
+      "review": "Existing cooperative publication fence and startup admission revision. Stable authority and original terminal rows are retained, and uncertain database cleanup destroys the connection. This does not enable a worker or replay retained tasks."
+    }
+  ],
+  "evidence": [
+    {
+      "path": "docs/releases/agent-public-restored-contract-acceptance-20261205.json",
+      "lfSha256": "2583eb14711c278da8076d3654a028133f043c9480d4e929c2f929bbb691fc15"
+    },
+    {
+      "path": "docs/releases/agent-public-restore-identity-acceptance-20261206.json",
+      "lfSha256": "b16970bf43713c724fafc7a07df8473ddf429db7f905b9a2c10fb571390e9d03"
+    },
+    {
+      "path": "docs/releases/agent-public-publication-fence-acceptance-20261204.json",
+      "lfSha256": "382603f9ff5500c0606421cef327b8f7ebb79292eda0c8a0bc06f17b96e5c432"
+    },
+    {
+      "path": "docs/releases/agent-public-current-qq-restore-acceptance-20261207.json",
+      "lfSha256": "9b9cb0a55d4b778095991559c9b69ff2baf91b32385926a3b8e459e5e01a1c2b"
+    },
+    {
+      "path": "docs/releases/agent-public-compatibility-qa-revisions-acceptance-20261208.json",
+      "lfSha256": "e0823e5d8af801a1f0feb3b299c4c777b22d5d833069dcbb448e8d857aeaa87e"
+    }
+  ],
+  "rawProofsRechecked": [
+    {
+      "path": "E:/CodexData/temp/agent-public-restored-contract-units-20261205-t1/tests.tap",
+      "sha256": "e1a4c7c2e2fda74e665fc8bca095625db3816ea0c3592155c5fce12972e5ebd7",
+      "exists": true,
+      "matched": true
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-check-equivalence-20261205-t1/acceptance.json",
+      "sha256": "c438f45a88eb6f570818934057d7c34e4359eb72c88065432e5fa6576e9fe53f",
+      "exists": true,
+      "matched": true
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-check-reference-20261205-t2/acceptance.json",
+      "sha256": "dae6b1fe7eecd80fd7252643415eb496907cb23c3a1c438bb08924d3e5704415",
+      "exists": true,
+      "matched": true
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-restore-identity-20261205-t1/acceptance.json",
+      "sha256": "2a2bef0e86040692705d408bc7e24934c5aa6de3ad611e6019c1b2f69cda4d64",
+      "exists": true,
+      "matched": true
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-evolution-regression-20261206-t1/acceptance.json",
+      "sha256": "de814b52edfcc84fe8c1f2b6026b910964fb65820c50d96c5921f7d80039b037",
+      "exists": true,
+      "matched": true
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-full-restore-20261205-t5/acceptance.json",
+      "sha256": "c5609cd1ed4b404caebc3e5721805843172d009b15d7ff8e0f3a671c551ad6ac",
+      "exists": true,
+      "matched": true
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-publication-fence-20261204-t3/acceptance.json",
+      "sha256": "a06eead329e247ab3029c149227945080b4e46a7d8e7b211734a0f8471ab2b0b",
+      "exists": true,
+      "matched": true
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-fence-images-acceptance-20261204-t1/acceptance.json",
+      "sha256": "e66ea659e3c533411655f106489dc3ef0390ddc352fa4054a82f6c0255a11ab9",
+      "exists": true,
+      "matched": true
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-runtime-resources-20261204-t6/audit.json",
+      "sha256": "306243b328d43cb3c1cd1618ea21979442d738ae76e6b298bd62faccbe8ece5f",
+      "exists": true,
+      "matched": true
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-publication-fence-20261204-t1/acceptance.json",
+      "sha256": "4eb83eaf4e852ce41a49d9a7799134ad0931b6195ca455aca297b493c5ec8271",
+      "exists": true,
+      "matched": true
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-publication-fence-20261204-t2/acceptance.json",
+      "sha256": "24e9719fe8be89b21ddb1ae2d227906cf7417b687d07f5c81a38343912073a0c",
+      "exists": true,
+      "matched": true
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-qq-restore-20261207-t1/acceptance.json",
+      "sha256": "8abb529d07f4d6d027a6d9b96fdfbeeb60e1e5cb37f2cb42d9814e1b04bf1e4a",
+      "exists": true,
+      "matched": true
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-qq-restore-20261206-t1/acceptance.json",
+      "sha256": "f4806d5e542cc70efe5ab70f94b437cf5c9287820e3abcdb9c67a3e9014486fa",
+      "exists": true,
+      "matched": true
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-compatibility-regression-20261208-t1/acceptance.json",
+      "sha256": "2f7330f1b170cfcbc4696eab2074818c80a4e1989a305f0546666aac1e05f646",
+      "exists": true,
+      "matched": true
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-compatibility-regression-20261208-t2/acceptance.json",
+      "sha256": "83f692262854c6e0d69fc3e1e9134478392a239192811b77e178089660d1e9dd",
+      "exists": true,
+      "matched": true
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-public-compatibility-regression-20261208-t3/acceptance.json",
+      "sha256": "ae7b0ad1721893339277a837524368677e7754c0eda6914a203a0f45a1297d98",
+      "exists": true,
+      "matched": true
+    },
+    {
+      "path": "E:/CodexData/temp/agent-public-restore-source-recheck-20261208-t1/acceptance.json",
+      "sha256": "009906ae33df12d3936eef50af3e623072492f717f3dfd749b41cc631895b821",
+      "exists": true,
+      "matched": true
+    },
+    {
+      "path": "E:/CodexData/temp/agent-public-restore-source-units-20261208-t1.tap",
+      "sha256": "853a9730acb0662c02d88e1f9ff45cfab82920f171b0f080ff44be88bcc217c3",
+      "exists": true,
+      "matched": true
+    }
+  ],
+  "reviewedHeldPublicReplacements": [
+    "apps/api/src/agent-blog-private-canary-runtime.mjs",
+    "apps/api/src/agent-blog-public-runtime-compat.mjs"
+  ],
+  "coverageLimits": {
+    "realNativeQQ": false,
+    "realModel": false,
+    "existingCliLiveExecutionNewlyTested": false,
+    "originalOperationalFailuresAllResolved": false,
+    "completePublicRegressionPassed": false
+  },
+  "executionAuthorized": false,
+  "fullRegressionAccepted": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

@@ -1,0 +1,920 @@
+{
+  "schemaVersion": "agent-public-operator-boundary-review-v1",
+  "date": "2026-12-08",
+  "result": "PUBLIC_OPERATOR_SCOPE_REVIEW_REQUIRED",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "main": "7bbbbd1a1342789ba34d53f781228b3730a0fcd7",
+  "audit": {
+    "path": "docs/releases/agent-public-operational-dependency-audit-r11-20261208.json",
+    "sha256": "7919a25cc3138fae57e1416190c6699db8f432a2b5f58462299d6134bc06d227"
+  },
+  "blockedRoots": [
+    "scripts/agent-server-cutover.mjs",
+    "scripts/authorized-agent-upgrade.mjs",
+    "scripts/deploy-qq-independent-plugin.mjs",
+    "scripts/recover-qq-auth-client.mjs",
+    "scripts/recover-qq-native-reception-once.mjs",
+    "scripts/repair-napcat-process-mode.mjs",
+    "scripts/switch-scheduler-interaction-compat.mjs",
+    "scripts/update-github-search-online.mjs",
+    "scripts/update-qq-observation.mjs",
+    "scripts/update-qq-websocket-owner.mjs",
+    "scripts/verify-napcat-mode-readonly.mjs"
+  ],
+  "paths": [
+    {
+      "path": "scripts/agent-database-restore-drill.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/agent-recovery-drill-common.mjs",
+          "kind": "dynamic-module",
+          "line": 152
+        },
+        {
+          "to": "scripts/agent-recovery-drill-common.mjs",
+          "kind": "module",
+          "line": 8
+        }
+      ],
+      "lfSha256": "72ac3fc9745c6b3fbf1404d71bfbdc3ed24767db5f01dfd4e19335d343acb6d6"
+    },
+    {
+      "path": "scripts/agent-production-entry-release-plan.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/agent-production-entry-release-plan.mjs",
+          "kind": "literal-path-adapter",
+          "line": 74
+        },
+        {
+          "to": "scripts/agent-server-cutover.mjs",
+          "kind": "module",
+          "line": 3
+        }
+      ],
+      "lfSha256": "8080ea3811d911e12674b0325ce928d8c58d7f03af1b1735d3e58d2062630b59"
+    },
+    {
+      "path": "scripts/agent-qq-transport-drill.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/agent-recovery-drill-common.mjs",
+          "kind": "module",
+          "line": 5
+        }
+      ],
+      "lfSha256": "bddd18138f53aab1e99a66f55f8532fd180213c0f02a1a92065a9c6115cafbd7"
+    },
+    {
+      "path": "scripts/agent-recovery-drill-common.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/agent-server-cutover.mjs",
+          "kind": "literal-path-adapter",
+          "line": 74
+        }
+      ],
+      "lfSha256": "537af3dea501d6baaef096cf1f722b5b773b0c381d1ac16a88a20019f9d36795"
+    },
+    {
+      "path": "scripts/agent-shared-entry-release-plan.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/agent-server-cutover.mjs",
+          "kind": "module",
+          "line": 3
+        }
+      ],
+      "lfSha256": "dd7989cde96f76cad3e7f818e4c03161298e088c8585e14ff283194387c79a15"
+    },
+    {
+      "path": "scripts/audit-generated-agent-files.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/agent-server-cutover.mjs",
+          "kind": "literal-path-adapter",
+          "line": 35
+        }
+      ],
+      "lfSha256": "0222c156d1ff6f612cf07f254a95af1ee9561a2bcff554b20a337610377b4f4c"
+    },
+    {
+      "path": "scripts/build-authorized-upgrade-command.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/authorized-agent-upgrade.mjs",
+          "kind": "resource",
+          "line": 3
+        }
+      ],
+      "lfSha256": "87be536899fb1da69f121c93ebe76f973fdfd4bb4968c1bb210a6c564d66de46"
+    },
+    {
+      "path": "scripts/build-corrected-scheduler-command.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/switch-scheduler-interaction-compat.mjs",
+          "kind": "resource",
+          "line": 4
+        }
+      ],
+      "lfSha256": "83c0814177137e57d8a16e6abd6c5e46f2adf1b8b761dccfbf019e2d691d4306"
+    },
+    {
+      "path": "scripts/build-github-plan-format-release.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/update-github-search-online.mjs",
+          "kind": "literal-path-adapter",
+          "line": 48
+        }
+      ],
+      "lfSha256": "c76fcd72ab65371176c851eb9dd14cdc38f48536047642ba96ef9b76adeac0ad"
+    },
+    {
+      "path": "scripts/build-napcat-mode-readonly-command.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/verify-napcat-mode-readonly.mjs",
+          "kind": "resource",
+          "line": 4
+        },
+        {
+          "to": "scripts/verify-napcat-mode-readonly.mjs",
+          "kind": "module",
+          "line": 1
+        }
+      ],
+      "lfSha256": "44908fc009e0a1cf55035f721e77130edefbad8293116292a252c69a6862f45c"
+    },
+    {
+      "path": "scripts/build-napcat-mode-repair-command.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/repair-napcat-process-mode.mjs",
+          "kind": "literal-path-adapter",
+          "line": 7
+        }
+      ],
+      "lfSha256": "0d2b5121167ce8710d0aacdcf15f7ec24729a5200389297a46b370568ebb48d8"
+    },
+    {
+      "path": "scripts/build-qq-auth-recovery-command.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/recover-qq-auth-client.mjs",
+          "kind": "literal-path-adapter",
+          "line": 5
+        }
+      ],
+      "lfSha256": "23bd6cf61a0f7a2128e45b34aa42e7bac0fa57e53c44631955809a4330ec7c16"
+    },
+    {
+      "path": "scripts/build-qq-group-ready-release.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/recover-qq-auth-client.mjs",
+          "kind": "literal-path-adapter",
+          "line": 58
+        }
+      ],
+      "lfSha256": "f9331d7b4b0d319471ac87e172f88b92dcb5ab80007a946d996bf4526c96ba66"
+    },
+    {
+      "path": "scripts/diagnose-agent-public-handover-data-local.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/agent-database-restore-drill.mjs",
+          "kind": "module",
+          "line": 4
+        }
+      ],
+      "lfSha256": "6d4c7b3052fe9b8d31312e687cbe924a49636ef6eb05b05dc8fc7c575ae30700"
+    },
+    {
+      "path": "scripts/diagnose-final-audit-readonly.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/agent-server-cutover.mjs",
+          "kind": "module",
+          "line": 3
+        }
+      ],
+      "lfSha256": "547b94f03db948c9586b08c81c4365785b1a8209abc2a1e5a17d7c63a5b98dd7"
+    },
+    {
+      "path": "scripts/finalize-agent-production-entry-release.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/agent-production-entry-release-plan.mjs",
+          "kind": "module",
+          "line": 1
+        }
+      ],
+      "lfSha256": "f4307aafab849eb5fd7c974f556df50b232815b612b40d383de1bc57926b279b"
+    },
+    {
+      "path": "scripts/generate-agent-cutover-files.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/agent-server-cutover.mjs",
+          "kind": "module",
+          "line": 7
+        }
+      ],
+      "lfSha256": "ab1550cde31ce5f129651436b0487fbb562d2044f39a5b73f38b68f37f27e126"
+    },
+    {
+      "path": "scripts/package-agent-recovery-drills-local.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/agent-recovery-drill-common.mjs",
+          "kind": "module",
+          "line": 4
+        }
+      ],
+      "lfSha256": "d0e304fc5dca88a1f88343032ba6b1054ed1c6bffe57758482bf834601182713"
+    },
+    {
+      "path": "scripts/package-github-plan-format-release.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/update-github-search-online.mjs",
+          "kind": "literal-path-adapter",
+          "line": 17
+        }
+      ],
+      "lfSha256": "b75e08661e71e83d88c1f65c564ba6fc8017311d5d3e6ad7309d3e091cdec7fc"
+    },
+    {
+      "path": "scripts/package-qq-group-ready-release.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/recover-qq-auth-client.mjs",
+          "kind": "literal-path-adapter",
+          "line": 7
+        },
+        {
+          "to": "scripts/build-qq-group-ready-release.mjs",
+          "kind": "module",
+          "line": 2
+        }
+      ],
+      "lfSha256": "e9ab5578b65b9160490a03c83a71b6a4cc46dc6aae86afb2d8cd34d3917f475b"
+    },
+    {
+      "path": "scripts/package-qq-native-reception-recovery.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/recover-qq-native-reception-once.mjs",
+          "kind": "literal-path-adapter",
+          "line": 36
+        }
+      ],
+      "lfSha256": "ea8b1d240c93eba456fdfa2f90814c4884c541a92be697e2f8a236f01250795e"
+    },
+    {
+      "path": "scripts/package-qq-observation-release.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/update-qq-observation.mjs",
+          "kind": "literal-path-adapter",
+          "line": 6
+        },
+        {
+          "to": "scripts/update-qq-observation.mjs",
+          "kind": "module",
+          "line": 2
+        }
+      ],
+      "lfSha256": "b4c544e3d0aa76a762de9d99523f0b06f79e221b7c8ea6f96361fe183a54c352"
+    },
+    {
+      "path": "scripts/package-scheduler-switch-handoff.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/switch-scheduler-interaction-compat.mjs",
+          "kind": "literal-path-adapter",
+          "line": 24
+        },
+        {
+          "to": "scripts/switch-scheduler-interaction-compat.mjs",
+          "kind": "resource",
+          "line": 8
+        },
+        {
+          "to": "scripts/switch-scheduler-interaction-compat.mjs",
+          "kind": "resource",
+          "line": 6
+        }
+      ],
+      "lfSha256": "71430908c74e410b665227afa1d772efdae773631991d67f9b543e677c3004fd"
+    },
+    {
+      "path": "scripts/prepare-agent-unified-candidate-local.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/agent-shared-entry-release-plan.mjs",
+          "kind": "module",
+          "line": 3
+        }
+      ],
+      "lfSha256": "c826216c5fc37513ff69166f810c58472274d8c7038b16ed3590d91c1545a5b4"
+    },
+    {
+      "path": "scripts/qq-websocket-outbox-readonly.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/qq-websocket-window-readonly.mjs",
+          "kind": "module",
+          "line": 3
+        },
+        {
+          "to": "scripts/agent-server-cutover.mjs",
+          "kind": "module",
+          "line": 2
+        }
+      ],
+      "lfSha256": "b1cdd0f911309982f40324ee0368177dafa8e87d17e709054455427cf311faff"
+    },
+    {
+      "path": "scripts/qq-websocket-window-readonly.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/agent-server-cutover.mjs",
+          "kind": "module",
+          "line": 2
+        }
+      ],
+      "lfSha256": "9baa2ea199576f5c32d3332915ff875873cc6f78205670446880e256f4dbb4e9"
+    },
+    {
+      "path": "scripts/verify-agent-cutover-local.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/agent-server-cutover.mjs",
+          "kind": "module",
+          "line": 3
+        }
+      ],
+      "lfSha256": "73f88a52166a005ce050b216224f6c66ac603d28d5c52b10849b45c98428acef"
+    },
+    {
+      "path": "scripts/verify-agent-recovery-terminal-work-local.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/agent-recovery-drill-common.mjs",
+          "kind": "module",
+          "line": 3
+        }
+      ],
+      "lfSha256": "64d0413a0925004fc4ae053966e90ed43de7cbce66a69e651dcb1bd4baf2d40c"
+    },
+    {
+      "path": "scripts/verify-agent-recovery-window-local.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/agent-recovery-drill-common.mjs",
+          "kind": "module",
+          "line": 3
+        }
+      ],
+      "lfSha256": "fc80f61776581eec0b9ba6f7a40378fc10f28817a0c508f6b9c170dd13f3d763"
+    },
+    {
+      "path": "scripts/verify-final-audit-sql-local.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/agent-server-cutover.mjs",
+          "kind": "module",
+          "line": 5
+        },
+        {
+          "to": "scripts/diagnose-final-audit-readonly.mjs",
+          "kind": "module",
+          "line": 4
+        }
+      ],
+      "lfSha256": "51e9381760618ea2a9b24627827f3d67b0d5eb1773df9d00cc93fc8071f41d70"
+    },
+    {
+      "path": "scripts/verify-github-search-image-switch-local.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/update-github-search-online.mjs",
+          "kind": "module",
+          "line": 2
+        }
+      ],
+      "lfSha256": "b4c300cfdbd77a312649c975ca931be571559ec16ee4d04ea1d128557c1a3ec2"
+    },
+    {
+      "path": "scripts/verify-napcat-multiprocess-isolated.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/verify-napcat-mode-readonly.mjs",
+          "kind": "module",
+          "line": 4
+        }
+      ],
+      "lfSha256": "389d10f125c822707aa83ad92068cb55c255fb8c2e6436ab9da91c2681aed3eb"
+    },
+    {
+      "path": "scripts/verify-original-scheduler-image.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/agent-server-cutover.mjs",
+          "kind": "literal-path-adapter",
+          "line": 43
+        },
+        {
+          "to": "scripts/agent-server-cutover.mjs",
+          "kind": "resource",
+          "line": 43
+        }
+      ],
+      "lfSha256": "eb122a1be368c5b9b4c3e4000b19eaaf591cb8337d20249a1a4a2a8fa464b934"
+    },
+    {
+      "path": "scripts/verify-qq-group-worker-switch-local.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/update-github-search-online.mjs",
+          "kind": "module",
+          "line": 2
+        }
+      ],
+      "lfSha256": "b16d79d1527f976e9953e822f7b2bb9218f7961405bba70ee132973bee90d77e"
+    },
+    {
+      "path": "scripts/verify-qq-native-recovery-isolated.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/recover-qq-native-reception-once.mjs",
+          "kind": "module",
+          "line": 2
+        }
+      ],
+      "lfSha256": "389d436559e471e1f4aa5013d28203b4239f17334f12fccd87963dcce9939cd1"
+    },
+    {
+      "path": "scripts/verify-qq-ws-compose-local.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/update-qq-websocket-owner.mjs",
+          "kind": "literal-path-adapter",
+          "line": 6
+        }
+      ],
+      "lfSha256": "6515143f76f3d7e97ade6a26f23f28fde13422384a52f07587589aea5151fbb3"
+    },
+    {
+      "path": "scripts/verify-scheduler-compat-switch-local.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/switch-scheduler-interaction-compat.mjs",
+          "kind": "module",
+          "line": 2
+        }
+      ],
+      "lfSha256": "da561d4b48e31e6d77cda68df8419e50d708a6f419051f167d369e412815165f"
+    },
+    {
+      "path": "scripts/verify-scheduler-switch-sql-local.mjs",
+      "existsInMain": false,
+      "kind": "operator-or-local-verifier",
+      "directDependencies": [
+        {
+          "to": "scripts/switch-scheduler-interaction-compat.mjs",
+          "kind": "module",
+          "line": 3
+        },
+        {
+          "to": "scripts/agent-server-cutover.mjs",
+          "kind": "module",
+          "line": 3
+        }
+      ],
+      "lfSha256": "15ee6bd12356e7dc79f0ecbf24a4e3139ac76ff77e2e18e96bd3680bfbae4b2b"
+    },
+    {
+      "path": "tests/platform/agent-production-release.test.mjs",
+      "existsInMain": false,
+      "kind": "historical-test",
+      "directDependencies": [
+        {
+          "to": "scripts/agent-production-entry-release-plan.mjs",
+          "kind": "module",
+          "line": 4
+        }
+      ],
+      "lfSha256": "c29b69d99db341b469b797b50132ba38366546721a648abc88da5e40b1daf06f"
+    },
+    {
+      "path": "tests/platform/agent-shared-release-compose-context.test.mjs",
+      "existsInMain": false,
+      "kind": "historical-test",
+      "directDependencies": [
+        {
+          "to": "scripts/agent-shared-entry-release-plan.mjs",
+          "kind": "module",
+          "line": 1
+        }
+      ],
+      "lfSha256": "f2e75d5049851e1a0ef967a642ea704cff243d074fb96fc3dccf5620060bb02d"
+    },
+    {
+      "path": "tests/platform/agent-shared-release.test.mjs",
+      "existsInMain": false,
+      "kind": "historical-test",
+      "directDependencies": [
+        {
+          "to": "scripts/agent-shared-entry-release-plan.mjs",
+          "kind": "module",
+          "line": 4
+        }
+      ],
+      "lfSha256": "636c59ee81ac87a281b41fbe313e9a520efde8cf43e1ba173269b02c02f4a850"
+    },
+    {
+      "path": "tests/platform/audit-generated-agent-files.test.mjs",
+      "existsInMain": false,
+      "kind": "historical-test",
+      "directDependencies": [
+        {
+          "to": "scripts/audit-generated-agent-files.mjs",
+          "kind": "module",
+          "line": 3
+        }
+      ],
+      "lfSha256": "1a7fd564972b2c77a706208f959975b851daeb54c2deebfdab8965657fa282a4"
+    },
+    {
+      "path": "tests/platform/authorized-agent-upgrade.test.mjs",
+      "existsInMain": false,
+      "kind": "historical-test",
+      "directDependencies": [
+        {
+          "to": "scripts/authorized-agent-upgrade.mjs",
+          "kind": "module",
+          "line": 2
+        }
+      ],
+      "lfSha256": "559ff4c80f68e138d3672fae5b1fbc6d3e8a2251dc3cd9e0607c7bc178b83f05"
+    },
+    {
+      "path": "tests/platform/final-audit-diagnostic.test.mjs",
+      "existsInMain": false,
+      "kind": "historical-test",
+      "directDependencies": [
+        {
+          "to": "scripts/diagnose-final-audit-readonly.mjs",
+          "kind": "module",
+          "line": 2
+        }
+      ],
+      "lfSha256": "861067251738c1df6af795f360aa47cb9667f1be2c82db9522dc3ca3b9b74fa1"
+    },
+    {
+      "path": "tests/platform/generate-agent-cutover-files.test.mjs",
+      "existsInMain": false,
+      "kind": "historical-test",
+      "directDependencies": [
+        {
+          "to": "scripts/generate-agent-cutover-files.mjs",
+          "kind": "module",
+          "line": 3
+        }
+      ],
+      "lfSha256": "6cdf205df48320a21847cf451e6e0f729c104a7d8d5fc62e719565a947df36c4"
+    },
+    {
+      "path": "tests/platform/github-search-online-update.test.mjs",
+      "existsInMain": false,
+      "kind": "historical-test",
+      "directDependencies": [
+        {
+          "to": "scripts/update-github-search-online.mjs",
+          "kind": "module",
+          "line": 1
+        }
+      ],
+      "lfSha256": "eacbbf71cfd5260e97a379e774540eb57cf013c1becff287c6ef840e051dcfda"
+    },
+    {
+      "path": "tests/platform/github-search-scopes-release.test.mjs",
+      "existsInMain": false,
+      "kind": "historical-test",
+      "directDependencies": [
+        {
+          "to": "scripts/update-github-search-online.mjs",
+          "kind": "resource",
+          "line": 26
+        },
+        {
+          "to": "scripts/update-github-search-online.mjs",
+          "kind": "resource",
+          "line": 5
+        },
+        {
+          "to": "scripts/build-github-plan-format-release.mjs",
+          "kind": "module",
+          "line": 2
+        }
+      ],
+      "lfSha256": "0c02bc1fc11750ae02c9667afe6aea77eee99e7a79fd1ed5fe1f10d09ec2d016"
+    },
+    {
+      "path": "tests/platform/outbox-window-proof.test.mjs",
+      "existsInMain": false,
+      "kind": "historical-test",
+      "directDependencies": [
+        {
+          "to": "scripts/agent-server-cutover.mjs",
+          "kind": "module",
+          "line": 2
+        }
+      ],
+      "lfSha256": "4d75ae7c3d24ab9df9922b78eac6b2fe28edd85f0330c72cbb924aa9e6da8ce6"
+    },
+    {
+      "path": "tests/platform/qq-auth-recovery-sequence.test.mjs",
+      "existsInMain": false,
+      "kind": "historical-test",
+      "directDependencies": [
+        {
+          "to": "scripts/recover-qq-auth-client.mjs",
+          "kind": "module",
+          "line": 1
+        }
+      ],
+      "lfSha256": "addbbed3822e4683ec9e7e4739efa3380f7b58a4c9d7a60c5b3227559ddd3153"
+    },
+    {
+      "path": "tests/platform/qq-group-worker-release.test.mjs",
+      "existsInMain": false,
+      "kind": "historical-test",
+      "directDependencies": [
+        {
+          "to": "scripts/recover-qq-auth-client.mjs",
+          "kind": "resource",
+          "line": 8
+        },
+        {
+          "to": "scripts/recover-qq-auth-client.mjs",
+          "kind": "resource",
+          "line": 4
+        },
+        {
+          "to": "scripts/build-qq-group-ready-release.mjs",
+          "kind": "module",
+          "line": 2
+        }
+      ],
+      "lfSha256": "62515f9e0497ae8b97641c65743380c48b5f82a3f39369b5a45d7615369fa67f"
+    },
+    {
+      "path": "tests/platform/qq-independent-release-db.test.cjs",
+      "existsInMain": false,
+      "kind": "historical-test",
+      "directDependencies": [
+        {
+          "to": "scripts/deploy-qq-independent-plugin.mjs",
+          "kind": "dynamic-module",
+          "line": 7
+        }
+      ],
+      "lfSha256": "2bb702440a554249f7db9b91f9946f439141b909640b4efa9156a7244e451e11"
+    },
+    {
+      "path": "tests/platform/qq-independent-release.test.mjs",
+      "existsInMain": false,
+      "kind": "historical-test",
+      "directDependencies": [
+        {
+          "to": "scripts/deploy-qq-independent-plugin.mjs",
+          "kind": "resource",
+          "line": 22
+        },
+        {
+          "to": "scripts/deploy-qq-independent-plugin.mjs",
+          "kind": "resource",
+          "line": 20
+        },
+        {
+          "to": "scripts/deploy-qq-independent-plugin.mjs",
+          "kind": "module",
+          "line": 3
+        }
+      ],
+      "lfSha256": "e899dd8a42d66fa19ff13a4df25a9cdb6dec81b565d7f8383b0ec3755cfa6390"
+    },
+    {
+      "path": "tests/platform/qq-native-reception-recovery.test.mjs",
+      "existsInMain": false,
+      "kind": "historical-test",
+      "directDependencies": [
+        {
+          "to": "scripts/recover-qq-native-reception-once.mjs",
+          "kind": "module",
+          "line": 2
+        }
+      ],
+      "lfSha256": "f31bfb3721a692e3b54c7b0fe16d141d59cbea005462aa1cc4946e237192cc92"
+    },
+    {
+      "path": "tests/platform/qq-observation-release-db.test.cjs",
+      "existsInMain": false,
+      "kind": "historical-test",
+      "directDependencies": [
+        {
+          "to": "scripts/update-qq-observation.mjs",
+          "kind": "dynamic-module",
+          "line": 7
+        }
+      ],
+      "lfSha256": "8090c63c6747c7e52af50b38368e86fc0f33c8434ed9097bb8b33f69179c1665"
+    },
+    {
+      "path": "tests/platform/qq-observation-release.test.mjs",
+      "existsInMain": false,
+      "kind": "historical-test",
+      "directDependencies": [
+        {
+          "to": "scripts/update-qq-observation.mjs",
+          "kind": "module",
+          "line": 3
+        }
+      ],
+      "lfSha256": "699bec5a1a241d4321f5636db4a9b873794c37ffae9e8af4b990983593da2aad"
+    },
+    {
+      "path": "tests/platform/qq-plugin-stability.test.mjs",
+      "existsInMain": false,
+      "kind": "historical-test",
+      "directDependencies": [
+        {
+          "to": "scripts/update-github-search-online.mjs",
+          "kind": "resource",
+          "line": 146
+        },
+        {
+          "to": "scripts/update-github-search-online.mjs",
+          "kind": "resource",
+          "line": 143
+        }
+      ],
+      "lfSha256": "8e1b1efafacfbdcb000c3424c8f3c69f0d910919695a888689237f3d9446e47d"
+    },
+    {
+      "path": "tests/platform/qq-websocket-outbox-db.test.mjs",
+      "existsInMain": false,
+      "kind": "historical-test",
+      "directDependencies": [
+        {
+          "to": "scripts/qq-websocket-outbox-readonly.mjs",
+          "kind": "module",
+          "line": 7
+        },
+        {
+          "to": "scripts/agent-server-cutover.mjs",
+          "kind": "module",
+          "line": 6
+        }
+      ],
+      "lfSha256": "ee84af36723669ce1543bcf2ac43aacb6c41465ba69b588863fb8eb95c3bd635"
+    },
+    {
+      "path": "tests/platform/qq-websocket-outbox-readonly.test.mjs",
+      "existsInMain": false,
+      "kind": "historical-test",
+      "directDependencies": [
+        {
+          "to": "scripts/qq-websocket-outbox-readonly.mjs",
+          "kind": "module",
+          "line": 5
+        },
+        {
+          "to": "scripts/agent-server-cutover.mjs",
+          "kind": "module",
+          "line": 4
+        }
+      ],
+      "lfSha256": "1e12b0a9a67114a4613311c9473fd8469b9c64eeef5538c4197249665d612e1d"
+    },
+    {
+      "path": "tests/platform/qq-websocket-window-readonly.test.mjs",
+      "existsInMain": false,
+      "kind": "historical-test",
+      "directDependencies": [
+        {
+          "to": "scripts/qq-websocket-window-readonly.mjs",
+          "kind": "module",
+          "line": 2
+        }
+      ],
+      "lfSha256": "ed02d28c4cc5c2ab66462d838f1eb6bf832e300e5e273c38ff24310b73ed3781"
+    },
+    {
+      "path": "tests/platform/scheduler-compat-switch.test.mjs",
+      "existsInMain": false,
+      "kind": "historical-test",
+      "directDependencies": [
+        {
+          "to": "scripts/switch-scheduler-interaction-compat.mjs",
+          "kind": "module",
+          "line": 2
+        }
+      ],
+      "lfSha256": "77dfb2c1bb19f90e80caba77b6d24d8f69bbf97f62dd39f2de0d5c7ae1b95cfe"
+    }
+  ],
+  "counts": {
+    "transitiveSelectedPaths": 60,
+    "tests": 22,
+    "existingMainPaths": 0
+  },
+  "productTextReferences": [],
+  "graphScope": "AST imports/resources in scripts and tests; additional product source text scan; dynamic/generated paths require separate review",
+  "candidateSelectionChanged": false,
+  "filesRemoved": false,
+  "testsSkipped": false,
+  "historicalFailuresStillRetained": true,
+  "publicReplacementCoverageApproved": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

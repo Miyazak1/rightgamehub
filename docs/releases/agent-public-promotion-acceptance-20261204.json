@@ -1,0 +1,658 @@
+{
+  "schemaVersion": "agent-public-promotion-acceptance-v1",
+  "date": "2026-12-04",
+  "result": "LOCAL_PUBLIC_CONSUMER_FIRST_PROMOTION_COMPONENT_ACCEPTED",
+  "revisionManifest": {
+    "path": "docs/releases/agent-public-promotion-revisions-20261204.json",
+    "sha256": "fdc514d11cd1e346ea412693f3a3a0d03e468c88327e4d5f6c13879571c26098"
+  },
+  "images": {
+    "web": {
+      "tag": "codex-default-agent-public-web:20261204-317ff0165152",
+      "id": "sha256:6b9822bd9e1612e6cc327bbfae459a690ad3519d792502f48899c071033e476f"
+    },
+    "api": {
+      "tag": "codex-default-agent-public-api:20261204-c8d586b70601",
+      "id": "sha256:c287f3ff58f1875cd1f1ccd250a4ce1e359083516a12f87953befd9aa9314adc"
+    },
+    "qq": {
+      "tag": "codex-default-agent-public-qq:20261204-c8d586b70601",
+      "id": "sha256:c47fb64728a99584d857d09e530858cb5873aa91b773be16ed366368d24c6178"
+    }
+  },
+  "qaImage": "sha256:00abc30a5b3c7c285c065b9f4e40d414ae3d5e165cd6252b856d2fd45cee29f7",
+  "revisionLfSha256": {
+    "apps/api/src/agent-public-startup-window.mjs": "f1e588521ea4816242d8196810e8cfaf4bf4e68b98f9fc4024e5786ec0e4c6fb",
+    "apps/api/src/agent-public-composition.mjs": "8daa80ee041da40b0dfa7ac69412c7718bb85aee7d0a3abe59b7a89c4aa20abb",
+    "apps/api/src/agent-interaction-worker-cli.mjs": "f7de84a431fbcfffac36a47a244a5e5051dda9911f49c8409a6cc48467bbbf5b",
+    "apps/api/src/agent-runtime-worker-cli.mjs": "eebf904b80d8b917ddbb9948a4ad8347cc0723e9990ba5ca20eb6c4aa06af285",
+    "apps/api/src/agent-runtime-repository.mjs": "c251eb1f892711122a59f50dadd412d44c95b70a226d10012c132369b1c9fba4",
+    "scripts/verify-agent-public-publication-fence-local.mjs": "d3c4fe966a856d95c7a834af015ea3f21ae57994534732fecc69bccdf074e552"
+  },
+  "verificationLfSha256": {
+    "tests/platform/agent-public-promotion-db.test.mjs": "f2bfafb7830f89a417e8171e87255ce32a70e132f6f12424d3c050dcb10d1646"
+  },
+  "proofs": {
+    "promotion": {
+      "path": "E:\\CodexData\\build\\Right\\agent-public-promotion-20261204-t3\\acceptance.json",
+      "sha256": "1e26932ebc2c010432ce684f740eed1e0bd0c844dda30932ec8c79dc2ece273a"
+    },
+    "images": {
+      "path": "E:\\CodexData\\build\\Right\\agent-public-promotion-images-20261204-t1\\acceptance.json",
+      "sha256": "02902790e2a9d619cfe4fb8a43825303d44e739627a916706d6064f5edc7a9c7"
+    },
+    "packaged": {
+      "path": "E:\\CodexData\\build\\Right\\agent-public-promotion-packaged-20261204-t1\\acceptance.json",
+      "sha256": "f5e6ef023e9f1b6d388679382c38fa6f0483d9896247e2bdf52b141bf12ce00a"
+    }
+  },
+  "promotion": {
+    "result": "PUBLIC_PROMOTION_LOCAL_ACCEPTED",
+    "image": "sha256:00abc30a5b3c7c285c065b9f4e40d414ae3d5e165cd6252b856d2fd45cee29f7",
+    "records": [
+      {
+        "postgres": "16",
+        "file": "tests/platform/agent-public-publication-fence-db.test.cjs",
+        "exitCode": 0,
+        "error": null,
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      {
+        "postgres": "16",
+        "file": "tests/platform/agent-public-promotion-db.test.mjs",
+        "exitCode": 0,
+        "error": null,
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      {
+        "postgres": "16",
+        "file": "tests/platform/agent-runtime-foundation-db.test.cjs",
+        "exitCode": 0,
+        "error": null,
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      {
+        "postgres": "17",
+        "file": "tests/platform/agent-public-publication-fence-db.test.cjs",
+        "exitCode": 0,
+        "error": null,
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      {
+        "postgres": "17",
+        "file": "tests/platform/agent-public-promotion-db.test.mjs",
+        "exitCode": 0,
+        "error": null,
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      {
+        "postgres": "17",
+        "file": "tests/platform/agent-runtime-foundation-db.test.cjs",
+        "exitCode": 0,
+        "error": null,
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      }
+    ],
+    "fixtureControlFailure": null,
+    "cooperativeAdmissionOnly": true,
+    "hostWriterBarrierStillRequired": true,
+    "newSchemaUnits": 0,
+    "oldTasksRetried": false,
+    "modelsInvoked": false,
+    "existingServicesChanged": false,
+    "onlineTouched": false,
+    "readyToMerge": false,
+    "readyToDeploy": false
+  },
+  "packaged": {
+    "packagedImage": "sha256:c287f3ff58f1875cd1f1ccd250a4ce1e359083516a12f87953befd9aa9314adc",
+    "sourceOverlays": false,
+    "qaOnlyTestAndMetadataMounts": true,
+    "result": "PUBLIC_PACKAGED_AGENT_ISOLATED_ACCEPTED",
+    "databases": [
+      {
+        "image": "sha256:029660641a0cfc575b14f336ba448fb8a75fd595d42e1fa316b9fb4378742297",
+        "result": "ISOLATED_PUBLIC_AGENT_ASSEMBLY_ACCEPTED",
+        "serverVersion": "16.10",
+        "checks": [
+          {
+            "case": "stream90-nonempty-upgrade-construction-and-readiness-preserve-state"
+          },
+          {
+            "case": "stream90-main-application-health-auth-and-public-schema-ready"
+          },
+          {
+            "case": "stream90-real-session-owner-isolation-and-cross-agent-denial"
+          },
+          {
+            "case": "stream90-readonly-management-keeps-qq-disabled-and-all-protected-rows"
+          },
+          {
+            "case": "stream90-account-list-real-owner-filter-budget-and-safe-secret-view"
+          },
+          {
+            "case": "stream90-behavior-profile-owner-member-and-malformed-agent-boundaries"
+          },
+          {
+            "case": "stream90-plugin-real-authority-aggregation-and-disabled-qq-fails-closed"
+          },
+          {
+            "case": "stream90-original-history-reads-and-provider-unavailable-without-network"
+          },
+          {
+            "case": "stream90-denied-management-writes-preserve-all-existing-protected-rows"
+          },
+          {
+            "case": "stream90-real-unified-learning-tool-lease-and-wrong-port-denial"
+          },
+          {
+            "case": "stream90-actual-worker-executes-new-memory-control-without-model"
+          },
+          {
+            "case": "stream90-duplicate-message-does-not-create-another-execution"
+          },
+          {
+            "case": "stream90-conversation-memory-ownership-and-spoofed-query-denied"
+          },
+          {
+            "case": "stream90-retained-queued-work-blocks-worker-start-without-retry"
+          },
+          {
+            "case": "stream90-closing-keeps-shared-pool-login-plan-budget-and-old-run"
+          },
+          {
+            "case": "legacy169-nonempty-upgrade-construction-and-readiness-preserve-state"
+          },
+          {
+            "case": "legacy169-main-application-health-auth-and-public-schema-ready"
+          },
+          {
+            "case": "legacy169-real-session-owner-isolation-and-cross-agent-denial"
+          },
+          {
+            "case": "legacy169-readonly-management-keeps-qq-disabled-and-all-protected-rows"
+          },
+          {
+            "case": "legacy169-account-list-real-owner-filter-budget-and-safe-secret-view"
+          },
+          {
+            "case": "legacy169-behavior-profile-owner-member-and-malformed-agent-boundaries"
+          },
+          {
+            "case": "legacy169-plugin-real-authority-aggregation-and-disabled-qq-fails-closed"
+          },
+          {
+            "case": "legacy169-original-history-reads-and-provider-unavailable-without-network"
+          },
+          {
+            "case": "legacy169-denied-management-writes-preserve-all-existing-protected-rows"
+          },
+          {
+            "case": "legacy169-real-unified-learning-tool-lease-and-wrong-port-denial"
+          },
+          {
+            "case": "legacy169-actual-worker-executes-new-memory-control-without-model"
+          },
+          {
+            "case": "legacy169-duplicate-message-does-not-create-another-execution"
+          },
+          {
+            "case": "legacy169-conversation-memory-ownership-and-spoofed-query-denied"
+          },
+          {
+            "case": "legacy169-retained-queued-work-blocks-worker-start-without-retry"
+          },
+          {
+            "case": "legacy169-closing-keeps-shared-pool-login-plan-budget-and-old-run"
+          }
+        ],
+        "realModelCalls": 0,
+        "existingServicesRestarted": false,
+        "readyToDeploy": false,
+        "publicEntry": {
+          "result": "ISOLATED_PUBLIC_ENTRY_ACCEPTED",
+          "checks": [
+            {
+              "case": "stream90-full-root-construction-and-ready-preserve-all-protected-rows"
+            },
+            {
+              "case": "stream90-background-startup-admission-is-readonly-and-atomic-across-queues"
+            },
+            {
+              "case": "stream90-readiness-requires-real-research-scheduler-first-tick"
+            },
+            {
+              "case": "stream90-real-auth-database-redis-and-full-application-readiness"
+            },
+            {
+              "case": "stream90-public-only-overview-timeline-memory-and-plugin-reads"
+            },
+            {
+              "case": "stream90-full-app-owner-isolation-and-missing-public-draft"
+            },
+            {
+              "case": "stream90-default-migration-port-reconciles-without-replaying-history-or-tasks"
+            },
+            {
+              "case": "stream90-full-root-worker-handles-only-new-memory-command-and-deduplicates"
+            },
+            {
+              "case": "stream90-default-worker-cli-refuses-retained-queue-without-executing-work"
+            },
+            {
+              "case": "stream90-default-api-entry-refuses-retained-queue-before-any-background-work"
+            },
+            {
+              "case": "stream90-full-root-close-keeps-supplied-pool-and-retained-history"
+            },
+            {
+              "case": "legacy169-full-root-construction-and-ready-preserve-all-protected-rows"
+            },
+            {
+              "case": "legacy169-background-startup-admission-is-readonly-and-atomic-across-queues"
+            },
+            {
+              "case": "legacy169-readiness-requires-real-research-scheduler-first-tick"
+            },
+            {
+              "case": "legacy169-real-auth-database-redis-and-full-application-readiness"
+            },
+            {
+              "case": "legacy169-public-only-overview-timeline-memory-and-plugin-reads"
+            },
+            {
+              "case": "legacy169-full-app-owner-isolation-and-missing-public-draft"
+            },
+            {
+              "case": "legacy169-default-migration-port-reconciles-without-replaying-history-or-tasks"
+            },
+            {
+              "case": "legacy169-full-root-worker-handles-only-new-memory-command-and-deduplicates"
+            },
+            {
+              "case": "legacy169-default-worker-cli-refuses-retained-queue-without-executing-work"
+            },
+            {
+              "case": "legacy169-default-api-entry-refuses-retained-queue-before-any-background-work"
+            },
+            {
+              "case": "legacy169-full-root-close-keeps-supplied-pool-and-retained-history"
+            },
+            {
+              "case": "default-migrate-cli-under-ordinary-owner-applies-public-lineage-once"
+            },
+            {
+              "case": "actual-default-api-listens-with-real-readiness-and-drains-on-sigterm",
+              "readinessMilliseconds": 495
+            }
+          ],
+          "modelsInvoked": false,
+          "oldTasksRetried": false,
+          "readyToDeploy": false
+        },
+        "preservation": {
+          "result": "PUBLIC_NONEMPTY_STARTUP_PRESERVATION_ACCEPTED",
+          "checks": [
+            {
+              "case": "stream90-failed-initial-seed-rolls-back-all-inserts"
+            },
+            {
+              "case": "stream90-concurrent-initial-seed-inserts-once"
+            },
+            {
+              "case": "stream90-existing-content-disabled-state-old-policy-and-future-plan-preserved"
+            },
+            {
+              "case": "stream90-actual-default-server-start-and-stop-preserve-every-existing-public-table"
+            },
+            {
+              "case": "legacy169-failed-initial-seed-rolls-back-all-inserts"
+            },
+            {
+              "case": "legacy169-concurrent-initial-seed-inserts-once"
+            },
+            {
+              "case": "legacy169-existing-content-disabled-state-old-policy-and-future-plan-preserved"
+            },
+            {
+              "case": "legacy169-actual-default-server-start-and-stop-preserve-every-existing-public-table"
+            }
+          ],
+          "ordinaryDatabaseOwner": true,
+          "modelsInvoked": false,
+          "oldTasksRetried": false,
+          "onlineTouched": false
+        },
+        "redisImage": "sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499",
+        "redisVersion": "Redis server v=7.4.11 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=40ff01a501d8e4b6"
+      },
+      {
+        "image": "sha256:b8faeff7712663c2773a190181e1246e37e364b887611c04658c28b44e2408fe",
+        "result": "ISOLATED_PUBLIC_AGENT_ASSEMBLY_ACCEPTED",
+        "serverVersion": "17.11 (Debian 17.11-1.pgdg13+2)",
+        "checks": [
+          {
+            "case": "stream90-nonempty-upgrade-construction-and-readiness-preserve-state"
+          },
+          {
+            "case": "stream90-main-application-health-auth-and-public-schema-ready"
+          },
+          {
+            "case": "stream90-real-session-owner-isolation-and-cross-agent-denial"
+          },
+          {
+            "case": "stream90-readonly-management-keeps-qq-disabled-and-all-protected-rows"
+          },
+          {
+            "case": "stream90-account-list-real-owner-filter-budget-and-safe-secret-view"
+          },
+          {
+            "case": "stream90-behavior-profile-owner-member-and-malformed-agent-boundaries"
+          },
+          {
+            "case": "stream90-plugin-real-authority-aggregation-and-disabled-qq-fails-closed"
+          },
+          {
+            "case": "stream90-original-history-reads-and-provider-unavailable-without-network"
+          },
+          {
+            "case": "stream90-denied-management-writes-preserve-all-existing-protected-rows"
+          },
+          {
+            "case": "stream90-real-unified-learning-tool-lease-and-wrong-port-denial"
+          },
+          {
+            "case": "stream90-actual-worker-executes-new-memory-control-without-model"
+          },
+          {
+            "case": "stream90-duplicate-message-does-not-create-another-execution"
+          },
+          {
+            "case": "stream90-conversation-memory-ownership-and-spoofed-query-denied"
+          },
+          {
+            "case": "stream90-retained-queued-work-blocks-worker-start-without-retry"
+          },
+          {
+            "case": "stream90-closing-keeps-shared-pool-login-plan-budget-and-old-run"
+          },
+          {
+            "case": "legacy169-nonempty-upgrade-construction-and-readiness-preserve-state"
+          },
+          {
+            "case": "legacy169-main-application-health-auth-and-public-schema-ready"
+          },
+          {
+            "case": "legacy169-real-session-owner-isolation-and-cross-agent-denial"
+          },
+          {
+            "case": "legacy169-readonly-management-keeps-qq-disabled-and-all-protected-rows"
+          },
+          {
+            "case": "legacy169-account-list-real-owner-filter-budget-and-safe-secret-view"
+          },
+          {
+            "case": "legacy169-behavior-profile-owner-member-and-malformed-agent-boundaries"
+          },
+          {
+            "case": "legacy169-plugin-real-authority-aggregation-and-disabled-qq-fails-closed"
+          },
+          {
+            "case": "legacy169-original-history-reads-and-provider-unavailable-without-network"
+          },
+          {
+            "case": "legacy169-denied-management-writes-preserve-all-existing-protected-rows"
+          },
+          {
+            "case": "legacy169-real-unified-learning-tool-lease-and-wrong-port-denial"
+          },
+          {
+            "case": "legacy169-actual-worker-executes-new-memory-control-without-model"
+          },
+          {
+            "case": "legacy169-duplicate-message-does-not-create-another-execution"
+          },
+          {
+            "case": "legacy169-conversation-memory-ownership-and-spoofed-query-denied"
+          },
+          {
+            "case": "legacy169-retained-queued-work-blocks-worker-start-without-retry"
+          },
+          {
+            "case": "legacy169-closing-keeps-shared-pool-login-plan-budget-and-old-run"
+          }
+        ],
+        "realModelCalls": 0,
+        "existingServicesRestarted": false,
+        "readyToDeploy": false,
+        "publicEntry": {
+          "result": "ISOLATED_PUBLIC_ENTRY_ACCEPTED",
+          "checks": [
+            {
+              "case": "stream90-full-root-construction-and-ready-preserve-all-protected-rows"
+            },
+            {
+              "case": "stream90-background-startup-admission-is-readonly-and-atomic-across-queues"
+            },
+            {
+              "case": "stream90-readiness-requires-real-research-scheduler-first-tick"
+            },
+            {
+              "case": "stream90-real-auth-database-redis-and-full-application-readiness"
+            },
+            {
+              "case": "stream90-public-only-overview-timeline-memory-and-plugin-reads"
+            },
+            {
+              "case": "stream90-full-app-owner-isolation-and-missing-public-draft"
+            },
+            {
+              "case": "stream90-default-migration-port-reconciles-without-replaying-history-or-tasks"
+            },
+            {
+              "case": "stream90-full-root-worker-handles-only-new-memory-command-and-deduplicates"
+            },
+            {
+              "case": "stream90-default-worker-cli-refuses-retained-queue-without-executing-work"
+            },
+            {
+              "case": "stream90-default-api-entry-refuses-retained-queue-before-any-background-work"
+            },
+            {
+              "case": "stream90-full-root-close-keeps-supplied-pool-and-retained-history"
+            },
+            {
+              "case": "legacy169-full-root-construction-and-ready-preserve-all-protected-rows"
+            },
+            {
+              "case": "legacy169-background-startup-admission-is-readonly-and-atomic-across-queues"
+            },
+            {
+              "case": "legacy169-readiness-requires-real-research-scheduler-first-tick"
+            },
+            {
+              "case": "legacy169-real-auth-database-redis-and-full-application-readiness"
+            },
+            {
+              "case": "legacy169-public-only-overview-timeline-memory-and-plugin-reads"
+            },
+            {
+              "case": "legacy169-full-app-owner-isolation-and-missing-public-draft"
+            },
+            {
+              "case": "legacy169-default-migration-port-reconciles-without-replaying-history-or-tasks"
+            },
+            {
+              "case": "legacy169-full-root-worker-handles-only-new-memory-command-and-deduplicates"
+            },
+            {
+              "case": "legacy169-default-worker-cli-refuses-retained-queue-without-executing-work"
+            },
+            {
+              "case": "legacy169-default-api-entry-refuses-retained-queue-before-any-background-work"
+            },
+            {
+              "case": "legacy169-full-root-close-keeps-supplied-pool-and-retained-history"
+            },
+            {
+              "case": "default-migrate-cli-under-ordinary-owner-applies-public-lineage-once"
+            },
+            {
+              "case": "actual-default-api-listens-with-real-readiness-and-drains-on-sigterm",
+              "readinessMilliseconds": 393
+            }
+          ],
+          "modelsInvoked": false,
+          "oldTasksRetried": false,
+          "readyToDeploy": false
+        },
+        "preservation": {
+          "result": "PUBLIC_NONEMPTY_STARTUP_PRESERVATION_ACCEPTED",
+          "checks": [
+            {
+              "case": "stream90-failed-initial-seed-rolls-back-all-inserts"
+            },
+            {
+              "case": "stream90-concurrent-initial-seed-inserts-once"
+            },
+            {
+              "case": "stream90-existing-content-disabled-state-old-policy-and-future-plan-preserved"
+            },
+            {
+              "case": "stream90-actual-default-server-start-and-stop-preserve-every-existing-public-table"
+            },
+            {
+              "case": "legacy169-failed-initial-seed-rolls-back-all-inserts"
+            },
+            {
+              "case": "legacy169-concurrent-initial-seed-inserts-once"
+            },
+            {
+              "case": "legacy169-existing-content-disabled-state-old-policy-and-future-plan-preserved"
+            },
+            {
+              "case": "legacy169-actual-default-server-start-and-stop-preserve-every-existing-public-table"
+            }
+          ],
+          "ordinaryDatabaseOwner": true,
+          "modelsInvoked": false,
+          "oldTasksRetried": false,
+          "onlineTouched": false
+        },
+        "redisImage": "sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499",
+        "redisVersion": "Redis server v=7.4.11 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=40ff01a501d8e4b6"
+      }
+    ],
+    "oldServicesUnchanged": true,
+    "newNetworkNoneTmpfsFixturesOnly": true,
+    "existingVolumesMounted": false,
+    "fixtureContainersRemoved": true,
+    "applicationIntegrated": true,
+    "readyToMerge": false,
+    "readyToDeploy": false,
+    "modelsInvoked": false,
+    "oldTasksRetried": false,
+    "onlineTouched": false
+  },
+  "imageChecks": {
+    "apiSources": {
+      "result": "BAKED_PUBLIC_SOURCES_MATCHED",
+      "files": 806,
+      "node": "v22.23.3"
+    },
+    "apiCommand": [
+      "node",
+      "apps/api/src/server.mjs"
+    ],
+    "qqSources": {
+      "result": "BAKED_PUBLIC_SOURCES_MATCHED",
+      "files": 632,
+      "node": "v22.23.3"
+    },
+    "qqCommand": [
+      "node",
+      "apps/qq-channel/src/cli.mjs",
+      "/config/config.json",
+      "--run"
+    ],
+    "math": {
+      "tests": 4,
+      "providerCalls": 0,
+      "sourceOverlays": false
+    },
+    "qq": {
+      "tests": 8,
+      "realGatewayUsed": false,
+      "realModelCalls": 0,
+      "sourceOverlays": false
+    },
+    "webSources": {
+      "files": 349,
+      "sourceOverlays": false
+    },
+    "routing": {
+      "productionSyntaxValidated": true,
+      "httpFixtureDerivedFromProductionConfig": true,
+      "tlsRemovedForOfflineFixtureOnly": true,
+      "upstreamFixtureOnly": true,
+      "publicProxyRoutes": [
+        "/mcp-widget/probe",
+        "/mcp/change-radar",
+        "/blog/public-fixture",
+        "/v1/me/agent/sessions"
+      ],
+      "removedAssets404": true,
+      "downloadVolumePriorityPreserved": true,
+      "privatePagesNoindex": true,
+      "desktopDownloadWriteDenied": true,
+      "realTLSOrDNS": false
+    }
+  },
+  "runtimeResourceClosure": {
+    "path": "E:/CodexData/build/Right/agent-public-runtime-resources-20261204-t7/audit.json",
+    "sha256": "e8cfe3e742fd7c3f90df4e72dfaeea62a1569bcbf3c0434b81e30db58765bfa7",
+    "sourceFiles": 363,
+    "edges": 936,
+    "entrypoints": 21,
+    "missing": [],
+    "literalOnly": true
+  },
+  "uncovered": [
+    "full host cutover and backup interruption composition",
+    "compatibility rollback on retained production data",
+    "remaining broad legacy operational contracts",
+    "fresh real QQ/model on this candidate",
+    "long-term real connection stability",
+    "actual production execution"
+  ],
+  "oldTasksRetried": false,
+  "modelsInvoked": false,
+  "existingServicesChanged": false,
+  "onlineTouched": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

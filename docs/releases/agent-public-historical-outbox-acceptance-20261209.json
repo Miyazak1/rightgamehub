@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "agent-public-historical-outbox-acceptance-v1",
+  "date": "2026-12-09",
+  "result": "PUBLIC_HISTORICAL_OUTBOX_CLASSIFICATION_TWO_MODES_ACCEPTED",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "implementationAndVerificationLfSha256": {
+    "scripts/agent-public-historical-outbox-classification.mjs": "905199242e362521061be164c4fa883c7f09e073b4ac4e708dff34410ab186aa",
+    "docs/releases/agent-public-historical-outbox-extraction-20261209.json": "fcf7899efec6b897e3a8220cd09a31b1fd4d9745010ad4a0118b47a6f49f4e55",
+    "tests/platform/qq-websocket-outbox-db.test.mjs": "33080b4ab6b624f02cb5c53495e2795115186f4db8bad1dfd492044515c0c26d"
+  },
+  "originalTestSourceBlob": "8d7d9b388d3450d7559747bea6f62225312fff7c",
+  "fixedGitOriginsVerified": 2,
+  "exactDeclarations": 3,
+  "originalClassificationAssertions": 24,
+  "normalizedAssertionAstSha256": "60b6df42a6940c1608d36d4909bb0fdd417c5b3f6abe6aac0f5e226ca763b72d",
+  "originalEventHelperSha256": "b4c326314b7a54b2ed1ee79b32790ed4c42a7e0bb2426d6873349d52156a37ba",
+  "classificationAndRejectionAssertionsPreserved": true,
+  "classificationDataFingerprintsRetained": true,
+  "providedDatabaseMode": {
+    "image": "sha256:df23849fd05764cef11e1162912ec559086753f63aa08ce26cdbff6fd0d97b04",
+    "proof": {
+      "path": "E:\\CodexData\\build\\Right\\agent-public-outbox-db-probe-20261209-t1\\probe.json",
+      "sha256": "005f7fe1c704e381d413a54f8f0195d5758cf428ff35d1ff65c12dc683af8416"
+    },
+    "tests": 1,
+    "pass": 1,
+    "fail": 0,
+    "skipped": 0,
+    "dockerSocketMounted": false
+  },
+  "manualDockerMode": {
+    "proof": {
+      "path": "E:/CodexData/temp/agent-public-outbox-manual-20261209-t1.tap",
+      "sha256": "786133720777bc64a3e2f228f3344903176991de4ad184dfde83e74639877757"
+    },
+    "tests": 1,
+    "pass": 1,
+    "fail": 0,
+    "skipped": 0,
+    "pinnedCachedPostgresImage": "sha256:b8faeff7712663c2773a190181e1246e37e364b887611c04658c28b44e2408fe",
+    "ownedTmpfsFixtureOnly": true
+  },
+  "existingServicesChanged": false,
+  "applicationSourceChanged": false,
+  "privateHostEntrypointsRestored": false,
+  "onlineTouched": false,
+  "modelsInvoked": false,
+  "oldTasksRetried": false,
+  "fullRegressionAccepted": false,
+  "candidateGateIntegrationPending": true,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

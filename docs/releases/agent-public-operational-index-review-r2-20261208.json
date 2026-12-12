@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "agent-public-operational-index-review-v2",
+  "date": "2026-12-08",
+  "result": "PUBLIC_QA_INDEX_RECONCILED_REMAINING_GATES_PENDING",
+  "operationalAudit": {
+    "path": "docs/releases/agent-public-operational-dependency-audit-r16-20261208.json",
+    "sha256": "183d204c185610db1213e3a73fa1c86090cb35b9e96ba21a8407a6e210f47ff4"
+  },
+  "sourceRevisionAudit": {
+    "path": "docs/releases/agent-public-source-revision-audit-r5-20261208.json",
+    "sha256": "ebee7005be06c58466388cc6ff77cd25c4c06b8a5360809c2ab46850db5e04d9"
+  },
+  "priorPendingReview": {
+    "path": "docs/releases/agent-public-operational-index-review-20261208.json",
+    "sha256": "f23ad8bf2195b90fd026e9227801c71a96fdee9bce016950f05bf4e34cc4d699"
+  },
+  "qaAcceptance": {
+    "path": "docs/releases/agent-public-compatibility-qa-revisions-acceptance-20261208.json",
+    "sha256": "e0823e5d8af801a1f0feb3b299c4c777b22d5d833069dcbb448e8d857aeaa87e"
+  },
+  "previousNinePathsReconciled": true,
+  "scopedCompatibilityChecks": 146,
+  "operationalSourcePathsChecked": 703,
+  "operationalIndexDrift": [],
+  "operationalWorktreeDrift": [],
+  "baselineAnchorReceiptIndexDrift": 0,
+  "baselineAnchorSourceIndexDrift": 0,
+  "remainingRootOperators": 10,
+  "affectedHistoricalTests": 21,
+  "missingHistoricalRevisionAnchors": 15,
+  "totalCandidateGatePassed": false,
+  "onlineTouched": false,
+  "oldTasksRetried": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

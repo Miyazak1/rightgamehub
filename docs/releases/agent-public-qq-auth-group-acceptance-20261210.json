@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "agent-public-qq-auth-group-acceptance-v1",
+  "date": "2026-12-10",
+  "result": "PUBLIC_QQ_AUTH_GROUP_CLOSURE_BOOTSTRAP_IMAGE_COMPOSE_AND_LEGACY_PACKAGE_LOCAL_ACCEPTED",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "implementationAndVerificationLfSha256": {
+    "scripts/agent-public-qq-auth-client.mjs": "f3a61436957357eec7daa70dfab3c062e82ebd8e38b1f4ef85de0b48725e6d8d",
+    "scripts/agent-public-qq-group-ready-formatter.mjs": "e956ce361a9164d37f8d7a63194ef5ab870804f816e4610097ead38915bf399e",
+    "tests/platform/agent-public-qq-auth-client.test.mjs": "6b7c798a3b63517218d41f82ec920641cf72c2fa978cd1432b6cc7ea6c0021d3",
+    "tests/platform/fixtures/public-qq-auth-driver.cjs": "98dc7a27f4727de5f809a5df11a106eb5f5902cbcb81163aa3ab9c4e180b69f7",
+    "tests/platform/qq-channel.test.mjs": "cc32d1e78ec7c5ea125da7e543d2f75c84f5565b438c216302da2f2698ae42fc",
+    "tests/platform/qq-runtime-status.test.mjs": "7be6af8b922e4cddf2762471fe5f9c9fcf51bc2027ae50f7edcdcb69259d2807",
+    "scripts/build-qq-auth-recovery-command.mjs": "81aa54b8792f0fe54c25b4a979adad4c15449fef7c374e4f65614b66f8719aee",
+    "scripts/build-qq-group-ready-release.mjs": "309e9182f4a0bf232fef0d1e9fb8b17453102b0136a134e2a03841a7cc369a79",
+    "scripts/package-qq-group-ready-release.mjs": "81f219205c9949ebb3fd947b5064ef8cf97286c9d4523037f48cddf516947347",
+    "scripts/verify-qq-group-worker-switch-local.mjs": "82575ddfb8913dfa310d41dc8cc14ef19edede7d73d58442057043a03bc8f6d3",
+    "scripts/verify-qq-group-readiness-local.mjs": "3ca9be319cab46ac140ee339e2ec5b24877f531273a81d5905260d445b6ab231",
+    "scripts/verify-agent-main-nonpaper-candidate.mjs": "84a823baad8f8554e4297407f6dd90c1a5a3de7daeaf3666b2e6d7068787e768",
+    "scripts/agent-public-selected-revisions.mjs": "12c964f8a7d2d3a8f54e616d810789663d1d79ce2ecb03cd35c6d7a9feba2448",
+    "tests/platform/agent-public-selected-revisions.test.mjs": "cfc37a7318b699b23783093a22bccc32f2afa837f8462dbdf90335086323bdeb"
+  },
+  "sourceReview": {
+    "path": "E:/CodexData/temp/agent-public-qq-auth-delivery-review-v2-20261210.json",
+    "sha256": "971ec8aaee4774123987ba12e06158acf863ddec882a08f20278933769527a16"
+  },
+  "hostFixture": {
+    "path": "E:/CodexData/temp/agent-public-qq-auth-fixture-20261210-t3.json",
+    "sha256": "0dfe847ef8f351f643629ba9adee778e6ae2f1b9130ed10b7bf91fd013ad4372"
+  },
+  "actualImage": {
+    "path": "E:/CodexData/build/Right/agent-server-preflight/20261210-public-qq-group-build-t5/proof.json",
+    "sha256": "975485dfed017c0dc747f1ad80323767085a33c5456b1e82862c730e590eff57"
+  },
+  "actualCompose": {
+    "path": "E:/CodexData/build/Right/agent-server-preflight/20261210-public-qq-group-build-t4/switch-acceptance/result.json",
+    "sha256": "b15276ea7494f35b227d9f322acd3d71324e14f2389f96dc587532389d067610"
+  },
+  "actualHost": {
+    "path": "E:/CodexData/build/Right/agent-server-preflight/20261210-public-qq-group-readiness-t5/result.json",
+    "sha256": "7fd3a05ed7b81e4b6a1d4990b73ec5a090d62793c063c5aaf3482a442a56b705"
+  },
+  "generatedHistoricalAuthCommand": {
+    "path": "E:/CodexData/build/Right/agent-server-preflight/20261210-public-qq-auth-command-t1/scope.json",
+    "sha256": "f0c5d5511291d7d0395b9e241180ff5d932fa534051becc829476713a14406b1"
+  },
+  "legacyGroupReviewPackage": {
+    "path": "E:/CodexData/build/Right/agent-server-preflight/20261210-public-qq-group-build-t5/package-result.json",
+    "sha256": "852c71f98d9cc1b4e419cbe5e7b604e061235cceb849a4695277cb901951a4d0"
+  },
+  "retainedPrivatePermissionProof": {
+    "path": "E:/CodexData/build/Right/agent-server-preflight/20261210-public-qq-group-build-t5/payload/retained-private-permission-proof.json",
+    "sha256": "3dbea0aed78a8fd58445a862ac7d79f6292ccb4ec8aa4ee2450194680b33f0f0"
+  },
+  "sourceClosure": 20,
+  "bundleEntries": 21,
+  "windows": {
+    "tests": 6,
+    "pass": 5,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 1
+  },
+  "linux": {
+    "tests": 6,
+    "pass": 6,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "actualImageTests": 20,
+  "actualHostTests": 29,
+  "originalHostFourRegularFilesVerified": true,
+  "originalAuthFlowEqualsReviewedProjection": true,
+  "publicFormatterOnlyChangesContractBindingsClosedIdentityAndPreservesBundlePrefix": true,
+  "sharedComposeModelRemainsReadonlyAndCallerScoped": true,
+  "authAndGroupRootLaunchersAndBothRecordRollbackShellsActuallyExecuted": true,
+  "actualAuthBootstrapExecutedInSyntheticHost": true,
+  "allProductionNamedDockerDatabaseAndAdmissionRepliesSynthetic": true,
+  "realComposeOnlyNewServicesAndVolumes": true,
+  "originalComposeAssertionCallsRetained": 8,
+  "existingContainerInventoryUnchanged": true,
+  "generatedPackageFullArchiveAndManifestReadbackPassed": true,
+  "negativeGeneratorProofs": 4,
+  "originalTwoNonpaperTestsAddedWithExactSourceBytes": true,
+  "sourceAdmissionOfTwoTestsDoesNotChangeOriginalSplitDecisions": true,
+  "missingTestsNoLongerAcceptedAsEmptyDirectories": true,
+  "existingDependenciesReusedThroughIsolatedQaLoader": true,
+  "oldImageReusedAfterExactConfigSourceLayerAndPermissionChecks": true,
+  "permission0600FailureRetainedAndNotClaimedFresh": true,
+  "currentReferencePermission444Verified": true,
+  "authCommandUsesOriginalHistoricalPatchOnlyAndNotCurrentNativeAcceptance": true,
+  "legacyFixedImageMaintenanceArtifactsNotCurrentFullArchitectureRelease": true,
+  "realQQModelsAndLongTermStabilityNotProven": true,
+  "verifierFollowup": {
+    "path": "scripts/verify-agent-main-nonpaper-candidate.mjs",
+    "previousLfSha256": "44ccb46af9656294b500508580a79cfc01f2fb1a66d730e20b7ca7de98e744c5",
+    "lfSha256": "84a823baad8f8554e4297407f6dd90c1a5a3de7daeaf3666b2e6d7068787e768",
+    "onlySevenExactReviewPathsAdded": true,
+    "logicRelaxed": false
+  },
+  "originalWholeUnitSuitePredatesThisFollowup": true,
+  "onlineTouched": false,
+  "existingServicesChanged": false,
+  "oldTasksRetried": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

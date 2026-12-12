@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "agent-public-legacy-backup-test-revisions-v1",
+  "date": "2026-12-08",
+  "result": "PUBLIC_BACKUP_HISTORICAL_TEST_MIGRATION_LOCAL_ACCEPTED",
+  "test": "tests/platform/agent-release-backup.test.mjs",
+  "beforeGitBlob": "4c9077730c94b34d2a99a8d25ee8bdaa45b25592",
+  "beforeLfSha256": "d43ceda8c89b3f7d4cd2ad0b6fc6deeb0e19aadbf36234dbcd40421f04f0e6d7",
+  "afterLfSha256": "b4d23eb9cbef828bb31fec0f0440427ce36b5c666059aebe6bf11863afcadf84",
+  "existsInMain": false,
+  "testNameRetained": true,
+  "originalCasesRetained": [
+    {
+      "case": "two versioned sets accepted; earlier set survives",
+      "replacement": "same checks against two separately pinned public backup receipts"
+    },
+    {
+      "case": "stale evidence refused",
+      "replacement": "pinned logical-backup receipt start/end timestamps; unchanged freshness refusal"
+    },
+    {
+      "case": "directory substitution refused",
+      "replacement": "exact receipt digest and absolute archive identities"
+    },
+    {
+      "case": "escaped checksum path refused",
+      "replacement": "escaped archive path in the private receipt refused even with its recalculated digest"
+    },
+    {
+      "case": "changed archive refused",
+      "replacement": "required on Windows and Linux; previous Windows exclusion removed"
+    },
+    {
+      "case": "both earlier sets remain",
+      "replacement": "same existence assertions before cleanup of the new owned temporary directory"
+    }
+  ],
+  "implementationAndVerificationLfSha256": {
+    "tests/platform/agent-release-backup.test.mjs": "b4d23eb9cbef828bb31fec0f0440427ce36b5c666059aebe6bf11863afcadf84",
+    "tests/platform/agent-public-versioned-backup.test.mjs": "e0781e30f3a2c51d509a6724e195c7d1d6b5e183f0142df41c1b102d49eca937",
+    "scripts/agent-public-versioned-backup.mjs": "77e0a4251004a3c27d9275b4371a1e4c2758debc68aaffdd1ec5f2f6a066583a",
+    "scripts/agent-public-release-common.mjs": "0ca1961aed3e0bb8f55f9822d33e77eebccfaa52f1ef7593f392af5c7cb85025"
+  },
+  "units": {
+    "tests": 5,
+    "pass": 5,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "tap": {
+      "path": "E:/CodexData/build/Right/agent-public-legacy-backup-contract-20261207-t1/tests.tap",
+      "sha256": "7bc96fa24ef857ad980fe860580c1ac92c1a91d1e74be9b35e1a443c166f5d73"
+    }
+  },
+  "candidateSelectionChanged": false,
+  "filesRemoved": false,
+  "testsSkipped": false,
+  "oldPrivateOperatorSupported": false,
+  "onlineTouched": false,
+  "readyToMerge": false
+}

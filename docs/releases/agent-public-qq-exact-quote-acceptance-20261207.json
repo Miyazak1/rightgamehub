@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "agent-public-qq-exact-quote-acceptance-v1",
+  "date": "2026-12-07",
+  "result": "PUBLIC_QQ_EXACT_QUOTE_ROUNDTRIP_ACCEPTED",
+  "proof": {
+    "path": "E:/CodexData/build/Right/agent-public-qq-integration-20261207-t1/acceptance.json",
+    "sha256": "7969f07105292e5a36d04d42a688ff24702dde9d5f922f1531685a56db7ae54e"
+  },
+  "priorBaseline": {
+    "path": "docs/releases/agent-public-qq-integration-verification-20261206.json",
+    "sha256": "2027632d77e95f39a1b96ad3df463a254e5b0be61b647d4162b06c8858471f3d"
+  },
+  "verificationFileSha256": {
+    "scripts/verify-agent-public-qq-integration-local.mjs": "901a9393d932305ec8c5c6cdac56151520a99cade85ff4b905ed48d4a68ce1b3",
+    "tests/platform/agent-public-qq-integration-seed.mjs": "aad3128a602c09273010d295138b8fca9eab4ed3c87c8c6eee597e16db115410",
+    "tests/platform/agent-public-qq-integration-fixture.mjs": "5e5fbd60b68b2c5f4bc9193c509d7af790584e70447404f59d99d46469767e4a"
+  },
+  "images": {
+    "web": {
+      "tag": "codex-default-agent-public-web:20261204-317ff0165152",
+      "id": "sha256:6b9822bd9e1612e6cc327bbfae459a690ad3519d792502f48899c071033e476f"
+    },
+    "api": {
+      "tag": "codex-default-agent-public-api:20261204-6a85fe2f79ae",
+      "id": "sha256:e553645994a429cd538d565b28c5da130e718dabc4a6d5c87443c2469b48a047"
+    },
+    "qq": {
+      "tag": "codex-default-agent-public-qq:20261204-6a85fe2f79ae",
+      "id": "sha256:a1d343a4ca94443b40319c1bfa4d02b6e18d110b0022045093911e3d85975dc9"
+    }
+  },
+  "accepted": {
+    "result": "PUBLIC_QQ_FULL_API_ROUNDTRIP_ACCEPTED",
+    "actualSignedHttp": true,
+    "actualDefaultApiAndConsumer": true,
+    "existingAuthorityAndLedgersUnchanged": true,
+    "realModelCalls": 0,
+    "nativeMode": "synthetic",
+    "actualGroupMessagesSent": false,
+    "duplicateNoSecondReply": true,
+    "quoteOnlyData": true,
+    "socketReconnect": true,
+    "newMessages": 7,
+    "delivered": 7,
+    "duplicateMessages": 0,
+    "contextProtocol": "context-v2",
+    "quoteResolved": true,
+    "exactNativeIdInteractionAuthorScopeAndSourceDigestMatched": true,
+    "foreignAndStaleNotConfirmed": true,
+    "onlineTouched": false
+  },
+  "sourceOverlays": false,
+  "existingServicesChanged": false,
+  "realNativeLogin": false,
+  "onlineTouched": false,
+  "oldTasksRetried": false,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "verificationLfSha256": {
+    "scripts/verify-agent-public-qq-integration-local.mjs": "901a9393d932305ec8c5c6cdac56151520a99cade85ff4b905ed48d4a68ce1b3",
+    "tests/platform/agent-public-qq-integration-seed.mjs": "aad3128a602c09273010d295138b8fca9eab4ed3c87c8c6eee597e16db115410",
+    "tests/platform/agent-public-qq-integration-fixture.mjs": "d5d6577bea57ac2388cf3051273de162ac591006fa829325e0deb38bbf93b322"
+  }
+}

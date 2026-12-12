@@ -1,0 +1,22 @@
+// Builds review files only. No Docker/Compose/application command is run here.
+import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import {spawnSync} from 'node:child_process';import {pathToFileURL} from 'node:url';
+import {AUTHORIZED_LAUNCHER_FILE,authorizedToolBundle} from './agent-public-authorized-bundle.mjs';
+const sha=b=>crypto.createHash('sha256').update(b).digest('hex'),quote=v=>"'"+v.replaceAll("'","'\\''")+"'";
+export function buildAuthorizedUpgradeCommand({outDir=path.resolve('deploy/agent-plugins')}={}){
+ outDir=path.resolve(outDir);const base='agent-authorized-public-tools-20261211',content=path.join(outDir,base),archive=path.join(outDir,base+'.tar.gz'),out=path.join(outDir,'server-authorized-upgrade-20261123-command.txt');
+ if([content,archive,out].some(p=>fs.existsSync(p)))throw Error('FRESH_AUTHORIZED_TOOL_OUTPUT_REQUIRED');
+ const bundle=authorizedToolBundle({read:p=>{const file=new URL('../'+p,import.meta.url),stat=fs.lstatSync(file);if(!stat.isFile()||stat.isSymbolicLink())throw Error('REGULAR_AUTHORIZED_SOURCE_REQUIRED');return fs.readFileSync(file);}});
+ for(const row of bundle.filter(r=>r.path.endsWith('.mjs'))){const result=spawnSync(process.execPath,['--input-type=module','--check'],{input:row.bytes,encoding:'utf8'});if(result.status!==0)throw Error('UPGRADE_COMMAND_SYNTAX_FAILED');}
+ fs.mkdirSync(content,{recursive:true,mode:0o700});for(const row of bundle){const file=path.join(content,row.path);fs.mkdirSync(path.dirname(file),{recursive:true,mode:0o700});fs.writeFileSync(file,row.bytes,{flag:'wx',mode:0o600});}
+ const manifest={schemaVersion:'public-authorized-historical-tools-v1',scope:'fixed-20261123-schema163-to166-only',files:bundle.map(({path,source,sha256})=>({path,source,sha256})),serverCommandExecuted:false,currentApplicationReleaseApproved:false};
+ const manifestBytes=Buffer.from(JSON.stringify(manifest,null,2)+'\n');fs.writeFileSync(path.join(content,'tool-manifest.json'),manifestBytes,{flag:'wx',mode:0o600});
+ fs.writeFileSync(path.join(content,'SHA256SUMS'),bundle.map(r=>r.sha256+'  '+r.path).concat(sha(manifestBytes)+'  tool-manifest.json').join('\n')+'\n',{flag:'wx',mode:0o600});
+ const names=[...bundle.map(r=>r.path),'tool-manifest.json','SHA256SUMS'],tar=spawnSync('tar',['-czf',archive,'-C',content,...names],{encoding:'utf8',maxBuffer:4*1024**2});if(tar.status!==0)throw Error('AUTHORIZED_TOOL_ARCHIVE_FAILED');
+ const digest=sha(fs.readFileSync(archive)),server='/www/backup/gamehub/'+base+'-'+digest.slice(0,12),node='/www/backup/gamehub/agent-plugins-stage-20261122-r3/node';
+ const shell='# Fixed historical scope: review and execute separately; no current-release approval.\n(\nset -euo pipefail\numask 077\ncd /www/backup/gamehub\nprintf \'%s  %s\\n\' '+quote(digest)+' '+quote(path.basename(archive))+' | sha256sum --check -\ntest ! -e '+quote(server)+'\nmkdir -m 700 '+quote(server)+'\ntar --no-same-owner --no-same-permissions -xzf '+quote(path.basename(archive))+' -C '+quote(server)+'\nfind '+quote(server)+' -type d -exec chmod 700 -- \'{}\' +\nfind '+quote(server)+' -type f -exec chmod 600 -- \'{}\' +\n(cd '+quote(server)+' && sha256sum --check SHA256SUMS)\nexec 9>/var/lock/mooyu-agent-plugin-release.lock\nflock -n 9\nexport MOOYU_AUTHORIZED_RELEASE_LOCK=20261123\nnice -n 10 '+quote(node)+' '+quote(server+'/'+AUTHORIZED_LAUNCHER_FILE)+'\n)\n';
+ const bash=process.platform==='win32'?'C:\\Program Files\\Git\\bin\\bash.exe':'bash';if(spawnSync(bash,['-n'],{input:shell,encoding:'utf8'}).status!==0)throw Error('UPGRADE_SHELL_SYNTAX_FAILED');
+ fs.writeFileSync(out,shell,{flag:'wx',mode:0o600});fs.writeFileSync(archive+'.sha256',digest+'  '+path.basename(archive)+'\n',{flag:'wx',mode:0o600});
+ return{result:'AUTHORIZED_UPGRADE_COMMAND_GENERATED_LOCALLY',output:out,archive,archiveSha256:digest,sourceClosure:bundle.length-1,bundleEntries:bundle.length,nodeAndShellSyntaxPassed:true,serverCommandExecuted:false,currentReleaseApproved:false};
+}
+export function main(argv=process.argv.slice(2)){if(argv.length&&!(argv.length===2&&argv[0]==='--out-dir'))throw Error('AUTHORIZED_OUTPUT_ARGUMENTS_INVALID');return buildAuthorizedUpgradeCommand(argv.length?{outDir:argv[1]}:{});}
+if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href)try{console.log(JSON.stringify(main()));}catch(error){console.error(/^[A-Z0-9_]+$/.test(error.message)?error.message:'AUTHORIZED_COMMAND_BUILD_FAILED');process.exitCode=1;}

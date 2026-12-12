@@ -1,0 +1,24 @@
+import fs from 'node:fs';import http from 'node:http';import crypto from 'node:crypto';import {createRequire} from 'node:module';
+import {parseConfig} from '../apps/qq-channel/src/config.mjs';import {QQRepository} from '../apps/qq-channel/src/repository.mjs';import {createQQMessageContextAdapter} from '../apps/qq-channel/src/message-context.mjs';import {createQQChannelRuntime} from '../apps/qq-channel/src/plugins/qq/runtime.mjs';import {createQQAgentClient,createQQContextAgentClient} from '../apps/qq-channel/src/agent-bridge.mjs';import {OneBotGateway} from '../apps/qq-channel/src/onebot.mjs';import {parseBanterControl} from '../apps/api/src/agent-plugins/banter/contracts.mjs';
+const s=JSON.parse(fs.readFileSync('/config/worker.private.json','utf8'));if(s.schemaVersion!=='local-d5-worker-v1'||!/^d5_live_[a-f0-9]{32}$/.test(s.labId)||s.config.botId!=='3922489710')throw Error('ISOLATED_D5_WORKER_REQUIRED');
+const {Pool}=createRequire(new URL('../apps/qq-channel/package.json',import.meta.url))('pg'),config=parseConfig(s.config,s.env),pool=new Pool({connectionString:config.databaseUrl,max:8,statement_timeout:10000}),repository=new QQRepository(pool,config,{messageContext:createQQMessageContextAdapter({agentId:s.agentId,sharedQuotes:true})});
+let runtime,gateway,last,server;const ingress={observed:0,accepted:0,duplicates:0,replayed:0,disconnects:0};
+try{
+ if(process.argv[2]==='--resume-fresh-idle'){
+  if(!new URL(config.databaseUrl).pathname.startsWith('/mooyu_qq_local_d5_'))throw Error('FRESH_D5_DATABASE_REQUIRED');
+  const pending=(await pool.query("SELECT count(*)::int n FROM mooyu_qq.messages WHERE status IN('queued','generating','ready','sending')")).rows[0].n;
+  if(pending)throw Error('IDLE_D5_DATABASE_REQUIRED');
+ }else{if(process.argv.length!==2)throw Error('LOCAL_D5_WORKER_ARGUMENT_INVALID');await repository.initialize();}
+ const options={url:'http://api:3090',secret:s.secret,agentId:s.agentId};
+ runtime=createQQChannelRuntime({config,pool,repository,managed:true,useAgent:true,env:s.env,channelSecret:s.secret,client:createQQAgentClient(options),contextClient:createQQContextAgentClient(options),gatewayFactory:(c,o)=>gateway=new OneBotGateway(c,{...o,receive:async event=>{ingress.observed++;const text=Array.isArray(event?.message)?event.message.filter(p=>p?.type==='text').map(p=>p.data?.text??'').join('').trim():'';if(!text.includes(s.marker)&&!parseBanterControl(text))return{accepted:false,code:'LOCAL_D5_TEST_SCOPE_ONLY'};const r=await o.receive(event);if(r.accepted){ingress.accepted++;if(r.duplicate)ingress.duplicates++;else last={at:Date.now(),event:structuredClone(event)};}return r;}}),log:v=>{if(['listening','control-listening','gateway-connected','gateway-disconnected','worker-waiting','admission-failed'].includes(v.event))console.log(JSON.stringify({at:new Date().toISOString(),event:v.event,code:v.code??null}));}});
+ await runtime.start();server=http.createServer(async(req,res)=>{const send=(code,value)=>{res.writeHead(code,{'content-type':'application/json','cache-control':'no-store'}).end(JSON.stringify(value));};if(req.headers.authorization!=='Bearer '+s.testActionToken)return send(401,{code:'LOCAL_AUTH_REQUIRED'});
+  try{
+   if(req.method==='GET'&&req.url==='/test-state')return send(200,{ingress,connected:gateway.connected(),states:(await repository.status()).states,lastFreshAgeSeconds:last?Math.floor((Date.now()-last.at)/1000):null});
+   if(req.method==='POST'&&req.url==='/replay-last'){if(!last||Date.now()-last.at>600000)throw Error('FRESH_NEW_TEST_MESSAGE_REQUIRED');const result=await runtime.receive(structuredClone(last.event));ingress.replayed++;return send(200,{accepted:result.accepted,duplicate:result.duplicate===true});}
+   if(req.method==='POST'&&req.url==='/disconnect-transport'){if(!gateway.connected()||Number((await pool.query("SELECT count(*)::int n FROM mooyu_qq.messages WHERE channel_id=$1 AND status IN('queued','generating','ready','sending')",[config.channelId])).rows[0].n)!==0)throw Error('LOCAL_IDLE_CONNECTED_REQUIRED');gateway.socket.terminate();ingress.disconnects++;return send(200,{localTransportDisconnected:true,loginRequested:false,servicesRestarted:false});}
+   return send(404,{code:'NOT_FOUND'});
+  }catch(error){send(409,{code:/^[A-Z0-9_]+$/.test(error.message??'')?error.message:'LOCAL_ACTION_FAILED'});}
+ });await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(6790,'0.0.0.0',resolve);});
+ process.once('SIGTERM',()=>runtime.stop());process.once('SIGINT',()=>runtime.stop());await runtime.run();
+}catch(error){console.error(JSON.stringify({result:'LOCAL_D5_WORKER_FAILED',code:/^[A-Z0-9_]+$/.test(error.code??'')?error.code:'LOCAL_D5_WORKER_FAILED'}));process.exitCode=1;}
+finally{await runtime?.close();if(server)await new Promise(r=>server.close(r));await pool.end();}

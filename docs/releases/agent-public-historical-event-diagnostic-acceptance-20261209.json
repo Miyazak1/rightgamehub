@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "agent-public-historical-event-diagnostic-acceptance-v1",
+  "date": "2026-12-09",
+  "result": "PUBLIC_HISTORICAL_EVENT_DIAGNOSTIC_CONTRACTS_SCOPED_ACCEPTED",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "implementationAndVerificationLfSha256": {
+    "scripts/agent-public-historical-event-diagnostic-contracts.mjs": "a23872b0da5c0c0e0c1b9c4b0dbe4c70d0a361bb1a6d0d1f56d37cefe6ab6ca0",
+    "docs/releases/agent-public-historical-event-diagnostic-extraction-20261209.json": "c8133a19b348d39a2cf40d908f90a304f8762e863db1cde72316e1f4e64cb904",
+    "tests/platform/final-audit-diagnostic.test.mjs": "491573874e86d9b2410ba143cdb89385f8ffeee3417b095336db43bee11fb129"
+  },
+  "fixedGitOriginsVerified": 1,
+  "exactDeclarations": 2,
+  "importOnlyTestRevision": true,
+  "historicalTestBodiesUnchanged": true,
+  "combinedWindows": {
+    "proof": {
+      "path": "E:/CodexData/temp/agent-public-observation-diagnostic-contracts-20261209-t1-windows.tap",
+      "sha256": "3f4688f5609d838eba9215b6afe55839548fb9030811c06056d493dea37101bf"
+    },
+    "tests": 5,
+    "pass": 5,
+    "fail": 0,
+    "skipped": 0
+  },
+  "combinedLinux": {
+    "proof": {
+      "path": "E:/CodexData/temp/agent-public-observation-diagnostic-contracts-20261209-t1-linux.tap",
+      "sha256": "c2012364dccca7ba6c3de8c324f8c29c678df7bf40ef4527f14ee30be00860bd"
+    },
+    "tests": 5,
+    "pass": 5,
+    "fail": 0,
+    "skipped": 0,
+    "image": "sha256:8c03bdac6b2ea6aa6bf21479a86c10598a3f251979d535179b7f7622b83c9ea2",
+    "network": "none",
+    "readOnlyFixtureOverlay": [
+      "scripts/agent-public-historical-observation-contracts.mjs",
+      "tests/platform/qq-observation-release.test.mjs",
+      "scripts/agent-public-historical-event-diagnostic-contracts.mjs",
+      "tests/platform/final-audit-diagnostic.test.mjs",
+      "scripts/qq-independent-release-common.mjs",
+      "scripts/agent-public-historical-receipt-queries.mjs"
+    ]
+  },
+  "dependencyLfSha256": {
+    "scripts/qq-independent-release-common.mjs": "a27804ad360be058535dddb8fb118580b85e70c01f64a5ac4b0a154c30d7b371",
+    "scripts/agent-public-historical-receipt-queries.mjs": "bfbaad0d99372651f495af4d943255982b297618e6198c4b458644c668a40007"
+  },
+  "sourceOrBackupContentsInBuildContext": false,
+  "originalRollbackShellSyntaxChecked": true,
+  "sqlExecuted": false,
+  "hostDeploymentEntrypointInvoked": false,
+  "applicationSourceChanged": false,
+  "privateHostEntrypointsRestored": false,
+  "existingServicesChanged": false,
+  "onlineTouched": false,
+  "modelsInvoked": false,
+  "oldTasksRetried": false,
+  "fullRegressionAccepted": false,
+  "candidateGateIntegrationPending": false,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "sourceBoundaryObservation": {
+    "proof": {
+      "path": "E:/CodexData/temp/agent-public-candidate-observation-diagnostic-20261209-t1/acceptance.json",
+      "sha256": "7fb22463ac06696e6d1dcadd8763672c175912b9957049efdbff7c4131b93293"
+    },
+    "sourceBoundaryPhasePassed": true,
+    "fullCandidateAccepted": false,
+    "nativeProcessExit": 2,
+    "registeredSelectedRevisions": 36,
+    "exactDeclarations": 40,
+    "originalDecisions": 799,
+    "deliveryFiles": 798
+  }
+}

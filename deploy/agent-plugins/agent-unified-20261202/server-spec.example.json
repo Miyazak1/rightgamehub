@@ -1,0 +1,21 @@
+{
+  "mode": "unified",
+  "agentId": "REPLACE_WITH_CURRENT_PRODUCTION_AGENT_UUID",
+  "roles": {
+    "api": "gamehub-production-api-1",
+    "executor": "gamehub-production-agent-interactions-1",
+    "web": "gamehub-production-web-1",
+    "qq": "mooyu-qq-worker-1"
+  },
+  "databases": {
+    "api": {"container": "gamehub-production-postgres-1", "user": "gamehub", "database": "gamehub"},
+    "qq": {"container": "mooyu-qq-postgres-1", "user": "mooyu_qq", "database": "mooyu_qq_local_server"}
+  },
+  "protected": [
+    "REPLACE_WITH_COMPLETE_CURRENT_PROTECTED_CONTAINER_INVENTORY",
+    "mooyu-qq-napcat-1",
+    "gamehub-production-postgres-1",
+    "mooyu-qq-postgres-1"
+  ],
+  "oldLockFiles": ["REPLACE_WITH_ALL_EXISTING_EXECUTION_LOCK_FILE_ABSOLUTE_PATHS"]
+}

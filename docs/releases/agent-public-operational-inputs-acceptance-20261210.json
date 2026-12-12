@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "agent-public-operational-inputs-v1",
+  "date": "2026-12-10",
+  "result": "PUBLIC_OPERATIONAL_INPUT_REVIEW_AND_REAL_COMPOSE_LOCAL_ACCEPTED",
+  "implementationAndVerificationLfSha256": {
+    "scripts/agent-public-operational-input-paths.mjs": "cf8ffe0e1a0430a8d388eb98eea2707a6f945c0e0ea3aa5af219975d44bbbca9",
+    "scripts/audit-agent-public-operational-inputs-local.mjs": "87ac5b8fb534544d573e79f2432be6494ff851464fad44840642bbf9ce73cfa1",
+    "tests/platform/agent-public-operational-input-paths.test.mjs": "b830a660a56d7527852854234db6b582d10d7471f45e11046fbdb95732a06d76",
+    "tests/platform/fixtures/operational-input-paths.json": "ad83a11dad379b85665c896ad32121deed2a2f3ad2232cc688e5fa98125fca2c",
+    "scripts/verify-qq-ws-compose-local.mjs": "6ba540310c6822a6fea1d760ea347da824d1d3c2fb478eb878c328388e74274e",
+    "scripts/agent-public-selected-revisions.mjs": "e0961155be55bfc55d25304e3802f5c7f0a076a60c984f637bfe5986134ddada",
+    "tests/platform/agent-public-selected-revisions.test.mjs": "1a39bd1dce0b55a3b525622f860f7cefb056f7045c1f19b2e3a69eb80846fb3f",
+    "scripts/verify-agent-main-nonpaper-candidate.mjs": "d62fcad041af34a1a0d0d6203f1ee49beb92cebcff2802e8362e320a69765a76"
+  },
+  "baseScannerUnchanged": true,
+  "baseScannerRetained": {
+    "path": "scripts/audit-agent-public-operational-dependencies-local.mjs",
+    "lfSha256": "6d508af1037d5d4a86bdabdd7333308f0de6a08e81811f2d99256a5c499d376d"
+  },
+  "inputsReview": {
+    "path": "E:/CodexData/temp/agent-public-operational-input-audit-r2-20261210.json",
+    "sha256": "52e4b2f39070b5b3295ff70f728e27827bd3491866d8730d45644da7a77b6396"
+  },
+  "baseReview": {
+    "path": "E:/CodexData/temp/agent-public-operational-dependency-audit-r35-20261210.json",
+    "sha256": "7baf8f1a05750d87798ee291152773bc2a7ba3be91720f29af16a223cc6a3de3"
+  },
+  "fixtureCases": 12,
+  "fixtureAstPairsReparsedWithPinnedParser": 12,
+  "parserVersion": "7.29.9",
+  "referenceModes": [
+    "direct file readers",
+    "file hash helpers",
+    "literal copy loops",
+    "AST-proven output destinations"
+  ],
+  "hashWrappersConservativelyRetained": true,
+  "generatedSourceStringsNotParsedOrExecuted": true,
+  "unresolvedRuntimeLoopsRetained": 1374,
+  "baseDynamicLeadsRetained": 322,
+  "currentBlockedRoots": [
+    "scripts/agent-server-cutover.mjs",
+    "scripts/authorized-agent-upgrade.mjs",
+    "scripts/deploy-qq-independent-plugin.mjs",
+    "scripts/recover-qq-auth-client.mjs",
+    "scripts/repair-napcat-process-mode.mjs",
+    "scripts/switch-scheduler-interaction-compat.mjs",
+    "scripts/update-github-search-online.mjs",
+    "scripts/update-qq-observation.mjs",
+    "scripts/update-qq-websocket-owner.mjs"
+  ],
+  "currentBlockedEdges": 34,
+  "additionalInputReferences": 51,
+  "writeOnlyOutputReferencesSeparated": 4,
+  "affectedTests": 0,
+  "parseFailures": 0,
+  "testsExcluded": false,
+  "heldRootsWaived": false,
+  "realCompose": {
+    "path": "E:/CodexData/build/Right/agent-server-preflight/20261128/public-ws-compose-20261210-t4/acceptance.json",
+    "sha256": "4fff94cde6a30a2895c5e4ddc00f8b509bc88d222041f00304693f90df0630b8"
+  },
+  "composeSourceReview": {
+    "path": "E:/CodexData/temp/agent-public-operational-input-and-compose-source-review-20261210.json",
+    "sha256": "c31da0d6dd2517f629fc3bf83f2896bdf3251f479fb16b8ba493bf8aa42947ed"
+  },
+  "originalComposeAndRollbackAssertionsRetained": true,
+  "networkSelectorNegativeAndPositiveCases": 8,
+  "newNonoverlappingInternalSubnetOnly": true,
+  "oldNetworksPrunedOrChanged": false,
+  "oldUpdaterSourceIsFixedProvenanceOnly": true,
+  "oldUpdaterExecuted": false,
+  "currentUpdaterBehaviorNotClaimed": true,
+  "verifierFollowup": {
+    "path": "scripts/verify-agent-main-nonpaper-candidate.mjs",
+    "previousLfSha256": "67a8c4a247f7e3b49f0b59d8be8bbf8db26af04b8fbc6bc999b242bd617a4b59",
+    "lfSha256": "d62fcad041af34a1a0d0d6203f1ee49beb92cebcff2802e8362e320a69765a76",
+    "onlyFiveExactSourceReviewPathsAdded": true,
+    "logicRelaxed": false
+  },
+  "onlineTouched": false,
+  "existingServicesRestarted": false,
+  "modelsInvoked": false,
+  "oldTasksRetried": false,
+  "originalWholeUnitSuitePredatesThisFollowup": true,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

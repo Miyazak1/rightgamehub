@@ -70,8 +70,15 @@ test('catalog keeps legacy save releases local only; localSave packages validate
 
 test('runtime does not construct cloud save services when the switch is off',async t=>{
   const {createRuntime}=await import('../../apps/api/src/runtime.mjs');
-  const runtime=createRuntime({env:{NODE_ENV:'test',DATABASE_URL:'postgres://unused/test',OTP_HMAC_KEY:'x'.repeat(32),GUESS_BAIKE_AUTOMATION_ENABLED:'false'},loadTrustedRules:false});
+  const {createApp}=await import('../../apps/api/src/app.mjs');
+  const unavailable=Object.assign(Error('UNIT_DATABASE_NOT_CONFIGURED'),{code:'UNIT_DATABASE_NOT_CONFIGURED'});
+  const database={pool:{query:async()=>{throw unavailable;},connect:async()=>{throw unavailable;}}};
+  const runtime=createRuntime({env:{NODE_ENV:'test',DATABASE_URL:'postgres://unused/test',OTP_HMAC_KEY:'x'.repeat(32),GUESS_BAIKE_AUTOMATION_ENABLED:'false'},database,loadTrustedRules:false});
   t.after(()=>runtime.app.close());
   for(const name of ['gameSaveService','saveLibraryService','saveOperationsService'])assert.equal(runtime[name],null,name);
-  assert.equal((await runtime.app.inject('/v1/me/save-library')).statusCode,503);
+  // Construction is inert; full startup must still reject an unavailable schema.
+  await assert.rejects(runtime.app.ready(),error=>error===unavailable);
+  // Exercise the disabled route separately, without claiming database readiness.
+  const app=createApp(runtime);t.after(()=>app.close());
+  assert.equal((await app.inject('/v1/me/save-library')).statusCode,503);
 });

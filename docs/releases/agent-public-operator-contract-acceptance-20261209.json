@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "agent-public-operator-contract-acceptance-v1",
+  "date": "2026-12-09",
+  "result": "PUBLIC_OPERATOR_PURE_EXTRACTION_SCOPED_ACCEPTED",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "implementationAndVerificationLfSha256": {
+    "scripts/agent-public-operator-sequences.mjs": "572aae2efb372ae3b748bb5241de7b24229219ea7279ab1ef2cc9cc4d5d44bfc",
+    "docs/releases/agent-public-operator-contract-extraction-20261209.json": "817ff8a07b776f6331c09497c0ed761fd4dce34efc2b65c563bae9623cf78abe",
+    "tests/platform/qq-auth-recovery-sequence.test.mjs": "af65bdd7014d037d1b1b9e6df404d2150b413c530e661489a6b89b9a400ef62c",
+    "tests/platform/authorized-agent-upgrade.test.mjs": "44244f320f9ceb10e014703797eba6e9b9d727778243675c3400334e90e6779d",
+    "tests/platform/github-search-online-update.test.mjs": "7368a78d69565ee4b6a7caa534c282ce73a6b998ba4069102c0f013ac3284ea8"
+  },
+  "fixedGitOriginsVerified": 3,
+  "exactSourceDeclarations": 10,
+  "testFiles": 3,
+  "importOnlyRevisions": true,
+  "historicalTestBodiesUnchanged": true,
+  "importHasOnlyFunctionAndConstantDeclarations": true,
+  "windows": {
+    "tap": {
+      "path": "E:/CodexData/temp/agent-public-operator-contracts-20261209-t1-windows.tap",
+      "sha256": "961b48ffc9127ded2d1c6da8b7b51353136517d290387d6f01adea9be3ae5fea"
+    },
+    "tests": 8,
+    "pass": 8,
+    "fail": 0,
+    "skipped": 0
+  },
+  "linux": {
+    "image": "sha256:56e0c8d9b908736e0bf67fe05b313bdde43740e54151de323e4f677d22877a8e",
+    "tap": {
+      "path": "E:/CodexData/temp/agent-public-operator-contracts-20261209-t1-linux.tap",
+      "sha256": "9731e107fb3bcd27be13c26f724d9198cc4e8f3e45afb03694da3b65da0a8de2"
+    },
+    "tests": 8,
+    "pass": 8,
+    "fail": 0,
+    "skipped": 0,
+    "network": "none",
+    "readOnlySourceOverlay": [
+      "scripts/agent-public-operator-sequences.mjs",
+      "tests/platform/qq-auth-recovery-sequence.test.mjs",
+      "tests/platform/authorized-agent-upgrade.test.mjs",
+      "tests/platform/github-search-online-update.test.mjs"
+    ],
+    "acceptedApplicationSourceOverridden": false
+  },
+  "privateHostEntrypointsRestored": false,
+  "existingServicesRestarted": false,
+  "onlineTouched": false,
+  "modelsInvoked": false,
+  "oldTasksRetried": false,
+  "fullRegressionAccepted": false,
+  "candidateGateIntegrationPending": false,
+  "remainingHistoricalRootDependenciesNotCovered": true,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "sourceBoundaryObservation": {
+    "proof": {
+      "path": "E:/CodexData/temp/agent-public-candidate-operator-contracts-20261209-t1/acceptance.json",
+      "sha256": "258b5aab6884e5cdb7c852ad787b5f2883524fb51f7f351897f90d3b3873065e"
+    },
+    "sourceBoundaryPhasePassed": true,
+    "fullCandidateAccepted": false,
+    "exitCode": 2
+  }
+}

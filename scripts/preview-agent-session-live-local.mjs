@@ -1,0 +1,36 @@
+import fs from 'node:fs';import path from 'node:path';import http from 'node:http';import crypto from 'node:crypto';import {createRequire} from 'node:module';
+const args=process.argv.slice(2),value=k=>args[args.indexOf(k)+1],root=path.resolve(import.meta.dirname,'..'),out=path.resolve(value('--out-dir')??''),dir=path.resolve(value('--lab')??''),deps=path.resolve(value('--dependencies-worktree')??'');
+if(!args.includes('--out-dir')||!args.includes('--lab')||!args.includes('--dependencies-worktree')||fs.existsSync(out)||!dir.toLowerCase().startsWith('e:\\codexdata\\build\\right\\agent-server-preflight\\20261201\\'))throw Error('FRESH_SHARED_UI_REQUIRED');
+const lab=JSON.parse(fs.readFileSync(path.join(dir,'lab.json'),'utf8')),s=JSON.parse(fs.readFileSync(path.join(dir,'private/api.private.json'),'utf8'));
+if(lab.schemaVersion!=='qq-shared-live-lab-v1'||lab.labId!==s.labId||!lab.ready)throw Error('SHARED_LAB_REQUIRED');
+const resumePath=args.includes('--resume-state')?path.resolve(value('--resume-state')):null,resume=resumePath?JSON.parse(fs.readFileSync(resumePath,'utf8')):null;
+if(resume&&(resume.schemaVersion!=='agent-session-ui-resume-v1'||resume.labId!==lab.labId||resume.users.a!==s.webA||resume.users.b!==s.webB||!resumePath.toLowerCase().startsWith(dir.toLowerCase()+path.sep)))throw Error('OWNED_UI_RESUME_REQUIRED');
+const base=()=>'http://127.0.0.1:'+JSON.parse(fs.readFileSync(path.join(dir,'lab.json'),'utf8')).apiPort,tokens={a:s.webAToken,b:s.webBToken},users={a:s.webA,b:s.webB},conversations=resume?.conversations??{a:crypto.randomUUID(),b:crypto.randomUUID()},anchors={...(resume?.anchors??{})},receipts=[...(resume?.receipts??[])];
+async function request(actor,url,options={}){return fetch(base()+url,{...options,headers:{authorization:'Bearer '+tokens[actor],'content-type':'application/json'},signal:AbortSignal.timeout(120000)});}
+async function submit(actor,message){const r=await request(actor,'/v1/me/assistant/messages',{method:'POST',body:JSON.stringify({requestId:crypto.randomUUID(),conversationId:conversations[actor],message})}),v=await r.json();if(!r.ok||!v.data?.interaction?.id)throw Error('UI_MESSAGE_ADMISSION_FAILED');const id=v.data.interaction.id;for(let i=0;i<120;i++){const status=await request(actor,'/v1/me/agent/interactions/'+id),state=await status.json();if(state.data?.state==='completed'){receipts.push({actor,id,state:'completed',replyDigest:crypto.createHash('sha256').update(state.data.reply??'').digest('hex')});return id;}if(['failed','needs-review'].includes(state.data?.state))throw Error('UI_NEW_MESSAGE_FAILED');await new Promise(r=>setTimeout(r,500));}throw Error('UI_NEW_MESSAGE_TIMEOUT');}
+for(const actor of ['a','b']){if(!resume)anchors[actor]=await submit(actor,'会话 帮助');else{const r=await request(actor,'/v1/me/agent/sessions?interactionId='+anchors[actor]);const v=await r.json();if(!r.ok||v.data?.schemaVersion!=='agent-session-list-v1')throw Error('ORIGINAL_OWNED_UI_ANCHOR_REQUIRED');}}
+const requireUI=createRequire(path.join(deps,'packages/platform-client/package.json')),{build}=requireUI('esbuild');fs.mkdirSync(out,{recursive:true});
+await build({absWorkingDir:root,entryPoints:['tests/browser/agent-session-live-harness.jsx'],bundle:true,outfile:path.join(out,'preview.js'),alias:{react:requireUI.resolve('react'),'react-dom/client':requireUI.resolve('react-dom/client')},define:{'process.env.NODE_ENV':'"development"'},logLevel:'silent'});
+fs.writeFileSync(path.join(out,'index.html'),'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>共享会话真实 API 本地验收</title><link rel="stylesheet" href="/preview.css"><div id="root"></div><script src="/preview.js"></script></html>');
+let loseAck=false,failRead=false;const events=[...(resume?.events??[])],save=()=>fs.writeFileSync(path.join(out,'interaction-receipts.json'),JSON.stringify({labId:lab.labId,at:new Date().toISOString(),events,receipts,productionTouched:false,oldTasksRetried:false},null,2));save();
+const server=http.createServer(async(req,res)=>{
+ const send=(status,value,type='application/json')=>{res.writeHead(status,{'content-type':type,'cache-control':'no-store','referrer-policy':'no-referrer','x-content-type-options':'nosniff','content-security-policy':"default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'"});res.end(type==='application/json'?JSON.stringify(value):value);};
+ if(req.headers.host!=='127.0.0.1:'+server.address().port||req.method!=='GET'&&req.headers.origin!=='http://'+req.headers.host)return send(403,{error:{code:'LOCAL_ORIGIN_REQUIRED'}});
+ try{
+ const file=({'/':'index.html','/preview.js':'preview.js','/preview.css':'preview.css'})[req.url];if(req.method==='GET'&&file)return send(200,fs.readFileSync(path.join(out,file)),file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':'text/html; charset=utf-8');
+ if(req.method==='GET'&&req.url==='/fixture')return send(200,{users,anchors});
+ if(req.method==='POST'&&req.url==='/fixture/lose-next-ack'){loseAck=true;return send(200,{ready:true});}
+ if(req.method==='POST'&&req.url==='/fixture/fail-next-read'){failRead=true;return send(200,{ready:true});}
+ const actor=req.headers['x-local-actor'];if(!tokens[actor])return send(403,{error:{code:'LOCAL_ACTOR_REQUIRED'}});
+ if(req.method==='POST'&&req.url==='/fixture/message'){const id=await submit(actor,lab.marker+' Web'+actor+'：共同阅读地点是枫桥。请只回复收到。');anchors[actor]=id;save();return send(200,{id});}
+ const url=new URL(req.url,'http://local');if(!['/v1/me/agent/sessions','/v1/me/agent/sessions/commands','/v1/me/agent/conversation-projection'].includes(url.pathname)||!['GET','POST'].includes(req.method)||!Object.values(anchors).includes(url.searchParams.get('interactionId')))return send(404,{error:{code:'LOCAL_ROUTE_REQUIRED'}});
+ if(req.method==='GET'&&url.pathname==='/v1/me/agent/sessions'&&failRead){failRead=false;return send(503,{error:{code:'SIMULATED_READ_UNAVAILABLE'}});}
+ let body='';for await(const part of req){body+=part;if(Buffer.byteLength(body)>6000)throw Error('BODY_TOO_LARGE');}
+ const response=await request(actor,req.url,{method:req.method,...(req.method==='POST'?{body}:{})}),value=await response.json();
+ events.push({at:new Date().toISOString(),actor,method:req.method,path:url.pathname,status:response.status,...(req.method==='POST'?{requestId:JSON.parse(body).requestId,operation:JSON.parse(body).operation,receipt:value.data}:{}),...(url.pathname.endsWith('conversation-projection')&&response.ok?{scope:value.data.scope,sourceCount:value.data.sourceCount}:{})});save();
+ if(req.method==='POST'&&response.ok&&loseAck){loseAck=false;return send(503,{error:{code:'SIMULATED_ACK_LOST'}});}return send(response.status,value);
+ }catch{return send(503,{error:{code:'LOCAL_UI_PROXY_UNAVAILABLE'}});}
+});
+const requestedPort=args.includes('--port')?Number(value('--port')):0;if(!Number.isInteger(requestedPort)||requestedPort!==0&&(requestedPort<1024||requestedPort>65535))throw Error('LOCAL_UI_PORT_REQUIRED');
+server.listen(requestedPort,'127.0.0.1',()=>console.log(JSON.stringify({result:'LOCAL_SHARED_UI_READY',url:'http://127.0.0.1:'+server.address().port,directory:out,onlyFreshTestData:true})));
+process.once('SIGTERM',()=>server.close());process.once('SIGINT',()=>server.close());

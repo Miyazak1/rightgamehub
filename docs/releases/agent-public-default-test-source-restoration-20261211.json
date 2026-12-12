@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "agent-public-default-test-source-restoration-v1",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "files": [
+    {
+      "path": "tests/platform/api-foundation.test.cjs",
+      "previousLfSha256": "f81b82fecdf775b8c452f69aa1282841f121e944fb53bae4eac93e49fd8de672",
+      "sourceBlob": "d6ebac70989ad99f91ffb6fae56243c1944dea13",
+      "lfSha256": "23dd7e364873a878c7742e5f8045db82d231b870977ae85865688c62c20b8059"
+    },
+    {
+      "path": "tests/platform/guess-baike-automation.test.cjs",
+      "previousLfSha256": "aaff367b372943708cfd02c7170409b69efd300e34bcac2f4228d03c580f4aaa",
+      "sourceBlob": "2d1d61594de8b32ec0e1630780ad6c4f55b32590",
+      "lfSha256": "0deb864dd611335950c5ba44203ca7a8be1ed1481a61c131dedfc1a9e8d03dca"
+    },
+    {
+      "path": "tests/platform/storage-capacity-service.test.cjs",
+      "previousLfSha256": "db02b3c1d0f5cb4e97ec186bbc2463769739c36f53f5f1f8e52e729025b6bb75",
+      "sourceBlob": "b3099d373a31688a316dc7ca37f529b1cb8dd577",
+      "lfSha256": "20aa30ffc2fbc2520ecf28329ecaf5259b66d06209179f6d5830437d643410af"
+    },
+    {
+      "path": "tests/client/embedded-component-css.test.cjs",
+      "previousLfSha256": "923b01c3f558fb22d8f5d2f24f654b532c47c988cd1c857894184fd662e05164",
+      "sourceBlob": "4be3f2f2baf352aa235e2660fb0e773f7e438772",
+      "lfSha256": "ee08a0ea5e5efca123cd6ba4c9ce7cc47c972433bafeb614e23fc4d07dbd0646",
+      "reviewedAdaptation": {
+        "lfSha256": "03d483d72b9e91d221dc9c83f9682be527e36fcb48ebc944abc0afab43a15744",
+        "receipt": "docs/releases/agent-public-default-test-compatibility-20261211.json"
+      }
+    },
+    {
+      "path": "tests/client/harness-adapter.test.cjs",
+      "previousLfSha256": "470ff7e6984369b7e292ae626929ae802fa8eba1b0d70b040f7a66aa197f76dc",
+      "sourceBlob": "d1d676c6686d7059c02cdc8be09f9f3c1bfd03d8",
+      "lfSha256": "498872b0ae161725de54f26e76c8c5994a4a05e79a34990ed212d91ebeb0642d",
+      "reviewedAdaptation": {
+        "lfSha256": "58c168d149ca299fb14e45dfdf1901912aceec50103b04bda510db453b9476be",
+        "receipt": "docs/releases/agent-public-default-test-compatibility-20261211.json"
+      }
+    },
+    {
+      "path": "tests/client/official-tools.test.cjs",
+      "previousLfSha256": "4cb695d5cd70ee5ec90756a3be8d9f1ec1cc25d066684d228620fc0612ef6dcd",
+      "sourceBlob": "824a62e91031ebfa2cdd200b90088522035e8628",
+      "lfSha256": "98c8c9578def1f9344e4039403e96f7d51e0ebb0139bbd1bc039cd3d47617138"
+    },
+    {
+      "path": "tests/client/platform-client.test.cjs",
+      "previousLfSha256": "0cd57a917aca3d91c65f26cbc0297ed3e2c6f580b0e146d0c258cf0d3b85af6c",
+      "sourceBlob": "2da37b577ce4944db900803a98cf00096b88c498",
+      "lfSha256": "067b46a7da23965d306076eb83e2fbe05c55648cffa13da11ec0a7b5d64fae5a"
+    }
+  ],
+  "scope": "Fixed-source non-paper tests plus separately recorded candidate-specific fixture and compatibility adaptations. Original source hashes remain historical provenance.",
+  "testsNotYetPassed": false,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "onlineTouched": false,
+  "targetedRecheck": "docs/releases/agent-public-default-test-compatibility-20261211.json",
+  "fullRepositoryAndFinalImagesPending": true
+}

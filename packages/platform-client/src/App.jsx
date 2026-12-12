@@ -1,3 +1,10 @@
+import { PlatformAssistantProvider, AssistantToggle, AssistantWorkspace } from './PlatformAssistant.jsx';
+import {usePlatformLinks} from './PlatformLinks.jsx';
+import LearningInsightsPage from './LearningInsightsPage.jsx';
+import { createPracticeApiClient } from '../../platform-api-client/src/practice.mjs';
+import AgentDisclosure from './AgentDisclosure.jsx';
+import DesktopDownloadPage,{DesktopDownloadFooter} from './DesktopDownloadPage.jsx';
+import {apiLoadError} from './api-load-error.mjs';
 import {COMMUNITY_ENABLED,visiblePlatformRoute} from './community-availability.mjs';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
@@ -8,7 +15,7 @@ import { GameSharePage } from './GameSharePage.jsx';
 import { PlayerCore } from '@gamehub/player-core';
 import { demoUploads, demoWorks } from './demo.mjs';
 import pixelCoverAtlas from './assets/game-covers-pixel-v1-optimized.png';
-import avatarAtlas from './assets/avatar-atlas-pixel-v1.png';
+import AvatarView from './AvatarView.jsx';
 import GuessBaikeGame from './GuessBaikeGame.jsx';
 import { formatBytes, isUploadTerminalState, uploadDisplay } from './upload-display.mjs';
 import { UploadStatusNote, UploadTimeline } from './UploadStatus.jsx';
@@ -25,12 +32,15 @@ import CommunityParticipation from './CommunityParticipation.jsx';
 import DiscoverPage from './DiscoverPage.jsx';
 import LearningPage from './LearningPage.jsx';
 import {OfficialToolHost,ToolsPage} from './ToolsPage.jsx';
+import ChangeRadarAppPage from './ChangeRadarAppPage.jsx';
 import WorkLeaderboard from './WorkLeaderboard.jsx';
 import CompetitionDeveloperCenter from './CompetitionDeveloperCenter.jsx';
 import CreatorAiTaskPage from './CreatorAiTaskPage.jsx';
 import WorkEditPage from './WorkEditPage.jsx';
 import DevelopmentLogPage from './DevelopmentLogPage.jsx';
 import {DiscoveryCampaignAdmin,DiscoveryCampaignPage} from './DiscoveryCampaigns.jsx';
+import { BlogAdmin, BlogArticlePage, BlogIndexPage } from './BlogPages.jsx';
+import AgentAdmin from './AgentAdmin.jsx';
 import GrowthContentStudio from './GrowthContentStudio.jsx';
 import AuthorOutreachQueue from './AuthorOutreachQueue.jsx';
 import { AccountMenu, CreatorWorkspace, PlayerNavigation } from './PlatformNavigation.jsx';
@@ -42,6 +52,8 @@ import { resolveAuthClientKind } from './auth-client-kind.mjs';
 
 export { createBrowserHostAdapter };
 import { attributedWorkUrl, captureWorkAttribution, getWorkAttribution } from './analytics-attribution.mjs';
+import { enqueueAnalytics } from './analytics-delivery.mjs';
+import { bootstrapAccountSession } from './account-bootstrap.mjs';
 const decodeRouteValue = value => { try { return decodeURIComponent(value||''); } catch { return value||''; } };
 
 import { playerRuntimeOptions } from './player-runtime-options.mjs';
@@ -51,12 +63,15 @@ import MultiplayerRuleReviewQueue from './MultiplayerRuleReviewQueue.jsx';
 import { ContributionCenterPage, CreateContributionTaskForm, CreatorContributionTasks } from './ContributionCenter.jsx';
 import { I18nProvider, LanguageSwitch, useI18n } from './I18n.jsx';
 
+const PracticePage = React.lazy(() => import('./PracticePage.jsx'));
+
 const icons = {
   discover: '✦', library: '▣', social: '✣', creator: '◇', account: '○', search: '⌕', play: '▶', back: '←', upload: '↑', check: '✓', dot: '•', spark: '✦', settings: '⚙', close: '×', file: '▤', globe: '◎', pause: 'Ⅱ', stop: '■', refresh: '↻',
 };
 
 const hostIdentities = {
   browser: { id: 'browser', label: 'Web', short: 'WEB' },
+  'desktop-app': { id: 'desktop-app', label: 'Windows', short: 'WIN' },
   'mcp-app': { id: 'mcp-app', label: 'MCP App', short: 'MCP' },
   codex: { id: 'codex', label: 'Codex', short: 'CX' },
   cursor: { id: 'cursor', label: 'Cursor', short: 'CU' },
@@ -80,19 +95,29 @@ const analyticsIdentity = () => ({
 });
 const routeCategory = route => {
   const head = String(route || '').split('/').filter(Boolean)[0];
-  return ({ discover: 'discover', learn: 'learning', tools: 'tools', library: 'library', social: 'social', community: 'social', contribute: 'social', creator: 'creator', admin: 'admin', works: 'work', play: 'play', account: 'auth', install: 'settings', u: 'profile' })[head] ?? 'unknown';
+  return ({ discover: 'discover', blog: 'blog', learn: 'learning', tools: 'tools', apps: 'work', library: 'library', social: 'social', community: 'social', contribute: 'social', creator: 'creator', admin: 'admin', works: 'work', play: 'play', account: 'auth', install: 'settings', u: 'profile' })[head] ?? 'unknown';
 };
+function LegacyChangeRadarRedirect({go}){
+  useEffect(()=>{
+    const search=String(globalThis.location?.search||''),outer=new URLSearchParams(search.replace(/^\?/u,'')),embedded=outer.get('gh_route')||'',queryAt=embedded.indexOf('?');
+    const preserved=queryAt>=0?`?${embedded.slice(queryAt+1)}`:outer.has('gh_route')?'':search;
+    go(`/apps/change-radar${preserved}`);
+  },[go]);
+  return null;
+}
 const emitAnalytics = (api, hostKind, event, demo = false) => {
   if (demo || !api?.trackAnalytics) return;
   const identity = analyticsIdentity();
   if (!identity.anonymousId || !identity.sessionId) return;
   const attribution = event.workId ? getWorkAttribution(event.workId) : {};
-  api.trackAnalytics([{ ...identity, hostKind: hostKind || 'unknown', occurredAt: new Date().toISOString(), ...attribution, ...event }]).catch(() => {});
+  void enqueueAnalytics(api, [{ ...identity, hostKind: hostKind || 'unknown', occurredAt: new Date().toISOString(), ...attribution, ...event }]);
 };
 
 function resolveHostIdentity(capabilities = {}) {
   const id = String(capabilities.host || 'browser').toLowerCase();
-  return hostIdentities[id] ?? { id, label: capabilities.host || 'Agent', short: id.slice(0, 3).toUpperCase() };
+  const version = String(capabilities.hostVersion || '1');
+  return hostIdentities[id] ? { ...hostIdentities[id], version }
+    : { id, version, label: capabilities.host || 'Agent', short: id.slice(0, 3).toUpperCase() };
 }
 
 function useRoute(mode) {
@@ -144,27 +169,20 @@ function ImageIcon() {
   return <svg className="gamehub-action-icon" viewBox="0 0 16 16" aria-hidden="true" shapeRendering="crispEdges"><path fill="currentColor" d="M1 2h14v12H1zm2 2v7l3-3 2 2 2-3 3 4V4z"/><path fill="var(--gh-raised)" d="M10 5h2v2h-2z"/></svg>;
 }
 
-function useReducedMotion() {
-  const [reduced, setReduced] = useState(() => globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false);
-  useEffect(() => { const query = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)'); if (!query) return undefined; const change = event => setReduced(event.matches); query.addEventListener?.('change', change); return () => query.removeEventListener?.('change', change); }, []);
-  return reduced;
-}
-
-function AvatarView({ avatar, api, alt = '', className = '' }) {
-  const reducedMotion = useReducedMotion();
-  if (avatar?.kind === 'upload') return <img className={`avatar-image ${className}`} src={avatar.previewUrl || api?.avatarUrl?.(avatar, reducedMotion && avatar.staticUrl ? 'static' : 'animated')} alt={alt}/>;
-  return <span className={`avatar-sprite avatar-sprite--${avatar?.presetKey || 'cat'} ${className}`} style={{ backgroundImage: `url(${avatarAtlas})` }} role={alt ? 'img' : undefined} aria-label={alt || undefined}/>;
-}
-
-function Header({ route, go, themeMode, setThemeMode, canChangeTheme, hostIdentity, accountProfile, accountStatus, api }) {
+function Header({ route, go, themeMode, setThemeMode, canChangeTheme, hostIdentity, accountProfile, accountStatus, api, chrome }) {
   const { t } = useI18n();
   const creator = route === '/creator' || route.startsWith('/creator/');
-  return <header className="header">
+  const player = /^\/(play|s)\//u.test(route);
+  const Leading = chrome?.Leading, Actions = chrome?.Actions;
+  return <header className={`header${chrome ? ' header--desktop' : ''}`}>
+    {Leading && <Leading themeMode={themeMode}/>}
     <button className="brand-button" onClick={() => go('/discover')}><Logo /></button>
-    {creator ? <span className="header__workspace-label">{t('navigation.creatorSpace')}</span> : <PlayerNavigation route={route} go={go}/>}
+    {creator ? <span className="header__workspace-label">{t('navigation.creatorSpace')}</span> : player && chrome ? <span className="desktop-drag-space"/> : <PlayerNavigation route={route} go={go}/>}
+    {chrome && <span className="desktop-title-grip" aria-hidden="true"/>}
     <div className="header__tools">
-      <button className="header-agent-cta" aria-current={route === '/install' ? 'page' : undefined} onClick={() => go('/install')}>{t('navigation.addAgent')}</button>
-      <div className="host-chip" aria-label={t('navigation.hostCurrent',{host:hostIdentity.label})} title={t('navigation.hostTheme',{host:hostIdentity.label})}><span className="host-mark" aria-hidden="true">{hostIdentity.short}</span><span>{hostIdentity.label}</span></div>
+      <AssistantToggle/>
+      {Actions ? <Actions go={go} route={route}/> : <>{hostIdentity.id==='browser'&&<button className="header-desktop-cta" aria-current={route==='/download'?'page':undefined} onClick={()=>go('/download')}>{t('navigation.downloadDesktop')}</button>}<button className="header-agent-cta" aria-current={route === '/install' ? 'page' : undefined} onClick={() => go('/install')}>{t('navigation.addAgent')}</button>
+      <div className="host-chip" aria-label={t('navigation.hostCurrent',{host:hostIdentity.label})} title={t('navigation.hostTheme',{host:hostIdentity.label})}><span className="host-mark" aria-hidden="true">{hostIdentity.short}</span><span>{hostIdentity.label}</span></div></>}
       <LanguageSwitch />
       <button className="icon-button" disabled={!canChangeTheme} onClick={() => setThemeMode(themeMode === 'dark' ? 'light' : themeMode === 'light' ? 'high-contrast' : 'dark')} aria-label={t(canChangeTheme?'navigation.themeSwitch':'navigation.themeFollowing',{theme:themeMode})} title={canChangeTheme?t('navigation.switchTheme'):t('navigation.hostTheme',{host:hostIdentity.label})}>{themeMode === 'light' ? '☼' : themeMode === 'high-contrast' ? '◐' : '☾'}</button>
       <AccountMenu route={route} go={go} profile={accountProfile} status={accountStatus} avatar={<AvatarView avatar={accountProfile?.avatar} api={api} alt=""/>}/>
@@ -185,6 +203,7 @@ const workHasWebRelease = work => work.id === GUESS_BAIKE_WORK_ID || work.target
 const workHasWindowsRelease = work => work.targets?.some(target => target.targetKey === 'windows-x64' && target.currentReleaseId);
 const workActionPath = work => workHasWebRelease(work) ? `/play/${work.id}` : `/works/${work.id}`;
 const workPlatformLabel = (work,t) => workHasWebRelease(work) ? 'Web' : workHasWindowsRelease(work) ? 'Windows' : t('discover.details');
+
 
 function WorkCard({ work, go, featured = false }) {
   const { t, number } = useI18n();
@@ -269,7 +288,7 @@ function DetailPage({ workId, api, host, hostKind, demo, go, accountProfile, boa
   const [timeline,setTimeline]=useState([]);
   const [library, setLibrary] = useState(null); const [libraryBusy, setLibraryBusy] = useState(false);
   const [reporting, setReporting] = useState(false); const [feedbackOpen, setFeedbackOpen] = useState(false); const [claimOpen, setClaimOpen] = useState(false); const [shareOpen,setShareOpen]=useState(false); const [claim, setClaim] = useState(null); const [nativeBusy, setNativeBusy] = useState(false); const [nativeMessage, setNativeMessage] = useState(''); const [nativeDownload, setNativeDownload] = useState({ phase: 'idle', percent: 0 });
-  useEffect(() => { let live = true; (async () => { try { const data = demo ? demoWorks.find(w => w.id === workId) : (await api.getWork(workId)).data; if (live) setState(data ? { status: 'ready', data } : { status: 'missing' }); } catch { if (live) setState({ status: 'error' }); } })(); return () => { live = false; }; }, [workId, demo]);
+  useEffect(() => { let live = true; (async () => { try { const data = demo ? demoWorks.find(w => w.id === workId) : (await api.getWork(workId)).data; if (live) setState(data ? { status: 'ready', data } : { status: 'missing' }); } catch (error) { if (live) setState({ status: 'error', error }); } })(); return () => { live = false; }; }, [workId, demo, api]);
   useEffect(() => { let live = true; if (demo) { setLibrary({ savedAt: null }); return undefined; } api.getLibraryState(workId).then(({ data }) => { if (live) setLibrary(data); }).catch(() => {}); return () => { live = false; }; }, [workId, demo, api]);
   useEffect(() => { let live=true; if(demo){setClaim({workId,ingestionMethod:'zip_upload',attributionKind:'community_catalog',eligible:true,status:'unclaimed'});return undefined;} api.getPublicProjectClaim(workId).then(({data})=>{if(live)setClaim(data);}).catch(()=>{if(live)setClaim(null);}); return()=>{live=false;}; },[workId,demo,api]);
   useEffect(()=>{let live=true;(demo?Promise.resolve({data:[]}):api.listWorkRemixes(workId)).then(({data})=>{if(live)setRemixes(data);}).catch(()=>{if(live)setRemixes([]);});return()=>{live=false;};},[workId,demo,api]);
@@ -290,7 +309,7 @@ function DetailPage({ workId, api, host, hostKind, demo, go, accountProfile, boa
     return () => { live = false; };
   }, [state.status, state.data, host]);
   if (state.status === 'loading') return <main className="page"><LoadingCards /></main>;
-  if (state.status !== 'ready') return <main className="page"><StatePanel title={t(state.status === 'missing' ? 'detail.missing' : 'detail.openFailed')} body={t('detail.otherWorks')} action={t('common.backDiscover')} onAction={() => go('/discover')} /></main>;
+  if (state.status !== 'ready') return <main className="page"><StatePanel title={t(state.status === 'missing' ? 'detail.missing' : 'detail.openFailed')} body={apiLoadError(state.error,t('detail.otherWorks'))} action={t('common.backDiscover')} onAction={() => go('/discover')} /></main>;
   const work = state.data; const builtIn = work.id === GUESS_BAIKE_WORK_ID; const web = builtIn ? { currentReleaseId: '' } : work.targets.find(x => x.targetKey === 'web' && x.currentReleaseId); const windows = builtIn ? null : work.targets.find(x => x.targetKey === 'windows-x64' && x.currentReleaseId);
   const managedWindows = Boolean(host?.desktop?.prepareRelease && host?.desktop?.launchRelease);
   const windowsDownloadUrl = windows ? api.releaseDownloadUrl(work.id, windows.currentReleaseId) : null;
@@ -386,7 +405,7 @@ function PlayerPage({ workId, releaseId, initialShareCode, challengeCode, initia
   }, [api, hostKind, workId, releaseId, demo]);
   useEffect(()=>{const changed=()=>setFullscreen(document.fullscreenElement===stage.current);document.addEventListener('fullscreenchange',changed);return()=>document.removeEventListener('fullscreenchange',changed);},[]);
   useEffect(()=>{if(!menuOpen)return undefined;const close=event=>{if(event.type==='keydown'&&event.key==='Escape')setMenuOpen(false);else if(event.type==='pointerdown'&&!menu.current?.contains(event.target))setMenuOpen(false);};document.addEventListener('keydown',close);document.addEventListener('pointerdown',close);return()=>{document.removeEventListener('keydown',close);document.removeEventListener('pointerdown',close);};},[menuOpen]);
-  useEffect(() => { setSaveStatus(null); setSaveController(null); setLaunchError(''); if (builtIn) { setState('running'); if(!demo)api.getWork(workId).then(({data})=>setWork(data)).catch(()=>{}); return undefined; } core.current = new PlayerCore({ ...playerRuntimeOptions({ host, pageHostname: location.hostname, development: import.meta.env?.DEV === true, defaultRuntimeDomain: import.meta.env?.VITE_RUNTIME_DOMAIN }), createBridge: context => createWebGameHost({ ...context,apiClient: api,workId,initialRoomId,initialShareCode,exportFile:(file,options)=>promptFileExport(host,file,{...options,t:tRef.current}),onCloudSaveStatus: setSaveStatus,
+  useEffect(() => { setSaveStatus(null); setSaveController(null); setLaunchError(''); if (builtIn) { setState('running'); if(!demo)api.getWork(workId).then(({data})=>setWork(data)).catch(()=>{}); return undefined; } core.current = new PlayerCore({ ...playerRuntimeOptions({ host, pageHostname: location.hostname, development: import.meta.env?.DEV === true, defaultRuntimeDomain: import.meta.env?.VITE_RUNTIME_DOMAIN }), createBridge: context => createWebGameHost({ ...context,sessionFactory:host.multiplayerSessionFactory,apiClient: api,workId,initialRoomId,initialShareCode,exportFile:(file,options)=>promptFileExport(host,file,{...options,t:tRef.current}),onCloudSaveStatus: setSaveStatus,
     saveCache:host.saveCache,saveOrigin:host.saveOrigin??location.origin,onLocalSaveController:setSaveController,
     getSaveOwner:async()=>{const tokens=await host.account?.getTokens?.();if(tokens){if(!tokens.profile?.id)throw Object.assign(new Error(tRef.current('player.authRequired')),{code:'AUTH_REQUIRED'});return 'user:'+tokens.profile.id;}return 'anonymous:'+await host.saveCache.anonymousId();},
     getAccountIdentity: async () => {
@@ -467,6 +486,16 @@ function AccountPage({ api, host, demo, go, themeMode, setThemeMode, canChangeTh
     const next = demo ? demoAccountProfile : (await api.getProfile()).data;
     commitProfile(next); setDisplayName(next.displayName); setPhase('settings');
   };
+  const cancelGitHubLogin = () => {
+    void Promise.resolve(host.account?.cancelLogin?.()).catch(() => {});
+    setPhase('email'); setGithubChallenge(null); setError('');
+  };
+  useEffect(() => () => { void Promise.resolve(host.account?.cancelLogin?.()).catch(() => {}); }, [host]);
+  const reopenGitHub = event => {
+    if (!host.navigation?.openExternal) return;
+    event.preventDefault();
+    void host.navigation.openExternal(githubChallenge.authorizeUrl).catch(caught => setError(caught.message || t('account.error.githubWeb')));
+  };
   useEffect(() => {
     if (phase !== 'github-web' || !githubChallenge?.challengeId) return undefined;
     let active = true; let timer;
@@ -513,6 +542,7 @@ function AccountPage({ api, host, demo, go, themeMode, setThemeMode, canChangeTh
       else if (authWindow && data.authorizeUrl) { authWindow.location.replace(data.authorizeUrl); authWindow.opener = null; }
     } catch (caught) {
       authWindow?.close();
+      cancelGitHubLogin();
       setError(caught.message || t('account.error.githubWeb'));
     } finally { setBusy(false); }
   };
@@ -638,7 +668,7 @@ function AccountPage({ api, host, demo, go, themeMode, setThemeMode, canChangeTh
   const title = t(phase === 'code' ? 'account.codeTitle' : phase === 'github-web' ? 'account.githubWaitTitle' : phase === 'github-device' ? 'account.githubConnectTitle' : 'account.signInTitle');
   const description = phase === 'code' ? t('account.codeSent',{email}) : t(phase === 'github-web' ? 'account.githubWaitLead' : phase === 'github-device' ? 'account.githubDeviceLead' : 'account.signInLead');
 
-  return <main className="page narrow-page"><section className="account-card"><div className="account-art"><Logo /><h1>{t('account.heroLine1')}<br/>{t('account.heroLine2')}</h1><p>{t('account.heroLead')}</p></div><form className="account-form" onSubmit={submit}><span className="kicker">MOOYU.FUN ACCOUNT</span><h2>{title}</h2><p>{description}</p>{phase === 'github-web' ? <><div className="github-device github-web-waiting"><span>SECURE REDIRECT</span><strong>···</strong><small>{t(demo?'account.demoRedirect':'account.completeGithub')}</small></div>{error && <p className="form-error" role="alert">{error}</p>}{githubChallenge?.authorizeUrl && <a className="button button--primary github-open" href={githubChallenge.authorizeUrl} target="_blank" rel="noopener noreferrer"><span>{t('account.reopenGithub')}</span></a>}<button type="button" className="text-button" onClick={startGitHubDevice}>{t('account.useDeviceCode')}</button><button type="button" className="text-button" onClick={() => { setPhase('email'); setGithubChallenge(null); setError(''); }}>{t('account.otherMethod')}</button></> : phase === 'github-device' ? <><div className="github-device"><span>ONE-TIME CODE</span><strong>{githubChallenge?.userCode}</strong><small>{t('account.deviceHint')}</small></div>{error && <p className="form-error" role="alert">{error}</p>}<a className="button button--primary github-open" href={githubChallenge?.verificationUri} target="_blank" rel="noopener noreferrer"><span>{t('account.continueGithub')}</span></a><Button type="button" kind="secondary" disabled={busy} onClick={pollGitHubDevice}>{t(busy?'account.checking':'account.authorized')}</Button><button type="button" className="text-button" onClick={() => { setPhase('email'); setGithubChallenge(null); setError(''); }}>{t('account.otherMethod')}</button></> : <>{phase === 'email' && <><Button type="button" kind="github" className="github-login" icon={<GitHubLogo />} disabled={busy} onClick={startGitHub}>{t('account.githubLogin')}</Button><div className="login-divider"><span>{t('account.orEmail')}</span></div></>}<label>{t(phase === 'code' ? 'account.codeLabel' : 'account.emailLabel')}<input required disabled={busy} value={phase === 'code' ? code : email} onChange={event => phase === 'code' ? setCode(event.target.value.replace(/\D/g, '').slice(0, 6)) : setEmail(event.target.value)} inputMode={phase === 'code' ? 'numeric' : 'email'} maxLength={phase === 'code' ? 6 : undefined} placeholder={phase === 'code' ? '000000' : 'you@example.com'} /></label>{error && <p className="form-error" role="alert">{error}</p>}<Button type="submit" disabled={busy || (phase === 'code' && code.length !== 6)}>{t(busy?'account.wait':phase === 'code'?'account.verify':'account.sendCode')}</Button>{phase === 'code' && <button type="button" className="text-button" onClick={() => { setPhase('email'); setCode(''); setError(''); }}>{t('account.otherEmail')}</button>}{persistence && <small className="credential-note">{persistence}</small>}</>}</form></section></main>;
+  return <main className="page narrow-page"><section className="account-card"><div className="account-art"><Logo /><h1>{t('account.heroLine1')}<br/>{t('account.heroLine2')}</h1><p>{t('account.heroLead')}</p></div><form className="account-form" onSubmit={submit}><span className="kicker">MOOYU.FUN ACCOUNT</span><h2>{title}</h2><p>{description}</p>{phase === 'github-web' ? <><div className="github-device github-web-waiting"><span>SECURE REDIRECT</span><strong>···</strong><small>{t(demo?'account.demoRedirect':'account.completeGithub')}</small></div>{error && <p className="form-error" role="alert">{error}</p>}{githubChallenge?.authorizeUrl && <a className="button button--primary github-open" href={githubChallenge.authorizeUrl} onClick={reopenGitHub} target="_blank" rel="noopener noreferrer"><span>{t('account.reopenGithub')}</span></a>}{host.account?.githubDeviceAvailable !== false && <button type="button" className="text-button" onClick={startGitHubDevice}>{t('account.useDeviceCode')}</button>}<button type="button" className="text-button" onClick={cancelGitHubLogin}>{t('account.otherMethod')}</button></> : phase === 'github-device' ? <><div className="github-device"><span>ONE-TIME CODE</span><strong>{githubChallenge?.userCode}</strong><small>{t('account.deviceHint')}</small></div>{error && <p className="form-error" role="alert">{error}</p>}<a className="button button--primary github-open" href={githubChallenge?.verificationUri} target="_blank" rel="noopener noreferrer"><span>{t('account.continueGithub')}</span></a><Button type="button" kind="secondary" disabled={busy} onClick={pollGitHubDevice}>{t(busy?'account.checking':'account.authorized')}</Button><button type="button" className="text-button" onClick={cancelGitHubLogin}>{t('account.otherMethod')}</button></> : <>{phase === 'email' && <><Button type="button" kind="github" className="github-login" icon={<GitHubLogo />} disabled={busy} onClick={startGitHub}>{t('account.githubLogin')}</Button><div className="login-divider"><span>{t('account.orEmail')}</span></div></>}<label>{t(phase === 'code' ? 'account.codeLabel' : 'account.emailLabel')}<input required disabled={busy} value={phase === 'code' ? code : email} onChange={event => phase === 'code' ? setCode(event.target.value.replace(/\D/g, '').slice(0, 6)) : setEmail(event.target.value)} inputMode={phase === 'code' ? 'numeric' : 'email'} maxLength={phase === 'code' ? 6 : undefined} placeholder={phase === 'code' ? '000000' : 'you@example.com'} /></label>{error && <p className="form-error" role="alert">{error}</p>}<Button type="submit" disabled={busy || (phase === 'code' && code.length !== 6)}>{t(busy?'account.wait':phase === 'code'?'account.verify':'account.sendCode')}</Button>{phase === 'code' && <button type="button" className="text-button" onClick={() => { setPhase('email'); setCode(''); setError(''); }}>{t('account.otherEmail')}</button>}{persistence && <small className="credential-note">{persistence}</small>}</>}</form></section></main>;
 }
 
 function CreatorInsights({ state, days, onDays }) {
@@ -662,6 +692,7 @@ const feedbackCategoryLabels = { bug: 'creator.feedback.category.bug', idea: 'cr
 const feedbackStatusLabels = { new: 'creator.feedback.status.new', reviewed: 'creator.feedback.status.reviewed', archived: 'creator.feedback.status.archived', issue_drafted: 'creator.feedback.status.issueDrafted', issue_linked: 'creator.feedback.status.issueLinked', resolved: 'creator.feedback.status.resolved' };
 
 function CreatorFeedbackInbox({ state, api, demo, onReload, go }) {
+  const links=usePlatformLinks();
   const {t,date}=useI18n();
   const [busy, setBusy] = useState(''); const [message, setMessage] = useState(''); const [linking, setLinking] = useState(''); const [issueUrl, setIssueUrl] = useState('');
   const transition = async (item, action, extra = {}) => {
@@ -671,11 +702,11 @@ function CreatorFeedbackInbox({ state, api, demo, onReload, go }) {
     finally { setBusy(''); }
   };
   const draftIssue = async item => {
-    const popup = globalThis.open?.('', '_blank'); if (popup) popup.opener = null; setBusy(`${item.id}:draft`); setMessage('');
+    const popup = links ? null : globalThis.open?.('', '_blank'); if (popup) popup.opener = null; setBusy(`${item.id}:draft`); setMessage('');
     try {
       const draft = demo ? { createUrl: item.repositoryUrl ? `${item.repositoryUrl}/issues/new` : null, markdown: `# [玩家反馈] ${item.summary}\n\n${item.details}` } : (await api.createCreatorFeedbackIssueDraft(item.id)).data;
       if (draft.createUrl) {
-        if (popup) popup.location.href = draft.createUrl; else globalThis.open?.(draft.createUrl, '_blank', 'noopener,noreferrer');
+        if(links)await links.openExternal(draft.createUrl); else if (popup) popup.location.href = draft.createUrl; else globalThis.open?.(draft.createUrl, '_blank', 'noopener,noreferrer');
         setMessage(t('creator.feedback.githubOpened'));
       } else {
         popup?.close?.();
@@ -832,7 +863,8 @@ const githubStaticSignalLabels = {
 };
 
 function GitHubImportPage({ api, demo, go, accountProfile, embedded = false }) {
-  const {t}=useI18n();
+  const {t,locale}=useI18n();
+  const [authorizationNotice,setAuthorizationNotice]=useState(false);
   const [state, setState] = useState({ status: 'loading', connections: [], repositories: [], preview: null });
   const [selectedConnection, setSelectedConnection] = useState('');
   const [selectedRepository, setSelectedRepository] = useState('');
@@ -873,6 +905,7 @@ function GitHubImportPage({ api, demo, go, accountProfile, embedded = false }) {
     const installWindow = embedded ? globalThis.open?.('about:blank', 'gamehub-github-install', 'popup,width=900,height=820') : null;
     try {
       const result = (await api.startGitHubSourceInstall()).data;
+      if(result.externalOpened){installWindow?.close();setAuthorizationNotice(true);setBusy('');return;}
       const stateToken = new URL(result.installUrl).searchParams.get('state');
       if (stateToken) globalThis.sessionStorage?.setItem('gamehub.github-app-state', stateToken);
       if (installWindow) { installWindow.location.replace(result.installUrl); installWindow.opener = null; }
@@ -914,6 +947,7 @@ function GitHubImportPage({ api, demo, go, accountProfile, embedded = false }) {
   const repositoryUrl = state.preview ? `https://github.com/${encodeURIComponent(state.preview.repository.owner)}/${encodeURIComponent(state.preview.repository.name)}` : '';
   return <main className="page github-import-page">
     <button className="back-link" onClick={() => go('/creator')}>{icons.back} {t('creator.backWorks')}</button>
+    {authorizationNotice&&<div className="friendly-note" role="status"><p>{locale==='en'?'Complete GitHub authorization in your browser using the same Mooyu account, then refresh connections here.':'请在浏览器用同一墨鱼账号完成 GitHub 授权，然后在这里刷新连接。'}</p><Button kind="secondary" onClick={loadConnections}>{locale==='en'?'Refresh connections':'刷新连接'}</Button></div>}
     <div className="section-heading"><div><span className="kicker">READ-ONLY SOURCE IMPORT</span><h1>{t('creator.github.title')}</h1><p>{t('creator.github.lead')}</p></div><Button kind="github" icon={<GitHubLogo/>} onClick={install} disabled={!!busy}>{t(busy === 'install' ? 'creator.github.redirecting' : 'creator.github.connect')}</Button></div>
     <aside className="github-import-notice"><strong>{t('creator.github.noticeTitle')}</strong><p>{t('creator.github.noticeBody')}</p></aside>
     {error && <p className="form-error" role="alert">{error}</p>}
@@ -1209,10 +1243,19 @@ function DemoUploadPage({ workId, go }) {
   const display = uploadDisplay(upload,{t});
   const choose = e => { const next = e.target.files[0]; if (next) { setFile(next); setUpload({ ...upload, state: 'created', publicationOutcome: 'pending', fileName: next.name, declaredBytes: String(next.size), actualBytes: null }); setProgress(0); } };
   const start = () => { setUpload(u => ({ ...u, state: 'receiving' })); let value = 0; const timer = setInterval(() => { value += 10; setProgress(value); if (value >= 100) { clearInterval(timer); setUpload(u => ({ ...u, state: 'validating', actualBytes: u.declaredBytes })); } }, 90); };
-  return <main className="page upload-page"><div className="upload-heading"><button className="back-link" onClick={() => go('/creator')}>{icons.back} {t('creator.backWorks')}</button><span className="kicker">NEW RELEASE</span><h1>{t('creator.upload.webTitle')}</h1><p>{t('creator.upload.demoLead')}</p></div><div className="upload-layout"><section className="panel upload-form"><label className="file-drop"><input type="file" accept=".zip,application/zip" onChange={choose}/><span className="file-icon">{icons.file}</span><strong>{file?.name ?? upload.fileName ?? t('creator.upload.chooseWeb')}</strong><small>{file ? `${(file.size / 1048576).toFixed(1)} MB` : t('creator.upload.demoLimit')}</small><em>{t(file ? 'creator.upload.chooseAgain' : 'creator.upload.browse')}</em></label><div className="form-grid"><label>{t('creator.upload.releaseLabel')}<input defaultValue="1.4.0"/></label><label>{t('creator.upload.target')}<select defaultValue="web"><option value="web">{t('creator.upload.webSidebar')}</option></select></label></div><label className="check-row"><input type="checkbox" defaultChecked/><span><strong>{t('creator.upload.autoPublish')}</strong><small>{t('creator.upload.keepCurrent')}</small></span></label>{upload.state === 'created' && <Button icon={icons.upload} onClick={start}>{t('creator.upload.start')}</Button>}{upload.state === 'receiving' && <div className="byte-progress"><div><span>{t('creator.upload.uploading')}</span><strong>{progress}%</strong></div><progress value={progress} max="100"/><button>{t('creator.cancel')}</button></div>}{!['created','receiving'].includes(display.state) && <UploadStatusNote display={display}/>}</section><UploadTimeline display={display}/></div></main>;
+  return <main className="page upload-page upload-page--web"><div className="upload-heading"><button className="back-link" onClick={() => go('/creator')}>{icons.back} {t('creator.backWorks')}</button><span className="kicker">NEW RELEASE</span><h1>{t('creator.upload.webTitle')}</h1><p>{t('creator.upload.demoLead')}</p></div><div className="upload-layout"><section className="panel upload-form"><ReleaseTargetPicker value="web" disabled/><label className="release-version-field">{t('creator.upload.releaseLabel')}<input defaultValue="1.4.0"/></label><label className="file-drop"><input type="file" accept=".zip,application/zip" onChange={choose}/><span className="file-icon">{icons.file}</span><strong>{file?.name ?? upload.fileName ?? t('creator.upload.chooseWeb')}</strong><small>{file ? `${(file.size / 1048576).toFixed(1)} MB` : t('creator.upload.demoLimit')}</small><em>{t(file ? 'creator.upload.chooseAgain' : 'creator.upload.browse')}</em></label><label className="check-row"><input type="checkbox" defaultChecked/><span><strong>{t('creator.upload.autoPublish')}</strong><small>{t('creator.upload.keepCurrent')}</small></span></label>{upload.state === 'created' && <Button icon={icons.upload} onClick={start}>{t('creator.upload.start')}</Button>}{upload.state === 'receiving' && <div className="byte-progress"><div><span>{t('creator.upload.uploading')}</span><strong>{progress}%</strong></div><progress value={progress} max="100"/><button>{t('creator.cancel')}</button></div>}{!['created','receiving'].includes(display.state) && <UploadStatusNote display={display}/>}</section><UploadTimeline display={display}/></div></main>;
 }
 
 const sha256 = async file => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', await file.arrayBuffer())), value => value.toString(16).padStart(2, '0')).join('');
+
+function ReleaseTargetPicker({ value, disabled = false, onChange = () => {} }) {
+  const { t } = useI18n();
+  const targets = [
+    { key: 'web', mark: 'WEB', label: t('creator.upload.webSidebar'), hint: t('creator.upload.webTargetHint') },
+    { key: 'windows-x64', mark: 'EXE', label: t('creator.upload.windowsStandalone'), hint: t('creator.upload.windowsTargetHint') },
+  ];
+  return <fieldset className="release-target-picker" disabled={disabled}><legend>{t('creator.upload.target')}</legend><div>{targets.map(target => <label className={value === target.key ? 'is-active' : ''} key={target.key}><input type="radio" name="release-target" value={target.key} checked={value === target.key} onChange={() => onChange(target.key)}/><b>{target.mark}</b><span><strong>{target.label}</strong><small>{target.hint}</small></span><em aria-hidden="true">{value === target.key ? '✓' : ''}</em></label>)}</div></fieldset>;
+}
 
 function LiveUploadPage({ workId, api, go }) {
   const {t}=useI18n();
@@ -1239,6 +1282,7 @@ function LiveUploadPage({ workId, api, go }) {
     return stop;
   }, [workId, api, t]);
   const choose = event => { const next = event.target.files?.[0] ?? null; setFile(next); setProgress(0); setError(''); setUpload(current => current && ['created', 'receiving'].includes(current.state) ? current : null); setPhase('select'); };
+  const selectTarget = value => { setTargetKey(value); setFile(null); setUpload(null); setProgress(0); setError(''); };
   const start = async () => {
     if (!file || phase !== 'select') return;
     controller.current = new AbortController(); const signal = controller.current.signal; setError('');
@@ -1260,7 +1304,22 @@ function LiveUploadPage({ workId, api, go }) {
   };
   const display = uploadDisplay(upload, { phase,t });
   const displayedBytes = upload?.actualBytes ?? file?.size ?? upload?.declaredBytes;
-  return <main className="page upload-page"><div className="upload-heading"><button className="back-link" onClick={() => go('/creator')}>{icons.back} {t('creator.backWorks')}</button><span className="kicker">NEW RELEASE</span><h1>{t('creator.upload.title',{target:targetKey === 'web' ? 'Web' : 'Windows'})}</h1><p>{t(targetKey === 'web' ? 'creator.upload.webLead' : 'creator.upload.windowsLead')}</p></div><div className="upload-layout"><section className="panel upload-form"><label className="file-drop"><input type="file" accept={targetKey === 'web' ? '.zip,application/zip' : '.exe,application/vnd.microsoft.portable-executable,application/octet-stream'} disabled={!['select','error'].includes(phase)} onChange={choose}/><span className="file-icon">{icons.file}</span><strong>{file?.name ?? upload?.fileName ?? t(targetKey === 'web'?'creator.upload.chooseWeb':'creator.upload.chooseExe')}</strong><small>{displayedBytes !== undefined && displayedBytes !== null ? formatBytes(displayedBytes) : t(targetKey === 'web' ? 'creator.upload.webLimit' : 'creator.upload.exeLimit')}</small><em>{t(file ? 'creator.upload.chooseAgain' : 'creator.upload.browse')}</em></label><div className="form-grid"><label>{t('creator.upload.releaseLabel')}<input value={releaseLabel} disabled={phase !== 'select'} onChange={event => setReleaseLabel(event.target.value.slice(0,64))}/></label><label>{t('creator.upload.target')}<select value={targetKey} disabled={phase !== 'select'} onChange={event => { setTargetKey(event.target.value); setFile(null); setUpload(null); setProgress(0); setError(''); }}><option value="web">{t('creator.upload.webSidebar')}</option><option value="windows-x64">{t('creator.upload.windowsStandalone')}</option></select></label></div><label className="check-row"><input type="checkbox" defaultChecked disabled/><span><strong>{t('creator.upload.autoPublish')}</strong><small>{t('creator.upload.keepCurrent')}</small></span></label>{phase === 'select' && <Button icon={icons.upload} disabled={!file || !releaseLabel} onClick={start}>{t('creator.upload.start')}</Button>}{phase === 'hashing' && <div className="processing-note"><span className="spinner"/><div><strong>{t('creator.upload.hashing')}</strong><p>{t('creator.upload.hashingBody')}</p></div></div>}{phase === 'receiving' && <div className="byte-progress"><div><span>{t('creator.upload.uploading')}</span><strong>{progress}%</strong></div><progress value={progress} max="100"/><button onClick={() => controller.current?.abort()}>{t('creator.upload.cancelTransfer')}</button></div>}{['processing','done'].includes(phase) && <UploadStatusNote display={display}/>}{error && <div className="form-error" role="alert">{error}<button onClick={() => setPhase('select')}>{t('creator.upload.chooseAgain')}</button></div>}</section><UploadTimeline display={display}/></div></main>;
+  const nativeTarget = targetKey === 'windows-x64';
+  return <main className={`page upload-page ${nativeTarget ? 'upload-page--native' : 'upload-page--web'}`}>
+    <div className="upload-heading"><button className="back-link" onClick={() => go('/creator')}>{icons.back} {t('creator.backWorks')}</button><span className="kicker">NEW RELEASE</span><h1>{t('creator.upload.title',{target:nativeTarget ? 'Windows' : 'Web'})}</h1><p>{t(nativeTarget ? 'creator.upload.windowsLead' : 'creator.upload.webLead')}</p></div>
+    <div className="upload-layout"><section className="panel upload-form">
+      <ReleaseTargetPicker value={targetKey} disabled={phase !== 'select'} onChange={selectTarget}/>
+      <label className="release-version-field">{t('creator.upload.releaseLabel')}<input value={releaseLabel} disabled={phase !== 'select'} onChange={event => setReleaseLabel(event.target.value.slice(0,64))}/></label>
+      {nativeTarget && <aside className="native-package-note"><b>EXE</b><span><strong>{t('creator.upload.windowsTrustTitle')}</strong><small>{t('creator.upload.windowsTrustBody')}</small></span></aside>}
+      <label className="file-drop"><input type="file" accept={nativeTarget ? '.exe,application/vnd.microsoft.portable-executable,application/octet-stream' : '.zip,application/zip'} disabled={!['select','error'].includes(phase)} onChange={choose}/><span className="file-icon">{nativeTarget ? 'EXE' : icons.file}</span><strong>{file?.name ?? upload?.fileName ?? t(nativeTarget ? 'creator.upload.chooseExe' : 'creator.upload.chooseWeb')}</strong><small>{displayedBytes !== undefined && displayedBytes !== null ? formatBytes(displayedBytes) : t(nativeTarget ? 'creator.upload.exeLimit' : 'creator.upload.webLimit')}</small><em>{t(file ? 'creator.upload.chooseAgain' : 'creator.upload.browse')}</em></label>
+      <label className="check-row"><input type="checkbox" defaultChecked disabled/><span><strong>{t('creator.upload.autoPublish')}</strong><small>{t('creator.upload.keepCurrent')}</small></span></label>
+      {phase === 'select' && <Button icon={icons.upload} disabled={!file || !releaseLabel} onClick={start}>{t('creator.upload.start')}</Button>}
+      {phase === 'hashing' && <div className="processing-note"><span className="spinner"/><div><strong>{t('creator.upload.hashing')}</strong><p>{t('creator.upload.hashingBody')}</p></div></div>}
+      {phase === 'receiving' && <div className="byte-progress"><div><span>{t('creator.upload.uploading')}</span><strong>{progress}%</strong></div><progress value={progress} max="100"/><button onClick={() => controller.current?.abort()}>{t('creator.upload.cancelTransfer')}</button></div>}
+      {['processing','done'].includes(phase) && <UploadStatusNote display={display}/>}
+      {error && <div className="form-error" role="alert">{error}<button onClick={() => setPhase('select')}>{t('creator.upload.chooseAgain')}</button></div>}
+    </section><UploadTimeline display={display}/></div>
+  </main>;
 }
 
 function UploadPage(props) { return props.demo ? <DemoUploadPage {...props}/> : <LiveUploadPage {...props}/>; }
@@ -1268,9 +1327,9 @@ function UploadPage(props) { return props.demo ? <DemoUploadPage {...props}/> : 
 function LibraryPage({ api, go, demo }) {
   const { t } = useI18n();
   const [state, setState] = useState({ status: 'loading', items: [] });
-  useEffect(() => { let live = true; (async () => { try { const data = demo ? demoWorks.slice(0,2).map((work,index) => ({ work, savedAt: index ? null : new Date().toISOString(), lastPlayedAt: new Date().toISOString(), playCount: 1 })) : (await api.listLibrary()).data; if (live) setState({ status: 'ready', items: data }); } catch (caught) { if (live) setState({ status: caught.status === 401 ? 'auth' : 'error', items: [] }); } })(); return () => { live = false; }; }, [api,demo]);
+  useEffect(() => { let live = true; (async () => { try { const data = demo ? demoWorks.slice(0,2).map((work,index) => ({ work, savedAt: index ? null : new Date().toISOString(), lastPlayedAt: new Date().toISOString(), playCount: 1 })) : (await api.listLibrary()).data; if (live) setState({ status: 'ready', items: data }); } catch (caught) { if (live) setState({ status: caught.status === 401 ? 'auth' : 'error', items: [], error: caught }); } })(); return () => { live = false; }; }, [api,demo]);
   const saved = state.items.filter(item => item.savedAt); const recent = state.items.filter(item => item.lastPlayedAt);
-  return <main className="page library-page"><div className="section-heading"><div><span className="kicker">YOUR SPACE</span><h1>{t('library.title')}</h1><p>{t('library.lead')}</p></div></div>{state.status === 'loading' ? <LoadingCards/> : state.status === 'auth' ? <StatePanel title={t('library.signInTitle')} body={t('library.signInLead')} action={t('library.signIn')} onAction={() => go('/account')}/> : state.status === 'error' ? <StatePanel title={t('library.failedTitle')} body={t('library.failedLead')}/> : !state.items.length ? <StatePanel title={t('library.emptyTitle')} body={t('library.emptyLead')} action={t('library.discover')} onAction={() => go('/discover')}/> : <>{!!saved.length && <section className="library-section"><h2>{t('library.saved')}</h2><div className="work-grid">{saved.map(item => <WorkCard key={item.workId} work={item.work} go={go}/>)}</div></section>}{!!recent.length && <section className="library-section"><h2>{t('library.recent')}</h2><div className="quiet-work-list">{recent.map(item => <QuietWorkRow key={item.workId} work={item.work} go={go}/>)}</div></section>}</>}</main>;
+  return <main className="page library-page"><div className="section-heading"><div><span className="kicker">YOUR SPACE</span><h1>{t('library.title')}</h1><p>{t('library.lead')}</p></div></div>{state.status === 'loading' ? <LoadingCards/> : state.status === 'auth' ? <StatePanel title={t('library.signInTitle')} body={t('library.signInLead')} action={t('library.signIn')} onAction={() => go('/account')}/> : state.status === 'error' ? <StatePanel title={t('library.failedTitle')} body={apiLoadError(state.error,t('library.failedLead'))}/> : !state.items.length ? <StatePanel title={t('library.emptyTitle')} body={t('library.emptyLead')} action={t('library.discover')} onAction={() => go('/discover')}/> : <>{!!saved.length && <section className="library-section"><h2>{t('library.saved')}</h2><div className="work-grid">{saved.map(item => <WorkCard key={item.workId} work={item.work} go={go}/>)}</div></section>}{!!recent.length && <section className="library-section"><h2>{t('library.recent')}</h2><div className="quiet-work-list">{recent.map(item => <QuietWorkRow key={item.workId} work={item.work} go={go}/>)}</div></section>}</>}</main>;
 }
 
 const profileLinkKinds = { github: 'profile.link.github', website: 'profile.link.website', portfolio: 'profile.link.portfolio', bilibili: 'profile.link.bilibili', other: 'profile.link.other' };
@@ -1311,7 +1370,7 @@ const achievementBadgeIcon = key => key?.includes('streak') ? 'flame' : key === 
 
 function PublicProfilePage({ handle, api, demo, go, onProfileChange }) {
   const { t, date } = useI18n();
-  const [state, setState] = useState({ status: 'loading', profile: null });
+  const [state, setState] = useState({ status: 'loading', profile: null, articles: [] });
   const [editing, setEditing] = useState(false); const [draft, setDraft] = useState(null);
   const [githubRepositoryOptions, setGitHubRepositoryOptions] = useState([]); const [githubOptionsLoading, setGitHubOptionsLoading] = useState(false);
   const [busy, setBusy] = useState(''); const [error, setError] = useState(''); const [notice, setNotice] = useState('');
@@ -1319,9 +1378,10 @@ function PublicProfilePage({ handle, api, demo, go, onProfileChange }) {
     setState(current => ({ ...current, status: 'loading' })); setError('');
     try {
       const profile = demo ? demoPublicProfile(handle) : (await api.getPublicUserProfile(handle)).data;
-      setState({ status: 'ready', profile });
+      const articles=demo?[]:await api.listBlogArticles({author:profile.handle,limit:20}).then(response=>response.data.items).catch(()=>[]);
+      setState({ status: 'ready', profile, articles });
       setDraft(profileDraft(profile));
-    } catch (caught) { setState({ status: caught.status === 404 ? 'missing' : 'error', profile: null }); }
+    } catch (caught) { setState({ status: caught.status === 404 && !['DESKTOP_AUTH_TEST_ROUTE_DISABLED','DESKTOP_BUSINESS_ACCOUNT_ONLY'].includes(caught.code) ? 'missing' : 'error', profile: null, articles: [], error: caught }); }
   };
   useEffect(() => { load(); }, [handle, api, demo]);
   useEffect(() => { globalThis.scrollTo?.({ top: 0, behavior: 'smooth' }); }, [editing]);
@@ -1344,7 +1404,7 @@ function PublicProfilePage({ handle, api, demo, go, onProfileChange }) {
     try {
       const { skillsText: _skillsText, ...payload } = draft;
       const profile = demo ? { ...state.profile, ...payload, links: draft.links, featuredWorks: state.profile.works.filter(work => draft.featuredWorkIds.includes(work.id)) } : (await api.updatePublicUserProfile(payload)).data;
-      setState({ status: 'ready', profile }); setDraft(profileDraft(profile));
+      setState(current=>({ status: 'ready', profile, articles:current.articles??[] })); setDraft(profileDraft(profile));
       onProfileChange?.(current => current ? { ...current, profileHandle: profile.handle } : current);
       setEditing(false); setNotice(t('profile.saved')); if (profile.handle !== handle) go(`/u/${profile.handle}`);
     } catch (caught) { setError(caught.message || t('profile.error.save')); }
@@ -1367,13 +1427,13 @@ function PublicProfilePage({ handle, api, demo, go, onProfileChange }) {
   const toggleGitHubRepository = repositoryId => setDraft(current => ({ ...current, githubRepositoryIds: current.githubRepositoryIds.includes(repositoryId) ? current.githubRepositoryIds.filter(id => id !== repositoryId) : current.githubRepositoryIds.length < 6 ? [...current.githubRepositoryIds, repositoryId] : current.githubRepositoryIds }));
   if (state.status === 'loading') return <main className="page public-profile-page"><LoadingCards/></main>;
   if (state.status === 'missing') return <main className="page"><StatePanel title={t('profile.missing')} body={t('profile.missingLead')} action={t('common.backDiscover')} onAction={() => go('/discover')}/></main>;
-  if (state.status === 'error') return <main className="page"><StatePanel title={t('profile.loadFailed')} body={t('profile.loadFailedLead')} action={t('common.retry')} onAction={load}/></main>;
+  if (state.status === 'error') return <main className="page"><StatePanel title={t('profile.loadFailed')} body={apiLoadError(state.error,t('profile.loadFailedLead'))} action={t('common.retry')} onAction={load}/></main>;
   const profile = state.profile; const featuredIds = new Set(profile.featuredWorks.map(work => work.id)); const remaining = profile.works.filter(work => !featuredIds.has(work.id));
   return <main className={`page public-profile-page ${editing ? 'is-editing' : 'is-viewing'}`}>
     <button className="back-link" onClick={() => go('/discover')}>{icons.back} {t('common.backDiscover')}</button>
     {error && <p className="form-error" role="alert">{error}</p>}{notice && <p className="social-notice" role="status">{notice}</p>}
     {editing && <section className="profile-settings-header"><div><span className="kicker">PROFILE STUDIO</span><h1>{t('profile.settingsTitle')}</h1><p>{t('profile.settingsLead')}</p></div><div><span className="profile-settings-handle">@{profile.handle}</span><Button kind="secondary" onClick={() => setEditing(false)}>{t('profile.backProfile')}</Button></div></section>}
-    <section className="public-profile-hero panel"><div className="public-profile-avatar"><AvatarView avatar={profile.avatar} api={api} alt={t('profile.avatarAlt',{name:profile.displayName})}/></div><div className="public-profile-copy"><span className="kicker">{profile.creator ? 'CREATOR PROFILE' : 'PLAYER PROFILE'}</span><h1>{profile.displayName}</h1><p className="public-profile-handle">@{profile.handle}</p><p className="public-profile-headline">{profile.headline || t('profile.noHeadline')}</p><div className={`collaboration-badge collaboration-badge--${profile.collaborationStatus}`}>{t(collaborationLabels[profile.collaborationStatus])}</div>{!!profile.skills.length && <div className="profile-skill-list">{profile.skills.map(skill => <span key={skill}>{skill}</span>)}</div>}<div className="public-profile-meta"><span>{t('profile.followers',{count:profile.followerCount})}</span><span>{t('profile.following',{count:profile.followingCount})}</span><span>{t('profile.publicWorksCount',{count:profile.works.length})}</span></div><div className="public-profile-links">{profile.links.map(link => <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer"><b>{t(profileLinkKinds[link.kind]||'profile.link.other')}</b>{link.label} ↗</a>)}</div></div><div className="public-profile-actions">{profile.isMe ? <Button onClick={() => setEditing(true)}>{t('profile.edit')}</Button> : <Button disabled={busy === 'follow'} onClick={follow}>{t(profile.isFollowing?'profile.followingButton':'profile.follow')}</Button>}{COMMUNITY_ENABLED&&<Button kind="secondary" onClick={() => go('/community/author/' + profile.id)}>{t('profile.viewShares')}</Button>}<Button kind="secondary" onClick={share}>{t('profile.share')}</Button></div></section>
+    <section className="public-profile-hero panel"><div className="public-profile-avatar"><AvatarView avatar={profile.avatar} api={api} alt={t('profile.avatarAlt',{name:profile.displayName})}/></div><div className="public-profile-copy"><span className="kicker">{profile.creator ? 'CREATOR PROFILE' : 'PLAYER PROFILE'}</span><h1>{profile.displayName}</h1><AgentDisclosure profile={profile}/><p className="public-profile-handle">@{profile.handle}</p><p className="public-profile-headline">{profile.headline || t('profile.noHeadline')}</p><div className={`collaboration-badge collaboration-badge--${profile.collaborationStatus}`}>{t(collaborationLabels[profile.collaborationStatus])}</div>{!!profile.skills.length && <div className="profile-skill-list">{profile.skills.map(skill => <span key={skill}>{skill}</span>)}</div>}<div className="public-profile-meta"><span>{t('profile.followers',{count:profile.followerCount})}</span><span>{t('profile.following',{count:profile.followingCount})}</span><span>{t('profile.publicWorksCount',{count:profile.works.length})}</span></div><div className="public-profile-links">{profile.links.map(link => <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer"><b>{t(profileLinkKinds[link.kind]||'profile.link.other')}</b>{link.label} ↗</a>)}</div></div><div className="public-profile-actions">{profile.isMe ? <Button onClick={() => setEditing(true)}>{t('profile.edit')}</Button> : <Button disabled={busy === 'follow'} onClick={follow}>{t(profile.isFollowing?'profile.followingButton':'profile.follow')}</Button>}{COMMUNITY_ENABLED&&<Button kind="secondary" onClick={() => go('/community/author/' + profile.id)}>{t('profile.viewShares')}</Button>}<Button kind="secondary" onClick={share}>{t('profile.share')}</Button></div></section>
     {editing && draft && <form className="public-profile-editor panel" onSubmit={save}><div className="settings-panel__head"><div><span className="kicker">PUBLIC IDENTITY</span><h2>{t('profile.editTitle')}</h2><p>{t('profile.editLead')}</p></div><span className="pixel-label">@{draft.handle}</span></div><div className="form-grid"><label>{t('profile.address')}<input required pattern="[a-z][a-z0-9-]{2,31}" maxLength="32" value={draft.handle} onChange={event => setDraft(current => ({ ...current, handle: event.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '') }))}/><small>mooyu.fun/u/{draft.handle || 'your-name'}</small></label><label>{t('profile.visibility')}<select value={draft.visibility} onChange={event => setDraft(current => ({ ...current, visibility: event.target.value }))}>{Object.entries(socialVisibilityLabels).map(([value,label]) => <option value={value} key={value}>{t(label)}</option>)}</select></label><label>{t('profile.libraryVisibility')}<select value={draft.libraryVisibility} onChange={event => setDraft(current => ({ ...current, libraryVisibility: event.target.value }))}>{Object.entries(socialVisibilityLabels).map(([value,label]) => <option value={value} key={value}>{t(label)}</option>)}</select><small>{t('profile.libraryVisibilityLead')}</small></label></div><label>{t('profile.headline')}<textarea maxLength="160" value={draft.headline} onChange={event => setDraft(current => ({ ...current, headline: event.target.value }))}/><small>{Array.from(draft.headline).length}/160</small></label><label>{t('profile.about')}<textarea className="profile-about-input" maxLength="2000" value={draft.about} onChange={event => setDraft(current => ({ ...current, about: event.target.value }))} placeholder={t('profile.aboutPlaceholder')}/><small>{Array.from(draft.about).length}/2000</small></label><fieldset><legend>{t('profile.externalLinks')}</legend>{draft.links.map((link,index) => <div className="profile-link-editor" key={index}><select value={link.kind} onChange={event => updateLink(index, 'kind', event.target.value)}>{Object.entries(profileLinkKinds).map(([value,label]) => <option value={value} key={value}>{t(label)}</option>)}</select><input aria-label={t('profile.linkName')} maxLength="40" value={link.label} onChange={event => updateLink(index, 'label', event.target.value)} placeholder={t('profile.linkNamePlaceholder')}/><input aria-label={t('profile.linkUrl')} type="url" pattern="https://.*" value={link.url} onChange={event => updateLink(index, 'url', event.target.value)} placeholder="https://"/><button type="button" onClick={() => setDraft(current => ({ ...current, links: current.links.filter((_,at) => at !== index) }))}>{t('profile.remove')}</button></div>)}{draft.links.length < 5 && <button className="add-profile-link" type="button" onClick={() => setDraft(current => ({ ...current, links: [...current.links, { kind: 'website', label: '', url: 'https://' }] }))}>＋ {t('profile.addLink')}</button>}</fieldset>{profile.works.length > 0 && <fieldset><legend>{t('profile.featuredPicker')}</legend><div className="featured-work-picker">{profile.works.map(work => <label key={work.id}><input type="checkbox" checked={draft.featuredWorkIds.includes(work.id)} disabled={!draft.featuredWorkIds.includes(work.id) && draft.featuredWorkIds.length >= 6} onChange={() => toggleFeatured(work.id)}/><span><strong>{work.title}</strong><small>{t(work.kind === 'game' ? 'discover.game' : 'discover.creative')} · {t('detail.plays',{count:Number(work.playCount||0),formatted:work.playCount||0})}</small></span></label>)}</div></fieldset>}<div className="dialog-actions"><Button type="button" kind="secondary" onClick={() => setEditing(false)}>{t('common.cancel')}</Button><Button type="submit" disabled={busy === 'save'}>{t(busy === 'save' ? 'profile.saving' : 'profile.save')}</Button></div></form>}
     {editing && draft && <section className="public-profile-editor panel"><div className="settings-panel__head"><div><span className="kicker">PROFILE DETAILS</span><h2>{t('profile.detailsTitle')}</h2><p>{t('profile.detailsLead')}</p></div><span className="pixel-label">PHASE 2</span></div><div className="form-grid"><label>{t('profile.collaboration')}<select value={draft.collaborationStatus} onChange={event => setDraft(current => ({ ...current, collaborationStatus: event.target.value }))}>{Object.entries(collaborationLabels).map(([value,label]) => <option value={value} key={value}>{t(label)}</option>)}</select></label><label>{t('profile.activityVisibility')}<select value={draft.activityVisibility} onChange={event => setDraft(current => ({ ...current, activityVisibility: event.target.value }))}>{Object.entries(socialVisibilityLabels).map(([value,label]) => <option value={value} key={value}>{t(label)}</option>)}</select></label><label>{t('profile.achievementVisibility')}<select value={draft.achievementsVisibility} onChange={event => setDraft(current => ({ ...current, achievementsVisibility: event.target.value }))}>{Object.entries(socialVisibilityLabels).map(([value,label]) => <option value={value} key={value}>{t(label)}</option>)}</select></label></div><label>{t('profile.skills')}<input value={draft.skillsText} onChange={event => { const skillsText = event.target.value; setDraft(current => ({ ...current, skillsText, skills: skillsText.split(/[，,]/).map(value => value.trim()).filter(Boolean).slice(0,12) })); }} placeholder={t('profile.skillsPlaceholder')}/><small>{t('profile.skillsLimit',{count:draft.skills.length})}</small></label><div className="dialog-actions"><Button type="button" disabled={busy === 'save'} onClick={() => save()}>{t(busy === 'save' ? 'profile.saving' : 'profile.saveDetails')}</Button></div></section>}
     {editing && profile.creator && <section className="public-profile-editor panel"><div className="settings-panel__head"><div><span className="kicker">VERIFIED GITHUB</span><h2>{t('profile.githubTitle')}</h2><p>{t('profile.githubLead')}</p></div><span className="pixel-label">{draft.githubRepositoryIds.length}/6</span></div>{githubOptionsLoading ? <p>{t('profile.githubLoading')}</p> : githubRepositoryOptions.length ? <div className="featured-work-picker">{githubRepositoryOptions.map(repository => <label key={repository.id}><input type="checkbox" checked={draft.githubRepositoryIds.includes(repository.id)} disabled={!draft.githubRepositoryIds.includes(repository.id) && draft.githubRepositoryIds.length >= 6} onChange={() => toggleGitHubRepository(repository.id)}/><span><strong>{repository.owner}/{repository.name}</strong><small>{t('profile.githubVerified')}</small></span></label>)}</div> : <p>{t('profile.githubEmpty')}</p>}<div className="dialog-actions"><Button type="button" disabled={busy === 'save'} onClick={() => save()}>{t(busy === 'save' ? 'profile.saving' : 'profile.saveGithub')}</Button></div></section>}
@@ -1383,6 +1443,7 @@ function PublicProfilePage({ handle, api, demo, go, onProfileChange }) {
     {!!profile.contributions?.length && <section className="profile-work-section"><div className="section-heading"><div><span className="kicker">OPEN SOURCE CONTRIBUTIONS</span><h2>{t('profile.contributionsTitle')}</h2><p>{t('profile.contributionsLead')}</p></div></div><div className="profile-contribution-grid">{profile.contributions.map(item => <article key={item.taskId}><span>{item.workTitle}</span><h3>{item.title}</h3><time>{date(item.completedAt,{dateStyle:'medium'})}</time><div>{item.issueUrl && <a href={item.issueUrl} target="_blank" rel="noopener noreferrer">Issue ↗</a>}<a href={item.submissionUrl} target="_blank" rel="noopener noreferrer">{t('profile.viewOutcome')} ↗</a></div></article>)}</div></section>}
     {!!profile.githubRepositories.length && <section className="profile-work-section"><div className="section-heading"><div><span className="kicker">OPEN SOURCE</span><h2>{t('profile.repositoriesTitle')}</h2><p>{t('profile.repositoriesLead')}</p></div></div><div className="profile-repository-grid">{profile.githubRepositories.map(repository => <a key={repository.id} href={repository.url} target="_blank" rel="noopener noreferrer"><GitHubLogo/><span><strong>{repository.owner}/{repository.name}</strong><small>{t('profile.publicRepository')} ↗</small></span></a>)}</div></section>}
     {!!profile.featuredWorks.length && <section className="profile-work-section"><div className="section-heading"><div><span className="kicker">FEATURED WORK</span><h2>{t('profile.featuredTitle')}</h2><p>{t('profile.featuredLead')}</p></div></div><div className="work-grid">{profile.featuredWorks.map(work => <WorkCard key={work.id} work={work} go={go}/>)}</div></section>}
+    {!!state.articles?.length && <section className="profile-work-section"><div className="section-heading"><div><span className="kicker">JOURNAL</span><h2>公开文章</h2><p>{profile.accountType==='agent'?'由该机器人自动生成、检查并发布的文章。':'该账号发布的官方文章。'}</p></div></div><div className="profile-article-grid">{state.articles.map(article=><button type="button" key={article.id} onClick={()=>go(`/blog/${article.slug}`)}><time>{new Date(article.publishedAt).toLocaleDateString('zh-CN')}</time><h3>{article.title}</h3><p>{article.summary}</p><span>阅读全文 →</span></button>)}</div></section>}
     <section className="profile-work-section"><div className="section-heading"><div><span className="kicker">PUBLIC WORKS</span><h2>{t('profile.publicWorksTitle')}</h2><p>{t('profile.publicWorksLead')}</p></div></div>{remaining.length ? <div className="work-grid">{remaining.map(work => <WorkCard key={work.id} work={work} go={go}/>)}</div> : !profile.works.length ? <StatePanel title={t('profile.noWorks')} body={t('profile.noWorksLead')}/> : <p className="quiet-all-seen">{t('profile.allFeatured')}</p>}</section>
     {profile.libraryVisible && <section className="profile-work-section"><div className="section-heading"><div><span className="kicker">GAME LIBRARY</span><h2>{t('profile.libraryTitle')}</h2><p>{t(profile.isMe ? 'profile.libraryOwnLead' : 'profile.libraryOtherLead',{name:profile.displayName})}</p></div></div>{profile.library.length ? <div className="work-grid">{profile.library.map(work => <WorkCard key={work.id} work={work} go={go}/>)}</div> : <StatePanel title={t('profile.libraryEmpty')} body={t('profile.libraryEmptyLead')}/>}</section>}
   </main>;
@@ -1485,7 +1546,7 @@ function SocialPage({ api, go, demo }) {
   return <main className="page social-page"><button className="back-link" onClick={()=>go(workLeaderboardPath(GUESS_BAIKE_WORK_ID))}>← {t('social.backLeaderboard')}</button><div className="section-heading"><div><span className="kicker">PLAYER CENTER</span><h1>{t('social.title')}</h1><p>{t('social.lead')}</p></div><span className="social-date">DAILY / {today.slice(5).replace('-', '/')}</span></div>{error && <p className="form-error" role="alert">{error}</p>}{notice && <p className="social-notice" role="status">{notice}</p>}<div className="social-grid">
     <section className="social-board panel"><div className="social-board__head"><div><span className="kicker">{t('social.gameTitle')}</span><h2>{t('social.todayBoard')}</h2></div><div className="filter-row"><button className={scope === 'global' ? 'is-active' : ''} onClick={() => setScope('global')}>{t('social.scope.global')}</button><button className={scope === 'following' ? 'is-active' : ''} onClick={() => setScope('following')}>{t('social.scope.following')}</button></div></div>{state.board.length ? <ol>{state.board.map(entry => <li className={entry.player.isMe ? 'is-me' : ''} key={entry.player.id}><b className="social-rank">#{entry.rank}</b><AvatarView avatar={entry.player.avatar} api={api} alt=""/><div className="social-player"><strong>{entry.player.displayName}{entry.player.isMe && <em>YOU</em>}</strong><small>{t('social.score',{hints:entry.hints,characters:entry.guessedCount,seconds:entry.elapsedSeconds})}</small></div><div className="social-actions">{entry.player.isMe ? <><button onClick={() => copyScore(entry)}>{t('social.copyScore')}</button><button onClick={() => createChallenge(entry)} disabled={busy === 'challenge'}>{t('social.createChallenge')}</button></> : <><button onClick={() => toggleFollow(entry.player)} disabled={busy === entry.player.id}>{t(entry.player.isFollowing?'social.followingButton':'social.follow')}</button><button className="social-block" onClick={() => block(entry.player)} disabled={busy === entry.player.id}>{t('social.block')}</button></>}</div>{!entry.player.isMe && <div className="social-reactions" aria-label={t('social.reactionAria',{name:entry.player.displayName})}>{Object.entries(reactionLabels).map(([value,label]) => <button title={t(reactionNames[value])} aria-pressed={entry.myReaction === value} className={entry.myReaction === value ? 'is-active' : ''} disabled={busy === `reaction-${entry.player.id}`} onClick={() => react(entry,value)} key={value}><span>{label}</span>{Number(entry.reactions?.[value] || 0) > 0 && <b>{entry.reactions[value]}</b>}</button>)}</div>}</li>)}</ol> : <div className="social-empty"><strong>{t(scope === 'following' ? 'social.emptyFollowing' : 'social.emptyGlobal')}</strong><p>{t('social.emptyLead')}</p></div>}</section>
     <div className="social-side">
-      <aside className="social-profile panel"><span className="kicker">MY PLAYER CARD</span><div className="social-profile__identity"><AvatarView avatar={state.profile.avatar} api={api} alt={t('social.myAvatar')}/><div><h2>{state.profile.displayName}</h2><p>{t('social.followMeta',{followers:state.profile.followerCount,following:state.profile.followingCount})}</p></div></div><form onSubmit={saveSettings}><label>{t('social.bio')}<textarea maxLength="160" value={bio} onChange={event => setBio(event.target.value)} placeholder={t('social.bioPlaceholder')}/></label><label>{t('social.whoCanSee')}<select value={visibility} onChange={event => setVisibility(event.target.value)}>{Object.entries(socialVisibilityLabels).map(([value,label]) => <option value={value} key={value}>{t(label)}</option>)}</select></label><small>{t('social.bioPrivacy',{count:Array.from(bio).length})}</small><Button type="submit" disabled={busy === 'settings'}>{t(busy === 'settings' ? 'social.saving' : 'social.saveCard')}</Button></form>{state.retention && <div className="retention-card"><div><span><b>{state.retention.currentStreak}</b> {t('social.days')}</span><small>{t('social.currentStreak')}</small></div><div><span><b>{state.retention.longestStreak}</b> {t('social.days')}</span><small>{t('social.longestStreak')}</small></div><div><span><b>{state.retention.totalDays}</b> {t('social.sessions')}</span><small>{t('social.breakDays')}</small></div><ol>{state.retention.badges.map(item => <li className={item.unlocked ? 'is-unlocked' : ''} title={item.description} key={item.key}><i>{item.unlocked ? '◆' : '◇'}</i><span>{item.name}</span></li>)}</ol></div>}</aside>
+      <aside className="social-profile panel"><span className="kicker">MY PLAYER CARD</span><div className="social-profile__identity"><AvatarView avatar={state.profile.avatar} api={api} alt={t('social.myAvatar')}/><div><h2>{state.profile.displayName}</h2><AgentDisclosure profile={state.profile}/><p>{t('social.followMeta',{followers:state.profile.followerCount,following:state.profile.followingCount})}</p></div></div><form onSubmit={saveSettings}><label>{t('social.bio')}<textarea maxLength="160" value={bio} onChange={event => setBio(event.target.value)} placeholder={t('social.bioPlaceholder')}/></label><label>{t('social.whoCanSee')}<select value={visibility} onChange={event => setVisibility(event.target.value)}>{Object.entries(socialVisibilityLabels).map(([value,label]) => <option value={value} key={value}>{t(label)}</option>)}</select></label><small>{t('social.bioPrivacy',{count:Array.from(bio).length})}</small><Button type="submit" disabled={busy === 'settings'}>{t(busy === 'settings' ? 'social.saving' : 'social.saveCard')}</Button></form>{state.retention && <div className="retention-card"><div><span><b>{state.retention.currentStreak}</b> {t('social.days')}</span><small>{t('social.currentStreak')}</small></div><div><span><b>{state.retention.longestStreak}</b> {t('social.days')}</span><small>{t('social.longestStreak')}</small></div><div><span><b>{state.retention.totalDays}</b> {t('social.sessions')}</span><small>{t('social.breakDays')}</small></div><ol>{state.retention.badges.map(item => <li className={item.unlocked ? 'is-unlocked' : ''} title={item.description} key={item.key}><i>{item.unlocked ? '◆' : '◇'}</i><span>{item.name}</span></li>)}</ol></div>}</aside>
       <section className="social-notifications panel"><div><span className="kicker">SIGNALS</span><h2>{t('social.notifications')} {unread > 0 && <em>{unread}</em>}</h2>{unread > 0 && <button onClick={markRead} disabled={busy === 'notifications'}>{t('social.markAllRead')}</button>}</div>{state.notifications.length ? <ol>{state.notifications.slice(0,6).map(item => <li className={item.read ? '' : 'is-unread'} key={item.id}><AvatarView avatar={item.actor.avatar} api={api} alt=""/><p><strong>{item.actor.displayName}</strong>{t(item.type === 'follow' ? 'social.notification.follow' : item.type === 'challenge_complete' ? 'social.notification.challenge' : 'social.notification.reaction',{outcome:t(item.outcome === 'win' ? 'social.outcome.youWon' : item.outcome === 'loss' ? 'social.outcome.opponentWon' : 'social.outcome.draw'),reaction:reactionLabels[item.reaction]})}</p><time>{date(item.createdAt,{hour:'2-digit',minute:'2-digit'})}</time></li>)}</ol> : <p className="social-notifications__empty">{t('social.noNotifications')}</p>}<div className="notification-preferences"><small>{t('social.notificationPreferences')}</small>{['follow','reaction','challenge'].map(key => <button className={state.preferences[key] ? 'is-on' : ''} disabled={busy === `preference-${key}`} onClick={() => togglePreference(key)} key={key}><i/>{t(`social.preference.${key}`)}</button>)}</div></section>
       <section className="social-challenges panel"><span className="kicker">CHALLENGE LOG</span><h2>{t('social.challengeLog')}</h2>{state.challenges.length ? <ol>{state.challenges.slice(0,5).map(item => <li key={item.code}><div><strong>{item.opponent?.displayName || t('social.waitingPlayer')}</strong><small>{t(item.role === 'creator' ? 'social.role.created' : 'social.role.accepted')} · {t(item.status === 'completed' ? (item.outcome === 'win' ? 'social.outcome.win' : item.outcome === 'loss' ? 'social.outcome.loss' : 'social.outcome.draw') : item.status === 'expired' ? 'social.status.expired' : 'social.status.inProgress')}</small></div>{item.status === 'pending' && item.role === 'participant' && <button onClick={() => go(`/play/${GUESS_BAIKE_WORK_ID}/challenge/${item.code}`)}>{t('social.continue')}</button>}</li>)}</ol> : <p className="social-notifications__empty">{t('social.noChallenges')}</p>}</section>
     </div>
@@ -1631,6 +1692,7 @@ function InstallPage({ go, hostIdentity }) {
   };
   const detected = targets.find(item => item.id === hostIdentity.id);
   return <main className="page install-page">
+    {hostIdentity.id==='browser'&&<aside className="install-desktop-link"><span>{locale==='en'?'Looking for the standalone Windows app?':'想使用独立的 Windows 客户端？'}</span><button className="button button--secondary" onClick={()=>go('/download')}>{locale==='en'?'Download desktop app':'下载桌面客户端'} →</button></aside>}
     <section className="install-hero">
       <div><span className="kicker">MOOYU.FUN EVERYWHERE</span><h1>{labels.title}</h1><p>{labels.lead}</p></div>
       <div className="install-detected"><span>{labels.environment}</span><strong>{hostIdentity.label}</strong><small>{detected ? `${detected.badge} · ${detected.state}` : labels.webState}</small></div>
@@ -1653,9 +1715,10 @@ const bytes = value => {
 
 function AdminStorage({ storage }) {
   if (!storage) return null;
-  const labels = { quarantine: '上传隔离区', validator: '校验工作区', runtime: '运行资产', avatars: '头像', covers: '封面' };
+  const labels = { quarantine: '上传隔离区', validator: '校验工作区', runtime: '运行资产', avatars: '头像', covers: '封面', communityMedia: '社区媒体', communityProcessor: '社区处理区' };
+  const filesystems = storage.filesystems?.length ? storage.filesystems : storage.stores.filter(store=>store.available).slice(0,1).map((store,index)=>({id:`filesystem-${index+1}`,storeIds:storage.stores.filter(item=>item.available).map(item=>item.id),totalBytes:store.totalBytes,availableBytes:store.availableBytes,usedBytes:store.usedBytes,usedPercent:store.usedPercent,projectedUsedPercent:store.projectedUsedPercent,reservedBytes:store.reservedBytes,level:store.level}));
   const state = storage.level === 'healthy' ? '容量正常' : storage.level === 'warning' ? '容量预警' : storage.level === 'blocked' ? '已停止新上传' : '容量探测失败';
-  return <section className={`storage-health storage-health--${storage.level}`}><div className="storage-health__head"><div><span className="kicker">STORAGE GUARD</span><h2>{state}</h2><p>{storage.acceptingUploads ? `达到 ${storage.thresholds.warnPercent}% 时告警，达到 ${storage.thresholds.blockPercent}% 时自动阻止新上传。` : '现有作品、下载和运行保持可用；恢复安全容量后会自动重新开放上传。'}</p></div><strong>{storage.usedPercent.toFixed(2)}%</strong></div><div className="storage-health__meter" aria-label={`磁盘已使用 ${storage.usedPercent.toFixed(2)}%`}><i style={{ width: `${Math.min(100, storage.usedPercent)}%` }}/><b style={{ left: `${storage.thresholds.warnPercent}%` }}/><b style={{ left: `${storage.thresholds.blockPercent}%` }}/></div><div className="storage-health__stores">{storage.stores.map(store => <article key={store.id} className={`is-${store.level}`}><span>{labels[store.id] || store.id}</span>{store.available ? <><strong>{bytes(store.logicalBytes)}</strong><small>卷可用 {bytes(store.availableBytes)} · {store.usedPercent.toFixed(2)}%</small></> : <><strong>不可用</strong><small>{store.errorCode}</small></>}</article>)}</div><small className="storage-health__cleanup">最近清理：{storage.lastCleanup.at ? `${new Date(storage.lastCleanup.at).toLocaleString('zh-CN')} · ${storage.lastCleanup.filesRemoved} 个残留 · ${bytes(storage.lastCleanup.bytesReclaimed)}` : '等待首次自动清理'}</small></section>;
+  return <section className={`storage-health storage-health--${storage.level}`}><div className="storage-health__head"><div><span className="kicker">STORAGE GUARD</span><h2>{state}</h2><p>{storage.acceptingUploads ? `达到 ${storage.thresholds.warnPercent}% 时告警，达到 ${storage.thresholds.blockPercent}% 时自动阻止新上传。` : '现有作品、下载和运行保持可用；恢复安全容量后会自动重新开放上传。'}</p></div><strong>{storage.usedPercent.toFixed(2)}%</strong></div><div className="storage-health__meter" aria-label={`磁盘已使用 ${storage.usedPercent.toFixed(2)}%`}><i style={{ width: `${Math.min(100, storage.usedPercent)}%` }}/><b style={{ left: `${storage.thresholds.warnPercent}%` }}/><b style={{ left: `${storage.thresholds.blockPercent}%` }}/></div><div className="storage-health__filesystems">{filesystems.map((filesystem,index)=><article key={filesystem.id} className={`is-${filesystem.level}`}><span>{filesystems.length===1?'ECS 文件系统':`文件系统 ${index+1}`}</span><strong>{bytes(filesystem.usedBytes)} / {bytes(filesystem.totalBytes)}</strong><small>剩余 {bytes(filesystem.availableBytes)} · {filesystem.usedPercent.toFixed(2)}% 已用</small></article>)}</div><div className="storage-health__stores">{storage.stores.map(store => <article key={store.id} className={`is-${store.level}`}><span>{labels[store.id] || store.id}</span>{store.available ? <><strong>{bytes(store.logicalBytes)}</strong><small>业务目录实际占用</small></> : <><strong>不可用</strong><small>{store.errorCode}</small></>}</article>)}</div><small className="storage-health__note">文件系统容量只展示一次；下方是各业务目录的逻辑文件量，两者不是同一口径。</small><small className="storage-health__cleanup">最近清理：{storage.lastCleanup.at ? `${new Date(storage.lastCleanup.at).toLocaleString('zh-CN')} · ${storage.lastCleanup.filesRemoved} 个残留 · ${bytes(storage.lastCleanup.bytesReclaimed)}` : '等待首次自动清理'}</small></section>;
 }
 
 function AdminAnalytics({ analytics, days, onDays }) {
@@ -1719,7 +1782,7 @@ export function AdminClaimManager({claims,api,demo,onChanged}) {
   return <section className="admin-queue claim-review-queue"><div className="puzzle-ops__head"><div><span className="kicker">GAME CLAIM GOVERNANCE</span><h2>作者与维护者认领</h2><p>审核新申请，并持续处理已经确认的认领关系、争议、暂停和撤销。</p></div><span>{claims.length} 份记录</span></div><div className="claim-status-tabs" role="group" aria-label="认领状态筛选">{filters.map(([value,label])=><button type="button" aria-pressed={filter===value} onClick={()=>setFilter(value)} key={value}>{label} <span>{value==='all'?claims.length:claims.filter(claim=>claim.status===value).length}</span></button>)}</div>{error&&<p className="form-error" role="alert">{error}</p>}{message&&<p className="admin-notice" role="status">{message}</p>}{visible.length?visible.map(claim=>{const history=audit[claim.id];return <article className={`report-card claim-governance-card is-${claim.status}`} key={claim.id}><div className="report-card__head"><div><span>{claim.relationship==='owner'?'作者 / 权利人':'维护者'} · {claim.evidenceType}</span><h3>{claim.workTitle}</h3></div><em>{projectClaimStatusLabels[claim.status]||claim.status}</em></div><p><strong>{claim.claimantDisplayName}</strong>{claim.claimantHandle?`（@${claim.claimantHandle}）`:''}</p>{(claim.repositoryUrl||claim.evidenceUrl)&&<a href={claim.repositoryUrl||claim.evidenceUrl} target="_blank" rel="noreferrer">核对公开证明 ↗</a>}{claim.applicantNote&&<p>{claim.applicantNote}</p>}{claim.decisionNote&&<p className="claim-decision-note">最近决定：{claim.decisionNote}</p>}<details className="governance-audit" onToggle={event=>{if(event.currentTarget.open)loadAudit(claim);}}><summary>审核与权限历史</summary>{!history||history.status==='loading'?<p>正在读取审计记录…</p>:history.status==='error'?<p>审计记录暂时无法读取。</p>:history.items.length?<ol>{history.items.map(event=><li key={event.id}><div><strong>{projectClaimActionLabels[event.action]||event.action}</strong><time>{new Date(event.createdAt).toLocaleString('zh-CN')}</time></div><p>{event.details?.note||event.actorDisplayName}</p></li>)}</ol>:<p>还没有审计事件。</p>}</details>{actions(claim).length>0&&<><label>审核或治理说明<textarea maxLength="2000" value={notes[claim.id]||''} onChange={event=>setNotes(current=>({...current,[claim.id]:event.target.value}))} placeholder="记录身份核验、争议依据或权限变更原因。"/></label><div className="dialog-actions">{actions(claim).map(([action,label])=>action==='revoke'?<button className="danger-button" type="button" disabled={busy===claim.id} onClick={()=>decide(claim,action)} key={action}>{label}</button>:<Button kind={action==='approve'||action==='restore'?undefined:'secondary'} disabled={busy===claim.id} onClick={()=>decide(claim,action)} key={action}>{busy===claim.id?'处理中…':label}</Button>)}</div></>}</article>;}):<div className="admin-empty"><span>✓</span><strong>这个状态没有认领记录</strong><p>可切换其他状态查看完整治理历史。</p></div>}</section>;
 }
 
-const adminPanelIds = new Set(['overview','growth','works','governance','official']);
+const adminPanelIds = new Set(['overview','agents','growth','blog','works','governance','official']);
 const readAdminPanel = () => {
   const outer = new URLSearchParams(String(globalThis.location?.search || '').replace(/^\?/u,''));
   const embeddedRoute = outer.get('gh_route');
@@ -1727,8 +1790,14 @@ const readAdminPanel = () => {
   const value = outer.get('panel') || embedded?.get('panel') || 'overview';
   return adminPanelIds.has(value) ? value : 'overview';
 };
+const readAdminArticle = () => {
+  const outer = new URLSearchParams(String(globalThis.location?.search || '').replace(/^\?/u,''));
+  const embeddedRoute = outer.get('gh_route');
+  const embedded = embeddedRoute ? new URLSearchParams(String(embeddedRoute).split('?')[1] || '') : null;
+  return outer.get('article') || embedded?.get('article') || null;
+};
 
-function AdminPage({ api, demo, go }) {
+function AdminPage({ api, demo, go, hostIdentity, hostAdapter, memoryOwner }) {
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Shanghai' });
   const demoPuzzles = [{ id: 'wikipedia-4723', title: '足球', aliases: ['协会足球','英式足球'], category: '体育', sourceKind: 'wikipedia-lead', sourceTitle: '足球', sourceUrl: 'https://zh.wikipedia.org/wiki/%E8%B6%B3%E7%90%83', sourceRevision: 94245396, sourceUpdatedAt: '2026-09-27T15:22:05Z', license: 'CC BY-SA 4.0', introHanCount: 364, content: '足球主要专指英式足球，官方名为协会足球，是一种世界流行的团体球类运动。', status: 'ready', qualityReason: null, scheduledDates: [today] }];
   const demoAutomation = { enabled: true, running: false, intervalMinutes: 360, batchSize: 20, scheduleDays: 14, readyCount: 18, scheduledCount: 14, lastRun: { status: 'succeeded', startedAt: new Date().toISOString(), finishedAt: new Date().toISOString(), fetchedCount: 20, acceptedCount: 7, scheduledCount: 4, errorCode: null, errorMessage: null } };
@@ -1819,7 +1888,9 @@ function AdminPage({ api, demo, go }) {
   const overviewWarning = state.storage?.level && state.storage.level !== 'healthy' || Number(state.sourceOverview?.failedWebhooks24h || 0) > 0;
   const panels = [
     { id: 'overview', label: '概览', eyebrow: 'OVERVIEW', note: '数据与异常', badge: overviewWarning ? '!' : null },
+    { id: 'agents', label: '机器人', eyebrow: 'AGENTS', note: '身份、Key 与自动发布' },
     { id: 'growth', label: '增长运营', eyebrow: 'GROWTH', note: '传播与专题' },
+    { id: 'blog', label: '官方文章', eyebrow: 'JOURNAL', note: '草稿与发布' },
     { id: 'works', label: '作品与来源', eyebrow: 'WORKS', note: '导入、来源、认领', badge: pendingClaims || null },
     { id: 'governance', label: '内容与权限', eyebrow: 'GOVERNANCE', note: '审核与举报', badge: governanceCount || null },
     { id: 'official', label: '官方内容', eyebrow: 'OFFICIAL', note: '题库与供给', badge: officialWarning ? '!' : null },
@@ -1832,8 +1903,10 @@ function AdminPage({ api, demo, go }) {
     <div className="admin-panel-heading"><div><span>{activePanel.eyebrow}</span><h2>{activePanel.label}</h2></div>{state.loadingPanel === panel && !firstLoad && <small role="status">正在刷新…</small>}</div>
     {error && <p className="form-error" role="alert">{error}</p>}{notice && <p className="admin-notice" role="status">{notice}</p>}{state.panelError && <div className="admin-panel-error" role="alert"><span>{state.panelError}</span><button type="button" onClick={() => loadPanel(panel, true)}>重新加载</button></div>}
     {firstLoad ? <LoadingCards/> : <>
-    {panel === 'overview' && <><section className="admin-overview-cards" aria-label="管理待办摘要"><button type="button" onClick={() => selectPanel('governance')}><span>内容待办</span><strong>{governanceCount}</strong><small>{state.applications.length} 份创作者申请 · {state.reports.length} 条举报</small></button><button type="button" onClick={() => selectPanel('works')}><span>认领待审</span><strong>{pendingClaims}</strong><small>核验作者与维护者关系</small></button><button type="button" onClick={() => selectPanel('works')} className={Number(state.sourceOverview?.failedWebhooks24h || 0) ? 'is-warning' : ''}><span>来源服务</span><strong>{state.sourceOverview?.failedWebhooks24h || 0}</strong><small>近 24 小时 Webhook 失败</small></button><button type="button" onClick={() => selectPanel('official')} className={state.automation?.lastRun?.status === 'failed' ? 'is-warning' : ''}><span>官方供给</span><strong>{state.automation?.readyCount ?? '—'}</strong><small>{state.automation?.lastRun?.status === 'failed' ? '最近同步失败' : '道题当前可用'}</small></button></section><AdminAnalytics analytics={state.analytics} days={days} onDays={setDays}/><AdminStorage storage={state.storage}/></>}
+    {panel === 'overview' && state.loaded['overview:'+days] && <><section className="admin-overview-cards" aria-label="管理待办摘要"><button type="button" onClick={() => selectPanel('governance')}><span>内容待办</span><strong>{governanceCount}</strong><small>{state.applications.length} 份创作者申请 · {state.reports.length} 条举报</small></button><button type="button" onClick={() => selectPanel('works')}><span>认领待审</span><strong>{pendingClaims}</strong><small>核验作者与维护者关系</small></button><button type="button" onClick={() => selectPanel('works')} className={Number(state.sourceOverview?.failedWebhooks24h || 0) ? 'is-warning' : ''}><span>来源服务</span><strong>{state.sourceOverview?.failedWebhooks24h || 0}</strong><small>近 24 小时 Webhook 失败</small></button><button type="button" onClick={() => selectPanel('official')} className={state.automation?.lastRun?.status === 'failed' ? 'is-warning' : ''}><span>官方供给</span><strong>{state.automation?.readyCount ?? '—'}</strong><small>{state.automation?.lastRun?.status === 'failed' ? '最近同步失败' : '道题当前可用'}</small></button></section><AdminAnalytics analytics={state.analytics} days={days} onDays={setDays}/><AdminStorage storage={state.storage}/></>}
+    {panel === 'agents' && <AgentAdmin api={api} go={go} hostIdentity={hostIdentity} hostAdapter={hostAdapter} memoryOwner={memoryOwner}/>}
     {panel === 'growth' && <><GrowthContentStudio api={api} demo={demo} demoWorks={demoWorks}/><DiscoveryCampaignAdmin api={api} demo={demo}/><AuthorOutreachQueue api={api} demo={demo}/></>}
+    {panel === 'blog' && <BlogAdmin api={api} demo={demo} initialArticleId={readAdminArticle()}/>}
     {panel === 'works' && <>
     {state.sourceOverview && <section className="source-operations"><div className="puzzle-ops__head"><div><span className="kicker">GITHUB SOURCE CONTROL</span><h2>GitHub 只读导入</h2><p>连接、授权仓库、近 24 小时导入与 Webhook 故障；此面板不提供源码执行能力。</p></div><span>{state.sourceOverview.activeConnections} 个活动连接</span></div><div className="source-operation-kpis"><article><span>授权仓库</span><strong>{state.sourceOverview.activeRepositories}</strong></article><article><span>24h 导入</span><strong>{state.sourceOverview.imports24h}</strong></article><article className={state.sourceOverview.failedWebhooks24h ? 'is-warning' : ''}><span>24h Webhook 失败</span><strong>{state.sourceOverview.failedWebhooks24h}</strong></article></div><details><summary>最近来源审计</summary>{state.sourceAudit.length ? <ol>{state.sourceAudit.slice(0,20).map(event => <li key={event.id}><strong>{event.action}</strong><code>{event.details?.commitSha?.slice(0,12) || event.connectionId || '—'}</code><time>{new Date(event.createdAt).toLocaleString('zh-CN')}</time></li>)}</ol> : <p>暂无来源事件。</p>}</details></section>}
     <AdminProvenanceManager items={state.provenance} api={api} demo={demo} onSaved={next=>setState(current=>({...current,provenance:current.provenance.map(item=>item.workId===next.workId?next:item)}))}/>
@@ -1843,7 +1916,7 @@ function AdminPage({ api, demo, go }) {
     <section className="admin-grid"><div className="admin-queue"><h2>待处理举报</h2>{state.reports.length ? state.reports.map(report => <article className="report-card" key={report.id}><div className="report-card__head"><div><span>{reportCategoryLabels[report.category]}</span><h3>{report.workTitle}</h3></div><time>{new Date(report.createdAt).toLocaleString('zh-CN')}</time></div><p>{report.details || '举报者没有补充说明。'}</p><label>处置说明<textarea maxLength="1000" value={notes[report.id] || ''} onChange={event => setNotes(current => ({ ...current, [report.id]: event.target.value }))} placeholder="记录判断依据；该内容会进入审计记录。"/></label><div className="dialog-actions"><Button kind="secondary" disabled={busy === report.id} onClick={() => decide(report, 'dismiss')}>驳回举报</Button><button className="danger-button" disabled={busy === report.id} onClick={() => decide(report, 'suspend')}>{busy === report.id ? '处理中…' : '暂停作品'}</button></div></article>) : <div className="admin-empty"><span>✓</span><strong>队列已清空</strong><p>目前没有待处理举报。</p></div>}</div><aside className="audit-panel"><span className="kicker">APPEND-ONLY AUDIT</span><h2>最近处置</h2>{state.audit.length ? <ol>{state.audit.map(event => <li key={event.id}><span className={`audit-action audit-action--${event.action}`}>{event.action === 'suspend' ? '暂停' : '驳回'}</span><strong>{event.workTitle}</strong><p>{event.reason}</p><time>{new Date(event.createdAt).toLocaleString('zh-CN')}</time></li>)}</ol> : <p className="audit-empty">还没有管理处置记录。</p>}<small>审计表由数据库触发器禁止更新和删除。</small></aside></section></>}
     {panel === 'official' && <>
     {state.automation && <section className={`automation-health automation-health--${state.automation.lastRun?.status || 'idle'}`}><div className="automation-health__pulse"/><div><span className="kicker">AUTONOMOUS SUPPLY</span><h2>{state.automation.running ? '正在自动补充题库' : state.automation.lastRun?.status === 'failed' ? '最近一次同步失败，库存仍可用' : '全自动内容流水线正常'}</h2><p>每 {Math.round(state.automation.intervalMinutes / 60)} 小时自动抓取、筛选、去重，并补齐未来 {state.automation.scheduleDays} 天。无需人工审核或排期。</p>{state.automation.lastRun?.errorMessage && <small>{state.automation.lastRun.errorCode} · {state.automation.lastRun.errorMessage}</small>}</div><dl><div><dt>可用题</dt><dd>{state.automation.readyCount}</dd></div><div><dt>已排期</dt><dd>{state.automation.scheduledCount}/{state.automation.scheduleDays}</dd></div><div><dt>上次通过</dt><dd>{state.automation.lastRun?.acceptedCount ?? '—'}</dd></div></dl></section>}
-    <section className="puzzle-ops"><div className="puzzle-ops__head"><div><span className="kicker">OFFICIAL INVENTORY</span><h2>猜百科自动题库</h2><p>这里用于观察自动产出的结果。日常不需要操作；停用仅用于发现错误内容后的紧急止损。</p></div><span>{state.puzzles.length} 道题</span></div><div className="puzzle-ops__list">{state.puzzles.map(puzzle => <article className={`puzzle-op ${puzzle.status === 'disabled' ? 'is-disabled' : ''}`} key={puzzle.id}><div className="puzzle-op__top"><div><span className="puzzle-op__category">{puzzle.category}</span><h3>{puzzle.title}</h3><small>{puzzle.introHanCount} 汉字 · 修订 {puzzle.sourceRevision}</small></div><span className={`puzzle-status puzzle-status--${puzzle.status}`}>{puzzle.status === 'ready' ? '自动可用' : '已停用'}</span></div>{puzzle.qualityReason && <p className="puzzle-quality">质量检查：{puzzle.qualityReason}</p>}<details><summary>查看完整导言与来源</summary><p>{puzzle.content}</p><a href={puzzle.sourceUrl} target="_blank" rel="noreferrer">查看来源 · {puzzle.license}</a></details><div className="puzzle-op__emergency"><span>{puzzle.scheduledDates.length ? `未来排期 ${puzzle.scheduledDates.length} 天` : '自动轮换库存'}</span><button className="puzzle-toggle" disabled={busy === `puzzle-${puzzle.id}`} onClick={() => togglePuzzle(puzzle)}>{puzzle.status === 'ready' ? '紧急停用' : '纠正后恢复'}</button></div></article>)}</div></section>
+    <section className="puzzle-ops"><div className="puzzle-ops__head"><div><span className="kicker">OFFICIAL INVENTORY</span><h2>猜百科自动题库</h2><p>自动题目必须明确通过中文标题、非敏感主题、大众分类、中文正文和访问量门槛；任何灰色题目直接拒绝且不能人工放行。</p></div><span>{state.puzzles.length} 道题</span></div><div className="puzzle-ops__list">{state.puzzles.map(puzzle => <article className={`puzzle-op ${puzzle.status !== 'ready' ? 'is-disabled' : ''}`} key={puzzle.id}><div className="puzzle-op__top"><div><span className="puzzle-op__category">{puzzle.category}</span><h3>{puzzle.title}</h3><small>{puzzle.introHanCount} 汉字 · 修订 {puzzle.sourceRevision}</small></div><span className={`puzzle-status puzzle-status--${puzzle.status}`}>{puzzle.status === 'ready' ? '自动可用' : puzzle.status === 'rejected' ? '规则拒绝' : '已停用'}</span></div>{puzzle.qualityReason && <p className="puzzle-quality">质量检查：{puzzle.qualityReason}</p>}<details><summary>查看完整导言与来源</summary><p>{puzzle.content}</p><a href={puzzle.sourceUrl} target="_blank" rel="noreferrer">查看来源 · {puzzle.license}</a></details><div className="puzzle-op__emergency"><span>{puzzle.status === 'rejected' ? '不会进入排期' : puzzle.scheduledDates.length ? `未来排期 ${puzzle.scheduledDates.length} 天` : '自动轮换库存'}</span>{puzzle.status !== 'rejected' && <button className="puzzle-toggle" disabled={busy === `puzzle-${puzzle.id}`} onClick={() => togglePuzzle(puzzle)}>{puzzle.status === 'ready' ? '紧急停用' : '纠正后恢复'}</button>}</div></article>)}</div></section>
     </>}</>}</main>;
 }
 
@@ -1857,38 +1930,51 @@ function PlatformApp({ hostAdapter, apiClient, demo = new URLSearchParams(locati
     setTokens: tokens => host.account?.setTokens?.(tokens),
     withRefreshLock: (callback, signal) => host.account?.withRefreshLock ? host.account.withRefreshLock(callback, signal) : callback(),
   }), [apiClient, host]);
+  const practiceApi = useMemo(() => apiClient?.getPractice ? apiClient : createPracticeApiClient({
+    baseUrl: host.apiBaseUrl ?? '',
+    getAccessToken: () => host.account?.getAccessToken?.(),
+    getRefreshToken: () => host.account?.getRefreshToken?.(),
+    setTokens: tokens => host.account?.setTokens?.(tokens),
+    withRefreshLock: (callback, signal) => host.account?.withRefreshLock ? host.account.withRefreshLock(callback, signal) : callback(),
+  }), [apiClient, host]);
   const [savedWork, setSavedWork] = useState(null);
+  const [hostCapabilities, setHostCapabilities] = useState(null);
   const [accountStatus, setAccountStatus] = useState(demo ? 'ready' : 'loading');
   const [route, go] = useRoute(routing); const [themeMode, setThemeModeState] = useState('dark'); const [hostIdentity, setHostIdentity] = useState(hostIdentities.browser); const [hostReady, setHostReady] = useState(false); const [accountProfile, setAccountProfile] = useState(() => demo ? demoAccountProfile : null); const themeRoot = useRef(null);
-  useEffect(() => { let live = true; host.getCapabilities().then(capabilities => { if (live) { setHostIdentity(resolveHostIdentity(capabilities)); setHostReady(true); } }).catch(() => { if (live) setHostReady(true); }); return () => { live = false; }; }, [host]);
-  useEffect(() => { let live = true; const apply = theme => { if (!live || !themeRoot.current) return; setThemeModeState(theme.mode); applyThemeTokens(themeRoot.current, theme); }; host.theme.getTheme().then(apply); const off = host.theme.onThemeChanged(apply); return () => { live = false; off(); }; }, [host]);
+  useEffect(() => { let live = true; host.getCapabilities().then(capabilities => { if (live) { setHostIdentity(resolveHostIdentity(capabilities)); setHostCapabilities(capabilities); setHostReady(true); } }).catch(() => { if (live) setHostReady(true); }); return () => { live = false; }; }, [host]);
+  useEffect(() => { let live = true; const apply = theme => { if (!live || !themeRoot.current) return; setThemeModeState(theme.mode); applyThemeTokens(themeRoot.current, theme); }; host.theme.getTheme().then(apply); const off = host.theme.onThemeChanged(apply); return () => { live = false; off(); }; }, [host, hostCapabilities, accountProfile?.id]);
   useEffect(() => { setSavedWork(null); }, [accountProfile?.id]);
   useEffect(() => {
     if (demo) return undefined;
     let live = true, generation = 0;
-    const load = () => {
+    const load = async () => {
       const current = ++generation;
       setAccountStatus('loading');
-      api.getProfile().then(({ data }) => {
-        if (live && current === generation) { setAccountProfile(data); setAccountStatus('ready'); }
-      }).catch(() => { if (live && current === generation) { setAccountProfile(null); setAccountStatus('anonymous'); } });
+      try {
+        const session = await bootstrapAccountSession({ api, account: host.account });
+        if (live && current === generation) { setAccountProfile(session.profile); setAccountStatus(session.status); }
+      } catch {
+        if (live && current === generation) { setAccountProfile(null); setAccountStatus('anonymous'); }
+      }
     };
-    load();
+    void load();
     const off = host.account?.onTokensChanged?.(tokens => {
-      if (tokens) load();
+      if (tokens) void load();
       else { generation++; setAccountProfile(null); setAccountStatus('anonymous'); }
     });
     return () => { live = false; off?.(); };
   }, [api, demo, host]);
-  useEffect(() => { if (hostReady) emitAnalytics(api, hostIdentity.id, { type: 'page_view', route: routeCategory(route) }, demo); }, [api, hostIdentity.id, hostReady, route, demo]);
+  useEffect(() => { if (hostReady && accountStatus !== 'loading') emitAnalytics(api, hostIdentity.id, { type: 'page_view', route: routeCategory(route) }, demo); }, [api, hostIdentity.id, hostReady, accountStatus, route, demo]);
   useEffect(() => {
-    if (demo || !hostReady) return undefined;
+    if (demo || !hostReady || accountStatus === 'loading') return undefined;
     const timer = setInterval(() => { if (globalThis.document?.visibilityState === 'visible') emitAnalytics(api, hostIdentity.id, { type: 'session_ping', route: routeCategory(route), durationMs: 30000 }, false); }, 30000);
     return () => clearInterval(timer);
-  }, [api, hostIdentity.id, hostReady, route, demo]);
+  }, [api, hostIdentity.id, hostReady, accountStatus, route, demo]);
   const setThemeMode = mode => host.theme.setPreference?.(mode);
   let content; const parts = route.split('/').filter(Boolean);
-  if (parts[0] === 'works' && parts[1]) content = <DetailPage key={parts[1]} workId={parts[1]} api={api} host={host} hostKind={hostReady ? hostIdentity.id : null} demo={demo} go={go} accountProfile={accountProfile} focusBoard={parts[2]==='leaderboard'} boardDate={parts[2]==='leaderboard'?decodeRouteValue(parts[3]):null} boardPuzzleId={parts[2]==='leaderboard'?decodeRouteValue(parts[4])||undefined:undefined}/>;
+  if (parts[0] === 'blog' && parts[1]) content = <BlogArticlePage key={parts[1]} slug={decodeRouteValue(parts[1])} api={api} go={go}/>;
+  else if (route === '/blog') content = <BlogIndexPage api={api} go={go}/>;
+  else if (parts[0] === 'works' && parts[1]) content = <DetailPage key={parts[1]} workId={parts[1]} api={api} host={host} hostKind={hostReady ? hostIdentity.id : null} demo={demo} go={go} accountProfile={accountProfile} focusBoard={parts[2]==='leaderboard'} boardDate={parts[2]==='leaderboard'?decodeRouteValue(parts[3]):null} boardPuzzleId={parts[2]==='leaderboard'?decodeRouteValue(parts[4])||undefined:undefined}/>;
   else if (parts[0] === 'discover' && parts[1] === 'c' && parts[2]) content = <DiscoveryCampaignPage slug={decodeRouteValue(parts[2])} api={api} go={go} Art={Art}/>;
   else if (parts[0] === 'u' && parts[1]) content = <PublicProfilePage handle={decodeURIComponent(parts[1])} api={api} demo={demo} go={go} onProfileChange={setAccountProfile}/>;
   else if (parts[0] === 's' && parts[1]) content = <GameSharePage key={parts[1]} code={parts[1]} api={api} renderPlayer={share=><PlayerPage workId={share.workId} releaseId={share.releaseId} initialShareCode={share.code} api={api} host={host} hostKind={hostReady ? hostIdentity.id : null} demo={false} go={go}/>}/>;
@@ -1913,14 +1999,18 @@ function PlatformApp({ hostAdapter, apiClient, demo = new URLSearchParams(locati
   else if (parts[0] === 'creator' && parts[2] && parts[3] === 'upload') content = <UploadPage workId={parts[2]} api={api} demo={demo} go={go}/>;
   else if (parts[0] === 'creator' && parts[2] && parts[3] === 'builds') content = <SourceBuildPage workId={parts[2]} api={api} demo={demo} go={go}/>;
   else if (parts[0] === 'creator') content = <CreatorPage api={api} demo={demo} go={go} savedWork={savedWork} route={route}/>;
-  else if (parts[0] === 'admin') content = <AdminPage api={api} demo={demo} go={go}/>;
+  else if (parts[0] === 'admin') content = <AdminPage key={accountProfile?.id??'signed-out'} memoryOwner={accountProfile?.id} api={api} demo={demo} go={go} hostIdentity={hostIdentity} hostAdapter={host}/>;
+  else if (route === '/download') content = <DesktopDownloadPage go={go} hostIdentity={hostIdentity}/>;
   else if (route === '/install') content = <InstallPage go={go} hostIdentity={hostIdentity}/>;
-  else if (route === '/learn') content = <LearningPage api={api} demo={demo} go={go} Art={Art}/>;
+  else if (parts[0] === 'learn' && parts[1] === 'practice') content = <React.Suspense fallback={<main className="page" role="status">{t('common.loading')}</main>}><PracticePage key={accountProfile?.id || 'guest'} api={practiceApi} accountProfile={accountProfile} go={go} batchId={parts[2]}/></React.Suspense>;
+  else if (route === '/learn/insights') content = <LearningInsightsPage key={accountProfile?.id||'guest'} api={practiceApi} accountProfile={accountProfile} go={go}/>;
+  else if (route === '/learn' || parts[0] === 'learn') content = <LearningPage api={api} demo={demo} go={go} Art={Art} runtimeOrigin={host.learningRuntimeOrigin} courseId={parts[1]}/>;
+  else if (route === '/apps/change-radar') content = <ChangeRadarAppPage api={api} accountProfile={accountProfile} go={go}/>;
+  else if (route === '/tools/change-radar') content = <LegacyChangeRadarRedirect go={go}/>;
   else if (route === '/tools') content = <ToolsPage go={go}/>;
-  else if (parts[0] === 'tools' && parts[1]) content = <OfficialToolHost toolId={parts[1]} go={go}/>;
-  else if (route === '/library') content = <LibraryPage api={api} go={go} demo={demo}/>;
+  else if (parts[0] === 'tools' && parts[1]) content = <OfficialToolHost toolId={parts[1]} go={go} api={api} accountProfile={accountProfile}/>;
+  else if (route === '/library') content = <LibraryPage key={accountProfile?.id ?? 'anonymous'} api={api} go={go} demo={demo}/>;
   else if (route === '/games/guess-baike/community') content = <DetailPage workId={GUESS_BAIKE_WORK_ID} api={api} host={host} hostKind={hostReady ? hostIdentity.id : null} demo={demo} go={go} accountProfile={accountProfile} focusBoard/>;
-  else if (route === '/games/guess-baike/players') content = <SocialPage key={accountProfile?.id||'guest'} api={api} go={go} demo={demo}/>;
   else if (parts[0] === 'community' && parts[1] === 'projects' && parts[2] === 'tasks') content = <CommunityShell route={route} go={go}><ContributionCenterPage api={api} go={go} demo={demo} accountProfile={accountProfile} AvatarView={AvatarView} taskId={parts[3]} embedded/></CommunityShell>;
   else if (parts[0] === 'community' && parts[1] === 'projects') content = <CommunityShell route={route} go={go}><CommunityProjects api={api} go={go} demo={demo} accountProfile={accountProfile} AvatarView={AvatarView} projectId={parts[2]&&parts[2]!=='new'?parts[2]:null} startCreating={parts[2]==='new'}/></CommunityShell>;
   else if (parts[0] === 'community' && parts[1] === 'events') content = <CommunityShell route={route} go={go}><CommunityEvents api={api} go={go} demo={demo} accountProfile={accountProfile} AvatarView={AvatarView} eventId={parts[2]&&parts[2]!=='new'?parts[2]:null} create={parts[2]==='new'}/></CommunityShell>;
@@ -1929,11 +2019,10 @@ function PlatformApp({ hostAdapter, apiClient, demo = new URLSearchParams(locati
   else if (route === '/community') content = <CommunityShell route={route} go={go}><CommunityHome api={api} go={go} demo={demo} accountProfile={accountProfile} AvatarView={AvatarView}><CommunityPage key={accountProfile?.id ?? 'anonymous'} api={api} go={go} route="/community/feed" accountProfile={accountProfile} AvatarView={AvatarView} demo={demo} embedded/></CommunityHome></CommunityShell>;
   else if (route === '/social' || parts[0] === 'community') content = <CommunityPage key={accountProfile?.id ?? 'anonymous'} api={api} go={go} route={route} accountProfile={accountProfile} AvatarView={AvatarView} demo={demo}/>;
   else if (route === '/contribute' || /^\/contribute\/[^/]+$/.test(route)) content = <CommunityShell route={route} go={go}><ContributionCenterPage api={api} go={go} demo={demo} accountProfile={accountProfile} AvatarView={AvatarView} taskId={route.split('/')[2]} embedded/></CommunityShell>;
-  else if (parts[0] === 'challenge' && parts[1]) content = <ChallengePage api={api} go={go} demo={demo} code={parts[1]}/>;
   else content = <DiscoverPage key={accountProfile?.id||'guest'} api={api} demo={demo} go={go} hostIdentity={hostIdentity} accountProfile={accountProfile} Art={Art}/>;
   const player = parts[0] === 'play' || parts[0] === 's';
   const creator = parts[0] === 'creator';
-  return <div ref={themeRoot} className={`app ${player ? 'app--player' : ''}`} data-host={hostIdentity.id}>{!player && <Header route={route} go={go} themeMode={themeMode} setThemeMode={setThemeMode} canChangeTheme={typeof host.theme.setPreference === 'function'} hostIdentity={hostIdentity} accountProfile={accountProfile} accountStatus={accountStatus} api={api}/>} {!player && !creator && <PlayerNavigation route={route} go={go} mobile/>}<div className="ambient" aria-hidden="true"/>{creator ? <CreatorWorkspace route={route} go={go} profile={accountProfile}>{content}</CreatorWorkspace> : content}<div className="notice-region" aria-live="polite"/></div>;
+  return <PlatformAssistantProvider key={(accountProfile?.id || 'guest') + ':' + (hostCapabilities?.host || 'pending')} api={practiceApi} host={host} capabilities={hostCapabilities} owner={accountProfile?.id} profile={accountProfile} avatarApi={api} route={route} go={go}><div ref={themeRoot} className={`app ${player ? 'app--player' : ''}${host.chrome ? ' app--desktop' : ''}`} data-host={hostIdentity.id}>{(!player || host.chrome) && <Header route={route} go={go} themeMode={themeMode} setThemeMode={setThemeMode} canChangeTheme={typeof host.theme.setPreference === 'function'} hostIdentity={hostIdentity} accountProfile={accountProfile} accountStatus={accountStatus} api={api} chrome={host.chrome}/>} {!player && !creator && <PlayerNavigation route={route} go={go} mobile/>}<div className="ambient" aria-hidden="true"/><AssistantWorkspace>{creator ? <CreatorWorkspace route={route} go={go} profile={accountProfile}>{content}</CreatorWorkspace> : content}<DesktopDownloadFooter hostIdentity={hostIdentity} visible={!player&&!creator}/><div className="notice-region" aria-live="polite"/></AssistantWorkspace></div></PlatformAssistantProvider>;
 }
 
 export default function App(props) {

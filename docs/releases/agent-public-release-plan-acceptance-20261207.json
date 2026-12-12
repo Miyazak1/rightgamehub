@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "agent-public-release-plan-acceptance-v1",
+  "date": "2026-12-07",
+  "result": "PUBLIC_RELEASE_PRIVATE_PLAN_LOCAL_ACCEPTED",
+  "implementationAndVerificationLfSha256": {
+    "docs/agent-public-release-plan-20261207.zh-CN.md": "c8205370362f03cf8d8cee8098d5b444a2c292afb89604053a746c7df5c92c0b",
+    "scripts/agent-public-release-common.mjs": "0ca1961aed3e0bb8f55f9822d33e77eebccfaa52f1ef7593f392af5c7cb85025",
+    "scripts/agent-public-release-connections.mjs": "d1c91e5eea1a1125bda3dfcb1f5820c27b15cfd4f0f571493e83a74e0dbc75a8",
+    "scripts/agent-public-release-data-state.mjs": "4bbe19b73152b4e131016380566a880a3a5be02c0efc0b56a9f49ddc5e17318c",
+    "scripts/agent-public-release-driver.mjs": "81ed044de68939d9f2bfe047892be0d208efc1d5cf85e669ed5681c19225b8c3",
+    "scripts/agent-public-release-plan.mjs": "cd66ea075f42407a8415cb700fd130067bb2ad4b509b85c239310c34d1f12119",
+    "scripts/agent-public-release-preflight.mjs": "71da94957601c12a63805d3dcf2360d704939af01f0c8e115134a5fcc84d999a",
+    "scripts/agent-public-release-probe.mjs": "6edec1e5269b12f4c0709b0c7390e5eccb198bfc881b369c3df8a66462ed06ef",
+    "scripts/agent-public-release-review.mjs": "63be520b72357e9bc2fead28fc557b0345ee050d41c9e05de3592f774ccdc508",
+    "scripts/agent-public-replacement-profile.mjs": "91b9eea781931b263a779d138cf1610e9516656f92ea1350eb9ff90e806703d1",
+    "scripts/build-agent-public-release-driver-local.mjs": "6fcec67b33b17af3d04d63e7bef8194bf62d1b6325b068e49941a62963eef027",
+    "scripts/verify-agent-public-release-connections-local.mjs": "26b12933cd77cfb0ffac778d1a703bb132d4f5e5e10757910cf15f0939655ce0",
+    "scripts/verify-agent-public-release-plan-local.mjs": "778f4e64b283a5559df0529ee0bdc86011a499c897e3db78a77a79e6e74efb93",
+    "scripts/verify-agent-public-release-preflight-local.mjs": "91b36b9a03e717ee88543d27934e770dbb3ed747d9894a1dcd3a1f0e33197d77",
+    "tests/platform/agent-public-controlled-handover.test.mjs": "3926b4b8d4d100d19e7f59fd6d475b2e8d0865269ab59f055bd2e879dc1271cb",
+    "tests/platform/agent-public-release-connections.test.mjs": "05c71bef6e7b825c9c6aa807e600cceb2f27215d83ee79719e11b815460a9246",
+    "tests/platform/agent-public-release-driver.test.mjs": "bb0d981d5e8d0afc623d60f6e9d58e245873b03afecd7df38f1de765016c52d6",
+    "tests/platform/agent-public-release-preflight-db.test.mjs": "d65559dd08c0a48b70da78d855c600c0e271119e3be79c5fa96862ed2605e391",
+    "tests/platform/agent-public-release-preflight.test.mjs": "3d7e0b7f22f908dbed4103bb1c011c01e5f31e1de56ac549219b569f7fc9be62",
+    "tests/platform/agent-public-release-probe.test.mjs": "a980fead7505c649e8f3112d1b701e0d107d4306d5d92c2f374e08adfaee11da",
+    "tests/platform/agent-public-release-review.test.mjs": "7b2dec57270d939be14268c1f9e66c3446b0d9d3c8d85b48e7f3be7af437f614",
+    "tests/platform/agent-public-replacement-profile.test.mjs": "bc963a436fd1ada9e1812d6af9111c1a30e01fd0df2c09c291a6d19b0395df20"
+  },
+  "priorEnvironmentProof": {
+    "path": "E:/CODE/Right/.codex-work/agent-main-nonpaper-candidate-20261203/docs/releases/agent-public-release-environment-revisions-20261207.json",
+    "sha256": "ae9dc93779c5db946dfd6c09c9c7242bcf58a88bd441c4f032909ff5852c1063"
+  },
+  "profileRevision": {
+    "observedWindowsAbsoluteBindSourceSupported": true,
+    "observedLinuxAbsoluteBindSourceRetained": true,
+    "aliasInferenceAdded": false,
+    "relativeBindSourceRefused": true,
+    "sourceApplicationCodeChanged": false
+  },
+  "driver": {
+    "package": "pg",
+    "version": "8.23.0",
+    "bytes": 180417,
+    "sha256": "9e0de5ab5b7984c6ecf50034fab9ab2e76a0984dd25d3c81bc2ff2598a4b5bae",
+    "nativeModuleUsed": false,
+    "artifactReceipts": [
+      {
+        "path": "E:/CodexData/build/Right/agent-public-release-driver-20261207-t2/driver.json",
+        "sha256": "e1a2d67e5392dec199ea076f947216e2af6c954adb98e8a297d70659c1295728"
+      },
+      {
+        "path": "E:/CodexData/build/Right/agent-public-release-driver-20261207-t2/pg-driver.cjs",
+        "sha256": "9e0de5ab5b7984c6ecf50034fab9ab2e76a0984dd25d3c81bc2ff2598a4b5bae"
+      },
+      {
+        "path": "E:/CodexData/build/Right/agent-public-release-driver-20261207-t2/LICENSES.txt",
+        "sha256": "4f61982ed8e82b4ced1468467038797ee4f01ce7adb76a34a1bcf93ee3bf69d5"
+      }
+    ]
+  },
+  "units": {
+    "tests": 78,
+    "pass": 78,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "tap": {
+      "path": "E:/CodexData/build/Right/agent-public-release-plan-units-20261207-t1/tests.tap",
+      "sha256": "80bbea77bc6ad1b6cea43f64e45e52e39666a2cde453ae53e7255d7e74da74e2"
+    }
+  },
+  "actualConnections": {
+    "postgres": [
+      "16",
+      "17"
+    ],
+    "passwordAuthentication": true,
+    "identityMatched": true,
+    "defaultReadonly": true,
+    "badPasswordRefused": true,
+    "sourceRowsUnchanged": true,
+    "proof": {
+      "path": "E:/CodexData/build/Right/agent-public-release-connections-20261207-t1/acceptance.json",
+      "sha256": "3f37f7b6c033af9e2416c7640643172b4f9b3f36460d1848688d1cbdc54d1f1b"
+    }
+  },
+  "actualPlans": {
+    "modes": [
+      "unified",
+      "guarded-compat"
+    ],
+    "sourceFilesMatched": 509,
+    "sourceRevision": 0,
+    "targetRevision": 3,
+    "exactUnits": [
+      "common-0091-schema-transitions",
+      "common-0092-schema-transition-index",
+      "common-0093-restore-identity"
+    ],
+    "privateComposeModelsPerMode": 4,
+    "ordinaryDatabaseRoles": true,
+    "coldIdentityMatched": true,
+    "wrongApprovalExpiredAndChangedFilesRefused": true,
+    "originalConfigurationAndOldLocksRetained": true,
+    "servicesReplaced": false,
+    "proof": {
+      "path": "E:/CodexData/build/Right/agent-public-release-plan-20261207-t2/acceptance.json",
+      "sha256": "ef728cbc383535907cde88df2492824b6ca143a0c2a28099cf34dbf848a13612"
+    }
+  },
+  "retainedFailure": {
+    "proof": {
+      "path": "E:/CodexData/build/Right/agent-public-release-plan-20261207-t1/acceptance.json",
+      "sha256": "4263cfbb31c9ba58972069a766b8f4ea63b5a66c08ede0273202bb4c16440d0c"
+    },
+    "reason": "An unrelated project created cuac-mail-w14-submission-test-20261207 during the first combination; inventory gate refused continuation. The failed record is retained; a fresh isolated combination passed."
+  },
+  "scope": {
+    "realDockerComposeAndPostgres": true,
+    "sourceApplicationsAndGatewaySimulated": true,
+    "realQQOrModelsUsed": false,
+    "tlsHandshakeTested": false,
+    "actualUpgradeExecutionTested": false,
+    "sourceWrites": false,
+    "permissionsModified": false,
+    "existingServicesChanged": false,
+    "onlineTouched": false,
+    "oldTasksRetried": false
+  },
+  "productionExecutionAdapterComplete": false,
+  "wholeCandidateRegressionAccepted": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

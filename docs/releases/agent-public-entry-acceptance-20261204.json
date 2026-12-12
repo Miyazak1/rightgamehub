@@ -1,0 +1,937 @@
+{
+  "schemaVersion": "agent-public-entry-acceptance-v1",
+  "date": "2026-12-04",
+  "result": "PUBLIC_AGENT_DEFAULT_ENTRY_ISOLATED_ACCEPTED",
+  "sourceCommit": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "candidateGitHead": "096e91a34f43b1d86245215f402c0d29ba8c85b6",
+  "uncommittedWorkingSourcesBoundByHashes": true,
+  "implementationLfSha256": {
+    "apps/api/src/agent-public-config.mjs": "ff8e82967b8b731bbf44c1d022925c65ab41f8ef6c4143f0cd8af766c855b1b7",
+    "apps/api/src/agent-public-app.mjs": "69d6def4ee25009d97853660fd9118744071f3c544ce8ee0a7f4b97a6a8a5119",
+    "apps/api/src/agent-public-runtime-read-service.mjs": "5b66a5c0f6215210a5984dbc76d48fc0574bdb0e09165d3d2b06ac070a5ea797",
+    "apps/api/src/agent-public-runtime.mjs": "869157a686a526865899d6f6341ef99124cfaacf172f5057ab7d8efb7bb2ec2a",
+    "apps/api/src/practice/engine.mjs": "d164180e117cad94bc93e6da0bec1253a2a9fde0ffc0224302249bdc9e119872",
+    "apps/api/src/blog-repository.mjs": "f10193530d7151ad88aabeb06e56574e7edb0faedde6710de673300a68d8f966",
+    "apps/api/src/blog-service.mjs": "65a0b721cbfdbda5f39761e25767cebbce7323caecdfb51f18507072f03fe10f",
+    "apps/api/src/agent-blog-runtime-shadow.mjs": "0ce78126f7d5c071efe6d2f410e61086978091cbdc94d93fab65d99679bca550",
+    "apps/api/src/agent-blog-follow-up.mjs": "b9ff1de01bba12b9eb0f35f36e11932ede4fbb2bbdb140f117540aa4eee1410e",
+    "apps/api/src/agent-capability-execution-service.mjs": "8788a36a86669e0acf0657a256bd181f44345833ab5f5e0e3a844bfcec7f08f6",
+    "apps/api/src/agent-capability-host-service.mjs": "c61443e78ad2312e3b6a1dff0d82655f781bf742b0ddec9ad22b3dc39c5e9a95",
+    "apps/api/src/agent-execution-node-access-service.mjs": "8b629764682a9fc7b99b9424d799b1f9541b3f0ea3a0456e922be2b3c10abb49",
+    "apps/api/src/agent-blog-public-operations-service.mjs": "8a5dfef1f825d8b3373acddc7fb0dd62252f847eb165dc835e0afe209d58f0ac",
+    "apps/api/src/change-radar-service.mjs": "e21be12778e4057baca62340eefa5e97b7354038ab8ec6fd0fa4d6d9a80a07c9",
+    "apps/api/src/research-topic-service.mjs": "bb1ae2ef5f565b4fa48a1b638deb5711162513e86655431d48444ea53797dbec",
+    "apps/api/src/research-feed-adapter.mjs": "b7763b1e267511d4c3bc2b57d8e3354af801f8b9e9d101edab6d312d04e6b2c7",
+    "apps/api/src/research-github-adapter.mjs": "fee2062280666187e78592dd9a1899e79f63f4869f5b593f81c19e5f54808509",
+    "apps/api/src/research-candidate-assessment-adapter.mjs": "67abebf90ba58e7c06f4cda981a00c04b6d9d411e11abaf62aea745eaeaa1a4e",
+    "apps/api/src/researcher-collaboration-service.mjs": "839a27788b80b95e30b66653a1bf606a33b5dfef8406a5030bedf7fee1bb89b6",
+    "question-engine/math-v143/runtime.cjs": "865d06e1a4e04ad16841b11cd94c5c324daff1847972afa070ad27f0ff58a3a8",
+    "apps/api/src/researcher-qa-http-routes.mjs": "dd16cf110693948b0f307980dac1e730426b000929cbfbd2fcbaed8bda32bf02",
+    "apps/api/src/blog-routes.mjs": "1dc82c3c25cf0d9b30b098e13775dd833ac89f238aff2ba8d4fe3b3b62c86a97",
+    "apps/api/src/agent-capability-execution-routes.mjs": "7d5cd35c9a7f0732c4ae5610ddc3f9bfe32e83864a4c7615ebd094faeafcdf35",
+    "apps/api/src/agent-capability-host-routes.mjs": "60cb2cbeaf2c0ef70131495a150d3c88ffcb74fd7ab70606bc680d0f3fdba54f",
+    "apps/api/src/agent-execution-node-access-routes.mjs": "1b24799199f01f6dd5ffb07885b09c55606e97933887fb7ef09c4060131a12f4",
+    "apps/api/src/change-radar-mcp-server.mjs": "84fceeabe569417380d2f3d86dce909b3b876b468a01476d8710e31cfccd03aa",
+    "apps/api/src/change-radar-routes.mjs": "30147886af4aff4463e73b93755b0b649b7c1c85324f7d41de557308b3174a79",
+    "apps/api/src/research-topic-routes.mjs": "32d4a2deb51ed2cdfb351de4a825d47080ddd93112e5c4ee61736b7b78ac1f6d",
+    "apps/api/src/researcher-collaboration-routes.mjs": "a51c4133f43723be31064bf3c51379d321a5ea1befe7bd59468244e514f1d7f8",
+    "apps/api/src/agent-disclosure.mjs": "dd474c88180dc3c2fcd69b995d7d927970e76453d1f1c7f20d2fd4e7882f1c6a",
+    "apps/api/src/agent-blog-canary-acceptance.mjs": "a3da04abe04ef1443fa03c1e7967d277337999315cbc29aade6b3622d0355e33",
+    "apps/api/src/agent-blog-public-operations-readiness.mjs": "89708df886ce0c891fb8622e078d854efb1a3471d583392acb42a4f4a6e6dc8e",
+    "packages/agent-capabilities/package.json": "3e983835d598c4000b4c80ece4251fef6aee725b83821cde98eb37ff876dbe7d",
+    "apps/api/src/change-radar-diff.mjs": "6d0e6487c0c135c66691f1683980d44dd2bf5ec259a10b59312a980eba8e7a85",
+    "apps/api/src/research-news-source-catalog.mjs": "4e6cf82e4cfb37fd4f58f9a25c2d8b638bc3f0b3bafe1fa997871c958348d044",
+    "apps/api/src/metric-unit-conversion.mjs": "70237dd281b52be05dd5848928e299c5731994f31a6d4a24525362bd2616b3e1",
+    "question-engine/math-v143/integration.json": "ffb722fcb5bafe9021e7b57ad1442ba00b344b0846a5c5e835fabb8d0472ef78",
+    "question-engine/math-v143/install.cjs": "b5a476efeea9337e7517c90407c3dfb053f600922dc1457480f617a57ca506d5",
+    "apps/api/src/researcher-qa-ledger.mjs": "e6efeebf8aad3173b797276460610784aa6a42842fb47ecbdd66a1ec4a0934b3",
+    "apps/api/src/researcher-qa-protocol/qa-gateway-contract.mjs": "04461c514c89db444984f9ce45ff8ab1b67076911a4ce5965be037af6a5f8f6f",
+    "apps/api/src/researcher-qa-protocol/qa-gateway-control-contract.mjs": "396e8ce9fb602a4960ecee5c202e0750587470308e2b4f7e1f41fb3f647225cf",
+    "apps/api/src/blog-seo.mjs": "908b210d59e840292de0f65a715b5c54660769d44c4620803aa0103af903601e",
+    "packages/agent-capabilities/src/execution.mjs": "b9ff29f40a0dc4635e01f4d36448c02ff486c47a775d6461439a7af101a52170",
+    "apps/api/src/researcher-qa-protocol/usage-receipt.mjs": "9e94c46201a51caa74af9ce1054f367018b3cd702c6cc73a55544590da7ccd81",
+    "apps/api/src/competition-service.mjs": "a79442b70ebb015b97535b3b1f919dc0b64b12e4279bfb56d3d84e9af0db9b3a",
+    "apps/api/src/auth-repository.mjs": "83ea8ba83a3758a4919ccce7e2da6477fb21e55ef59005b06fcd4f5d73c696fe",
+    "apps/api/src/auth-service.mjs": "c1173f9e002a6f4801cdd02adfdf80d7f5d4f327cd021c49f3a00258e13f88a3",
+    "apps/api/src/local-object-store.mjs": "3f878adb5380d6599e85cda5ccd8699fc3d033404ccf0bcec09cf245da91de1c",
+    "apps/api/src/guess-baike-service.mjs": "6f5cebbbb3dd5bd3287d7f383595ca70f23b0bf777c313717b1e6a3a4824d6c6",
+    "apps/api/src/guess-baike-repository.mjs": "6dbad0cd6b695e0a29b71f20a38b8c7a11bfdef1cb482cc97315eaee53ba3311",
+    "apps/api/src/guess-baike-automation.mjs": "a993bd6333b6f0e827ff5e3accae76844519ae6b8bd66eff1d63326da2dfc8fe",
+    "apps/api/src/social-repository.mjs": "6a64e3d09c2c63b9eb1b83f8e4e58de4471798c12a20a86fcc268cd8519f51eb",
+    "apps/api/src/social-service.mjs": "405c5f44c0291b45f9bd0be36933277dff57a4094a8a871fbad3eecc0c7bc157",
+    "apps/api/src/public-profile-repository.mjs": "f44d76cc383d697f573c7b7d946c615a33cfbcb91100f7c8a2d3da0ebd00ac5d",
+    "apps/api/src/public-profile-service.mjs": "9720af1196a42c4e5b44cf37f86343034abc4ce171f08cf8054e765b73460e50",
+    "apps/api/src/mailer.mjs": "b1d33473cc6acb7d6263f3291e3abf1d06a46f8616bfa2da1242ef4788e40ebc",
+    "apps/api/src/analytics-service.mjs": "ad3776803e908368595a41eb1a3a1d7d4b6f61c8e35d6925dcdcef7f9ce3fa1b",
+    "apps/api/src/storage-capacity-service.mjs": "a20eb59d185a7745f9217a8538bc311ae1c970c1aafc8266244da846eb41eb68",
+    "apps/api/src/public-seo.mjs": "f8e3c440d7c82f949b9e25941c7d6524336db8e953d37ebaf681c14673a4f42a",
+    "apps/api/src/agent-public-mcp-widget.mjs": "f56e2f25df8300785836574a2c67c3aab5bbe159e0b30d86ba2602ab5f4c2cd6",
+    "apps/api/src/agent-public-mcp-server.mjs": "1f83fa89111df0b1e5e9fe67111336cda7a66c43c4496cdbf9269a47f6c9ea77",
+    "apps/api/src/app.mjs": "4534ae0f46410d650934519963ba503962801a1f623f2f39e6ed377ed83bd884",
+    "apps/api/src/runtime.mjs": "4447e1f465ed52e381d2b8f5ff091cdc1da20837ba7437b8e9ca5cc4d90c89b4",
+    "apps/api/src/config.mjs": "d28c5520c8761f35400c3e0c129cc44fdaf8578ec19cbc82894f0bb1c774d202",
+    "apps/api/src/agent-interaction-worker-cli.mjs": "7437aca756f21db61e6c345212b280d6f21b9869b9d5648f19ff82440c9e8938",
+    "apps/api/src/server.mjs": "c7d3f73683b13a55ff592afdc3f90c88b4cb26cdc4322136608f6c81638bcb34",
+    "apps/api/src/agent-public-migrations.mjs": "d2792d455b6d2fbda56b23508315bcf1f6b8119eb5560f6ecad87e3d1624910d",
+    "apps/api/src/agent-public-startup-window.mjs": "087a30f24992618f00a62464a22f6513fea01a7f9f8a3df40b3222eed08427be"
+  },
+  "integrationRevisionLfSha256": {
+    "apps/api/src/agent-public-composition.mjs": "516a9d5ca42aa78ddfb0dff8a2d040725cc4493ca7a5732edc7a1a55cf0bd095",
+    "apps/api/src/agent-public-management.mjs": "0b24f8146d45da4b4a1acf715867888304675b2d6ccacf3458fb1e4c48e3cb6c"
+  },
+  "reviewedSelectedSourceRevisions": [
+    "apps/api/src/agent-interaction-worker-cli.mjs"
+  ],
+  "entryDependencyManifestLfSha256": "527a574d9d5cf8d7d5b049df6a1465a1b63b8c5b94971a61bca98ff235ce6ad7",
+  "priorAssemblyAcceptanceSha256": "36cea2bd993af629efff4cd3a472394c0f9269cbb0729f858a2268886752e992",
+  "priorManagementAcceptanceSha256": "0de665dcd5cae080f3998102f89916b7838a3a98b7af088d8f527b4e4b9273d9",
+  "testSourceLfSha256": {
+    "apps/api/src/agent-common-schema.mjs": "71466c52dabb17c0e2210b0f65e2ce556a1fffeb8bcbb755c77e0f95f46ac4f5",
+    "apps/api/src/agent-common-schema-catalog.mjs": "6b6d7e18e8423b16527ad27282d5950fb4432720158d2384d24eb6ba1f49f36d",
+    "apps/api/common-schema/manifest.json": "88d1ba63a893a7349de648938ed054638c13028adcb2c280a5939f3cde2af1f3",
+    "apps/api/common-schema/units/common-0076-operator-audit.sql": "b556e709b580c0a16d338974b33f67d84e1b7e366314292303aa1f47935709d6",
+    "scripts/agent-restore-check-normalization.mjs": "4268e991aafa787f1b265654d97b5156a0036c96791bf26f0279b4cc79515fed",
+    "scripts/verify-agent-common-contract-local.mjs": "01342d1369200b8dddd828492785c1f4c4884bd44b26cf8bff514454acd05d96",
+    "tests/platform/agent-common-contract-fixtures.mjs": "222ad6f08996c11ce48a311786091691789792d0b26285f951d39b404a1d1e20",
+    "tests/platform/agent-common-contract-generate.test.mjs": "1a6d52c2d12f23f553ce7fc105178cee4af6d69928f90cfbdebda3e0533b493f",
+    "apps/api/src/agent-common-schema-contract.mjs": "29fc325efe6d9d27a6c54c52845390e8b7ab06d9939026945750c409e40de98d",
+    "apps/api/common-schema/catalog-contract.json": "f6f16160d63b221ee3dbdb142845f2c78568dc1b51f8dfed9f4adf93329afcc2",
+    "tests/platform/agent-common-contract-db.test.mjs": "12c94b27b57c7c485892a20518b344b5e76d7305eb26250c3c898e99edf7809d",
+    "tests/platform/agent-common-contract.test.mjs": "509e12bdfa368f55832dd7782cb62d81f74513e307c638918161e6b1aa0c88de",
+    "tests/platform/agent-common-schema-db.test.mjs": "b0a436ea212f4270c585ed0a199a41daee1fc02c00a518594b6f3e1dc521859b",
+    "tests/platform/agent-common-schema.test.mjs": "32bf113604edd01d4bd2ee5ae088506e6c54ce725c64f259ef4197041a590b91",
+    "apps/api/src/agent-blog-automation.mjs": "fdf8e21076e24fdf541dc5f5507eec9baea98607e550728335dd44efab3b1b67",
+    "apps/api/src/agent-avatar-service.mjs": "fdcc37f2f69e7e865220dddb42d6b7e72518f0f7ad2cf5bde2a5887c08846663",
+    "apps/api/src/agent-blog-writer.mjs": "7e0c5ca9c8e1ac278951e94ee6bf626977c42e0055046f1468cbc9f0a0e57f83",
+    "apps/api/src/deepseek-search-adapter.mjs": "ed90c7411af349f49e1bb4f03d4ebdffa4129088d3d84dd1010cae8881cf0728",
+    "apps/api/src/deepseek-fetch-adapter.mjs": "1349818fac6266d0a12dbc68ef60e007fb56dbe0c44f5f18494b7efdb6e7fd92",
+    "apps/api/src/change-radar-fetcher.mjs": "f4a27d116e6719032a2f6c054264a231dd06c86bc23e46edc86d057987ebd121",
+    "apps/api/src/agent-public-account-routes.mjs": "092ac49299b3a639f0595963c4f85312e610c28af6c0b10bfc4d48ee56d0363b",
+    "docs/releases/agent-public-management-dependencies-20261204.json": "e9a107320b3c38316fb78005ecf16233716fc3d37dffe820a2f6028b2ec1e8ed",
+    "apps/api/src/agent-public-management.mjs": "0b24f8146d45da4b4a1acf715867888304675b2d6ccacf3458fb1e4c48e3cb6c",
+    "apps/api/src/agent-research-evidence-repository.mjs": "043be14c657c91eab04f81a606f976e0ffb51749732251e355913e801315b3ff",
+    "packages/agent-capabilities/src/manifests/official-tools.mjs": "52203cfef9f737c20b31ded7b6c3c2bc64c047f1b7ae86d5116b5bed3609e142",
+    "packages/agent-capabilities/src/public-index.mjs": "369b154911c50368222c0051640566d7d5f071bba1b8431091d674b2f3f5e3f0",
+    "apps/api/src/agent-capability-service.mjs": "da7e06a07850f6c19de54d7811a4f9d3864bd6d38a322fca305d3c86591a1138",
+    "apps/api/src/platform-agent-tools.mjs": "97454181d3a0d5cec9336a10b6e497d13755a402c72440ffffab092d1646b5cb",
+    "apps/api/src/agent-source-adapter-contracts.mjs": "8a609af34da5e4f0270febf27eea84d677a8c1d0991a5fc4e3b768bb2dc3ce42",
+    "packages/agent-capabilities/src/schema.mjs": "949f54f6447c777a5e976d9b0c1d362713ecfb44ed111956e3cec269270fbe9a",
+    "packages/agent-capabilities/src/registry.mjs": "114e3a1dbe0d4dabadacc0ebdc4787f58a80e9648a269b4d96566495b5ac1814",
+    "packages/agent-capabilities/src/public-view.mjs": "35f4708386f84bc040deff6de03d002b8afca65bc981b1df367471a90ce45d2c",
+    "apps/api/src/practice/insights.mjs": "5e80a3a16bf57a5b05354b3f0026dfe0231488563708099fbd33265d5a018f56",
+    "packages/agent-capabilities/src/manifests/learning-content.mjs": "8dea64557787786a7ee7d0d035fe0675e6976baaf33d3609ce22e11ae010b852",
+    "apps/api/src/practice/repository.mjs": "cbb073fb0a8ea8d90889bfaba0e79af5430a028a15f95e104a2fe6fa027b7760",
+    "docs/releases/agent-public-assembly-dependencies-20261204.json": "fea83266b398ab78ac1c61f7475f8cb9a4d0af9a91d48a84d23d00f650780be8",
+    "apps/api/src/agent-public-composition.mjs": "516a9d5ca42aa78ddfb0dff8a2d040725cc4493ca7a5732edc7a1a55cf0bd095",
+    "apps/api/src/agent-common-schema-evolution.mjs": "fcd3a7fdb858b021d1e3a76db1c08782d3a31b60641916558347c299697bb824",
+    "apps/api/common-schema/evolution-index.json": "9746745c2db56b54408f71434121e79d53a187f48529986b43629e545e450c2a",
+    "apps/api/common-schema/units/common-0091-schema-transitions.sql": "4104f44926c1e1b8812e15fc05c665a4cbc6e0c286cd68ec155425213ea16081",
+    "apps/api/common-schema/units/common-0092-schema-transition-index.sql": "8c83712ebc429306a0cc6448b6eb10d60705ede9b310a2623ffbb1342daded17",
+    "tests/platform/agent-public-assembly-db.test.mjs": "069d8cba20579789f8bf1f5f75f09a6219e2cc14de10b375d25fb98d19904d08",
+    "tests/platform/agent-public-assembly-fixtures.mjs": "9a9669627008b219ade703a9ea324ac7cea0908de8ae60e80fb79617a5ffb1b8",
+    "tests/platform/agent-public-assembly.test.mjs": "cd170a1324862d3ec2d8ce414ade93c2ca411be0fea01f7aa9e0e8c383cf663d",
+    "tests/platform/agent-public-import-audit.mjs": "57ad3248cf0050589974c5d3d671a3cdeecdb8e3f7265dad373bf9538eeec109",
+    "apps/api/src/agent-public-config.mjs": "ff8e82967b8b731bbf44c1d022925c65ab41f8ef6c4143f0cd8af766c855b1b7",
+    "apps/api/src/agent-public-app.mjs": "69d6def4ee25009d97853660fd9118744071f3c544ce8ee0a7f4b97a6a8a5119",
+    "apps/api/src/agent-public-runtime-read-service.mjs": "5b66a5c0f6215210a5984dbc76d48fc0574bdb0e09165d3d2b06ac070a5ea797",
+    "apps/api/src/agent-public-runtime.mjs": "869157a686a526865899d6f6341ef99124cfaacf172f5057ab7d8efb7bb2ec2a",
+    "apps/api/src/practice/engine.mjs": "d164180e117cad94bc93e6da0bec1253a2a9fde0ffc0224302249bdc9e119872",
+    "apps/api/src/blog-repository.mjs": "f10193530d7151ad88aabeb06e56574e7edb0faedde6710de673300a68d8f966",
+    "apps/api/src/blog-service.mjs": "65a0b721cbfdbda5f39761e25767cebbce7323caecdfb51f18507072f03fe10f",
+    "apps/api/src/agent-blog-runtime-shadow.mjs": "0ce78126f7d5c071efe6d2f410e61086978091cbdc94d93fab65d99679bca550",
+    "apps/api/src/agent-blog-follow-up.mjs": "b9ff1de01bba12b9eb0f35f36e11932ede4fbb2bbdb140f117540aa4eee1410e",
+    "apps/api/src/agent-capability-execution-service.mjs": "8788a36a86669e0acf0657a256bd181f44345833ab5f5e0e3a844bfcec7f08f6",
+    "apps/api/src/agent-capability-host-service.mjs": "c61443e78ad2312e3b6a1dff0d82655f781bf742b0ddec9ad22b3dc39c5e9a95",
+    "apps/api/src/agent-execution-node-access-service.mjs": "8b629764682a9fc7b99b9424d799b1f9541b3f0ea3a0456e922be2b3c10abb49",
+    "apps/api/src/agent-blog-public-operations-service.mjs": "8a5dfef1f825d8b3373acddc7fb0dd62252f847eb165dc835e0afe209d58f0ac",
+    "apps/api/src/change-radar-service.mjs": "e21be12778e4057baca62340eefa5e97b7354038ab8ec6fd0fa4d6d9a80a07c9",
+    "apps/api/src/research-topic-service.mjs": "bb1ae2ef5f565b4fa48a1b638deb5711162513e86655431d48444ea53797dbec",
+    "apps/api/src/research-feed-adapter.mjs": "b7763b1e267511d4c3bc2b57d8e3354af801f8b9e9d101edab6d312d04e6b2c7",
+    "apps/api/src/research-github-adapter.mjs": "fee2062280666187e78592dd9a1899e79f63f4869f5b593f81c19e5f54808509",
+    "apps/api/src/research-candidate-assessment-adapter.mjs": "67abebf90ba58e7c06f4cda981a00c04b6d9d411e11abaf62aea745eaeaa1a4e",
+    "apps/api/src/researcher-collaboration-service.mjs": "839a27788b80b95e30b66653a1bf606a33b5dfef8406a5030bedf7fee1bb89b6",
+    "question-engine/math-v143/runtime.cjs": "865d06e1a4e04ad16841b11cd94c5c324daff1847972afa070ad27f0ff58a3a8",
+    "apps/api/src/researcher-qa-http-routes.mjs": "dd16cf110693948b0f307980dac1e730426b000929cbfbd2fcbaed8bda32bf02",
+    "apps/api/src/blog-routes.mjs": "1dc82c3c25cf0d9b30b098e13775dd833ac89f238aff2ba8d4fe3b3b62c86a97",
+    "apps/api/src/agent-capability-execution-routes.mjs": "7d5cd35c9a7f0732c4ae5610ddc3f9bfe32e83864a4c7615ebd094faeafcdf35",
+    "apps/api/src/agent-capability-host-routes.mjs": "60cb2cbeaf2c0ef70131495a150d3c88ffcb74fd7ab70606bc680d0f3fdba54f",
+    "apps/api/src/agent-execution-node-access-routes.mjs": "1b24799199f01f6dd5ffb07885b09c55606e97933887fb7ef09c4060131a12f4",
+    "apps/api/src/change-radar-mcp-server.mjs": "84fceeabe569417380d2f3d86dce909b3b876b468a01476d8710e31cfccd03aa",
+    "apps/api/src/change-radar-routes.mjs": "30147886af4aff4463e73b93755b0b649b7c1c85324f7d41de557308b3174a79",
+    "apps/api/src/research-topic-routes.mjs": "32d4a2deb51ed2cdfb351de4a825d47080ddd93112e5c4ee61736b7b78ac1f6d",
+    "apps/api/src/researcher-collaboration-routes.mjs": "a51c4133f43723be31064bf3c51379d321a5ea1befe7bd59468244e514f1d7f8",
+    "apps/api/src/agent-disclosure.mjs": "dd474c88180dc3c2fcd69b995d7d927970e76453d1f1c7f20d2fd4e7882f1c6a",
+    "apps/api/src/agent-blog-canary-acceptance.mjs": "a3da04abe04ef1443fa03c1e7967d277337999315cbc29aade6b3622d0355e33",
+    "apps/api/src/agent-blog-public-operations-readiness.mjs": "89708df886ce0c891fb8622e078d854efb1a3471d583392acb42a4f4a6e6dc8e",
+    "packages/agent-capabilities/package.json": "3e983835d598c4000b4c80ece4251fef6aee725b83821cde98eb37ff876dbe7d",
+    "apps/api/src/change-radar-diff.mjs": "6d0e6487c0c135c66691f1683980d44dd2bf5ec259a10b59312a980eba8e7a85",
+    "apps/api/src/research-news-source-catalog.mjs": "4e6cf82e4cfb37fd4f58f9a25c2d8b638bc3f0b3bafe1fa997871c958348d044",
+    "apps/api/src/metric-unit-conversion.mjs": "70237dd281b52be05dd5848928e299c5731994f31a6d4a24525362bd2616b3e1",
+    "question-engine/math-v143/integration.json": "ffb722fcb5bafe9021e7b57ad1442ba00b344b0846a5c5e835fabb8d0472ef78",
+    "question-engine/math-v143/install.cjs": "b5a476efeea9337e7517c90407c3dfb053f600922dc1457480f617a57ca506d5",
+    "apps/api/src/researcher-qa-ledger.mjs": "e6efeebf8aad3173b797276460610784aa6a42842fb47ecbdd66a1ec4a0934b3",
+    "apps/api/src/researcher-qa-protocol/qa-gateway-contract.mjs": "04461c514c89db444984f9ce45ff8ab1b67076911a4ce5965be037af6a5f8f6f",
+    "apps/api/src/researcher-qa-protocol/qa-gateway-control-contract.mjs": "396e8ce9fb602a4960ecee5c202e0750587470308e2b4f7e1f41fb3f647225cf",
+    "apps/api/src/blog-seo.mjs": "908b210d59e840292de0f65a715b5c54660769d44c4620803aa0103af903601e",
+    "packages/agent-capabilities/src/execution.mjs": "b9ff29f40a0dc4635e01f4d36448c02ff486c47a775d6461439a7af101a52170",
+    "apps/api/src/researcher-qa-protocol/usage-receipt.mjs": "9e94c46201a51caa74af9ce1054f367018b3cd702c6cc73a55544590da7ccd81",
+    "apps/api/src/competition-service.mjs": "a79442b70ebb015b97535b3b1f919dc0b64b12e4279bfb56d3d84e9af0db9b3a",
+    "apps/api/src/auth-repository.mjs": "83ea8ba83a3758a4919ccce7e2da6477fb21e55ef59005b06fcd4f5d73c696fe",
+    "apps/api/src/auth-service.mjs": "c1173f9e002a6f4801cdd02adfdf80d7f5d4f327cd021c49f3a00258e13f88a3",
+    "apps/api/src/local-object-store.mjs": "3f878adb5380d6599e85cda5ccd8699fc3d033404ccf0bcec09cf245da91de1c",
+    "apps/api/src/guess-baike-service.mjs": "6f5cebbbb3dd5bd3287d7f383595ca70f23b0bf777c313717b1e6a3a4824d6c6",
+    "apps/api/src/guess-baike-repository.mjs": "6dbad0cd6b695e0a29b71f20a38b8c7a11bfdef1cb482cc97315eaee53ba3311",
+    "apps/api/src/guess-baike-automation.mjs": "a993bd6333b6f0e827ff5e3accae76844519ae6b8bd66eff1d63326da2dfc8fe",
+    "apps/api/src/social-repository.mjs": "6a64e3d09c2c63b9eb1b83f8e4e58de4471798c12a20a86fcc268cd8519f51eb",
+    "apps/api/src/social-service.mjs": "405c5f44c0291b45f9bd0be36933277dff57a4094a8a871fbad3eecc0c7bc157",
+    "apps/api/src/public-profile-repository.mjs": "f44d76cc383d697f573c7b7d946c615a33cfbcb91100f7c8a2d3da0ebd00ac5d",
+    "apps/api/src/public-profile-service.mjs": "9720af1196a42c4e5b44cf37f86343034abc4ce171f08cf8054e765b73460e50",
+    "apps/api/src/mailer.mjs": "b1d33473cc6acb7d6263f3291e3abf1d06a46f8616bfa2da1242ef4788e40ebc",
+    "apps/api/src/analytics-service.mjs": "ad3776803e908368595a41eb1a3a1d7d4b6f61c8e35d6925dcdcef7f9ce3fa1b",
+    "apps/api/src/storage-capacity-service.mjs": "a20eb59d185a7745f9217a8538bc311ae1c970c1aafc8266244da846eb41eb68",
+    "apps/api/src/public-seo.mjs": "f8e3c440d7c82f949b9e25941c7d6524336db8e953d37ebaf681c14673a4f42a",
+    "apps/api/src/agent-public-mcp-widget.mjs": "f56e2f25df8300785836574a2c67c3aab5bbe159e0b30d86ba2602ab5f4c2cd6",
+    "apps/api/src/agent-public-mcp-server.mjs": "1f83fa89111df0b1e5e9fe67111336cda7a66c43c4496cdbf9269a47f6c9ea77",
+    "apps/api/src/app.mjs": "4534ae0f46410d650934519963ba503962801a1f623f2f39e6ed377ed83bd884",
+    "apps/api/src/runtime.mjs": "4447e1f465ed52e381d2b8f5ff091cdc1da20837ba7437b8e9ca5cc4d90c89b4",
+    "apps/api/src/config.mjs": "d28c5520c8761f35400c3e0c129cc44fdaf8578ec19cbc82894f0bb1c774d202",
+    "apps/api/src/agent-interaction-worker-cli.mjs": "7437aca756f21db61e6c345212b280d6f21b9869b9d5648f19ff82440c9e8938",
+    "apps/api/src/server.mjs": "c7d3f73683b13a55ff592afdc3f90c88b4cb26cdc4322136608f6c81638bcb34",
+    "apps/api/src/agent-public-migrations.mjs": "d2792d455b6d2fbda56b23508315bcf1f6b8119eb5560f6ecad87e3d1624910d",
+    "apps/api/src/agent-public-startup-window.mjs": "087a30f24992618f00a62464a22f6513fea01a7f9f8a3df40b3222eed08427be",
+    "tests/platform/agent-public-entry.test.mjs": "2c2cfcf46cd5298498ef28e81ba6308d999effb6942103ba07800193b718c5d3",
+    "tests/platform/agent-public-entry-db.test.mjs": "18d7ae4e07fa62feb6f15a7cdea98934be1acbb73c785fe91627d8e4cf3832fa",
+    "tests/platform/agent-public-network-deny.mjs": "d397b3d69c186951066ddecd2e6e4d9f0fe0e2dfd9ab4c09db95819b300eb992",
+    "tests/platform/agent-public-workspace-bootstrap.mjs": "f78ef7dbc3ce363462e0616e04d4fedade8f5c75d50093aa4789181beceefee8"
+  },
+  "actualImportedSourceLfSha256": {
+    "apps/api/src/agent-common-schema-contract.mjs": "29fc325efe6d9d27a6c54c52845390e8b7ab06d9939026945750c409e40de98d",
+    "apps/api/src/agent-common-schema-evolution.mjs": "fcd3a7fdb858b021d1e3a76db1c08782d3a31b60641916558347c299697bb824",
+    "apps/api/src/agent-public-composition.mjs": "516a9d5ca42aa78ddfb0dff8a2d040725cc4493ca7a5732edc7a1a55cf0bd095",
+    "apps/api/src/agent-public-management.mjs": "0b24f8146d45da4b4a1acf715867888304675b2d6ccacf3458fb1e4c48e3cb6c",
+    "apps/api/src/agent-avatar-service.mjs": "fdcc37f2f69e7e865220dddb42d6b7e72518f0f7ad2cf5bde2a5887c08846663",
+    "apps/api/src/agent-account-service.mjs": "51fcc19ffe896b63aef60cb4556211d6834f820ef740af4eb351bbc165914896",
+    "apps/api/src/agent-account-repository.mjs": "b9028e68f4fff33cc7844d219a56c6092e7fb2cd6216c7d2d5f2cbb78313a9cb",
+    "apps/api/src/agent-runtime-repository.mjs": "6c947ea6e42061d350dbcf1d939959e9b28b7b169be74bfc5ca084d2b5478ced",
+    "apps/api/src/agent-interaction-repository.mjs": "93606afc12a1fa190f1e99c6de1013205eb6309fb565346d5ab6351d7f4b8d63",
+    "apps/api/src/agent-interaction-bootstrap.mjs": "d869d81109d2f45895ac1fc89459e59db4fffd6b2e88b1ca9ad875e4df0c34d6",
+    "apps/api/src/agent-plugin-catalog.mjs": "9bd4ff5f10c87a99d1f8d501d6bd6b4b53b38333b7d693845423e8975a080092",
+    "apps/api/src/agent-secret-vault.mjs": "40f0d5004eb88ff080850387d0101b9c7885082fa6d9d428a77cb00f3dae0652",
+    "apps/api/src/auth-repository.mjs": "83ea8ba83a3758a4919ccce7e2da6477fb21e55ef59005b06fcd4f5d73c696fe",
+    "apps/api/src/auth-service.mjs": "c1173f9e002a6f4801cdd02adfdf80d7f5d4f327cd021c49f3a00258e13f88a3",
+    "apps/api/src/practice/service.mjs": "28a2d5f7f401d3bae78b05063d7036a8acf95772eec3192663d358ac0e0ad586",
+    "apps/api/src/agent-channel-context-protocol.mjs": "362000991118000ba9ebcc072358c5abe0c69e1cd4b830f793517f9322a39194",
+    "apps/api/src/practice/repository.mjs": "cbb073fb0a8ea8d90889bfaba0e79af5430a028a15f95e104a2fe6fa027b7760",
+    "apps/api/src/agent-common-schema.mjs": "71466c52dabb17c0e2210b0f65e2ce556a1fffeb8bcbb755c77e0f95f46ac4f5",
+    "apps/api/src/agent-common-schema-catalog.mjs": "6b6d7e18e8423b16527ad27282d5950fb4432720158d2384d24eb6ba1f49f36d",
+    "apps/api/src/app.mjs": "4534ae0f46410d650934519963ba503962801a1f623f2f39e6ed377ed83bd884",
+    "apps/api/src/agent-interaction-config.mjs": "80a8a8b83383efa2856d68041f313f655cd91ef86493b7a375d4c1aa2928af74",
+    "apps/api/src/agent-interaction-service.mjs": "84f105ed67296bcab670c806996a50abd44d53e15438ebf0d47903bd9eddbdc3",
+    "apps/api/src/agent-runtime-services.mjs": "908b9be5e10b7fa56eaaebd700e93e8205280b0a972a7227c058405690973a7c",
+    "apps/api/src/agent-unified-architecture.mjs": "2e8556d3b3f70f51106f42bffa92affff76c4e8fa0e18f94a13781912f03262f",
+    "apps/api/src/agent-interaction-runtime.mjs": "aeb1f5391ad14cae23af81f5cc6bf5249755831ceda0a0b3cef66ef644785726",
+    "apps/api/src/platform-agent-tools.mjs": "97454181d3a0d5cec9336a10b6e497d13755a402c72440ffffab092d1646b5cb",
+    "apps/api/src/agent-capability-service.mjs": "da7e06a07850f6c19de54d7811a4f9d3864bd6d38a322fca305d3c86591a1138",
+    "apps/api/src/agent-interaction-routes.mjs": "c5e5e18f4289f81628c2887a271cdc184c5d846cd0df7480245e7a6bf1c45171",
+    "apps/api/src/agent-channel-message-routes.mjs": "6486be8e294216ea14870efa0f1b623fc029a3858c1bef80b38e5170eed7803e",
+    "apps/api/src/platform-assistant.mjs": "cead0b1dc3d733be8fc3a306702b7e04d89e02b7367a5bfc03176b286bdab36b",
+    "apps/api/src/agent-blog-automation.mjs": "fdf8e21076e24fdf541dc5f5507eec9baea98607e550728335dd44efab3b1b67",
+    "apps/api/src/agent-plugin-admin.mjs": "199641d3229c853da90eaac2c10f41cb6318c4a1cf6449cbb9cfdd56bb3ee076",
+    "apps/api/src/agent-public-account-routes.mjs": "092ac49299b3a639f0595963c4f85312e610c28af6c0b10bfc4d48ee56d0363b",
+    "apps/api/src/account-avatar-view.mjs": "31ebf5fe7cacd3c01649f4a7ce722a8349ed4de9cbaadc40493068a2aa8348ea",
+    "apps/api/src/researcher-qa-protocol/stable-json.mjs": "4de0fb114150fda2cf8e88480221a6f7e78fbb3f7433386f7b51a7c9edf30d33",
+    "apps/api/src/database.mjs": "b7e9caf14f13352523fa31ab5522b49e67113904eac6dca50be465e92da002e7",
+    "apps/api/src/agent-behavior-profile.mjs": "1a6ea0c2f12e9f758435ef2270412244b4ac52767467d17bfcbd4ef0b1e75ebd",
+    "apps/api/src/agent-runtime-contracts.mjs": "54aa6901ddd6b7e36bef1c32e5efd137d4d2626b86de5abf2433c33f20fcddd3",
+    "apps/api/src/text-boundaries.mjs": "a5977609989440ebd4781bbd0e2857bb2adf2961e359bf0b30bdee56f34ad970",
+    "apps/api/src/agent-interaction-entry-authority.mjs": "eb455eeeaca904d46867bd5b2658cb4cf4bdb669b86251eca70e4d480b53caae",
+    "apps/api/src/agent-interaction-contracts.mjs": "6e8d04e566acb208b308cfea274a85729f64efb40e536aea2b746472aeb34940",
+    "apps/api/src/agent-plugins/banter/contracts.mjs": "217ef95d7db88c49dadd4100b3d5996191b78eed586fc5bb5f4bcbaa7da0621f",
+    "apps/api/src/agent-tool-gateway-repository.mjs": "da3e2cd190d6ae35bfd18317a8e8dcb0318e9b1b29ed60257f511a8c7c59e463",
+    "apps/api/src/agent-context-conversation.mjs": "403d23cbda561c1a2feb251a7df8dfb16fff9ca0da328481b85d4473c8a069eb",
+    "apps/api/src/agent-unified-tool-invocation.mjs": "08f37e3f73a8f14106974fca2af3d7420deed2da637dacb824aa6d90658b77a9",
+    "apps/api/src/agent-plugin-host.mjs": "27e69b55aab155b36c6f678f9060bb05eb2af30846577a8119b18024f6013356",
+    "apps/api/src/agent-plugins/github/index.mjs": "438e291c7a1118d3f38a1a12f921f4b7e8f7d64db78eb27fbcf9ae384cbfdbb3",
+    "apps/api/src/agent-plugins/banter/index.mjs": "c0e9818594c3702189798a6eb2190d03f9b29627a493237dfe0627e07955be2a",
+    "apps/api/src/agent-plugin-config.mjs": "4fa7cb168eea5077718a12143960fa2b9095e5dc5557d1386e9e92da42c2a7d6",
+    "apps/api/src/avatar-processor.mjs": "6f43a845b1db1eb7d68e15dafbc3a502feb5923adc2934cf18dfaf6ab7ce14f5",
+    "apps/api/src/public-locale.mjs": "aa32071b9b83ef09130d730a4a6eaf8e2ca532aca0ee652ea71e1145a884f975",
+    "packages/practice-core/src/catalog.mjs": "2abaec5f350e44122e7b30585953c8cab740300da6341c132687ee64d2aa6cf3",
+    "apps/api/src/practice/error.mjs": "ae104a013fab36dd8dde86ce0749b48f10b7abdd3a975b2e7cce53fb3d2c9e92",
+    "apps/api/src/agent-channel-protocol.mjs": "eba207bf178cfa1e24b66159bdec7f34c8180413edb85eeb768be213205e611d",
+    "apps/api/src/practice/insights.mjs": "5e80a3a16bf57a5b05354b3f0026dfe0231488563708099fbd33265d5a018f56",
+    "apps/api/src/agent-public-app.mjs": "69d6def4ee25009d97853660fd9118744071f3c544ce8ee0a7f4b97a6a8a5119",
+    "apps/api/src/agent-article-images.mjs": "c766b039cf329b53829b64d6dfcc60395a82c47b6ef1161b431029830145d0cb",
+    "apps/api/src/agent-interaction-task-receipts.mjs": "5a0abe8f1f4bad4dffb311cb21eb3d88711a06b23b283eac3c6c1f3ed9b6c105",
+    "apps/api/src/agent-runtime-policy-service.mjs": "a11bc1201e94e7ffcfc5bf67df86d2e5aaa54a1fc4d1b4cbe7d92de113ad9e8f",
+    "apps/api/src/agent-tool-gateway.mjs": "0ca4f4d5bb72548386aea24fb6ec54698cebe51d07e056f4e783b08ddf8858cb",
+    "apps/api/src/agent-provider-gateway-repository.mjs": "f0542790901e67c587184a3cb01ab63080f7b8d5b51313d7e836f91871aec2ab",
+    "apps/api/src/agent-provider-gateway.mjs": "8b6ce9643f7a0120de91bcdc7b1ae3df962d302f5ef6b137ef18bbcbc465fdb2",
+    "apps/api/src/agent-deepseek-provider-adapter.mjs": "d1c2fbb44940b250e01271d55f78563bcd4773909eff0f6bbd584b4e99698475",
+    "apps/api/src/agent-runtime-stage-artifact-repository.mjs": "ae6e4e118ba84f304d83c91b84a6567bdf0c7815619aef2b9dc3f1f182bce3da",
+    "apps/api/src/agent-shared-session-service.mjs": "8be838ea3ed9c454d557a503e6a934bf9a8a893fda382a37235d49d532cf7383",
+    "apps/api/src/agent-conversation-projection-service.mjs": "83aa239ebc721147d83d97ab62e070b66fa0535a9c696b2eae47df95cfd2246e",
+    "apps/api/src/agent-common-conversation-context.mjs": "0b0dcea105274aa7cc0145aea41e0e4a82fdd5a5835a9c0fd3ca79b277b775bd",
+    "apps/api/src/agent-shared-session-control.mjs": "9c3b335d218527e53c0f51c1478a75939d4d394f5841fe3d9e34cac5bd2568f1",
+    "apps/api/src/agent-shared-session-routes.mjs": "62705faf8accf6cd7a350f2da8039b18b643e0cfeede783b2c75f0fe0e99684d",
+    "apps/api/src/agent-conversation-task-context.mjs": "1ebdfe3c2e4f557d40a75df5b5fe4deadbbaf8d37f090663614874813ab41c5e",
+    "apps/api/src/agent-memory-readonly.mjs": "7f16f0431b72015172798a6ed84309c569002bfa225f9b29bbac778f8d2cb602",
+    "apps/api/src/agent-memory-management-service.mjs": "0689a097bff367219ea19604011cc8fd6157daeeb7fa1e34362315672140ce7e",
+    "apps/api/src/agent-context-service.mjs": "35bb852343f323ab1eab12cbab3954362ba10a12c7945d260e8b5675a8cede02",
+    "apps/api/src/agent-memory-governed-context.mjs": "6b4bb594a732ef305175e559f32830a261f3346f05380a10f9a820a187c076f1",
+    "apps/api/src/agent-memory-web-access.mjs": "1b42aee396a498f8cf94587fe3bee296bfc8730d7a4936acde096ade7cd8c344",
+    "apps/api/src/agent-memory-management-routes.mjs": "219c95cd4e307d01c4a1c9832b6208b158c874ebe27f5db845f0c907524cbb2a",
+    "apps/api/src/agent-interaction-conversation.mjs": "a8aa13b9ffb0d9fe8f1e88cad1e2892a4bf433c3a4c3622ae66723aca2dc4181",
+    "apps/api/src/agent-channel-message-service.mjs": "36bb686990f207aaef8998a4f79153e2cbde410ea93e9ee502c576796db13975",
+    "apps/api/src/agent-memory-chat-control.mjs": "2db6b5c8600600f4cc2d63a2766f5ce3616090892126d992ad3dd720966f6242",
+    "apps/api/src/agent-message-envelope.mjs": "b90c5f98fb7a127f352e0b97df3c901bf15840afa4999e81a4c237ed342cc64c",
+    "apps/api/src/agent-presentation-context.mjs": "adaf5a62c63d5a16e3ba3cefb49c781c1a988b4378ca50d0fbad32c54206eea0",
+    "apps/api/src/agent-interaction-worker.mjs": "2724e52e3158ca08d53f74aab3a78834f956f0a88dd5a6e8a5eee5c3b39d3e1e",
+    "apps/api/src/agent-plugin-contract.mjs": "aae156ab1c14d55fe17fbb2e47f4fdfa963510392bf1879875793fbf1f07b7f4",
+    "packages/agent-capabilities/src/public-index.mjs": "369b154911c50368222c0051640566d7d5f071bba1b8431091d674b2f3f5e3f0",
+    "packages/agent-capabilities/src/manifests/learning-content.mjs": "8dea64557787786a7ee7d0d035fe0675e6976baaf33d3609ce22e11ae010b852",
+    "apps/api/src/agent-memory-readonly-contracts.mjs": "ae892117a9f88ff1d026080cd058663e96d026b620abe5562a9411e838ea154c",
+    "apps/api/src/assistant-output.mjs": "6f0959a1ba312ef61e5968f63978dde250f2123736c3fe4bf0bb0df7824cf2f1",
+    "apps/api/src/blog-contract.mjs": "a94c6b6df9c8fbb0a688d26ecfc3751320f90b4e768f84fcda5bbf002044cb56",
+    "apps/api/src/agent-blog-writer.mjs": "7e0c5ca9c8e1ac278951e94ee6bf626977c42e0055046f1468cbc9f0a0e57f83",
+    "apps/api/src/agent-blog-publication-ownership.mjs": "2603d095f08cbdc521d8d3accb7303cad067867c64d42094b7c41ef229fead72",
+    "apps/api/src/agent-interaction-tool-contracts.mjs": "40ae1cbbdca785964184291edbbe5ba203b88d3390cfb1d84bf879896f42f918",
+    "apps/api/src/agent-github-repository-tool.mjs": "9dc363f4796b9000d72858b0cbc171077182663befdf5e337d2f78842442f28e",
+    "apps/api/src/agent-runtime-worker.mjs": "e303d9068453d5412a9237114bc4a53ca4d9f3d98013dfca447ead1d1e36d887",
+    "apps/api/src/agent-blog-foundation-workflows.mjs": "6e674783297ff114de60bb9129d3b2e3939985c59d3a4eb1fa4f63c375c0df61",
+    "apps/api/src/agent-github-question.mjs": "1222016982f57ab12506fdb8ea0f701f5a08c323df35b7ee460ba9d1c78bacf0",
+    "apps/api/src/agent-interaction-github.mjs": "144ee2781ce22dc1d814ad42b6b4a0eb7d54b116c9d5970b7d11a06c43ba6769",
+    "apps/api/src/agent-blog-candidate-discovery.mjs": "1138c35143b11ae5afbd29603113f09df2b9b9163f833ebc9ed864eaa2d4eab3",
+    "apps/api/src/agent-blog-foundation-generation.mjs": "bc459b33284cb388092dd0e541afca9b21dd77cd51d20da398f2e78118391451",
+    "apps/api/src/agent-plugins/github/admission.mjs": "07cb8334570c8f90b1fc7df6e5cbbf6282f27d43eaea4b352b5d0e80036687f4",
+    "apps/api/src/agent-plugins/github/tools.mjs": "e8df41f628b3da965c9eeba666b51c4821991bc2da88ab6eb0ac634f486fdec4",
+    "apps/api/src/agent-plugins/github/runtime.mjs": "2dce832493493fe13910b33219d0b76dcfd69f6540efaea290ba09de44005846",
+    "apps/api/src/agent-github-research-runtime.mjs": "534b914366cd2992ca40ca2a9624fd6c65d53d5a0ab3c1afb1cc10b327343345",
+    "apps/api/src/agent-plugins/github/search.mjs": "0bd0ec7aeec713775fdaff1d13f6ba0200e385fce3da8477368b6b0b61b6a09b",
+    "apps/api/src/agent-plugins/banter/service.mjs": "6944feec20f99c62e036a136135dd701dad706b54049a6d527d47a0e6c298d6d",
+    "apps/api/src/qq-admin-protocol.mjs": "8f89a0e3b21229dc236cf26151f1b3e39b1db4f5f51413f625694813c942e379",
+    "apps/api/src/practice/routes.mjs": "c02f55b71a92157a1af3beabe7c7b5e900afa337dbd5ae0b37acbdb75a1a7d3f",
+    "apps/api/src/researcher-qa-http-routes.mjs": "dd16cf110693948b0f307980dac1e730426b000929cbfbd2fcbaed8bda32bf02",
+    "apps/api/src/game-share-service.mjs": "212a09d07730521598173804941a24f239fdf7f4a92331ccb43fea962b1b1a65",
+    "apps/api/src/game-share-routes.mjs": "35f29822fdae5dc58b617c33c9e56420e4311c127597d552f65bf87118777af8",
+    "apps/api/src/competition-service.mjs": "a79442b70ebb015b97535b3b1f919dc0b64b12e4279bfb56d3d84e9af0db9b3a",
+    "apps/api/src/competition-routes.mjs": "574999e40dd54d8da5c8bc230ac6d8562f486c79c09d0fe7a17280bca3df6588",
+    "apps/api/src/save-operations-routes.mjs": "01b66097997c7cef0858619b84cd36f403b9cab26d143e409ee2cc6bd72617a4",
+    "apps/api/src/save-library-routes.mjs": "bee33948c46046e62dbc69bb12264a16df1669bd428ddbcaf3d361fdde943ba6",
+    "apps/api/src/community-errors.mjs": "8070b1bf4f619b10d475b1c2ec3d1965273b91e19da0f98115bce3421ff031ca",
+    "apps/api/src/community-routes.mjs": "e51e67de87fc487cb5ec79dc3e38d974015f29797f1fea440d1a9a3f84d8f9e2",
+    "apps/api/src/game-save-service.mjs": "68092b49c5ec4525f2c4d50570c2f22053846f5c8af86b5ee9158508f2198ec1",
+    "apps/api/src/game-save-routes.mjs": "7ebf5c1b91bf2de1c4eea2b02b96c1eab2f9e055c6cb3956bc0c5324daedf2d8",
+    "apps/api/src/game-session-service.mjs": "c30df20ea5e5a2e449686b1f6baf6cbb7234068f1deb5bcdcabba92445de2ec7",
+    "apps/api/src/game-session-routes.mjs": "bce1cf7e66b89172e3915f3fb0bfa5121b0085b86ed0e7ae2c7d22c324b61f50",
+    "apps/api/src/work-service.mjs": "1ad2cf7ce4af058fb7a877a1c61e2c3d115dd99c4aa612ff7305e1ee9fd8e3d1",
+    "apps/api/src/upload-service.mjs": "060525a7ad29aeb0dfc79098bf8014739ddb5e11ee2de925054b539856774840",
+    "apps/api/src/catalog-service.mjs": "c63504ee6c1542877fdac337c804d810c33f47d986a11ba4f416cea5d43aa4d2",
+    "apps/api/src/engagement-service.mjs": "8c3478220a4899415ee0aac296f798092681a2405576684bcdaafc47fec7749f",
+    "apps/api/src/moderation-service.mjs": "c86d6ec8529b98df960869bda0d4f1dedd931fa8a57ae7064e21e6564c3bd2dc",
+    "apps/api/src/social-service.mjs": "405c5f44c0291b45f9bd0be36933277dff57a4094a8a871fbad3eecc0c7bc157",
+    "apps/api/src/public-profile-service.mjs": "9720af1196a42c4e5b44cf37f86343034abc4ce171f08cf8054e765b73460e50",
+    "apps/api/src/guess-baike-service.mjs": "6f5cebbbb3dd5bd3287d7f383595ca70f23b0bf777c313717b1e6a3a4824d6c6",
+    "apps/api/src/analytics-service.mjs": "ad3776803e908368595a41eb1a3a1d7d4b6f61c8e35d6925dcdcef7f9ce3fa1b",
+    "apps/api/src/creator-feedback-service.mjs": "85c97f6f678cbd41da30effaf954956e0857e023b1d408675c7649d4e0c53268",
+    "apps/api/src/contribution-task-service.mjs": "dcee1d4ebc8eb844145c82ab483b61430c3bd76848480e6e51667ebdc0b242ec",
+    "apps/api/src/storage-capacity-service.mjs": "a20eb59d185a7745f9217a8538bc311ae1c970c1aafc8266244da846eb41eb68",
+    "apps/api/src/realtime-ticket-service.mjs": "89e08b163fd2a1a62bff862f2cedfc8d085d0a7fbb28b207815459cbc0e289a9",
+    "apps/api/src/multiplayer-room-service.mjs": "b19dd5c0092ff9339031a055765540a97e8b16c27a2e5c740123e27f473b5997",
+    "apps/api/src/multiplayer-match-service.mjs": "8d625f7f9481fb9591a19386cde5eb877438d32afa9470e3c4a21b2e0bfac2b2",
+    "apps/api/src/github-source-service.mjs": "64e6c315235899c2599fd64117cce997a4affe6ad664d18de6718b9fd9b3baf0",
+    "apps/api/src/multiplayer-rule-submission-service.mjs": "0a4f09ebb560cc51979a732cbde137132ce60c66b8c6549d701c7db3c16c4ad3",
+    "apps/api/src/source-build-repository.mjs": "e72352d59a53101392c0a69918a49aaae41f2ab615c43ac5da9b9248e876c095",
+    "apps/api/src/creator-draft-service.mjs": "f525300e349f426a3e1f2b0771eb1af12a3d3f0a68efdbc5ed4970da3592cbe6",
+    "apps/api/src/project-claim-service.mjs": "3dc069669c9a86a1d66b7c8ccc12abe71aa1339d682cdba17bd7ba2ff8f0aa43",
+    "apps/api/src/project-claim-routes.mjs": "ef9fd1703ff73bee9b64f635cc66597a5baae50f274e4cb61893596d0318a9ba",
+    "apps/api/src/work-share-card.mjs": "01a7988ad74c5cae7e55438e93e592fdb6b326ec8e23c4d5652e79adec5d7ced",
+    "apps/api/src/development-log-service.mjs": "731a59f81d8fcdc56a486cb9cf1758a6ede5d135e9976ae71c545c50dcd1df2b",
+    "apps/api/src/discovery-campaign-service.mjs": "d1aa92f9b9d0c8db63f9865b1ffbb1cf682516601e7d17162504edf366cba811",
+    "apps/api/src/discovery-campaign-routes.mjs": "0fd79ae032fd48ab4776cfdf8c437a0645542cbd73d5170cadf1c4ba9962a4ca",
+    "apps/api/src/blog-routes.mjs": "1dc82c3c25cf0d9b30b098e13775dd833ac89f238aff2ba8d4fe3b3b62c86a97",
+    "apps/api/src/agent-blog-follow-up.mjs": "b9ff1de01bba12b9eb0f35f36e11932ede4fbb2bbdb140f117540aa4eee1410e",
+    "apps/api/src/agent-capability-execution-service.mjs": "8788a36a86669e0acf0657a256bd181f44345833ab5f5e0e3a844bfcec7f08f6",
+    "apps/api/src/agent-capability-host-service.mjs": "c61443e78ad2312e3b6a1dff0d82655f781bf742b0ddec9ad22b3dc39c5e9a95",
+    "apps/api/src/agent-qq-admin-routes.mjs": "ec2d81500385d74601c56d5b5ad922477734ce58d9c60257a5afeb29521bcede",
+    "apps/api/src/agent-capability-execution-routes.mjs": "7d5cd35c9a7f0732c4ae5610ddc3f9bfe32e83864a4c7615ebd094faeafcdf35",
+    "apps/api/src/agent-capability-host-routes.mjs": "60cb2cbeaf2c0ef70131495a150d3c88ffcb74fd7ab70606bc680d0f3fdba54f",
+    "apps/api/src/agent-execution-node-access-routes.mjs": "1b24799199f01f6dd5ffb07885b09c55606e97933887fb7ef09c4060131a12f4",
+    "apps/api/src/public-seo.mjs": "f8e3c440d7c82f949b9e25941c7d6524336db8e953d37ebaf681c14673a4f42a",
+    "apps/api/src/growth-content-renderer.mjs": "70ff54ed356b1f634d2444d6db8a84217e945384565281891f19e61cad074220",
+    "apps/api/src/author-outreach-service.mjs": "44f2f5399e932f3b8fccf91773d139833f7896b89ea595c4f541304c39420bc7",
+    "apps/api/src/author-outreach-routes.mjs": "c5ad4fbb5986b84548cf43a3fc72bf1c511c3fadc080e03c086be460703f786e",
+    "apps/api/src/agent-public-mcp-server.mjs": "1f83fa89111df0b1e5e9fe67111336cda7a66c43c4496cdbf9269a47f6c9ea77",
+    "apps/api/src/change-radar-mcp-server.mjs": "84fceeabe569417380d2f3d86dce909b3b876b468a01476d8710e31cfccd03aa",
+    "apps/api/src/agent-public-mcp-widget.mjs": "f56e2f25df8300785836574a2c67c3aab5bbe159e0b30d86ba2602ab5f4c2cd6",
+    "apps/api/src/change-radar-service.mjs": "e21be12778e4057baca62340eefa5e97b7354038ab8ec6fd0fa4d6d9a80a07c9",
+    "apps/api/src/change-radar-routes.mjs": "30147886af4aff4463e73b93755b0b649b7c1c85324f7d41de557308b3174a79",
+    "apps/api/src/research-topic-service.mjs": "bb1ae2ef5f565b4fa48a1b638deb5711162513e86655431d48444ea53797dbec",
+    "apps/api/src/research-topic-routes.mjs": "32d4a2deb51ed2cdfb351de4a825d47080ddd93112e5c4ee61736b7b78ac1f6d",
+    "apps/api/src/researcher-collaboration-routes.mjs": "a51c4133f43723be31064bf3c51379d321a5ea1befe7bd59468244e514f1d7f8",
+    "packages/contracts/src/schema.mjs": "74c9a3b28ea850577cc43c5846b9af45cd4308c9c773f768c9deb116e8d7d55c",
+    "apps/api/src/agent-execution-context.mjs": "21b3e152d5a8d9e6dcc80fc25e87d7a772bcec017f6d9db002224448708b5a41",
+    "apps/api/src/agent-provider-request.mjs": "cadebf6f0faca428315763b55b214dd9512a71dd9e7b817439ae1faaf679024c",
+    "apps/api/src/agent-memory-readonly-transaction.mjs": "2e908ddd7df91d19efa4d465596e0be3bc48bc66f9acbe7dee0069ed061509e2",
+    "apps/api/src/agent-shared-session-contracts.mjs": "b34cbb1dda687e278bd53a4f112fb466ec006e1b9e8a2d3dc29d66451b58e03b",
+    "apps/api/src/agent-conversation-summary.mjs": "899d5dd8908cb2240b52674c70c2b5d01260d9d1005b2e69985894a7359acce9",
+    "apps/api/src/agent-memory-readonly-adapters.mjs": "2fa89d2e5edcffd34635fd56153564f5dab6f40f23889b9b4686a00d8081689c",
+    "apps/api/src/agent-memory-management-contracts.mjs": "ef07752115fd1d5ac031627ee5a01598dcc82002bfab3965fdf9799fd0d650f7",
+    "apps/api/src/agent-editorial-memory-repository.mjs": "38a843981de1497f5c1f70e43f6adcd2765d99f9782a9a5f78bea3581367c05f",
+    "apps/api/src/agent-channel-message-contracts.mjs": "f7fb5d034fa7942a75ca644b6078b9436ff5e2b643e10e24fc6cd60b39d7273e",
+    "packages/agent-capabilities/src/schema.mjs": "949f54f6447c777a5e976d9b0c1d362713ecfb44ed111956e3cec269270fbe9a",
+    "packages/agent-capabilities/src/manifests/official-tools.mjs": "52203cfef9f737c20b31ded7b6c3c2bc64c047f1b7ae86d5116b5bed3609e142",
+    "packages/agent-capabilities/src/registry.mjs": "114e3a1dbe0d4dabadacc0ebdc4787f58a80e9648a269b4d96566495b5ac1814",
+    "packages/agent-capabilities/src/public-view.mjs": "35f4708386f84bc040deff6de03d002b8afca65bc981b1df367471a90ce45d2c",
+    "apps/api/src/deepseek-search-adapter.mjs": "ed90c7411af349f49e1bb4f03d4ebdffa4129088d3d84dd1010cae8881cf0728",
+    "apps/api/src/deepseek-fetch-adapter.mjs": "1349818fac6266d0a12dbc68ef60e007fb56dbe0c44f5f18494b7efdb6e7fd92",
+    "apps/api/src/researcher-qa-protocol/model-json.mjs": "5b28251a0bbf100b15c632255ac097538434c4714e6d316e65f7e0a0d2550102",
+    "apps/api/src/agent-blog-shadow-contract.mjs": "b4baf7e00926195b5385b2f821ca5739186c9918a406531d0135fa75aae688d4",
+    "apps/api/src/agent-blog-public-runtime-manual-run.mjs": "674ccd24f8d839d7e1c9a0772523d3d5c44913eee811ca24eb83eba481e82df4",
+    "apps/api/src/agent-github-code-tool.mjs": "b3214e9b768bec2affa4e29ffad8eaa138ea5ca92f42e497e3496d48ef5e1579",
+    "apps/api/src/agent-blog-public-request-repository.mjs": "03b7ea6c36bb519f62cac959a8b87955d2872bc5517f5d8caeaecd43cca56e8b",
+    "apps/api/src/agent-blog-public-runtime-preflight.mjs": "4c1620c4d3cff691cb89f0ac257d8ec4536fe813fb525eb210e094d8892a36da",
+    "apps/api/src/agent-blog-foundation-shadow.mjs": "131f9f94cbf1367ce51260e10d78d2807c478b052a17091d44e98160b89c5a16",
+    "apps/api/src/agent-blog-candidate-handoff.mjs": "06d3f06633f9ff781aff7a29a5c12bd2c3f34c7860465c78b372a08fe201e25e",
+    "apps/api/src/agent-github-repository-search-tool.mjs": "56deee10747d91c8d85414640b2f360755b7b3dfee01cc4a300174da21fb565d",
+    "apps/api/src/agent-blog-prompt.mjs": "a3f5c9f92819e9bb374a49989a2a1797e69daaaa59ec3c60bbb799eeaad063aa",
+    "apps/api/src/agent-github-repository-materials-tool.mjs": "bf34391cd073338aff08c46a83423bf2bd0e92dd7ea7a7ebd5b30eec6f0144fa",
+    "apps/api/src/agent-blog-private-canary-manual-run.mjs": "c59f2023d73cd3e46def5078d69295992601cf3434b054aa41c310598ea764df",
+    "apps/api/src/agent-blog-foundation-draft-repository.mjs": "3d5d48e9d1fdf882bf4bd6edf841c9c134c287c4f52379413dfe3d54f96fcd07",
+    "apps/api/src/agent-blog-foundation-draft.mjs": "c48c172379158798ea3efcad26d51e5826226f39dd777b5f4cbe83bd059d96a8",
+    "apps/api/src/agent-blog-foundation-publication-repository.mjs": "a470c7ce484de3cf7a2a75dd5cf641dcc7d3bb80c67951ce8a915e9d74db8535",
+    "apps/api/src/agent-blog-foundation-publication.mjs": "392df1e5925ef39466ff32d9e8eaa53bb56732f1d0429481ef44fa299c960fa7",
+    "apps/api/src/agent-research-evidence-repository.mjs": "043be14c657c91eab04f81a606f976e0ffb51749732251e355913e801315b3ff",
+    "packages/contracts/src/practice-schema.mjs": "930bdc9f72827bdce0dd277770a068c519d818ae295c2a80323fbd8c7d0cb8b5",
+    "apps/api/src/researcher-qa-ledger.mjs": "e6efeebf8aad3173b797276460610784aa6a42842fb47ecbdd66a1ec4a0934b3",
+    "apps/api/src/researcher-qa-protocol/qa-gateway-contract.mjs": "04461c514c89db444984f9ce45ff8ab1b67076911a4ce5965be037af6a5f8f6f",
+    "apps/api/src/researcher-qa-protocol/qa-gateway-control-contract.mjs": "396e8ce9fb602a4960ecee5c202e0750587470308e2b4f7e1f41fb3f647225cf",
+    "packages/web-game-sdk/src/sharing-protocol.mjs": "7fdb3fd66dac75ac26df660329ff44ecf8f1fec41533214433542d68fbdb4182",
+    "packages/contracts/src/competition.mjs": "75a166db59a3dd0542391085bdfc3df14afe158d7476501c2f65c863b49d7a2d",
+    "packages/competition-rules/tile-merge-v1.mjs": "ce741f080820d1fd6519575baa0a73ef25e4d541a7dcaa156d4ddc57bbd1f93c",
+    "packages/contracts/src/competition-schema.mjs": "fc2d21df7e11f4fdea74b78914f6485990b08fecc6cb9741af32b7a00e893f94",
+    "apps/api/src/cover-processor.mjs": "6683a1e011247506ca8ee10d372517e3c45f9d7704699f27cd6139156abd7679",
+    "apps/api/src/built-in-works.mjs": "dc0ed8e2e77f1c6a8f4b39e28f366cec4bb1acca65bcd20f2d2cfb895ac0c18c",
+    "apps/api/src/catalog-presentation.mjs": "adf0ccdfc54f9640108d4f4d442c0f791bfbc874b9f1b85f040b99f5e64434a9",
+    "apps/api/src/agent-disclosure.mjs": "dd474c88180dc3c2fcd69b995d7d927970e76453d1f1c7f20d2fd4e7882f1c6a",
+    "apps/api/src/work-leaderboard.mjs": "6ed8903fc6f222c13478688514a61fa0bbd02049c9da63786a6918d6b091f097",
+    "apps/api/src/social-errors.mjs": "49ea6157c781cf356523281fc7565d843c80a1ae1ea0e9b21743337a17a6e913",
+    "packages/platform-client/src/guess-baike-policy.mjs": "3303f7998335d818b8605d82322427446062c3d6b9ee6160b11d6d8bd04c65a9",
+    "packages/rules-sdk/src/index.mjs": "6f2d871cc0aefbcbce2608d5fc55c3904c8a5a33dbe5d93683506777619ad573",
+    "packages/multiplayer-protocol/src/index.mjs": "609902b2beb866395844e189d508ebd1aa1f64ca43bffa6d9a579590c5d48a71",
+    "apps/api/src/creator-bingo-builder.mjs": "29c7e813140dca619a6831382a87eb0ba3aacbc008e02a344aa88dae3ea70d32",
+    "apps/api/src/discovery-campaign-share-card.mjs": "15a7f88fae7b1ffe9bdf6584fe0a85110b2fa8c31562a6b2f8fbe57bc488a13f",
+    "apps/api/src/blog-seo.mjs": "908b210d59e840292de0f65a715b5c54660769d44c4620803aa0103af903601e",
+    "packages/agent-capabilities/src/execution.mjs": "b9ff29f40a0dc4635e01f4d36448c02ff486c47a775d6461439a7af101a52170",
+    "packages/practice-core/src/agent-context.mjs": "73b464ff97102e7d5846e511281f2275659a422f9942be99313471edfab8aed5",
+    "apps/api/src/change-radar-fetcher.mjs": "f4a27d116e6719032a2f6c054264a231dd06c86bc23e46edc86d057987ebd121",
+    "apps/api/src/change-radar-diff.mjs": "6d0e6487c0c135c66691f1683980d44dd2bf5ec259a10b59312a980eba8e7a85",
+    "apps/api/src/research-github-adapter.mjs": "fee2062280666187e78592dd9a1899e79f63f4869f5b593f81c19e5f54808509",
+    "apps/api/src/research-news-source-catalog.mjs": "4e6cf82e4cfb37fd4f58f9a25c2d8b638bc3f0b3bafe1fa997871c958348d044",
+    "packages/contracts/src/save-operations-schema.mjs": "529a0a9e07a31ab260419faebb891bb52217e17e06853cdde51132da9f0793d4",
+    "packages/contracts/src/community-schema.mjs": "a173d0634a24001bcaa590131805c235d3e3ec7c8c5978b311d00ea0ff30a65d",
+    "apps/api/src/agent-blog-private-canary-preflight.mjs": "2cd2def7c87d6eff20ec2d514f18bcc21e920114766cdee29817f96c4456fde7",
+    "apps/api/src/agent-source-adapter-contracts.mjs": "8a609af34da5e4f0270febf27eea84d677a8c1d0991a5fc4e3b768bb2dc3ce42",
+    "apps/api/src/researcher-qa-protocol/usage-receipt.mjs": "9e94c46201a51caa74af9ce1054f367018b3cd702c6cc73a55544590da7ccd81",
+    "apps/api/src/zip-buffer-writer.mjs": "62b153f126027eab4332cf58c82213ebc7b40531d917612de0760c3faf2150a8",
+    "apps/api/src/research-feed-adapter.mjs": "b7763b1e267511d4c3bc2b57d8e3354af801f8b9e9d101edab6d312d04e6b2c7",
+    "apps/api/src/runtime.mjs": "4447e1f465ed52e381d2b8f5ff091cdc1da20837ba7437b8e9ca5cc4d90c89b4",
+    "apps/api/src/agent-public-migrations.mjs": "d2792d455b6d2fbda56b23508315bcf1f6b8119eb5560f6ecad87e3d1624910d",
+    "apps/api/src/agent-public-startup-window.mjs": "087a30f24992618f00a62464a22f6513fea01a7f9f8a3df40b3222eed08427be",
+    "apps/api/src/agent-public-runtime.mjs": "869157a686a526865899d6f6341ef99124cfaacf172f5057ab7d8efb7bb2ec2a",
+    "apps/api/src/agent-qq-admin-service.mjs": "49431fad3c9e2f0fcf03b1f58932b953a6f8dee9d9f9da2944f5b3639c1804c0",
+    "apps/api/src/practice/engine.mjs": "d164180e117cad94bc93e6da0bec1253a2a9fde0ffc0224302249bdc9e119872",
+    "apps/api/src/save-operations-service.mjs": "fd177756da609f6e2c700a39d04375ab98dc10879f1d66b2bba60339790d5230",
+    "apps/api/src/save-health-metrics.mjs": "603ae118e77080f9e5952cfbc3b90f0477dd16f8bf0cc6b0f8719e857aa3a4f2",
+    "apps/api/src/save-library-service.mjs": "b2b7e07f50473979f8535345c13d2327aaf264b4f64e67936913481d5f8a063e",
+    "apps/api/src/game-save-repository.mjs": "44176fa2ac8929fb88ceb8f8b2a035d8eeb9229297daf51be8c0c1a0b73a1d37",
+    "apps/api/src/game-session-repository.mjs": "418786c6e56732d3f7aae86f1a79549b6f375f245f516ac6d0d5b204843fc361",
+    "apps/api/src/agent-public-config.mjs": "ff8e82967b8b731bbf44c1d022925c65ab41f8ef6c4143f0cd8af766c855b1b7",
+    "apps/api/src/github-oauth-client.mjs": "0730e787119be47c678b633a887b47a059642ae0bbae3dc6ce4f8f103d634151",
+    "apps/api/src/community-service.mjs": "0f01740ea5e363b6fdc595c43c4ac0dc958a713064cc4dad4e06d4072bf852bf",
+    "apps/api/src/community-project-service.mjs": "de073a42cd395172a6dfb410006aa8239f72a3973206a894b683f549231d8c60",
+    "apps/api/src/community-activity-service.mjs": "94c1c08ef4ba8bd6be6bcd855f512cdd43e43b01a71c5284f11bb3055f4e8de4",
+    "apps/api/src/community-media-service.mjs": "d1f5a9d5dc924563ce60bc058c0b07a7b2e0492f3245a1f9ca5397300f00e348",
+    "apps/api/src/community-media-store.mjs": "27419e9f94436f2e42c5ca0d8ffeda8ddb62cf1a9ffd481ef65e2e573a667705",
+    "apps/api/src/community-image-runner.mjs": "dbd0dfe42a26e28f10d78402965f5fedfdb750ac84261e6af2ac6a354c0be44c",
+    "apps/api/src/work-repository.mjs": "5db71ff74d894fa7ea264b55da92253471689892864c9841e304147abfc5cdf5",
+    "apps/api/src/upload-repository.mjs": "8e4afb59c533f3ab4187c2982832091d842df575e740b3499431e54a888f1f5e",
+    "apps/api/src/local-object-store.mjs": "3f878adb5380d6599e85cda5ccd8699fc3d033404ccf0bcec09cf245da91de1c",
+    "apps/api/src/local-runtime-store.mjs": "953f9904ba71b5080bfde7cda577d548f396044fad996ecc6e8d8d6b72d123da",
+    "apps/api/src/local-avatar-store.mjs": "8a60ec3943d43507676ba56e07ce448800060a168109ea091f747d6f6149cb50",
+    "apps/api/src/local-cover-store.mjs": "d297d8ac85f90b2f201dc146fbdb90268d83c6acdf3d3e3a93247a2720797865",
+    "apps/api/src/oss-client.mjs": "049220da1b65e274bd0e48d4a6d653204d542150a2fb30f0c7cde6403cec16ab",
+    "apps/api/src/oss-media-store.mjs": "a70ee2da69c9c04f994d09444ea50d7a792e75b7fec91b05030baabcdf998e8d",
+    "apps/api/src/oss-runtime-store.mjs": "45d9f3fe786ce529b95dd822e3da8015255c61a40ed5a05ed7554f80128e945d",
+    "apps/api/src/validation-repository.mjs": "2f6fb0510a8483666c20e769149a5c288ca877569c9d9c456ac6a1483d8050b6",
+    "apps/api/src/validation-worker.mjs": "459d0d3c19a813df9fef297fa34fd42fee08c26bc674b2efd8cd788333cc099b",
+    "apps/api/src/catalog-repository.mjs": "5abc2a6baeaaa576c82ad7f0be59473e369443f1fe074b14bb61745dd8aad3b9",
+    "apps/api/src/runtime-edge-repository.mjs": "9997bf2cb204aacb583f9799b4c7f738582eb6008320ea9e2d03609d51aaa135",
+    "apps/api/src/runtime-edge-app.mjs": "2eb79847c1cc58dcb6620c3147a2ae1318c772ec6d19f987d5f711c07d04ec0b",
+    "apps/api/src/engagement-repository.mjs": "69d50268c2dbbe192128fc3a94b8cb796f4ea475189e80782182b84a98201b4f",
+    "apps/api/src/guess-baike-repository.mjs": "6dbad0cd6b695e0a29b71f20a38b8c7a11bfdef1cb482cc97315eaee53ba3311",
+    "apps/api/src/guess-baike-automation.mjs": "a993bd6333b6f0e827ff5e3accae76844519ae6b8bd66eff1d63326da2dfc8fe",
+    "apps/api/src/social-repository.mjs": "6a64e3d09c2c63b9eb1b83f8e4e58de4471798c12a20a86fcc268cd8519f51eb",
+    "apps/api/src/public-profile-repository.mjs": "f44d76cc383d697f573c7b7d946c615a33cfbcb91100f7c8a2d3da0ebd00ac5d",
+    "apps/api/src/mailer.mjs": "b1d33473cc6acb7d6263f3291e3abf1d06a46f8616bfa2da1242ef4788e40ebc",
+    "apps/api/src/analytics-repository.mjs": "906feaf06d1fb80b9af7961ee782d7aa799dee1c0ad90c68eda68c6e6db5ffbf",
+    "apps/api/src/redis-realtime-ticket-store.mjs": "16a1133b75d2c8050a79f424689862be8855f0bc375906eb61188a6af522acac",
+    "apps/api/src/multiplayer-room-repository.mjs": "743c80258aa1b22a9e6787a18ee08a7727df67dad915a19c718738ed1f27e360",
+    "apps/api/src/multiplayer-match-repository.mjs": "02df4c3dce95c1de3186394444a3271796cc0b490c31c1eec93ba714acdbbfc2",
+    "apps/api/src/redis-match-publisher.mjs": "fc790c0992edd1395bc2a00f719c0a00775b451b06b2ba4bf07fb7b39ad49ce1",
+    "apps/api/src/web-validation-runner.mjs": "bd8dcdabaa81c3e0d71396c89dd87448caf3f2074f36f4700bed0291df7da489",
+    "apps/api/src/github-app-client.mjs": "fab9700305b6ac0b3b70584e44e751eb169d70a2dd3112cc59778acd12b343b4",
+    "apps/api/src/multiplayer-rule-submission-repository.mjs": "46505d21f72a3ade68db95b44a2e94cc69ac0638d452f2df13520b5ca680a011",
+    "apps/api/src/source-build-service.mjs": "76e7363f2593512afc6de5ce9ac93fede1d6bb262a377371785239369e23765a",
+    "apps/api/src/source-build-runner.mjs": "fff2df2214d33d819240161657b265a338586ddfeeb9351e41ad0b418a441320",
+    "apps/api/src/source-build-worker.mjs": "c623dcbf1e03028cfd65bc2006e3c714342eeb463f893cdc4e702c194605a10d",
+    "apps/api/src/multiplayer-rule-build-repository.mjs": "f8f83376f70621e61f7f032c31a22bab5f6a10112368816493ab51597c9f0670",
+    "apps/api/src/multiplayer-rule-build-worker.mjs": "e4eabbde8f3d6d538cef639f0a5933cd0d35da5480a644e4076ee05e6e232372",
+    "apps/api/src/rule-build-runner.mjs": "7782fbf86b527045e7e871abfd06b38acfec8bfac0084244f649e2287276c5fe",
+    "apps/api/src/creator-draft-repository.mjs": "72d0ad555dd91ccd6dea0980e348616b6f475dc1723e41ab0a7ab9e651507cee",
+    "apps/api/src/blog-repository.mjs": "f10193530d7151ad88aabeb06e56574e7edb0faedde6710de673300a68d8f966",
+    "apps/api/src/blog-service.mjs": "65a0b721cbfdbda5f39761e25767cebbce7323caecdfb51f18507072f03fe10f",
+    "apps/api/src/agent-blog-runtime-shadow.mjs": "0ce78126f7d5c071efe6d2f410e61086978091cbdc94d93fab65d99679bca550",
+    "apps/api/src/agent-public-runtime-read-service.mjs": "5b66a5c0f6215210a5984dbc76d48fc0574bdb0e09165d3d2b06ac070a5ea797",
+    "apps/api/src/agent-execution-node-access-service.mjs": "8b629764682a9fc7b99b9424d799b1f9541b3f0ea3a0456e922be2b3c10abb49",
+    "apps/api/src/agent-blog-public-schedule.mjs": "e5eb4a860aee762ba8a497a87b98ee0eec61cf24d738c9e74b88771bca08eb71",
+    "apps/api/src/agent-blog-public-operations-service.mjs": "8a5dfef1f825d8b3373acddc7fb0dd62252f847eb165dc835e0afe209d58f0ac",
+    "apps/api/src/research-candidate-assessment-adapter.mjs": "67abebf90ba58e7c06f4cda981a00c04b6d9d411e11abaf62aea745eaeaa1a4e",
+    "apps/api/src/researcher-collaboration-service.mjs": "839a27788b80b95e30b66653a1bf606a33b5dfef8406a5030bedf7fee1bb89b6",
+    "apps/api/src/save-maintenance-scope.mjs": "2403ad51b2d5d6e47be0df17951533f2c210a5906845ae54bd427ff5dd8db17c",
+    "apps/api/src/save-storage-protection.mjs": "cfcabdf109cebe679dd97e61d8e88dbe412db973a974ef3f4f302134713885ba",
+    "apps/api/src/community-contract.mjs": "e675f85a6a82126b987d83856b6c3db8b7673820e57c4a25486e12e3eebd06ba",
+    "apps/api/src/catalog-policy.mjs": "7d6de8059af99e26ac3744b8f5574d50c5dcd2ea01a27cdf2312c7b77198fdba",
+    "apps/api/src/web-package-policy.mjs": "4420eaae4d6f1247485e58371bea4889b303f8688620595b5e720730d500b217",
+    "apps/api/src/windows-exe-validator.mjs": "5cc4b23eba7909ec9cd79f280a00f672e51962ba7436807edc0f6a5ac994fd14",
+    "apps/api/src/source-build-policy.mjs": "29dc24ae74f7e068109643655833ac7295ac028fae7d3a679b6f39ad8c917e02",
+    "apps/api/src/source-static-builder.mjs": "1fed2121884bbd4c2da72f07ee02299620e6a3f6d4dcb2e0bb044641ceb2427b",
+    "apps/api/src/rule-build-policy.mjs": "b96d19042f9debf2e44d46aa63710cbb2268143c76f3cb2c247df5bb15badac2",
+    "apps/api/src/rule-source-builder.mjs": "6f014fb917e9dca9a0dd77efad7eab0ab521750536117887c0961f9015d0388f",
+    "apps/api/src/agent-blog-canary-acceptance.mjs": "a3da04abe04ef1443fa03c1e7967d277337999315cbc29aade6b3622d0355e33",
+    "apps/api/src/agent-blog-public-operations-readiness.mjs": "89708df886ce0c891fb8622e078d854efb1a3471d583392acb42a4f4a6e6dc8e",
+    "apps/api/src/agent-blog-public-admission.mjs": "b5e18b0483104bd01cc740f126c120f1704b82127f0e06e1f410711aab59768d",
+    "apps/api/src/agent-blog-private-schedule.mjs": "3172941b1f9bb8ef6235ed722d9bd5076209826f36276ac282cffb341174e58c",
+    "apps/api/src/metric-unit-conversion.mjs": "70237dd281b52be05dd5848928e299c5731994f31a6d4a24525362bd2616b3e1",
+    "packages/creator-tools/src/index.mjs": "90a88acde21eaf75888408bfed151d869c094a24ae0eaa4a72f4d07ba4995abf",
+    "packages/creator-tools/src/courseware.mjs": "083c438b3af53ca5f146dc0f3ee0f1677f146649c48d3163b399b2097eef4078",
+    "packages/creator-tools/src/courseware-toolkit.mjs": "c3ba41b574f6992126d64013926846571c0f59092d52078091182b678f81baf3",
+    "packages/creator-tools/src/creator-package.mjs": "9289f577083d1e142f57d8cc47a81f9f2b4d45516498cf382d6f73733bf8f219",
+    "packages/creator-tools/src/knowledge-map.mjs": "0fac4e2bbc70f2f28c8728cb8b961f843045bd8bcd0f6e5428b25166246a6c4f",
+    "packages/creator-tools/src/courseware-modules.mjs": "3482853e8770af366925df034cb3b71932c3fdede4ede9e6a0df94c38be22014",
+    "packages/courseware-runtime/src/index.mjs": "4def86050c8edc5cb9df361f3f35297ecad7a5172deb02723164ddd48a09b326",
+    "packages/courseware-runtime/src/browser-loader.mjs": "1404bd3a985ad2366a70628882d6b1ae7fba069e048e79eb97493b26abd82add",
+    "packages/courseware-runtime/src/module-contract.mjs": "38d272a5d5582731efb938f947347c45c56b9bc7fe38ce6dfe4d81ca662ba004",
+    "packages/courseware-runtime/src/module-lock.mjs": "46ed78d88d704baac8a33ccf5890620486e7897ea4ce9839dc5f7104c383c0a4",
+    "packages/courseware-runtime/src/runtime.mjs": "64d6cbf2860e5f47cb5c5be4acebc3ad3bda3c809c6bb0dec1a20019ccf2c2d4",
+    "apps/api/src/agent-interaction-worker-cli.mjs": "7437aca756f21db61e6c345212b280d6f21b9869b9d5648f19ff82440c9e8938",
+    "apps/api/src/server.mjs": "c7d3f73683b13a55ff592afdc3f90c88b4cb26cdc4322136608f6c81638bcb34",
+    "apps/api/src/migrate-cli.mjs": "55fee4a79c457fc7af79b0a4fefb51d6f1b39a983ba8c9a76bd2749ede0cd447",
+    "apps/api/src/config.mjs": "d28c5520c8761f35400c3e0c129cc44fdaf8578ec19cbc82894f0bb1c774d202"
+  },
+  "actualImportedFiles": 323,
+  "rawAcceptance": {
+    "path": "E:/CodexData/build/Right/agent-public-entry-20261204-t8/acceptance.json",
+    "sha256": "5211ba060cb5380719e2afa0da2ade1abd3eadc14dd070afd0ebf76ea6ebf305"
+  },
+  "databases": [
+    {
+      "serverVersion": "16.10",
+      "image": "sha256:029660641a0cfc575b14f336ba448fb8a75fd595d42e1fa316b9fb4378742297",
+      "redisImage": "sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499",
+      "redisVersion": "Redis server v=7.4.11 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=40ff01a501d8e4b6",
+      "assemblyScenarioGroups": 30,
+      "entryScenarioGroups": 24,
+      "sourceAndLifecycleUnitChecks": 7,
+      "failures": 0,
+      "skipped": 0,
+      "checks": [
+        {
+          "case": "stream90-nonempty-upgrade-construction-and-readiness-preserve-state"
+        },
+        {
+          "case": "stream90-main-application-health-auth-and-public-schema-ready"
+        },
+        {
+          "case": "stream90-real-session-owner-isolation-and-cross-agent-denial"
+        },
+        {
+          "case": "stream90-readonly-management-keeps-qq-disabled-and-all-protected-rows"
+        },
+        {
+          "case": "stream90-account-list-real-owner-filter-budget-and-safe-secret-view"
+        },
+        {
+          "case": "stream90-behavior-profile-owner-member-and-malformed-agent-boundaries"
+        },
+        {
+          "case": "stream90-plugin-real-authority-aggregation-and-disabled-qq-fails-closed"
+        },
+        {
+          "case": "stream90-original-history-reads-and-provider-unavailable-without-network"
+        },
+        {
+          "case": "stream90-denied-management-writes-preserve-all-existing-protected-rows"
+        },
+        {
+          "case": "stream90-real-unified-learning-tool-lease-and-wrong-port-denial"
+        },
+        {
+          "case": "stream90-actual-worker-executes-new-memory-control-without-model"
+        },
+        {
+          "case": "stream90-duplicate-message-does-not-create-another-execution"
+        },
+        {
+          "case": "stream90-conversation-memory-ownership-and-spoofed-query-denied"
+        },
+        {
+          "case": "stream90-retained-queued-work-blocks-worker-start-without-retry"
+        },
+        {
+          "case": "stream90-closing-keeps-shared-pool-login-plan-budget-and-old-run"
+        },
+        {
+          "case": "legacy169-nonempty-upgrade-construction-and-readiness-preserve-state"
+        },
+        {
+          "case": "legacy169-main-application-health-auth-and-public-schema-ready"
+        },
+        {
+          "case": "legacy169-real-session-owner-isolation-and-cross-agent-denial"
+        },
+        {
+          "case": "legacy169-readonly-management-keeps-qq-disabled-and-all-protected-rows"
+        },
+        {
+          "case": "legacy169-account-list-real-owner-filter-budget-and-safe-secret-view"
+        },
+        {
+          "case": "legacy169-behavior-profile-owner-member-and-malformed-agent-boundaries"
+        },
+        {
+          "case": "legacy169-plugin-real-authority-aggregation-and-disabled-qq-fails-closed"
+        },
+        {
+          "case": "legacy169-original-history-reads-and-provider-unavailable-without-network"
+        },
+        {
+          "case": "legacy169-denied-management-writes-preserve-all-existing-protected-rows"
+        },
+        {
+          "case": "legacy169-real-unified-learning-tool-lease-and-wrong-port-denial"
+        },
+        {
+          "case": "legacy169-actual-worker-executes-new-memory-control-without-model"
+        },
+        {
+          "case": "legacy169-duplicate-message-does-not-create-another-execution"
+        },
+        {
+          "case": "legacy169-conversation-memory-ownership-and-spoofed-query-denied"
+        },
+        {
+          "case": "legacy169-retained-queued-work-blocks-worker-start-without-retry"
+        },
+        {
+          "case": "legacy169-closing-keeps-shared-pool-login-plan-budget-and-old-run"
+        },
+        {
+          "case": "stream90-full-root-construction-and-ready-preserve-all-protected-rows"
+        },
+        {
+          "case": "stream90-background-startup-admission-is-readonly-and-atomic-across-queues"
+        },
+        {
+          "case": "stream90-readiness-requires-real-research-scheduler-first-tick"
+        },
+        {
+          "case": "stream90-real-auth-database-redis-and-full-application-readiness"
+        },
+        {
+          "case": "stream90-public-only-overview-timeline-memory-and-plugin-reads"
+        },
+        {
+          "case": "stream90-full-app-owner-isolation-and-missing-public-draft"
+        },
+        {
+          "case": "stream90-default-migration-port-reconciles-without-replaying-history-or-tasks"
+        },
+        {
+          "case": "stream90-full-root-worker-handles-only-new-memory-command-and-deduplicates"
+        },
+        {
+          "case": "stream90-default-worker-cli-refuses-retained-queue-without-executing-work"
+        },
+        {
+          "case": "stream90-default-api-entry-refuses-retained-queue-before-any-background-work"
+        },
+        {
+          "case": "stream90-full-root-close-keeps-supplied-pool-and-retained-history"
+        },
+        {
+          "case": "legacy169-full-root-construction-and-ready-preserve-all-protected-rows"
+        },
+        {
+          "case": "legacy169-background-startup-admission-is-readonly-and-atomic-across-queues"
+        },
+        {
+          "case": "legacy169-readiness-requires-real-research-scheduler-first-tick"
+        },
+        {
+          "case": "legacy169-real-auth-database-redis-and-full-application-readiness"
+        },
+        {
+          "case": "legacy169-public-only-overview-timeline-memory-and-plugin-reads"
+        },
+        {
+          "case": "legacy169-full-app-owner-isolation-and-missing-public-draft"
+        },
+        {
+          "case": "legacy169-default-migration-port-reconciles-without-replaying-history-or-tasks"
+        },
+        {
+          "case": "legacy169-full-root-worker-handles-only-new-memory-command-and-deduplicates"
+        },
+        {
+          "case": "legacy169-default-worker-cli-refuses-retained-queue-without-executing-work"
+        },
+        {
+          "case": "legacy169-default-api-entry-refuses-retained-queue-before-any-background-work"
+        },
+        {
+          "case": "legacy169-full-root-close-keeps-supplied-pool-and-retained-history"
+        },
+        {
+          "case": "default-migrate-cli-under-ordinary-owner-applies-public-lineage-once"
+        },
+        {
+          "case": "actual-default-api-listens-with-real-readiness-and-drains-on-sigterm",
+          "readinessMilliseconds": 874
+        }
+      ],
+      "tapSha256": "b7792c4175a8a89217fe8c51a6f7e6cb2d4cab369eda40db861fa9e1d09f40c4",
+      "importLogSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "serverVersion": "17.11 (Debian 17.11-1.pgdg13+2)",
+      "image": "sha256:b8faeff7712663c2773a190181e1246e37e364b887611c04658c28b44e2408fe",
+      "redisImage": "sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499",
+      "redisVersion": "Redis server v=7.4.11 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=40ff01a501d8e4b6",
+      "assemblyScenarioGroups": 30,
+      "entryScenarioGroups": 24,
+      "sourceAndLifecycleUnitChecks": 7,
+      "failures": 0,
+      "skipped": 0,
+      "checks": [
+        {
+          "case": "stream90-nonempty-upgrade-construction-and-readiness-preserve-state"
+        },
+        {
+          "case": "stream90-main-application-health-auth-and-public-schema-ready"
+        },
+        {
+          "case": "stream90-real-session-owner-isolation-and-cross-agent-denial"
+        },
+        {
+          "case": "stream90-readonly-management-keeps-qq-disabled-and-all-protected-rows"
+        },
+        {
+          "case": "stream90-account-list-real-owner-filter-budget-and-safe-secret-view"
+        },
+        {
+          "case": "stream90-behavior-profile-owner-member-and-malformed-agent-boundaries"
+        },
+        {
+          "case": "stream90-plugin-real-authority-aggregation-and-disabled-qq-fails-closed"
+        },
+        {
+          "case": "stream90-original-history-reads-and-provider-unavailable-without-network"
+        },
+        {
+          "case": "stream90-denied-management-writes-preserve-all-existing-protected-rows"
+        },
+        {
+          "case": "stream90-real-unified-learning-tool-lease-and-wrong-port-denial"
+        },
+        {
+          "case": "stream90-actual-worker-executes-new-memory-control-without-model"
+        },
+        {
+          "case": "stream90-duplicate-message-does-not-create-another-execution"
+        },
+        {
+          "case": "stream90-conversation-memory-ownership-and-spoofed-query-denied"
+        },
+        {
+          "case": "stream90-retained-queued-work-blocks-worker-start-without-retry"
+        },
+        {
+          "case": "stream90-closing-keeps-shared-pool-login-plan-budget-and-old-run"
+        },
+        {
+          "case": "legacy169-nonempty-upgrade-construction-and-readiness-preserve-state"
+        },
+        {
+          "case": "legacy169-main-application-health-auth-and-public-schema-ready"
+        },
+        {
+          "case": "legacy169-real-session-owner-isolation-and-cross-agent-denial"
+        },
+        {
+          "case": "legacy169-readonly-management-keeps-qq-disabled-and-all-protected-rows"
+        },
+        {
+          "case": "legacy169-account-list-real-owner-filter-budget-and-safe-secret-view"
+        },
+        {
+          "case": "legacy169-behavior-profile-owner-member-and-malformed-agent-boundaries"
+        },
+        {
+          "case": "legacy169-plugin-real-authority-aggregation-and-disabled-qq-fails-closed"
+        },
+        {
+          "case": "legacy169-original-history-reads-and-provider-unavailable-without-network"
+        },
+        {
+          "case": "legacy169-denied-management-writes-preserve-all-existing-protected-rows"
+        },
+        {
+          "case": "legacy169-real-unified-learning-tool-lease-and-wrong-port-denial"
+        },
+        {
+          "case": "legacy169-actual-worker-executes-new-memory-control-without-model"
+        },
+        {
+          "case": "legacy169-duplicate-message-does-not-create-another-execution"
+        },
+        {
+          "case": "legacy169-conversation-memory-ownership-and-spoofed-query-denied"
+        },
+        {
+          "case": "legacy169-retained-queued-work-blocks-worker-start-without-retry"
+        },
+        {
+          "case": "legacy169-closing-keeps-shared-pool-login-plan-budget-and-old-run"
+        },
+        {
+          "case": "stream90-full-root-construction-and-ready-preserve-all-protected-rows"
+        },
+        {
+          "case": "stream90-background-startup-admission-is-readonly-and-atomic-across-queues"
+        },
+        {
+          "case": "stream90-readiness-requires-real-research-scheduler-first-tick"
+        },
+        {
+          "case": "stream90-real-auth-database-redis-and-full-application-readiness"
+        },
+        {
+          "case": "stream90-public-only-overview-timeline-memory-and-plugin-reads"
+        },
+        {
+          "case": "stream90-full-app-owner-isolation-and-missing-public-draft"
+        },
+        {
+          "case": "stream90-default-migration-port-reconciles-without-replaying-history-or-tasks"
+        },
+        {
+          "case": "stream90-full-root-worker-handles-only-new-memory-command-and-deduplicates"
+        },
+        {
+          "case": "stream90-default-worker-cli-refuses-retained-queue-without-executing-work"
+        },
+        {
+          "case": "stream90-default-api-entry-refuses-retained-queue-before-any-background-work"
+        },
+        {
+          "case": "stream90-full-root-close-keeps-supplied-pool-and-retained-history"
+        },
+        {
+          "case": "legacy169-full-root-construction-and-ready-preserve-all-protected-rows"
+        },
+        {
+          "case": "legacy169-background-startup-admission-is-readonly-and-atomic-across-queues"
+        },
+        {
+          "case": "legacy169-readiness-requires-real-research-scheduler-first-tick"
+        },
+        {
+          "case": "legacy169-real-auth-database-redis-and-full-application-readiness"
+        },
+        {
+          "case": "legacy169-public-only-overview-timeline-memory-and-plugin-reads"
+        },
+        {
+          "case": "legacy169-full-app-owner-isolation-and-missing-public-draft"
+        },
+        {
+          "case": "legacy169-default-migration-port-reconciles-without-replaying-history-or-tasks"
+        },
+        {
+          "case": "legacy169-full-root-worker-handles-only-new-memory-command-and-deduplicates"
+        },
+        {
+          "case": "legacy169-default-worker-cli-refuses-retained-queue-without-executing-work"
+        },
+        {
+          "case": "legacy169-default-api-entry-refuses-retained-queue-before-any-background-work"
+        },
+        {
+          "case": "legacy169-full-root-close-keeps-supplied-pool-and-retained-history"
+        },
+        {
+          "case": "default-migrate-cli-under-ordinary-owner-applies-public-lineage-once"
+        },
+        {
+          "case": "actual-default-api-listens-with-real-readiness-and-drains-on-sigterm",
+          "readinessMilliseconds": 886
+        }
+      ],
+      "tapSha256": "53a4f7b2429098a659de56189c4d279deba1a9e2827b712d08a5081cb13f1f11",
+      "importLogSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "defaultAliases": [
+    "apps/api/src/runtime.mjs",
+    "apps/api/src/app.mjs",
+    "apps/api/src/config.mjs"
+  ],
+  "actualDefaultMigrationCliTested": true,
+  "actualDefaultWorkerCliRetainedQueueRefusalTested": true,
+  "actualDefaultApiStartStopTested": true,
+  "newStreamAndLegacy169ApplicationPathsTested": true,
+  "newEmptyDatabasePublicMigrationTested": true,
+  "ordinaryDatabaseOwnerAndOriginalNodeUser": true,
+  "privateDomainFactoriesAndRoutesImported": false,
+  "readinessRequiresRealSchedulerAndRedis": true,
+  "originalSelectedSourceFiles": 799,
+  "selectedSourceFilesUnchanged": 798,
+  "reviewedSelectedSourceRevisionCount": 1,
+  "originalMigrationFilesUnchanged": 69,
+  "excludedMigrationFilesAbsent": 11,
+  "authorityBudgetsSchedulesLoginAndHistoryUnchanged": true,
+  "oldServicesUnchanged": true,
+  "newNetworkNoneTmpfsFixturesOnly": true,
+  "existingVolumesMounted": false,
+  "fixtureContainersRemoved": true,
+  "modelsInvoked": false,
+  "externalFetchCalls": 0,
+  "oldTasksRetried": false,
+  "onlineTouched": false,
+  "defaultEntrypointsChanged": true,
+  "applicationIntegrated": true,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "submitted": false,
+  "pushed": false,
+  "diskFreeBytesAtRecord": 31204290560,
+  "uncovered": [
+    "Main Web and SDK integration and full product build",
+    "Successful management mutation and avatar processing/storage",
+    "Offline practice generation and retained-public-asset inventory",
+    "Active background task drain, production release race protection and rollback",
+    "Real QQ/model and long-term observation on this candidate",
+    "Live production layout and remote CI/PR checks"
+  ]
+}

@@ -1,0 +1,1545 @@
+{
+  "schemaVersion": "common-named-check-reference-v1",
+  "originalContractSha256": "f6f16160d63b221ee3dbdb142845f2c78568dc1b51f8dfed9f4adf93329afcc2",
+  "normalizationVersion": "named-table-check-and-v1",
+  "tables": [
+    "multiplayer_game_modes",
+    "multiplayer_rule_submissions"
+  ],
+  "variants": {
+    "pg16": {
+      "base69": {
+        "constraints:multiplayer_game_modes": {
+          "originalSha256": "5efd3180d7bb73a1edbace1ed3284d8554511f4d90b1145cedc0094df6f91616",
+          "rows": [
+            {
+              "conname": "multiplayer_game_modes_authority_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((authority = ANY (ARRAY['platform_authoritative'::text, 'external_authoritative'::text, 'relay_unverified'::text])))"
+            },
+            {
+              "conname": "multiplayer_game_modes_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((((max_players >= 2) AND (max_players <= 8)) AND (max_players >= min_players)))"
+            },
+            {
+              "conname": "multiplayer_game_modes_config_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((jsonb_typeof(config) = 'object'::text))"
+            },
+            {
+              "conname": "multiplayer_game_modes_key_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((key ~ '^[a-z][a-z0-9_]{1,63}$'::text))"
+            },
+            {
+              "conname": "multiplayer_game_modes_min_players_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((min_players >= 2) AND (min_players <= 8)))"
+            },
+            {
+              "conname": "multiplayer_game_modes_name_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((char_length(name) >= 1) AND (char_length(name) <= 80)))"
+            },
+            {
+              "conname": "multiplayer_game_modes_pkey",
+              "contype": "p",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "PRIMARY KEY (id)"
+            },
+            {
+              "conname": "multiplayer_game_modes_ruleset_version_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((ruleset_version ~ '^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$'::text))"
+            },
+            {
+              "conname": "multiplayer_game_modes_work_id_fkey",
+              "contype": "f",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "FOREIGN KEY (work_id) REFERENCES works(id) ON DELETE CASCADE"
+            },
+            {
+              "conname": "multiplayer_game_modes_work_id_key_key",
+              "contype": "u",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "UNIQUE (work_id, key)"
+            }
+          ]
+        },
+        "constraints:multiplayer_rule_submissions": {
+          "originalSha256": "61b24b810f2d21c33bb5228379974c4ce46ca68d04ddb557de16d1cd9b74cda3",
+          "rows": [
+            {
+              "conname": "multiplayer_rule_submissions_actual_bytes_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((actual_bytes IS NULL) OR ((actual_bytes >= 1) AND (actual_bytes <= 20971520))))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_actual_sha256_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((actual_sha256 IS NULL) OR (actual_sha256 ~ '^[a-f0-9]{64}$'::text)))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((((max_players >= 2) AND (max_players <= 8)) AND (max_players >= min_players)))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_declared_bytes_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((declared_bytes >= 1) AND (declared_bytes <= 20971520)))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_declared_sha256_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((declared_sha256 ~ '^[a-f0-9]{64}$'::text))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_min_players_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((min_players >= 2) AND (min_players <= 8)))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_mode_key_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((mode_key ~ '^[a-z][a-z0-9_]{1,63}$'::text))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_mode_name_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((char_length(mode_name) >= 1) AND (char_length(mode_name) <= 80)))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_object_key_key",
+              "contype": "u",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "UNIQUE (object_key)"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_owner_user_id_fkey",
+              "contype": "f",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "FOREIGN KEY (owner_user_id) REFERENCES users(id) ON DELETE RESTRICT"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_pkey",
+              "contype": "p",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "PRIMARY KEY (id)"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_review_note_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((review_note IS NULL) OR ((char_length(review_note) >= 1) AND (char_length(review_note) <= 2000))))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_reviewed_by_fkey",
+              "contype": "f",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "FOREIGN KEY (reviewed_by) REFERENCES users(id) ON DELETE RESTRICT"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_ruleset_version_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((ruleset_version ~ '^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$'::text))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_source_file_name_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((char_length(source_file_name) >= 1) AND (char_length(source_file_name) <= 255)))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_state_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((state = ANY (ARRAY['created'::text, 'receiving'::text, 'uploaded'::text, 'submitted'::text, 'in_review'::text, 'changes_requested'::text, 'approved_for_build'::text, 'rejected'::text, 'expired'::text, 'failed'::text])))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_work_id_fkey",
+              "contype": "f",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "FOREIGN KEY (work_id) REFERENCES works(id) ON DELETE RESTRICT"
+            }
+          ]
+        }
+      },
+      "stream90": {
+        "constraints:multiplayer_game_modes": {
+          "originalSha256": "5efd3180d7bb73a1edbace1ed3284d8554511f4d90b1145cedc0094df6f91616",
+          "rows": [
+            {
+              "conname": "multiplayer_game_modes_authority_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((authority = ANY (ARRAY['platform_authoritative'::text, 'external_authoritative'::text, 'relay_unverified'::text])))"
+            },
+            {
+              "conname": "multiplayer_game_modes_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((((max_players >= 2) AND (max_players <= 8)) AND (max_players >= min_players)))"
+            },
+            {
+              "conname": "multiplayer_game_modes_config_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((jsonb_typeof(config) = 'object'::text))"
+            },
+            {
+              "conname": "multiplayer_game_modes_key_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((key ~ '^[a-z][a-z0-9_]{1,63}$'::text))"
+            },
+            {
+              "conname": "multiplayer_game_modes_min_players_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((min_players >= 2) AND (min_players <= 8)))"
+            },
+            {
+              "conname": "multiplayer_game_modes_name_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((char_length(name) >= 1) AND (char_length(name) <= 80)))"
+            },
+            {
+              "conname": "multiplayer_game_modes_pkey",
+              "contype": "p",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "PRIMARY KEY (id)"
+            },
+            {
+              "conname": "multiplayer_game_modes_ruleset_version_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((ruleset_version ~ '^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$'::text))"
+            },
+            {
+              "conname": "multiplayer_game_modes_work_id_fkey",
+              "contype": "f",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "FOREIGN KEY (work_id) REFERENCES works(id) ON DELETE CASCADE"
+            },
+            {
+              "conname": "multiplayer_game_modes_work_id_key_key",
+              "contype": "u",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "UNIQUE (work_id, key)"
+            }
+          ]
+        },
+        "constraints:multiplayer_rule_submissions": {
+          "originalSha256": "61b24b810f2d21c33bb5228379974c4ce46ca68d04ddb557de16d1cd9b74cda3",
+          "rows": [
+            {
+              "conname": "multiplayer_rule_submissions_actual_bytes_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((actual_bytes IS NULL) OR ((actual_bytes >= 1) AND (actual_bytes <= 20971520))))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_actual_sha256_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((actual_sha256 IS NULL) OR (actual_sha256 ~ '^[a-f0-9]{64}$'::text)))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((((max_players >= 2) AND (max_players <= 8)) AND (max_players >= min_players)))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_declared_bytes_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((declared_bytes >= 1) AND (declared_bytes <= 20971520)))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_declared_sha256_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((declared_sha256 ~ '^[a-f0-9]{64}$'::text))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_min_players_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((min_players >= 2) AND (min_players <= 8)))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_mode_key_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((mode_key ~ '^[a-z][a-z0-9_]{1,63}$'::text))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_mode_name_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((char_length(mode_name) >= 1) AND (char_length(mode_name) <= 80)))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_object_key_key",
+              "contype": "u",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "UNIQUE (object_key)"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_owner_user_id_fkey",
+              "contype": "f",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "FOREIGN KEY (owner_user_id) REFERENCES users(id) ON DELETE RESTRICT"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_pkey",
+              "contype": "p",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "PRIMARY KEY (id)"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_review_note_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((review_note IS NULL) OR ((char_length(review_note) >= 1) AND (char_length(review_note) <= 2000))))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_reviewed_by_fkey",
+              "contype": "f",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "FOREIGN KEY (reviewed_by) REFERENCES users(id) ON DELETE RESTRICT"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_ruleset_version_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((ruleset_version ~ '^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$'::text))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_source_file_name_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((char_length(source_file_name) >= 1) AND (char_length(source_file_name) <= 255)))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_state_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((state = ANY (ARRAY['created'::text, 'receiving'::text, 'uploaded'::text, 'submitted'::text, 'in_review'::text, 'changes_requested'::text, 'approved_for_build'::text, 'rejected'::text, 'expired'::text, 'failed'::text])))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_work_id_fkey",
+              "contype": "f",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "FOREIGN KEY (work_id) REFERENCES works(id) ON DELETE RESTRICT"
+            }
+          ]
+        }
+      },
+      "legacy169": {
+        "constraints:multiplayer_game_modes": {
+          "originalSha256": "5efd3180d7bb73a1edbace1ed3284d8554511f4d90b1145cedc0094df6f91616",
+          "rows": [
+            {
+              "conname": "multiplayer_game_modes_authority_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((authority = ANY (ARRAY['platform_authoritative'::text, 'external_authoritative'::text, 'relay_unverified'::text])))"
+            },
+            {
+              "conname": "multiplayer_game_modes_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((((max_players >= 2) AND (max_players <= 8)) AND (max_players >= min_players)))"
+            },
+            {
+              "conname": "multiplayer_game_modes_config_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((jsonb_typeof(config) = 'object'::text))"
+            },
+            {
+              "conname": "multiplayer_game_modes_key_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((key ~ '^[a-z][a-z0-9_]{1,63}$'::text))"
+            },
+            {
+              "conname": "multiplayer_game_modes_min_players_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((min_players >= 2) AND (min_players <= 8)))"
+            },
+            {
+              "conname": "multiplayer_game_modes_name_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((char_length(name) >= 1) AND (char_length(name) <= 80)))"
+            },
+            {
+              "conname": "multiplayer_game_modes_pkey",
+              "contype": "p",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "PRIMARY KEY (id)"
+            },
+            {
+              "conname": "multiplayer_game_modes_ruleset_version_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((ruleset_version ~ '^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$'::text))"
+            },
+            {
+              "conname": "multiplayer_game_modes_work_id_fkey",
+              "contype": "f",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "FOREIGN KEY (work_id) REFERENCES works(id) ON DELETE CASCADE"
+            },
+            {
+              "conname": "multiplayer_game_modes_work_id_key_key",
+              "contype": "u",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "UNIQUE (work_id, key)"
+            }
+          ]
+        },
+        "constraints:multiplayer_rule_submissions": {
+          "originalSha256": "61b24b810f2d21c33bb5228379974c4ce46ca68d04ddb557de16d1cd9b74cda3",
+          "rows": [
+            {
+              "conname": "multiplayer_rule_submissions_actual_bytes_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((actual_bytes IS NULL) OR ((actual_bytes >= 1) AND (actual_bytes <= 20971520))))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_actual_sha256_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((actual_sha256 IS NULL) OR (actual_sha256 ~ '^[a-f0-9]{64}$'::text)))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((((max_players >= 2) AND (max_players <= 8)) AND (max_players >= min_players)))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_declared_bytes_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((declared_bytes >= 1) AND (declared_bytes <= 20971520)))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_declared_sha256_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((declared_sha256 ~ '^[a-f0-9]{64}$'::text))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_min_players_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((min_players >= 2) AND (min_players <= 8)))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_mode_key_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((mode_key ~ '^[a-z][a-z0-9_]{1,63}$'::text))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_mode_name_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((char_length(mode_name) >= 1) AND (char_length(mode_name) <= 80)))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_object_key_key",
+              "contype": "u",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "UNIQUE (object_key)"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_owner_user_id_fkey",
+              "contype": "f",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "FOREIGN KEY (owner_user_id) REFERENCES users(id) ON DELETE RESTRICT"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_pkey",
+              "contype": "p",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "PRIMARY KEY (id)"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_review_note_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((review_note IS NULL) OR ((char_length(review_note) >= 1) AND (char_length(review_note) <= 2000))))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_reviewed_by_fkey",
+              "contype": "f",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "FOREIGN KEY (reviewed_by) REFERENCES users(id) ON DELETE RESTRICT"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_ruleset_version_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((ruleset_version ~ '^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$'::text))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_source_file_name_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((char_length(source_file_name) >= 1) AND (char_length(source_file_name) <= 255)))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_state_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((state = ANY (ARRAY['created'::text, 'receiving'::text, 'uploaded'::text, 'submitted'::text, 'in_review'::text, 'changes_requested'::text, 'approved_for_build'::text, 'rejected'::text, 'expired'::text, 'failed'::text])))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_work_id_fkey",
+              "contype": "f",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "FOREIGN KEY (work_id) REFERENCES works(id) ON DELETE RESTRICT"
+            }
+          ]
+        }
+      }
+    },
+    "pg17": {
+      "base69": {
+        "constraints:multiplayer_game_modes": {
+          "originalSha256": "5efd3180d7bb73a1edbace1ed3284d8554511f4d90b1145cedc0094df6f91616",
+          "rows": [
+            {
+              "conname": "multiplayer_game_modes_authority_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((authority = ANY (ARRAY['platform_authoritative'::text, 'external_authoritative'::text, 'relay_unverified'::text])))"
+            },
+            {
+              "conname": "multiplayer_game_modes_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((((max_players >= 2) AND (max_players <= 8)) AND (max_players >= min_players)))"
+            },
+            {
+              "conname": "multiplayer_game_modes_config_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((jsonb_typeof(config) = 'object'::text))"
+            },
+            {
+              "conname": "multiplayer_game_modes_key_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((key ~ '^[a-z][a-z0-9_]{1,63}$'::text))"
+            },
+            {
+              "conname": "multiplayer_game_modes_min_players_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((min_players >= 2) AND (min_players <= 8)))"
+            },
+            {
+              "conname": "multiplayer_game_modes_name_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((char_length(name) >= 1) AND (char_length(name) <= 80)))"
+            },
+            {
+              "conname": "multiplayer_game_modes_pkey",
+              "contype": "p",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "PRIMARY KEY (id)"
+            },
+            {
+              "conname": "multiplayer_game_modes_ruleset_version_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((ruleset_version ~ '^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$'::text))"
+            },
+            {
+              "conname": "multiplayer_game_modes_work_id_fkey",
+              "contype": "f",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "FOREIGN KEY (work_id) REFERENCES works(id) ON DELETE CASCADE"
+            },
+            {
+              "conname": "multiplayer_game_modes_work_id_key_key",
+              "contype": "u",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "UNIQUE (work_id, key)"
+            }
+          ]
+        },
+        "constraints:multiplayer_rule_submissions": {
+          "originalSha256": "61b24b810f2d21c33bb5228379974c4ce46ca68d04ddb557de16d1cd9b74cda3",
+          "rows": [
+            {
+              "conname": "multiplayer_rule_submissions_actual_bytes_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((actual_bytes IS NULL) OR ((actual_bytes >= 1) AND (actual_bytes <= 20971520))))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_actual_sha256_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((actual_sha256 IS NULL) OR (actual_sha256 ~ '^[a-f0-9]{64}$'::text)))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((((max_players >= 2) AND (max_players <= 8)) AND (max_players >= min_players)))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_declared_bytes_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((declared_bytes >= 1) AND (declared_bytes <= 20971520)))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_declared_sha256_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((declared_sha256 ~ '^[a-f0-9]{64}$'::text))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_min_players_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((min_players >= 2) AND (min_players <= 8)))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_mode_key_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((mode_key ~ '^[a-z][a-z0-9_]{1,63}$'::text))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_mode_name_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((char_length(mode_name) >= 1) AND (char_length(mode_name) <= 80)))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_object_key_key",
+              "contype": "u",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "UNIQUE (object_key)"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_owner_user_id_fkey",
+              "contype": "f",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "FOREIGN KEY (owner_user_id) REFERENCES users(id) ON DELETE RESTRICT"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_pkey",
+              "contype": "p",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "PRIMARY KEY (id)"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_review_note_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((review_note IS NULL) OR ((char_length(review_note) >= 1) AND (char_length(review_note) <= 2000))))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_reviewed_by_fkey",
+              "contype": "f",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "FOREIGN KEY (reviewed_by) REFERENCES users(id) ON DELETE RESTRICT"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_ruleset_version_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((ruleset_version ~ '^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$'::text))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_source_file_name_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((char_length(source_file_name) >= 1) AND (char_length(source_file_name) <= 255)))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_state_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((state = ANY (ARRAY['created'::text, 'receiving'::text, 'uploaded'::text, 'submitted'::text, 'in_review'::text, 'changes_requested'::text, 'approved_for_build'::text, 'rejected'::text, 'expired'::text, 'failed'::text])))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_work_id_fkey",
+              "contype": "f",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "FOREIGN KEY (work_id) REFERENCES works(id) ON DELETE RESTRICT"
+            }
+          ]
+        }
+      },
+      "stream90": {
+        "constraints:multiplayer_game_modes": {
+          "originalSha256": "5efd3180d7bb73a1edbace1ed3284d8554511f4d90b1145cedc0094df6f91616",
+          "rows": [
+            {
+              "conname": "multiplayer_game_modes_authority_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((authority = ANY (ARRAY['platform_authoritative'::text, 'external_authoritative'::text, 'relay_unverified'::text])))"
+            },
+            {
+              "conname": "multiplayer_game_modes_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((((max_players >= 2) AND (max_players <= 8)) AND (max_players >= min_players)))"
+            },
+            {
+              "conname": "multiplayer_game_modes_config_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((jsonb_typeof(config) = 'object'::text))"
+            },
+            {
+              "conname": "multiplayer_game_modes_key_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((key ~ '^[a-z][a-z0-9_]{1,63}$'::text))"
+            },
+            {
+              "conname": "multiplayer_game_modes_min_players_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((min_players >= 2) AND (min_players <= 8)))"
+            },
+            {
+              "conname": "multiplayer_game_modes_name_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((char_length(name) >= 1) AND (char_length(name) <= 80)))"
+            },
+            {
+              "conname": "multiplayer_game_modes_pkey",
+              "contype": "p",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "PRIMARY KEY (id)"
+            },
+            {
+              "conname": "multiplayer_game_modes_ruleset_version_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((ruleset_version ~ '^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$'::text))"
+            },
+            {
+              "conname": "multiplayer_game_modes_work_id_fkey",
+              "contype": "f",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "FOREIGN KEY (work_id) REFERENCES works(id) ON DELETE CASCADE"
+            },
+            {
+              "conname": "multiplayer_game_modes_work_id_key_key",
+              "contype": "u",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "UNIQUE (work_id, key)"
+            }
+          ]
+        },
+        "constraints:multiplayer_rule_submissions": {
+          "originalSha256": "61b24b810f2d21c33bb5228379974c4ce46ca68d04ddb557de16d1cd9b74cda3",
+          "rows": [
+            {
+              "conname": "multiplayer_rule_submissions_actual_bytes_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((actual_bytes IS NULL) OR ((actual_bytes >= 1) AND (actual_bytes <= 20971520))))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_actual_sha256_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((actual_sha256 IS NULL) OR (actual_sha256 ~ '^[a-f0-9]{64}$'::text)))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((((max_players >= 2) AND (max_players <= 8)) AND (max_players >= min_players)))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_declared_bytes_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((declared_bytes >= 1) AND (declared_bytes <= 20971520)))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_declared_sha256_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((declared_sha256 ~ '^[a-f0-9]{64}$'::text))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_min_players_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((min_players >= 2) AND (min_players <= 8)))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_mode_key_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((mode_key ~ '^[a-z][a-z0-9_]{1,63}$'::text))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_mode_name_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((char_length(mode_name) >= 1) AND (char_length(mode_name) <= 80)))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_object_key_key",
+              "contype": "u",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "UNIQUE (object_key)"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_owner_user_id_fkey",
+              "contype": "f",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "FOREIGN KEY (owner_user_id) REFERENCES users(id) ON DELETE RESTRICT"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_pkey",
+              "contype": "p",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "PRIMARY KEY (id)"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_review_note_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((review_note IS NULL) OR ((char_length(review_note) >= 1) AND (char_length(review_note) <= 2000))))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_reviewed_by_fkey",
+              "contype": "f",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "FOREIGN KEY (reviewed_by) REFERENCES users(id) ON DELETE RESTRICT"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_ruleset_version_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((ruleset_version ~ '^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$'::text))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_source_file_name_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((char_length(source_file_name) >= 1) AND (char_length(source_file_name) <= 255)))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_state_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((state = ANY (ARRAY['created'::text, 'receiving'::text, 'uploaded'::text, 'submitted'::text, 'in_review'::text, 'changes_requested'::text, 'approved_for_build'::text, 'rejected'::text, 'expired'::text, 'failed'::text])))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_work_id_fkey",
+              "contype": "f",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "FOREIGN KEY (work_id) REFERENCES works(id) ON DELETE RESTRICT"
+            }
+          ]
+        }
+      },
+      "legacy169": {
+        "constraints:multiplayer_game_modes": {
+          "originalSha256": "5efd3180d7bb73a1edbace1ed3284d8554511f4d90b1145cedc0094df6f91616",
+          "rows": [
+            {
+              "conname": "multiplayer_game_modes_authority_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((authority = ANY (ARRAY['platform_authoritative'::text, 'external_authoritative'::text, 'relay_unverified'::text])))"
+            },
+            {
+              "conname": "multiplayer_game_modes_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((((max_players >= 2) AND (max_players <= 8)) AND (max_players >= min_players)))"
+            },
+            {
+              "conname": "multiplayer_game_modes_config_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((jsonb_typeof(config) = 'object'::text))"
+            },
+            {
+              "conname": "multiplayer_game_modes_key_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((key ~ '^[a-z][a-z0-9_]{1,63}$'::text))"
+            },
+            {
+              "conname": "multiplayer_game_modes_min_players_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((min_players >= 2) AND (min_players <= 8)))"
+            },
+            {
+              "conname": "multiplayer_game_modes_name_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((char_length(name) >= 1) AND (char_length(name) <= 80)))"
+            },
+            {
+              "conname": "multiplayer_game_modes_pkey",
+              "contype": "p",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "PRIMARY KEY (id)"
+            },
+            {
+              "conname": "multiplayer_game_modes_ruleset_version_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((ruleset_version ~ '^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$'::text))"
+            },
+            {
+              "conname": "multiplayer_game_modes_work_id_fkey",
+              "contype": "f",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "FOREIGN KEY (work_id) REFERENCES works(id) ON DELETE CASCADE"
+            },
+            {
+              "conname": "multiplayer_game_modes_work_id_key_key",
+              "contype": "u",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "UNIQUE (work_id, key)"
+            }
+          ]
+        },
+        "constraints:multiplayer_rule_submissions": {
+          "originalSha256": "61b24b810f2d21c33bb5228379974c4ce46ca68d04ddb557de16d1cd9b74cda3",
+          "rows": [
+            {
+              "conname": "multiplayer_rule_submissions_actual_bytes_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((actual_bytes IS NULL) OR ((actual_bytes >= 1) AND (actual_bytes <= 20971520))))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_actual_sha256_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((actual_sha256 IS NULL) OR (actual_sha256 ~ '^[a-f0-9]{64}$'::text)))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((((max_players >= 2) AND (max_players <= 8)) AND (max_players >= min_players)))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_declared_bytes_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((declared_bytes >= 1) AND (declared_bytes <= 20971520)))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_declared_sha256_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((declared_sha256 ~ '^[a-f0-9]{64}$'::text))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_min_players_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((min_players >= 2) AND (min_players <= 8)))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_mode_key_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((mode_key ~ '^[a-z][a-z0-9_]{1,63}$'::text))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_mode_name_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((char_length(mode_name) >= 1) AND (char_length(mode_name) <= 80)))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_object_key_key",
+              "contype": "u",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "UNIQUE (object_key)"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_owner_user_id_fkey",
+              "contype": "f",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "FOREIGN KEY (owner_user_id) REFERENCES users(id) ON DELETE RESTRICT"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_pkey",
+              "contype": "p",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "PRIMARY KEY (id)"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_review_note_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((review_note IS NULL) OR ((char_length(review_note) >= 1) AND (char_length(review_note) <= 2000))))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_reviewed_by_fkey",
+              "contype": "f",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "FOREIGN KEY (reviewed_by) REFERENCES users(id) ON DELETE RESTRICT"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_ruleset_version_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((ruleset_version ~ '^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$'::text))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_source_file_name_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK (((char_length(source_file_name) >= 1) AND (char_length(source_file_name) <= 255)))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_state_check",
+              "contype": "c",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": false,
+              "definition": "CHECK ((state = ANY (ARRAY['created'::text, 'receiving'::text, 'uploaded'::text, 'submitted'::text, 'in_review'::text, 'changes_requested'::text, 'approved_for_build'::text, 'rejected'::text, 'expired'::text, 'failed'::text])))"
+            },
+            {
+              "conname": "multiplayer_rule_submissions_work_id_fkey",
+              "contype": "f",
+              "condeferrable": false,
+              "condeferred": false,
+              "convalidated": true,
+              "connoinherit": true,
+              "definition": "FOREIGN KEY (work_id) REFERENCES works(id) ON DELETE RESTRICT"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

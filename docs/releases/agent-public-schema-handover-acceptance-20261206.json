@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "agent-public-schema-handover-acceptance-v1",
+  "date": "2026-12-06",
+  "result": "PUBLIC_API_SCHEMA_HANDOVER_COMPONENT_ACCEPTED_REMAINING_SCOPE_PENDING",
+  "proof": {
+    "path": "E:/CodexData/build/Right/agent-public-application-handover-20261206-t3/acceptance.json",
+    "sha256": "6766d42d5a2fd03c669d85e6ab387bfb6fb61865bc7d28ec3aefa995875058a8"
+  },
+  "ordinaryImages": {
+    "source": {
+      "web": {
+        "tag": "codex-default-agent-public-web:20261204-317ff0165152",
+        "id": "sha256:6b9822bd9e1612e6cc327bbfae459a690ad3519d792502f48899c071033e476f"
+      },
+      "api": {
+        "tag": "codex-default-agent-public-api:20261204-c512e6a17e7f",
+        "id": "sha256:29052bd6dc4470cc0586a48ab447a7fdb096a215ebbfaae3f94e023b77185266"
+      },
+      "qq": {
+        "tag": "codex-default-agent-public-qq:20261204-c512e6a17e7f",
+        "id": "sha256:0d85f86175f6e156e5fae11def15904b8708f39c3f4245dcb5cbd529999597c5"
+      }
+    },
+    "target": {
+      "web": {
+        "tag": "codex-default-agent-public-web:20261204-317ff0165152",
+        "id": "sha256:6b9822bd9e1612e6cc327bbfae459a690ad3519d792502f48899c071033e476f"
+      },
+      "api": {
+        "tag": "codex-default-agent-public-api:20261204-6a85fe2f79ae",
+        "id": "sha256:e553645994a429cd538d565b28c5da130e718dabc4a6d5c87443c2469b48a047"
+      },
+      "qq": {
+        "tag": "codex-default-agent-public-qq:20261204-6a85fe2f79ae",
+        "id": "sha256:a1d343a4ca94443b40319c1bfa4d02b6e18d110b0022045093911e3d85975dc9"
+      }
+    }
+  },
+  "verificationHashes": {
+    "scripts/verify-agent-public-application-handover-local.mjs": "c1a7da0e7995cbfaf02c54288ba53b3abecc96c0382abcca8e8dfb7725126806",
+    "tests/platform/agent-public-handover-source-fixture.mjs": "a4607e1fea944014859fe654363646bf5aac89865ac27f82e7322f4460b7615a",
+    "tests/platform/agent-public-auth-activity-proof.mjs": "ab762b70c98ccf8d7fa50b788e6798f8c677d18ecd7b61eb1b36c2a5b6d64f0b",
+    "scripts/agent-public-controlled-handover.mjs": "e827db43b551b30640043d0f43b00e9257503acdfcd8b026010b2c4e55fbf485",
+    "scripts/agent-public-host-barrier.mjs": "5f502845c45c067cb2af3e43600e2410df4fa76c9947ad9675cb8434ab27f933",
+    "scripts/agent-public-replacement-profile.mjs": "2252e8077d8be2a921a3a1a9c36ff7ea4c12eb209c2963004710735447482045",
+    "scripts/agent-public-versioned-backup.mjs": "77e0a4251004a3c27d9275b4371a1e4c2758debc68aaffdd1ec5f2f6a066583a",
+    "scripts/agent-public-database-window.mjs": "753ca3753c1c2a9e18388c83900d90f1a63204123888a4e83f45a618f0233b77",
+    "shared/publication-fence.mjs": "7793527b5d1e5ab0353f325e90f0bf4ded442f2f3fb723923c4a0838e4846975"
+  },
+  "recreatedRoles": 8,
+  "metadataUnitsAppliedOnce": [
+    "common-0093-restore-identity"
+  ],
+  "guardedFallback": true,
+  "onlyKnownAuthActivityUpdates": true,
+  "allAuthorityAndExpiryFieldsPreserved": true,
+  "realQQUsed": false,
+  "qqAndWebTransportFixtures": true,
+  "existingServicesChanged": false,
+  "onlineTouched": false,
+  "modelsInvoked": false,
+  "oldTasksRetried": false,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "concurrentStartupProof": {
+    "path": "E:/CodexData/build/Right/agent-public-application-handover-20261206-t4/acceptance.json",
+    "sha256": "e46e966c0bddc781c23fa4ab1bf459a4977211f3636aad79dbe6a81ccace620b"
+  },
+  "schemaCommitReplyLossProof": {
+    "path": "E:/CodexData/build/Right/agent-public-application-handover-20261206-t5/acceptance.json",
+    "sha256": "c3e779bf2153c826bbb9c7534788fa92d4dc158c9f71da1a53083f8c64fd9b1f"
+  },
+  "schemaCommitReplyLoss": {
+    "sourceOrigin": "legacy169",
+    "realCommittedUpgrade": true,
+    "schemaExecuteCalls": 1,
+    "consumerAndProducersNotStarted": true,
+    "admissionNotReleased": true,
+    "manualReviewLeaseRetained": true,
+    "noAutomaticRetry": true,
+    "businessHistoryPreserved": true
+  },
+  "legacyPositiveHandoverProof": {
+    "path": "E:/CodexData/build/Right/agent-public-application-handover-20261206-t6/acceptance.json",
+    "sha256": "a5250e13adb92fa9b9c2eecc041ebe7f2ae736a6fc08b81872aa3854c2a47403"
+  },
+  "legacyPositiveHandoverStillPending": false,
+  "legacySourceWasAlreadyAdopted": true,
+  "firstAdoptionHostHandoverCovered": false
+}

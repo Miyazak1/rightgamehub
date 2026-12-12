@@ -1,0 +1,207 @@
+{
+  "schemaVersion": "agent-public-restored-contract-acceptance-v1",
+  "date": "2026-12-05",
+  "result": "LOCAL_PUBLIC_RESTORED_CHECK_COMPARISON_COMPONENT_ACCEPTED",
+  "revisionManifest": {
+    "path": "docs/releases/agent-public-restored-contract-revisions-20261205.json",
+    "sha256": "b6e5349ad51810e91d7a97aa87344e674c04b22c315d7ff870ce22271151e2d2"
+  },
+  "originalCatalogContractLfSha256": "f6f16160d63b221ee3dbdb142845f2c78568dc1b51f8dfed9f4adf93329afcc2",
+  "newBoundReferenceLfSha256": "fe2f9dea88a66d06fc06120aa7fc7c6f4b7cc232fec3f4bc95afc99f6038790c",
+  "units": {
+    "tests": 6,
+    "pass": 6,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "path": "E:/CodexData/temp/agent-public-restored-contract-units-20261205-t1/tests.tap",
+    "sha256": "e1a4c7c2e2fda74e665fc8bca095625db3816ea0c3592155c5fce12972e5ebd7",
+    "os": "Linux",
+    "uid": 1000,
+    "network": "none"
+  },
+  "proof": {
+    "result": "PUBLIC_PACKAGED_CHECK_EQUIVALENCE_LOCAL_ACCEPTED",
+    "records": [
+      {
+        "postgres": "16",
+        "image": "sha256:029660641a0cfc575b14f336ba448fb8a75fd595d42e1fa316b9fb4378742297",
+        "receipt": {
+          "result": "PUBLIC_CHECK_EQUIVALENCE_DATABASE_ACCEPTED",
+          "checks": [
+            {
+              "case": "stream90-real-check-reparse-retains-original-logical-contract-and-all-business-rows"
+            },
+            {
+              "case": "stream90-weakened-check-rejected-without-row-or-authority-changes"
+            },
+            {
+              "case": "stream90-unvalidated-check-rejected-even-with-identical-expression"
+            },
+            {
+              "case": "legacy169-real-check-reparse-retains-original-logical-contract-and-all-business-rows"
+            },
+            {
+              "case": "legacy169-weakened-check-rejected-without-row-or-authority-changes"
+            },
+            {
+              "case": "legacy169-unvalidated-check-rejected-even-with-identical-expression"
+            }
+          ],
+          "ordinaryDatabaseRole": true,
+          "oldObservationsAndTransitionsUnchanged": true,
+          "modelsInvoked": false,
+          "oldTasksRetried": false,
+          "onlineTouched": false
+        },
+        "tapSha256": "e6a91ea93ab3494aadce4beee51069fd346f2e76cd7997589c86cc4850cc7b78",
+        "auditedImports": 82,
+        "ordinaryDatabaseOwner": true,
+        "applicationSourceOverlays": false,
+        "osUserForTestHarness": "0:0"
+      },
+      {
+        "postgres": "17",
+        "image": "sha256:b8faeff7712663c2773a190181e1246e37e364b887611c04658c28b44e2408fe",
+        "receipt": {
+          "result": "PUBLIC_CHECK_EQUIVALENCE_DATABASE_ACCEPTED",
+          "checks": [
+            {
+              "case": "stream90-real-check-reparse-retains-original-logical-contract-and-all-business-rows"
+            },
+            {
+              "case": "stream90-weakened-check-rejected-without-row-or-authority-changes"
+            },
+            {
+              "case": "stream90-unvalidated-check-rejected-even-with-identical-expression"
+            },
+            {
+              "case": "legacy169-real-check-reparse-retains-original-logical-contract-and-all-business-rows"
+            },
+            {
+              "case": "legacy169-weakened-check-rejected-without-row-or-authority-changes"
+            },
+            {
+              "case": "legacy169-unvalidated-check-rejected-even-with-identical-expression"
+            }
+          ],
+          "ordinaryDatabaseRole": true,
+          "oldObservationsAndTransitionsUnchanged": true,
+          "modelsInvoked": false,
+          "oldTasksRetried": false,
+          "onlineTouched": false
+        },
+        "tapSha256": "77ca00d740664689b64f01b4bb2901428a2b3bd6c644e1266d559537129a106a",
+        "auditedImports": 82,
+        "ordinaryDatabaseOwner": true,
+        "applicationSourceOverlays": false,
+        "osUserForTestHarness": "0:0"
+      }
+    ],
+    "image": "sha256:29052bd6dc4470cc0586a48ab447a7fdb096a215ebbfaae3f94e023b77185266",
+    "test": {
+      "path": "tests/platform/agent-common-check-equivalence-db.test.mjs",
+      "sha256": "703a2c631259d31bd651f587cf48af4f361437f8d7f2e56e36dab71721467e5e"
+    },
+    "legacyFixtureReused": true,
+    "existingServicesChanged": false,
+    "modelsInvoked": false,
+    "realQQUsed": false,
+    "oldTasksRetried": false,
+    "onlineTouched": false,
+    "fullDatabaseRestoreTested": false,
+    "actualComposePromotionTested": false,
+    "readyToMerge": false,
+    "readyToDeploy": false
+  },
+  "proofFile": {
+    "path": "E:/CodexData/build/Right/agent-public-check-equivalence-20261205-t1/acceptance.json",
+    "sha256": "c438f45a88eb6f570818934057d7c34e4359eb72c88065432e5fa6576e9fe53f"
+  },
+  "referenceGeneration": {
+    "result": "PUBLIC_CHECK_REFERENCE_GENERATION_LOCAL_ACCEPTED",
+    "records": [
+      {
+        "postgres": "16",
+        "image": "sha256:029660641a0cfc575b14f336ba448fb8a75fd595d42e1fa316b9fb4378742297",
+        "receipt": {
+          "result": "PUBLIC_ORIGINAL_CHECK_REFERENCE_GENERATED",
+          "major": 16,
+          "profiles": 3,
+          "groups": 6,
+          "rawGroupsMatchOriginalSignedContract": true,
+          "modelsInvoked": false,
+          "onlineTouched": false
+        },
+        "tapSha256": "d3e12ba0035e3d0b7b5a8f9ef286479e6e50dc110881f5159ec739e2f4ee22bf",
+        "auditedImports": 4,
+        "ordinaryDatabaseOwner": false,
+        "referenceGenerationOnly": true,
+        "applicationSourceOverlays": false,
+        "osUserForTestHarness": "0:0"
+      },
+      {
+        "postgres": "17",
+        "image": "sha256:b8faeff7712663c2773a190181e1246e37e364b887611c04658c28b44e2408fe",
+        "receipt": {
+          "result": "PUBLIC_ORIGINAL_CHECK_REFERENCE_GENERATED",
+          "major": 17,
+          "profiles": 3,
+          "groups": 6,
+          "rawGroupsMatchOriginalSignedContract": true,
+          "modelsInvoked": false,
+          "onlineTouched": false
+        },
+        "tapSha256": "b3356a8ab2591fe80c6481c5c420221a911e588a534d14fc94d7bc90a2705f48",
+        "auditedImports": 4,
+        "ordinaryDatabaseOwner": false,
+        "referenceGenerationOnly": true,
+        "applicationSourceOverlays": false,
+        "osUserForTestHarness": "0:0"
+      }
+    ],
+    "image": "sha256:29052bd6dc4470cc0586a48ab447a7fdb096a215ebbfaae3f94e023b77185266",
+    "test": {
+      "path": "tests/platform/agent-public-check-reference.test.mjs",
+      "sha256": "c0958d728d9eab31b404468649071ef3021e89d7f484f0a3597de5e1514a5f00"
+    },
+    "legacyFixtureReused": true,
+    "existingServicesChanged": false,
+    "modelsInvoked": false,
+    "realQQUsed": false,
+    "oldTasksRetried": false,
+    "onlineTouched": false,
+    "fullDatabaseRestoreTested": false,
+    "actualComposePromotionTested": false,
+    "readyToMerge": false,
+    "readyToDeploy": false
+  },
+  "referenceProofFile": {
+    "path": "E:/CodexData/build/Right/agent-public-check-reference-20261205-t2/acceptance.json",
+    "sha256": "dae6b1fe7eecd80fd7252643415eb496907cb23c3a1c438bb08924d3e5704415"
+  },
+  "referenceIdenticalToInitialPinnedOldImage": true,
+  "images": {
+    "api": "sha256:29052bd6dc4470cc0586a48ab447a7fdb096a215ebbfaae3f94e023b77185266",
+    "qq": "sha256:0d85f86175f6e156e5fae11def15904b8708f39c3f4245dcb5cbd529999597c5",
+    "web": "sha256:6b9822bd9e1612e6cc327bbfae459a690ad3519d792502f48899c071033e476f"
+  },
+  "remainingRestoreBlocker": {
+    "code": "COMMON_EVOLUTION_TRANSITIONS_INVALID",
+    "proof": "E:/CodexData/build/Right/agent-public-full-restore-20261205-t4/acceptance.json",
+    "physicalDatabaseIdentityChanged": true,
+    "oldMetadataMustNotBeRewritten": true
+  },
+  "uncovered": [
+    "explicit restore identity binding and complete restored application use",
+    "metadata upgrade and actual Compose application promotion/compatibility combination",
+    "remaining complete regression and global strict extraction gate",
+    "new candidate real QQ/model and long-term stability",
+    "production execution"
+  ],
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "onlineTouched": false,
+  "modelsInvoked": false,
+  "oldTasksRetried": false
+}

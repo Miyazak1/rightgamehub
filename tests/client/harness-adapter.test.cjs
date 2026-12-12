@@ -1,3 +1,4 @@
+const { assertLocalCopy } = require('../helpers/docker-copy-contract.cjs');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { readFile } = require('node:fs/promises');
@@ -95,6 +96,27 @@ test('Harness adapter restores and updates credentials through the host OS keych
   assert.equal(await adapter.account.getAccessToken(), null);
 });
 
+test('Harness adapter opens verified artifacts only through its trusted local route', async () => {
+  const { createHarnessHostAdapter } = await import('../../packages/host-contract/src/index.mjs');
+  const hostWindow = fakeHarnessWindow();
+  hostWindow.document.baseURI = 'http://dsh.internal/sidebar/';
+  let request; let opened;
+  hostWindow.fetch = async (url, init) => {
+    request = { url: String(url), init };
+    return new Response(JSON.stringify({ ok: true, opened: true,
+      previewPath: '/api/gamehub/capability-artifact-preview?id=33333333-3333-4333-8333-333333333333' }),
+    { status: 200, headers: { 'content-type': 'application/json' } });
+  };
+  hostWindow.open = url => { opened = url; return {}; };
+  const adapter = createHarnessHostAdapter({ window: hostWindow, credentialBridge: null });
+  assert.deepEqual(await adapter.capabilityArtifacts.open({ directive: { artifactId: 'fixture' },
+    artifact: { content: {} } }), { opened: true, cancelled: false });
+  assert.equal(new URL(request.url).pathname, '/sidebar/api/gamehub/capability-artifact-open');
+  assert.equal(request.init.headers['X-GameHub-Capability-Artifact'], '1');
+  assert.equal(new URL(opened).pathname, '/api/gamehub/capability-artifact-preview');
+  adapter.dispose();
+});
+
 test('VS Code and Cursor adapter follows editor theme and stores credentials through SecretStorage', async () => {
   const { createEditorHostAdapter } = await import('../../packages/host-contract/src/index.mjs');
   const colors = {
@@ -141,9 +163,10 @@ test('VS Code and Cursor adapter follows editor theme and stores credentials thr
   await adapter.account.clearTokens();
   assert.equal(credentials, null);
   await adapter.navigation.openExternal('https://github.com/login/oauth/authorize');
+  await adapter.capabilityArtifacts.open({ directive: { artifactId: 'fixture' }, artifact: { content: {} } });
   assert.equal((await adapter.account.persistence()).kind, 'secret-storage');
   assert.equal((await adapter.diagnostics.snapshot()).remoteName, 'ssh-remote');
-  assert.deepEqual(calls.map(([operation]) => operation), ['credentials.get', 'credentials.set', 'credentials.clear', 'external.open']);
+  assert.deepEqual(calls.map(([operation]) => operation), ['credentials.get', 'credentials.set', 'credentials.clear', 'external.open', 'capabilityArtifacts.open']);
   adapter.dispose();
   assert.equal(themeListener, null);
 });
@@ -212,7 +235,7 @@ test('shared client scopes theme writes and responds to its sidebar container', 
   assert.match(css, /container-type:\s*inline-size/);
   assert.match(css, /@container \(max-width: 767px\)/);
   assert.match(css, /@container \(max-width: 479px\)/);
-  assert.match(app, /休息一下？/);
+  assert.match(app, /发现点有趣的/);
   assert.match(app, /globalThis\.scrollTo/);
   assert.match(css, /\.mobile-nav \{ position: sticky/);
   assert.doesNotMatch(app, /PLAY SOMETHING NEW/);
@@ -329,17 +352,17 @@ test('official editor installers use verified mooyu.fun artifacts without source
   const shell = await readFile('apps/web/public/install.sh', 'utf8');
   assert.match(rootPackage.scripts['pack:vscode'], /package-vscode-extension\.mjs/);
   assert.match(dockerfile, /prepare-agent-downloads\.mjs/);
-  assert.match(dockerfile, /COPY packages\/creator-tools packages\/creator-tools/);
-  assert.match(dockerfile, /COPY packages\/courseware-runtime\/package\.json packages\/courseware-runtime\/package\.json/);
-  assert.match(dockerfile, /COPY packages\/courseware-runtime packages\/courseware-runtime/);
-  assert.match(dockerfile, /COPY packages\/contracts\/courseware packages\/contracts\/courseware/);
-  assert.match(dockerfile, /COPY curricula curricula/);
+  assertLocalCopy(dockerfile,"packages/creator-tools","packages/creator-tools",{stage:"web-build"});
+  assertLocalCopy(dockerfile,"packages/courseware-runtime/package.json","packages/courseware-runtime/package.json",{stage:"web-build"});
+  assertLocalCopy(dockerfile,"packages/courseware-runtime","packages/courseware-runtime",{stage:"web-build"});
+  assertLocalCopy(dockerfile,"packages/contracts/courseware","packages/contracts/courseware",{stage:"web-build"});
+  assertLocalCopy(dockerfile,"curricula","curricula",{stage:"web-build"});
   assert.match(dockerfile, /pnpm install --frozen-lockfile[^\n]*--filter @gamehub\/creator-tools\.\.\./);
-  assert.match(dockerfile, /COPY templates\/creator-bingo templates\/creator-bingo/);
-  assert.match(dockerfile, /COPY templates\/courseware templates\/courseware/);
+  assertLocalCopy(dockerfile,"templates/creator-bingo","templates/creator-bingo",{stage:"web-build"});
+  assertLocalCopy(dockerfile,"templates/courseware","templates/courseware",{stage:"web-build"});
   assert.match(dockerignore, /!templates\/courseware\/\*\*\/dist\/\*\*/);
-  assert.match(dockerfile, /COPY scripts\/build-agent-plugin\.mjs scripts\/build-agent-plugin\.mjs/);
-  assert.match(dockerfile, /COPY scripts\/creator-toolkit-cli\.mjs scripts\/creator-toolkit-cli\.mjs/);
+  assertLocalCopy(dockerfile,"scripts/build-agent-plugin.mjs","scripts/build-agent-plugin.mjs",{stage:"web-build"});
+  assertLocalCopy(dockerfile,"scripts/creator-toolkit-cli.mjs","scripts/creator-toolkit-cli.mjs",{stage:"web-build"});
   assert.match(dockerfile, /node scripts\/build-agent-plugin\.mjs && node scripts\/prepare-agent-downloads\.mjs/);
   assert.match(packer, /0x06054b50/);
   assert.match(downloads, /createHash\('sha256'\)/);
@@ -368,7 +391,7 @@ test('official editor installers use verified mooyu.fun artifacts without source
 test('Cursor self-update installs the verified VSIX before reporting restart readiness', async () => {
   const extension = await readFile('extensions/vscode/gamehub-extension.cjs', 'utf8');
   const manifest = JSON.parse(await readFile('extensions/vscode/package.json', 'utf8'));
-  assert.equal(manifest.version, '0.4.0');
+  assert.equal(manifest.version, '0.4.3');
   assert.match(extension, /path\.join\(path\.dirname\(process\.execPath\), 'resources', 'app', 'out', 'cli\.js'\)/);
   assert.match(extension, /ELECTRON_RUN_AS_NODE: '1'/);
   assert.match(extension, /runHidden\(cli\.command, \[\.\.\.cli\.args,'--install-extension',target\.fsPath,'--force'\]/);

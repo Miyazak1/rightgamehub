@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "agent-public-remote-main-readonly-v1",
+  "checkedOnClientDate": "2026-12-04",
+  "repository": "Miyazak1/rightgamehub",
+  "operation": "compare baseline commit to main through GitHub connector",
+  "comparison": {
+    "repository_full_name": "Miyazak1/rightgamehub",
+    "base": "7bbbbd1a1342789ba34d53f781228b3730a0fcd7",
+    "head": "main",
+    "status": "identical",
+    "ahead_by": 0,
+    "behind_by": 0,
+    "total_commits": 0,
+    "too_large": null,
+    "base_commit": {
+      "sha": "7bbbbd1a1342789ba34d53f781228b3730a0fcd7",
+      "url": "https://api.github.com/repos/Miyazak1/rightgamehub/commits/7bbbbd1a1342789ba34d53f781228b3730a0fcd7",
+      "html_url": "https://github.com/Miyazak1/rightgamehub/commit/7bbbbd1a1342789ba34d53f781228b3730a0fcd7"
+    },
+    "merge_base_commit": {
+      "sha": "7bbbbd1a1342789ba34d53f781228b3730a0fcd7",
+      "url": "https://api.github.com/repos/Miyazak1/rightgamehub/commits/7bbbbd1a1342789ba34d53f781228b3730a0fcd7",
+      "html_url": "https://github.com/Miyazak1/rightgamehub/commit/7bbbbd1a1342789ba34d53f781228b3730a0fcd7"
+    },
+    "files": []
+  },
+  "inferredHeadCommitFromIdenticalComparison": "7bbbbd1a1342789ba34d53f781228b3730a0fcd7",
+  "currentCandidateRemoteChecksRun": false,
+  "localRefsUpdated": false,
+  "remoteRefsChanged": false,
+  "prUpdated": false,
+  "merged": false,
+  "pushed": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

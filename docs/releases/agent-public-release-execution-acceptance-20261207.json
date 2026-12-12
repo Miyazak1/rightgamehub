@@ -1,0 +1,210 @@
+{
+  "schemaVersion": "agent-public-release-execution-acceptance-v1",
+  "date": "2026-12-07",
+  "result": "PUBLIC_RELEASE_EXECUTION_LOCAL_ACCEPTED",
+  "implementationAndVerificationLfSha256": {
+    "docs/agent-public-release-execution-20261207.zh-CN.md": "c01c8d65a4b54168674b0d0d16d1f7343f9ad2174c9d84c6da011a95af48803d",
+    "scripts/agent-public-controlled-handover.mjs": "e827db43b551b30640043d0f43b00e9257503acdfcd8b026010b2c4e55fbf485",
+    "scripts/agent-public-database-window.mjs": "753ca3753c1c2a9e18388c83900d90f1a63204123888a4e83f45a618f0233b77",
+    "scripts/agent-public-host-barrier.mjs": "5f502845c45c067cb2af3e43600e2410df4fa76c9947ad9675cb8434ab27f933",
+    "scripts/agent-public-release-connections.mjs": "d1c91e5eea1a1125bda3dfcb1f5820c27b15cfd4f0f571493e83a74e0dbc75a8",
+    "scripts/agent-public-release-data-state.mjs": "4bbe19b73152b4e131016380566a880a3a5be02c0efc0b56a9f49ddc5e17318c",
+    "scripts/agent-public-release-driver.mjs": "81ed044de68939d9f2bfe047892be0d208efc1d5cf85e669ed5681c19225b8c3",
+    "scripts/agent-public-release-execute.mjs": "bc1152d62b8c064b2e9c966ee6a565027d322ca5d9773f00ed7ead62b8e1b833",
+    "scripts/agent-public-release-plan.mjs": "a49e5ed689cff25a429eec02946b42e05a4ee319751f1e4c2895976cec111ff6",
+    "scripts/agent-public-release-preflight.mjs": "71da94957601c12a63805d3dcf2360d704939af01f0c8e115134a5fcc84d999a",
+    "scripts/agent-public-release-probe.mjs": "6edec1e5269b12f4c0709b0c7390e5eccb198bfc881b369c3df8a66462ed06ef",
+    "scripts/agent-public-release-readiness.mjs": "a0cd643db77b9a635343c9822af9c738804f887acc35dc6a129dd2bfa00728d3",
+    "scripts/agent-public-release-references.mjs": "ef4d1251c66839b61252cac50ece629636b5e34528d051ea147d541218491618",
+    "scripts/agent-public-release-review.mjs": "63be520b72357e9bc2fead28fc557b0345ee050d41c9e05de3592f774ccdc508",
+    "scripts/agent-public-replacement-profile.mjs": "91b9eea781931b263a779d138cf1610e9516656f92ea1350eb9ff90e806703d1",
+    "scripts/agent-public-versioned-backup.mjs": "77e0a4251004a3c27d9275b4371a1e4c2758debc68aaffdd1ec5f2f6a066583a",
+    "scripts/verify-agent-public-release-execution-local.mjs": "db6700c15d1aee7508aedc1d04675df8bcd4debd4b939f674d2e56cbd759fd66",
+    "shared/publication-fence.mjs": "7793527b5d1e5ab0353f325e90f0bf4ded442f2f3fb723923c4a0838e4846975",
+    "tests/platform/agent-public-controlled-handover.test.mjs": "3926b4b8d4d100d19e7f59fd6d475b2e8d0865269ab59f055bd2e879dc1271cb",
+    "tests/platform/agent-public-qq-integration-seed.mjs": "aad3128a602c09273010d295138b8fca9eab4ed3c87c8c6eee597e16db115410",
+    "tests/platform/agent-public-release-connections.test.mjs": "05c71bef6e7b825c9c6aa807e600cceb2f27215d83ee79719e11b815460a9246",
+    "tests/platform/agent-public-release-driver.test.mjs": "bb0d981d5e8d0afc623d60f6e9d58e245873b03afecd7df38f1de765016c52d6",
+    "tests/platform/agent-public-release-native-fixture.mjs": "56497910b5805496751f968abfc2771d344494afd23e505267fd297d26e0766e",
+    "tests/platform/agent-public-release-preflight.test.mjs": "3d7e0b7f22f908dbed4103bb1c011c01e5f31e1de56ac549219b569f7fc9be62",
+    "tests/platform/agent-public-release-probe.test.mjs": "a980fead7505c649e8f3112d1b701e0d107d4306d5d92c2f374e08adfaee11da",
+    "tests/platform/agent-public-release-readiness.test.mjs": "2a24ef38a5e6a8c832ac73cd9377dce6de6d1ed773fe443d5d57d88fae3f8a4a",
+    "tests/platform/agent-public-release-references.test.mjs": "d3e395d7cad85688d1b023c2b8eddb1a486e3e63d2ab82af8ae6fa665119d0eb",
+    "tests/platform/agent-public-release-review.test.mjs": "7b2dec57270d939be14268c1f9e66c3446b0d9d3c8d85b48e7f3be7af437f614",
+    "tests/platform/agent-public-replacement-profile.test.mjs": "bc963a436fd1ada9e1812d6af9111c1a30e01fd0df2c09c291a6d19b0395df20"
+  },
+  "priorPlanProof": {
+    "path": "E:/CODE/Right/.codex-work/agent-main-nonpaper-candidate-20261203/docs/releases/agent-public-release-plan-acceptance-20261207.json",
+    "sha256": "79146cbb85487a62937028a488d08516f3f6669cea8169f6cc0053fab554c98e"
+  },
+  "revisions": [
+    {
+      "file": "scripts/agent-public-release-plan.mjs",
+      "beforeLfSha256": "cd66ea075f42407a8415cb700fd130067bb2ad4b509b85c239310c34d1f12119",
+      "afterLfSha256": "a49e5ed689cff25a429eec02946b42e05a4ee319751f1e4c2895976cec111ff6"
+    }
+  ],
+  "previousPreConfigurationBindingExecution": {
+    "path": "E:/CodexData/build/Right/agent-public-release-execution-20261207-t3/acceptance.json",
+    "sha256": "882336d5a66688ddaf2e4808f3376d8ab22ca9aab54ec4f2f1b12c299aca5a00"
+  },
+  "currentProof": {
+    "path": "E:/CodexData/build/Right/agent-public-release-execution-20261207-t5/acceptance.json",
+    "sha256": "4364807c3c68076582629028f1f1ee5018ebc9c35984702a77db81137a4a466a"
+  },
+  "units": {
+    "tests": 85,
+    "pass": 85,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "tap": {
+      "path": "E:/CodexData/build/Right/agent-public-release-execution-units-20261207-t1/tests.tap",
+      "sha256": "a26371e74d182dc89daef1bf21a25114d449c76f84bf21e1d0ba887a8441c0f1"
+    }
+  },
+  "modes": [
+    {
+      "mode": "unified",
+      "sourceRevision": 3,
+      "targetRevision": 3,
+      "pendingSqlUnits": 0,
+      "actualDefaultProcesses": [
+        "api",
+        "executor",
+        "qq"
+      ],
+      "actualServedWeb": true,
+      "readiness": [
+        {
+          "role": "executor",
+          "probe": "fresh-pid-one-startup"
+        },
+        {
+          "role": "api",
+          "probe": "actual-ready-endpoint"
+        },
+        {
+          "role": "web",
+          "probe": "exact-served-index"
+        },
+        {
+          "role": "qq",
+          "probe": "readonly-signed-status"
+        }
+      ],
+      "journalEntries": 43,
+      "journal": {
+        "path": "E:/CodexData/build/Right/agent-public-release-execution-20261207-t5/unified/execution/events.private.jsonl",
+        "sha256": "66fffdfe9d1e7c3ed8da8a6fa00d220c637b88765292c8e82b4e994d47d82712"
+      },
+      "completion": {
+        "path": "E:/CodexData/build/Right/agent-public-release-execution-20261207-t5/unified/execution/completion.private.json",
+        "sha256": "4e512100060558c8a773e415499d05b8e0798dd6af15f6e547030a8a6cc7fecd"
+      },
+      "backupReceipt": {
+        "path": "E:/CodexData/build/Right/agent-public-release-execution-20261207-t5/unified/execution/backups/backup.private.json",
+        "sha256": "b1bc99f3f31ca103046ba8782e5e891cdb48d2693b685c6587d6789e84d954d2"
+      },
+      "originalDataPrivilegesSequencesAndLineagePreserved": true,
+      "originalConfigurationAndOldLocksRetained": true,
+      "changedQQConfigRefusedBeforeLease": true,
+      "nativeConfigurationWrites": 0,
+      "nativeLoginActions": 0,
+      "messagesSent": 0
+    },
+    {
+      "mode": "guarded-compat",
+      "sourceRevision": 3,
+      "targetRevision": 3,
+      "pendingSqlUnits": 0,
+      "actualDefaultProcesses": [
+        "api",
+        "executor",
+        "qq"
+      ],
+      "actualServedWeb": true,
+      "readiness": [
+        {
+          "role": "executor",
+          "probe": "fresh-pid-one-startup"
+        },
+        {
+          "role": "api",
+          "probe": "actual-ready-endpoint"
+        },
+        {
+          "role": "web",
+          "probe": "exact-served-index"
+        },
+        {
+          "role": "qq",
+          "probe": "readonly-signed-status"
+        }
+      ],
+      "journalEntries": 43,
+      "journal": {
+        "path": "E:/CodexData/build/Right/agent-public-release-execution-20261207-t5/guarded-compat/execution/events.private.jsonl",
+        "sha256": "fcdcc812d8b6538344dbe85b854bea999b275dc3a06c886a7d0e278e4dafcaec"
+      },
+      "completion": {
+        "path": "E:/CodexData/build/Right/agent-public-release-execution-20261207-t5/guarded-compat/execution/completion.private.json",
+        "sha256": "bbc687aa4188557114c3b0f135233ca9940f8ae8ba528b44bdc682b2a7c7fa67"
+      },
+      "backupReceipt": {
+        "path": "E:/CodexData/build/Right/agent-public-release-execution-20261207-t5/guarded-compat/execution/backups/backup.private.json",
+        "sha256": "ea61142905113c755d47f772925141fa5972b8870df3de0e2deffc74206358a5"
+      },
+      "originalDataPrivilegesSequencesAndLineagePreserved": true,
+      "originalConfigurationAndOldLocksRetained": true,
+      "changedQQConfigRefusedBeforeLease": true,
+      "nativeConfigurationWrites": 0,
+      "nativeLoginActions": 0,
+      "messagesSent": 0
+    }
+  ],
+  "retainedFailures": [
+    {
+      "proof": {
+        "path": "E:/CodexData/build/Right/agent-public-release-execution-20261207-t1/acceptance.json",
+        "sha256": "e5136d77a7a625935a86eb8e02522255ddd0b5d079eaaf92f6b4d62852c7fcf9"
+      },
+      "reason": "Fixture initialization was missing COMMON_LEGACY_FIXTURE_CATALOG; stopped before plan generation."
+    },
+    {
+      "proof": {
+        "path": "E:/CodexData/build/Right/agent-public-release-execution-20261207-t2/acceptance.json",
+        "sha256": "a6bade40206eee231a6ecc891b4ccbf9e321e19481eb12995cfc2723beef0f0e"
+      },
+      "reason": "The consumer fixture lacked its existing channel-secret mount and exited; metadata review refused the stopped writer."
+    },
+    {
+      "proof": {
+        "path": "E:/CodexData/build/Right/agent-public-release-execution-20261207-t4/acceptance.json",
+        "sha256": "061dd2bc7e5ed9f788e9c0361dcff43a9183cc98d6a035299402f93774b35dce"
+      },
+      "reason": "The negative configuration mutation attempted to write a readonly newly seeded fixture file; test stopped before execution. The revised case restores its original bytes and mode before valid execution."
+    }
+  ],
+  "scope": {
+    "actualDockerComposeAndPostgres16And17": true,
+    "passwordAuthentication": true,
+    "ordinaryDatabaseRoles": true,
+    "actualDefaultApiConsumerAndQqCli": true,
+    "actualWebBytesServed": true,
+    "externalNativeQQPeerSynthetic": true,
+    "actualReplacementExecutionTested": true,
+    "pendingSqlUpgradeThroughFinalEntryTested": false,
+    "postCommitObservationFailureThroughFinalEntryTested": false,
+    "tlsHandshakeTested": false,
+    "realQQOrModelsUsed": false,
+    "longTermStabilityProven": false,
+    "oldTasksRetried": false,
+    "existingServicesChanged": false,
+    "onlineTouched": false
+  },
+  "productionExecutionAdapterConnected": true,
+  "wholeCandidateRegressionAccepted": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

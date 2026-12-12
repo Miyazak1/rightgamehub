@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "agent-public-historical-receipt-query-extraction-v1",
+  "date": "2026-12-09",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "origins": [
+    {
+      "path": "scripts/update-github-search-online.mjs",
+      "sourceBlob": "a173e6de5aa9cf0e2e9857c1460b3238f112d1ab",
+      "sourceLfSha256": "efe4ceddcfa22c9b0eaaf9884b3f02a864a2943191ceb6e3663ce2e5aebd9c83"
+    },
+    {
+      "path": "scripts/deploy-qq-independent-plugin.mjs",
+      "sourceBlob": "8516816afd43e93112736c4efc4d6c894325bbd6",
+      "sourceLfSha256": "6e5a51b83b4046664947b049f4578fe6a9bcec79bfd665cc6591b9119d856969"
+    },
+    {
+      "path": "scripts/update-qq-observation.mjs",
+      "sourceBlob": "8daecdf77f6180bfe23e45213e73387579a704d9",
+      "sourceLfSha256": "be3b59abc528887f5f2a506709747d7262ab37d352423f2630034b9262e4d18d"
+    }
+  ],
+  "parts": [
+    {
+      "name": "fail",
+      "sourcePath": "scripts/update-github-search-online.mjs",
+      "sourceFragment": "fail=code=>{throw Error(code);}",
+      "prefix": "const ",
+      "suffix": ";",
+      "sourceFragmentLfSha256": "f51a5ec5cea5a7792b31f8fd618abce5de8b122eca06f589071c64080ab59fbb"
+    },
+    {
+      "name": "ONLINE_SQL",
+      "sourcePath": "scripts/update-github-search-online.mjs",
+      "sourceFragment": "ONLINE_SQL=Object.freeze({\n participants:\"SELECT md5(COALESCE(jsonb_agg(to_jsonb(t) ORDER BY agent_user_id,channel,actor_ref)::text,'')) FROM agent_channel_participants t\",\n usage:\"SELECT md5(COALESCE(jsonb_agg(to_jsonb(t) ORDER BY id)::text,'')) FROM agent_budget_reservations t\",\n interactions:\"SELECT count(*) FROM agent_interactions WHERE state IN ('queued','running','waiting','needs-review')\",\n runs:\"SELECT count(*) FROM agent_runs WHERE status IN ('queued','running','waiting','uncertain')\",\n stages:\"SELECT count(*) FROM agent_run_stages WHERE status IN ('queued','leased','running','waiting','uncertain','blocked')\",\n blockingEvents:\"SELECT count(*) FROM agent_runtime_outbox o LEFT JOIN agent_run_stages s ON o.aggregate_type='stage' AND o.aggregate_id=s.id WHERE o.status<>'delivered' AND (s.id IS NULL OR s.status NOT IN ('succeeded','failed','cancelled'))\",\n registered:\"SELECT count(*) FROM agent_workflow_definitions WHERE workflow_key='agent.github.search' AND workflow_version=1 AND status='active'\"\n})",
+      "prefix": "export const ",
+      "suffix": ";",
+      "sourceFragmentLfSha256": "5164d237c6d470d74a7710678c7de1167a65adfd3972251147d3030a12df3ed9"
+    },
+    {
+      "name": "qqAcceptanceSQL",
+      "sourcePath": "scripts/deploy-qq-independent-plugin.mjs",
+      "sourceFragment": "export function qqAcceptanceSQL(since){\n if(!Number.isFinite(Date.parse(since)))fail('COMPLETED_DEPLOYMENT_REQUIRED');const time=new Date(since).toISOString();\n return \"SELECT COALESCE(json_agg(json_build_object('id',m.message_id,'status',m.status,'remoteConfirmed',m.remote_message_id IS NOT NULL,'expectedReplyDelivered',(m.status='delivered' AND m.remote_message_id IS NOT NULL AND position('QQ通道验收成功' in COALESCE(m.reply,''))>0) OR EXISTS(SELECT 1 FROM mooyu_qq.agent_deliveries d JOIN mooyu_qq.messages r ON r.channel_id=d.channel_id AND r.message_id=d.message_id WHERE d.channel_id=m.channel_id AND d.source_message_id=m.message_id AND r.status='delivered' AND r.remote_message_id IS NOT NULL AND position('QQ通道验收成功' in COALESCE(r.reply,''))>0),'error',m.error_code)),'[]'::json) FROM mooyu_qq.messages m WHERE m.created_at>='\"+time+\"' AND m.origin_group_id='905757031' AND m.input_text LIKE '%QQ独立插件验收20261124R1%'\";\n}",
+      "prefix": "",
+      "suffix": "",
+      "sourceFragmentLfSha256": "d47193052091642469473297ac1d71395db30de5362158cec62caa21b701b2c7"
+    },
+    {
+      "name": "newMessageAcceptanceSQL",
+      "sourcePath": "scripts/update-qq-observation.mjs",
+      "sourceFragment": "export function newMessageAcceptanceSQL(since){if(!Number.isFinite(Date.parse(since)))fail('COMPLETED_DEPLOYMENT_REQUIRED');const t=new Date(since).toISOString();return \"SELECT COALESCE(json_agg(json_build_object('id',m.message_id,'state',m.status,'replyDelivered',(m.status='delivered' AND m.remote_message_id IS NOT NULL AND position('QQ观测通道正常' in COALESCE(m.reply,''))>0) OR EXISTS(SELECT 1 FROM mooyu_qq.agent_deliveries d JOIN mooyu_qq.messages r ON r.channel_id=d.channel_id AND r.message_id=d.message_id WHERE d.channel_id=m.channel_id AND d.source_message_id=m.message_id AND r.status='delivered' AND r.remote_message_id IS NOT NULL AND position('QQ观测通道正常' in COALESCE(r.reply,''))>0))),'[]'::json) FROM mooyu_qq.messages m WHERE m.created_at>='\"+t+\"' AND m.origin_group_id='905757031' AND m.input_text LIKE '%QQ观测修复验收20261125R1%'\";}",
+      "prefix": "",
+      "suffix": "",
+      "sourceFragmentLfSha256": "b867cd1bbbd721151d6de53733fdab2d58cd334b913a1d9fbdf566f92006daa9"
+    }
+  ],
+  "header": "// Read-only historical receipt contracts. These functions return SQL only;\n// importing this module performs no queries or host operations.\n",
+  "modulePath": "scripts/agent-public-historical-receipt-queries.mjs",
+  "moduleLfSha256": "bfbaad0d99372651f495af4d943255982b297618e6198c4b458644c668a40007",
+  "testRevisions": [
+    {
+      "path": "tests/platform/github-search-online-sql-db.test.cjs",
+      "sourceBlob": "ed6e2d7b6d9161e02a19e47b094e60f58b9bcb10",
+      "previousLfSha256": "a9c4eb1a0e3fce67ca63fdaae8951e1aff67f4647f0a6fc9ce3dd4738a7963c2",
+      "lfSha256": "9f0fd535322a4050248a827ec7af06a6762325d9274b5b949f295425ce055891",
+      "previousImport": "../../scripts/update-github-search-online.mjs",
+      "change": "Only the import path changes; original schema fixtures and all read-only/delivery assertions remain byte-identical."
+    },
+    {
+      "path": "tests/platform/qq-independent-release-db.test.cjs",
+      "sourceBlob": "aa9585ea78744e8fb7cd2f590178098951bbbdda",
+      "previousLfSha256": "2bb702440a554249f7db9b91f9946f439141b909640b4efa9156a7244e451e11",
+      "lfSha256": "8f73fb6c447496b4497e37631bbd40dca4dda7ed6e00f0b4d8966179e990db53",
+      "previousImport": "../../scripts/deploy-qq-independent-plugin.mjs",
+      "change": "Only the import path changes; original schema fixtures and all read-only/delivery assertions remain byte-identical."
+    },
+    {
+      "path": "tests/platform/qq-observation-release-db.test.cjs",
+      "sourceBlob": "379d946dfa18d1574efe7ae8d59cebaaec8de4f3",
+      "previousLfSha256": "8090c63c6747c7e52af50b38368e86fc0f33c8434ed9097bb8b33f69179c1665",
+      "lfSha256": "64d474bf504732d72a6460312491c4ab0f0ffc1da42424a5c7334daf302a2ed5",
+      "previousImport": "../../scripts/update-qq-observation.mjs",
+      "change": "Only the import path changes; original schema fixtures and all read-only/delivery assertions remain byte-identical."
+    }
+  ],
+  "privateHostEntrypointsRestored": false,
+  "wholeHistoricalModulesCopied": false,
+  "queriesExecutedByImport": false,
+  "executionAuthorized": false,
+  "fullRegressionAccepted": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

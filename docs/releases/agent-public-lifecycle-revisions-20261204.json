@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "agent-public-lifecycle-revisions-v1",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "newImplementationFiles": [
+    "apps/api/src/background-task-scope.mjs"
+  ],
+  "revisions": [
+    {
+      "path": "apps/api/src/agent-blog-automation.mjs",
+      "previousLfSha256": "fdf8e21076e24fdf541dc5f5507eec9baea98607e550728335dd44efab3b1b67",
+      "lfSha256": "4443c8ca88dad707341d8221acbba5f4c3bdcf78fd86e144bc5f8c3194cdf3d8"
+    },
+    {
+      "path": "apps/api/src/change-radar-service.mjs",
+      "previousLfSha256": "e21be12778e4057baca62340eefa5e97b7354038ab8ec6fd0fa4d6d9a80a07c9",
+      "lfSha256": "2d22fb6cf9f49a516ea2ae39f9725c4373f949f4c91eea2771ef6e7afe23d9a0"
+    },
+    {
+      "path": "apps/api/src/guess-baike-automation.mjs",
+      "previousLfSha256": "a993bd6333b6f0e827ff5e3accae76844519ae6b8bd66eff1d63326da2dfc8fe",
+      "lfSha256": "28a150db13bff0655eef2e5ea9d87283ffff9e753d0acafc7cf52c7575aac2c3"
+    },
+    {
+      "path": "apps/api/src/guess-baike-repository.mjs",
+      "previousLfSha256": "6dbad0cd6b695e0a29b71f20a38b8c7a11bfdef1cb482cc97315eaee53ba3311",
+      "lfSha256": "1edbeb4f179cbfa028e38c85a45c4821432aa3aee342951639e69a3514a0bc2b"
+    },
+    {
+      "path": "apps/api/src/guess-baike-service.mjs",
+      "previousLfSha256": "6f5cebbbb3dd5bd3287d7f383595ca70f23b0bf777c313717b1e6a3a4824d6c6",
+      "lfSha256": "516a93b878bf13fa1caa0b1cbe24ccbe575a8c5e1724e9135cb8bacf48279592"
+    },
+    {
+      "path": "apps/api/src/research-topic-service.mjs",
+      "previousLfSha256": "bb1ae2ef5f565b4fa48a1b638deb5711162513e86655431d48444ea53797dbec",
+      "lfSha256": "0b0913421fe57906c83f785a1676377e4321b95f0d8d121c00f61ef3214e1d22"
+    },
+    {
+      "path": "apps/api/src/server.mjs",
+      "previousLfSha256": "c7d3f73683b13a55ff592afdc3f90c88b4cb26cdc4322136608f6c81638bcb34",
+      "lfSha256": "7632006fd422864f017fe3b60d38aa922fba628d32dea860affbc5772c68903b"
+    },
+    {
+      "path": "apps/api/src/storage-capacity-service.mjs",
+      "previousLfSha256": "a20eb59d185a7745f9217a8538bc311ae1c970c1aafc8266244da846eb41eb68",
+      "lfSha256": "d90733da05e12d46ac816349bfba08fe358eac82bdcc94f83ea6b2e4cfa8c420"
+    },
+    {
+      "path": "apps/api/src/agent-public-management.mjs",
+      "previousLfSha256": "0b24f8146d45da4b4a1acf715867888304675b2d6ccacf3458fb1e4c48e3cb6c",
+      "lfSha256": "79fdaaf510c83441478300f2addcbf54c619c3cca985eafbaf5da29e373b8133"
+    },
+    {
+      "path": "apps/api/src/agent-public-runtime.mjs",
+      "previousLfSha256": "869157a686a526865899d6f6341ef99124cfaacf172f5057ab7d8efb7bb2ec2a",
+      "lfSha256": "853f10e8d2f761c449fc8f32c1815f727dbfe2c43edc149d912292c09b9cbcd8"
+    },
+    {
+      "path": "apps/api/src/practice/service.mjs",
+      "previousLfSha256": "28a2d5f7f401d3bae78b05063d7036a8acf95772eec3192663d358ac0e0ad586",
+      "lfSha256": "6e04b17c4ee57c0e1b84ff1bb1c3d02249a463c251e4989f101e801238deb3a8"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "agent-public-manual-receive-recovery-acceptance-v1",
+  "date": "2026-12-08",
+  "result": "PUBLIC_MANUAL_RECEIVE_RECOVERY_CONTRACT_LOCAL_ACCEPTED",
+  "source": {
+    "commit": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+    "path": "scripts/recover-qq-native-reception-once.mjs",
+    "gitBlob": "1960fd7478d142c43b0a916cf4afc6bb9f2d7c41",
+    "lfSha256": "babb1eae2e19e010c2d17ecd3fa00df44e07128aca3264791a1c90fe101604cd"
+  },
+  "extraction": [
+    {
+      "name": "reserveManualReceiveRecovery",
+      "sourceDeclarationLfSha256": "2ecac70cf95e935717b638280dd6cf80ad76a3a4f8ff29cb508810ee339ba327",
+      "publicDeclarationLfSha256": "2ecac70cf95e935717b638280dd6cf80ad76a3a4f8ff29cb508810ee339ba327",
+      "exactTextEqual": true
+    },
+    {
+      "name": "manualReceiveRecoverySequence",
+      "sourceDeclarationLfSha256": "48c61fa7eae15a9fdc5416fba8afd15484058edec2b5b8503f5846fbdc41a3eb",
+      "publicDeclarationLfSha256": "48c61fa7eae15a9fdc5416fba8afd15484058edec2b5b8503f5846fbdc41a3eb",
+      "exactTextEqual": true
+    }
+  ],
+  "historicalTest": {
+    "path": "tests/platform/qq-native-reception-recovery.test.mjs",
+    "beforeGitBlob": "e51bf8ea42ddb5734b6d59750bf30b5f22928d2b",
+    "beforeLfSha256": "f31bfb3721a692e3b54c7b0fe16d141d59cbea005462aa1cc4946e237192cc92",
+    "afterLfSha256": "c0042a2f0051526d58a0a5a953623deeccbd5963b3df15ab1bf26827c33a0293",
+    "testNamesAndAllFiveBodiesUnchanged": true,
+    "onlyImportRetargeted": true
+  },
+  "implementationAndVerificationLfSha256": {
+    "scripts/agent-public-manual-receive-recovery.mjs": "51bd5fcca8a45aac084a41756094dae796f9a45c6e6e46bed98fbca57f7a5935",
+    "apps/qq-channel/src/recovery-policy.mjs": "591b1180494cf5977fcd7ff56aacf389cc0254dae2f5c6e99c2b033548cf0416",
+    "tests/platform/qq-native-reception-recovery.test.mjs": "c0042a2f0051526d58a0a5a953623deeccbd5963b3df15ab1bf26827c33a0293",
+    "tests/platform/agent-public-manual-receive-recovery.test.mjs": "9e2d897d4b2bfb8f1617435d8338ba1f1544d5cb42b56ee2f7eef40fd3160a69",
+    "scripts/verify-qq-native-recovery-isolated.mjs": "8eb574e18fb6ceb73b4991ebabffa5b5382aac6e3730bf4744fe9fb343e40bc3"
+  },
+  "units": {
+    "tap": {
+      "path": "E:/CodexData/temp/agent-public-manual-recovery-units-20261208-t1.tap",
+      "sha256": "6eadbf7c3bb02d7eed3fe5aab6be0d29853ad0e336a853c3844bccd3fa53b33c"
+    },
+    "tests": 7,
+    "pass": 7,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "isolated": {
+    "receipt": {
+      "path": "E:/CodexData/build/Right/agent-public-manual-recovery-isolated-20261208-t2/result.json",
+      "sha256": "354e9fa352cfbbb5a10e1c34431f4b232e1b012fc2e78697f850ea7e7729e51c"
+    },
+    "sourceImage": "sha256:e553645994a429cd538d565b28c5da130e718dabc4a6d5c87443c2469b48a047",
+    "syntheticLoginDataOnly": true,
+    "network": "none",
+    "sameContainerImageAndVolume": true,
+    "singleStopAndStart": true,
+    "warmAndColdArchivesFullyRead": true,
+    "existingContainersUnchanged": true,
+    "testResourcesRemoved": true
+  },
+  "verifierRevisions": {
+    "previousGitBlob": "3b9ca66afba6a0c302cfa271dcfce329d42ebcab",
+    "changes": [
+      "public pure contract imports instead of private dated recovery CLI",
+      "explicit cached image digest and fresh E build directory",
+      "all existing containers compared before/after; health volatility excluded by the common receipt contract",
+      "metadata inspect buffer bounded at 32 MiB instead of 1 MiB",
+      "owned cleanup checks exact image, token label and no-network mode",
+      "source hashes fixed before/after; no raw tool errors printed"
+    ],
+    "priorFailure": {
+      "directory": "E:/CodexData/build/Right/agent-public-manual-recovery-isolated-20261208-t1",
+      "phase": "initial metadata inventory before resource creation",
+      "observedError": "ISOLATED_DOCKER_FAILED",
+      "readOnlyFollowup": {
+        "containerCount": 328,
+        "metadataUtf8Bytes": 3776419,
+        "previousBufferBytes": 1048576,
+        "ownLabelMatches": 0
+      },
+      "noPassingReceiptClaimed": true
+    }
+  },
+  "limits": {
+    "dailyRestarts": 2,
+    "cooldownMilliseconds": 900000,
+    "attemptHistoryReset": false,
+    "automaticPolicyChanged": false
+  },
+  "boundaries": {
+    "pureExplicitIoOnly": true,
+    "hostBindingOrAuthorizationProvided": false,
+    "legacyPrivateCliSupported": false,
+    "realNativeGatewayOrLoginTested": false,
+    "onlineRecoveryExecuted": false
+  },
+  "candidateSelectionChanged": false,
+  "filesRemoved": false,
+  "testsSkipped": false,
+  "onlineTouched": false,
+  "existingServicesRestarted": false,
+  "oldTasksRetried": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

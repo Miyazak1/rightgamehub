@@ -1,0 +1,262 @@
+{
+  "schemaVersion": "agent-public-github-updater-acceptance-v1",
+  "date": "2026-12-10",
+  "result": "PUBLIC_GITHUB_HOST_UPDATER_FULL_CLOSURE_AND_LEGACY_DELIVERY_LOCAL_ACCEPTED",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "implementationAndVerificationLfSha256": {
+    "scripts/agent-public-github-search-updater.mjs": "a5b59720561fa45b309842276321eca22a3c87467a25e36b24b8c750a205ced0",
+    "scripts/agent-public-github-updater-formatter.mjs": "1d31d748a44544cc8caa86c29f4888bfd1bbe0ea966c049b3c626606e4fc12a7",
+    "scripts/agent-public-github-retained-tooling.mjs": "d24115a4d2732f36d2cbc926cfd18543468757a59d1bf625246d8eb065fcff8c",
+    "tests/platform/agent-public-github-search-updater.test.mjs": "ad4708f17a995c8cd1133a4d1d2c222543e5d42faa879ffa6f63b036fdb25f84",
+    "tests/platform/fixtures/public-github-updater-driver.cjs": "3dc17e41f80e95499721425d7fe171296c96c8d83b1feb88256b8c114ee8d18f",
+    "tests/platform/agent-public-github-retained-tooling.test.mjs": "7c39681645abcff220152663d3f62a7c3462cfe53e5b169c88c6cda203aac2be",
+    "scripts/build-github-plan-format-release.mjs": "9a51e143957a3b580044286bc8521026a4d936100b72e403f107148885cd9e65",
+    "scripts/package-github-search-update.mjs": "f1621384df78b5e73f38d406d8b57fd44d962ea880f9482fb536863fda877e17",
+    "scripts/package-github-plan-format-release.mjs": "f899e5d60a4b00f0da54cc3f273d6dcdce750ce5b2e77f01e3416d1c44d95f9e",
+    "scripts/verify-github-search-image-switch-local.mjs": "fafc4fb5ac3702a7a6103d95e916c53fae9cc4698dcc85aba02162a21e68c9fe",
+    "scripts/verify-github-search-local.mjs": "0c7b571a58ff20a31e8bea9834955851d0669384a5df16f984b2c485c5e51baa",
+    "scripts/verify-agent-main-nonpaper-candidate.mjs": "059917d2ba1c4216cf34faf08c6994e27f1c9a53fa15afea6b238c6701a2b66c",
+    "scripts/agent-public-selected-revisions.mjs": "2654a4e4fb77ba548e5f332931ebc65e8d61cc6346ac4202468a7f966b16d809",
+    "tests/platform/agent-public-selected-revisions.test.mjs": "010d1fa7f386452edde78a1f024c14d18b736581f5096529a9436852cb9442a9"
+  },
+  "sourceReview": {
+    "path": "E:/CodexData/temp/agent-public-github-delivery-review-20261210.json",
+    "sha256": "7b95fa7e4d679aa556ca4dc2f4b23cb18d150aecdd3bd4f258cabe4ad518d37e"
+  },
+  "hostFixture": {
+    "path": "E:/CodexData/temp/agent-public-github-updater-fixture-20261210-t2.json",
+    "sha256": "4fe26f70187a8cbfb52dff819e067cfab82cc07228c0b7f307fa04079557d95d"
+  },
+  "actualCompose": {
+    "path": "E:/CodexData/build/Right/agent-server-preflight/20261210-public-github-original-compose-t1/result.json",
+    "sha256": "dbc93906774816670ecabf95fe6e5ee925c42c24543c0ec7b11662ba6174857c"
+  },
+  "currentPublicDatabaseProofs": [
+    {
+      "path": "E:/CodexData/build/Right/agent-server-preflight/20261210-public-github-db-t3/result.json",
+      "sha256": "4200dcac7b941fd85a550f5cb5b1bf2cfd00abd1466b539d4c1f1c20573765b8"
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-server-preflight/20261210-public-github-db-receipts-t2/result.json",
+      "sha256": "ac5609ca8d3cf5acc7f3c4275ea16ca7b437dcd59178c32d54f07f56006e375a"
+    },
+    {
+      "path": "E:/CodexData/build/Right/agent-server-preflight/20261210-public-github-db-current-source-t3/result.json",
+      "sha256": "ac317be976e2e1a748c20048f695500616e9879dfde3139222166e9a7db10e51"
+    }
+  ],
+  "currentDatabaseCases": [
+    16,
+    20,
+    16
+  ],
+  "allOriginalFourDatabaseFilesAndOptionalFifthRetained": true,
+  "sourceAndImageModesBothActuallyRun": true,
+  "sourceClosure": 24,
+  "bundleEntries": 25,
+  "windows": {
+    "tests": 6,
+    "pass": 5,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 1
+  },
+  "linux": {
+    "tests": 6,
+    "pass": 6,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "allSixRootLaunchersAndRollbackShellsActuallyExecuted": true,
+  "completeFlowProjectionAndPureFormatterReviewed": true,
+  "composeDollarEscapesDecodedWithoutChangingPreservedValues": true,
+  "generatedRuntimeImportExplicitlyIncluded": true,
+  "sharedComposeModelRemainsReadonlyAndCallerScoped": true,
+  "operatorGuardsOrderAndManualFailureHandlingRetained": true,
+  "allProductionNamedHostRepliesCatalogEffectsAndDumpBytesSynthetic": true,
+  "actualComposeOnlyNewTwoRolesAndVolume": true,
+  "originalComposeAssertionsRetained": 7,
+  "existingContainerInventoryUnchanged": true,
+  "retainedImageViews": [
+    {
+      "variant": "original",
+      "proof": {
+        "path": "E:/CodexData/build/Right/agent-server-preflight/20261210-public-github-original-tooling-t1/build-proof.json",
+        "sha256": "08d9692269c46a1eb34cc0c3dc1695a2f5b9e3e7eb9e0e8d9eb3c02977913e71"
+      },
+      "retainedImageExportSha256": "97c59f448a74906cad8c80ba6696be8d207868096253b3032cf40536adf0c3eb",
+      "dockerArchiveIndexManifestConfigChainMatched": true,
+      "oldFrozenManifestExportHashMatched": true,
+      "sourceClosure": 24,
+      "bundleEntries": 25,
+      "applicationEvidenceRetainedAndQualified": true
+    },
+    {
+      "variant": "plan-format",
+      "proof": {
+        "path": "E:/CodexData/build/Right/agent-server-preflight/20261210-public-github-plan-format-tooling-t1/build-proof.json",
+        "sha256": "47ce668a1d26fe5a309030ef4ef6670d42b788c1f451a6c451eae4eef63e23b0"
+      },
+      "retainedImageExportSha256": "9181b461275dc8babb94d204da172cb5f0b60576697ac0e607ae688efc058848",
+      "dockerArchiveIndexManifestConfigChainMatched": true,
+      "oldFrozenManifestExportHashMatched": true,
+      "sourceClosure": 24,
+      "bundleEntries": 25,
+      "applicationEvidenceRetainedAndQualified": true
+    },
+    {
+      "variant": "receipts",
+      "proof": {
+        "path": "E:/CodexData/build/Right/agent-server-preflight/20261210-public-github-receipts-tooling-t1/build-proof.json",
+        "sha256": "e6f28996e1195ba91fce51431936c72411fce43055ef5d4958c558b881d05bbd"
+      },
+      "retainedImageExportSha256": "65998d9816fb2a926a8f9dcc4dbe8a7ad872213a66b822cde8f9c997494e4258",
+      "dockerArchiveIndexManifestConfigChainMatched": true,
+      "oldFrozenManifestExportHashMatched": true,
+      "sourceClosure": 24,
+      "bundleEntries": 25,
+      "applicationEvidenceRetainedAndQualified": true
+    },
+    {
+      "variant": "verification",
+      "proof": {
+        "path": "E:/CodexData/build/Right/agent-server-preflight/20261210-public-github-verification-tooling-t1/build-proof.json",
+        "sha256": "3f5589e32581051667f19aa0f77f855ba557709acc96526d9b2b66a483fcc16b"
+      },
+      "retainedImageExportSha256": "a86221fb3b823ebe50324f77a8272c491ac2a3f02e78449f2deaf6a0b9480c49",
+      "dockerArchiveIndexManifestConfigChainMatched": true,
+      "oldFrozenManifestExportHashMatched": true,
+      "sourceClosure": 24,
+      "bundleEntries": 25,
+      "applicationEvidenceRetainedAndQualified": true
+    },
+    {
+      "variant": "scopes",
+      "proof": {
+        "path": "E:/CodexData/build/Right/agent-server-preflight/20261210-public-github-scopes-tooling-t1/build-proof.json",
+        "sha256": "91d9f41bb975e0280127568f0236a61718aa41867a0df78316e1c95ddd06c392"
+      },
+      "retainedImageExportSha256": "4d3e329a85a75f2be0ce95433e706fe7f25e2f619cd746b1827bd0606fa6341b",
+      "dockerArchiveIndexManifestConfigChainMatched": true,
+      "oldFrozenManifestExportHashMatched": true,
+      "sourceClosure": 24,
+      "bundleEntries": 25,
+      "applicationEvidenceRetainedAndQualified": true
+    },
+    {
+      "variant": "recovery",
+      "proof": {
+        "path": "E:/CodexData/build/Right/agent-server-preflight/20261210-public-github-recovery-tooling-t1/build-proof.json",
+        "sha256": "cc147059c09a29af93c01d0a1498c1e2dd25ac51d1fa04aeba229882fca742b5"
+      },
+      "retainedImageExportSha256": "2c77d54d150319e4d94c240600c5def6f54d66c4e230c74f0fd603581bea9abe",
+      "dockerArchiveIndexManifestConfigChainMatched": true,
+      "oldFrozenManifestExportHashMatched": true,
+      "sourceClosure": 24,
+      "bundleEntries": 25,
+      "applicationEvidenceRetainedAndQualified": true
+    }
+  ],
+  "legacyReviewPackages": [
+    {
+      "variant": "original",
+      "proof": {
+        "path": "E:/CodexData/build/Right/agent-server-preflight/20261210-public-github-original-tooling-t1/package-result.json",
+        "sha256": "3f171773d5c2dc9882207aa0fa8f4e518f51c81251480ededc5ecf116e878f67"
+      },
+      "artifact": {
+        "path": "E:\\CodexData\\build\\Right\\agent-server-preflight\\20261210-public-github-original-tooling-t1\\github-search-20261123-r1.tar.gz",
+        "sha256": "d058132e8f8a65eb7802e99dbf05485bb4207ffd845d84f8ffc3975e940f7a72",
+        "bytes": 277859231
+      },
+      "all25ModuleAndLauncherBytesMatched": true,
+      "streamedImageExportMatched": true,
+      "allManifestAndChecksumRowsMatched": true,
+      "noImageLayerExtraction": true
+    },
+    {
+      "variant": "plan-format",
+      "proof": {
+        "path": "E:/CodexData/build/Right/agent-server-preflight/20261210-public-github-plan-format-tooling-t1/package-result.json",
+        "sha256": "cd1938ad1fc0fabfc765e14071a1d76e63df26356d100bf524efabfa13809c57"
+      },
+      "artifact": {
+        "path": "E:\\CodexData\\build\\Right\\agent-server-preflight\\20261210-public-github-plan-format-tooling-t1\\github-search-plan-format-20261123-r1.tar.gz",
+        "sha256": "e07bd10822f3ce39121c8f5b1e8730715a8c3b63513593aa79ee3fc22685ada7",
+        "bytes": 277866322
+      },
+      "all25ModuleAndLauncherBytesMatched": true,
+      "streamedImageExportMatched": true,
+      "allManifestAndChecksumRowsMatched": true,
+      "noImageLayerExtraction": true
+    },
+    {
+      "variant": "recovery",
+      "proof": {
+        "path": "E:/CodexData/build/Right/agent-server-preflight/20261210-public-github-recovery-tooling-t1/package-result.json",
+        "sha256": "b20c710ad5c6bff4f71a300c372b935d0d126f7961127da997a5d4a6f0ff00ae"
+      },
+      "artifact": {
+        "path": "E:\\CodexData\\build\\Right\\agent-server-preflight\\20261210-public-github-recovery-tooling-t1\\github-search-recovery-20261124-r1.tar.gz",
+        "sha256": "e6271c632141ca548ec9df8766ba3b8e9470d1db4d3ef6a5b4aaa183dcf26806",
+        "bytes": 277925549
+      },
+      "all25ModuleAndLauncherBytesMatched": true,
+      "streamedImageExportMatched": true,
+      "allManifestAndChecksumRowsMatched": true,
+      "noImageLayerExtraction": true
+    }
+  ],
+  "negativeProofCases": [
+    {
+      "script": "scripts/package-github-search-update.mjs",
+      "code": "ACTUAL_IMAGE_AND_SWITCH_PROOFS_REQUIRED",
+      "acceptedOutputNotCreated": true
+    },
+    {
+      "script": "scripts/package-github-search-update.mjs",
+      "code": "CURRENT_TESTED_PUBLIC_TOOL_CLOSURE_REQUIRED",
+      "acceptedOutputNotCreated": true
+    },
+    {
+      "script": "scripts/package-github-plan-format-release.mjs",
+      "code": "ACTUAL_ACCEPTANCE_REQUIRED",
+      "acceptedOutputNotCreated": true
+    },
+    {
+      "script": "scripts/package-github-plan-format-release.mjs",
+      "code": "CURRENT_TESTED_PUBLIC_TOOL_CLOSURE_REQUIRED",
+      "acceptedOutputNotCreated": true
+    },
+    {
+      "script": "scripts/agent-public-github-retained-tooling.mjs",
+      "code": "CURRENT_PUBLIC_GITHUB_HOST_SOURCE_CHANGED",
+      "acceptedOutputNotCreated": true,
+      "hostCalls": 0
+    }
+  ],
+  "originalImmutableImagesAndExportsNotRebuilt": true,
+  "retainedApplicationAcceptanceNotCurrentCandidateAcceptance": true,
+  "legacySchema166NotClaimedByCurrentPublicSqlTests": true,
+  "commandLengthProbe": {
+    "path": "E:/CodexData/temp/agent-public-github-db-command-length-20261210.json",
+    "sha256": "0a463439bbcf9c6fc7fb0022a7d6d143255f32a6e44d3d12b6976eeeb92a7ca0"
+  },
+  "indexedInputDirectoryMountsAvoidWindowsCommandLimit": true,
+  "sourceModeIncludesActualCommonNormalizerAndPublicationFence": true,
+  "realQQModelsNativeLoginAndLongStabilityNotProven": true,
+  "verifierFollowup": {
+    "path": "scripts/verify-agent-main-nonpaper-candidate.mjs",
+    "previousLfSha256": "84a823baad8f8554e4297407f6dd90c1a5a3de7daeaf3666b2e6d7068787e768",
+    "lfSha256": "059917d2ba1c4216cf34faf08c6994e27f1c9a53fa15afea6b238c6701a2b66c",
+    "onlySevenExactReviewPathsAdded": true,
+    "logicRelaxed": false
+  },
+  "originalWholeUnitSuitePredatesThisFollowup": true,
+  "onlineTouched": false,
+  "existingServicesChanged": false,
+  "oldTasksRetried": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

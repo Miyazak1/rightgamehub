@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "agent-public-native-gateway-contract-revisions-v1",
+  "date": "2026-12-06",
+  "status": "pure-contract-units-and-isolated-compose-accepted-full-operator-gate-pending",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "revisions": [
+    {
+      "path": "tests/platform/napcat-process-mode.test.mjs",
+      "previousGitBlob": "461421c327a174b5e07ebf7ddefced39985b83c1",
+      "previousLfSha256": "9018c6d72faf864bd37caa1e4103defd5b962f93d4a00ff382e98b35d1079cdc",
+      "lfSha256": "f904ac68756698b1699bb6d31b0d19618e1f5e3516fb3dede0afb1103eb7cdd2",
+      "reason": "Use public-only preservation contracts; the mixed native process-repair CLI remains held and absent."
+    },
+    {
+      "path": "scripts/verify-napcat-mode-compose-local.mjs",
+      "previousGitBlob": "c8afa72939cff45c5ae5d9e454721ddaed71bec3",
+      "previousLfSha256": "694144ccce2fd3f7f09292243dc30907aca944401653249d1f064eacd04b3d78",
+      "lfSha256": "4c5dfae1f55e6a746cb9aa644e0cd96331e0b8369b32c8566f33aefc3f6756b0",
+      "reason": "Use public-only validation contract and an exact cached Node fixture; protect global container inventory, isolate network and memory, bound metadata capture, and remove only labeled test resources. Mixed production repair CLI stays held."
+    }
+  ],
+  "newImplementationFiles": [
+    "scripts/agent-public-native-gateway-contract.mjs"
+  ],
+  "originalMixedUpdaterStillHeld": true,
+  "productionActionsExposed": false,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "implementationLfSha256": {
+    "scripts/agent-public-native-gateway-contract.mjs": "e72c2077339f7a2449ab92428919955f00893edb95efb71f5e6a697ff0696c85"
+  },
+  "unitProof": {
+    "path": "E:\\CodexData\\temp\\agent-public-operational-contract-units-20261206-t1\\tests.tap",
+    "sha256": "4cd2234dce5cdfe90ff266e6b1cec9fca2139477188043120d3e0e69e7da60ee",
+    "tests": 8,
+    "pass": 8,
+    "fail": 0
+  },
+  "composeProof": {
+    "path": "E:/CodexData/build/Right/agent-server-preflight/public-native-contract-20261206-t2/result.json",
+    "sha256": "e23d7b4f61288f87779fcae8a0b5ff0f6549a5e371e6afca08b4a3d91ecef368"
+  },
+  "nativeQQImageUsed": false,
+  "nativeLoginTested": false,
+  "failedComposeReadRetained": "E:/CodexData/build/Right/agent-server-preflight/public-native-contract-20261206-t1"
+}

@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "result": "AGENT_MEMORY_LIFECYCLE_LOCAL_ACCEPTED",
+  "baseCommit": "4726f12a718a774ffc8530f60a6dccd664f4a915",
+  "branch": "codex/agent-memory-lifecycle-20261129",
+  "phase": "controlled-memory-management-backend-and-tool-binding",
+  "tests": {
+    "passed": 165,
+    "failed": 0,
+    "skipped": 0,
+    "newLifecycleTests": 19,
+    "priorRegressionTests": 146,
+    "testedSourceHashesMatched": true
+  },
+  "newTables": 3,
+  "legacyBusinessTablesUnchanged": 297,
+  "sourceAuthorityPreserved": true,
+  "logicalSuppressionOnly": true,
+  "physicalContentDeleted": false,
+  "modelCanConfirmOwnPreference": false,
+  "existingToolGatewayUsed": true,
+  "defaultRoutesOrWorkflowEnabled": false,
+  "existingGrantsChanged": false,
+  "realProviderCalls": 0,
+  "realQQLoginOrSend": false,
+  "onlineChanged": false,
+  "existingServicesRestarted": false,
+  "oldTasksRetried": false,
+  "paperEnabled": false,
+  "oldDataAndLocksPreserved": true,
+  "limits": {
+    "scopeEntries": 200,
+    "explanationEvents": 100,
+    "preferenceScope": "same-agent-channel-actor-conversation",
+    "requiresExplicitManagementAndContextWiring": true
+  },
+  "pending": [
+    "Unified management UI",
+    "Other tool entrypoint migrations",
+    "Automatic preference/summary context injection",
+    "Shared sessions and entertainment",
+    "New-feature real model/QQ and deployment acceptance"
+  ],
+  "evidence": {
+    "file": "agent-memory-lifecycle-r7/acceptance.json",
+    "sha256": "cbd548d0fa9e3f81ae927269403e9dd3339cc74d9c4c154f7d0b0325a251c009",
+    "frozenSourcesChecked": 388
+  },
+  "sourceFiles": [
+    {
+      "path": "apps/api/migrations/0167_agent_memory_lifecycle.sql",
+      "normalization": "lf",
+      "sha256": "a4dca4ad49bb7697852e2d9396535a023503f04e26e23c657a0c55e10e1b5b6e"
+    },
+    {
+      "path": "apps/api/src/agent-memory-command-execution.mjs",
+      "normalization": "lf",
+      "sha256": "6ad8dc4ab2c0f0df498dad681943976855cc3182118cadbfe2267c80bc2e98b8"
+    },
+    {
+      "path": "apps/api/src/agent-memory-governed-context.mjs",
+      "normalization": "lf",
+      "sha256": "205ed572a4a9336346cb9e82e765ca438f7b2b9cca0c8cf152460051fdf40e5a"
+    },
+    {
+      "path": "apps/api/src/agent-memory-management-contracts.mjs",
+      "normalization": "lf",
+      "sha256": "ef07752115fd1d5ac031627ee5a01598dcc82002bfab3965fdf9799fd0d650f7"
+    },
+    {
+      "path": "apps/api/src/agent-memory-management-routes.mjs",
+      "normalization": "lf",
+      "sha256": "7605faca000df3871992f623a91cc906b173fa7e9bc528e37f0edaf017f6eefd"
+    },
+    {
+      "path": "apps/api/src/agent-memory-management-service.mjs",
+      "normalization": "lf",
+      "sha256": "703ce86d348273e23764f9ed3b602984d0a56396c55ab8ae5e702a6fdc2cc898"
+    },
+    {
+      "path": "docs/xiaomoyu-memory-lifecycle-20261129.zh-CN.md",
+      "normalization": "lf",
+      "sha256": "df247acd8b4a64fb0d1b608590d1ff71496b85347404e0891aba9d8fac3d750a"
+    },
+    {
+      "path": "scripts/verify-agent-memory-lifecycle-local.mjs",
+      "normalization": "lf",
+      "sha256": "965c208c7d9c975461829dc594f108e34a7a2335361c14f0f61239e9985e7926"
+    },
+    {
+      "path": "tests/platform/agent-memory-lifecycle-db.test.cjs",
+      "normalization": "lf",
+      "sha256": "368fab082b71daa6c5d4e3f4925c2f86368683700bd658bf9000cf6e4d8013f5"
+    },
+    {
+      "path": "tests/platform/agent-memory-lifecycle.test.mjs",
+      "normalization": "lf",
+      "sha256": "7a76ef9c627888b7e54b7198f648c32fcf43ddf9098b8ad6fafdbefc9927b936"
+    },
+    {
+      "path": "tests/platform/agent-context-v2-db.test.cjs",
+      "normalization": "lf",
+      "sha256": "06f8e885209b88e136f93c4580c7627dd50712f35772fd360374c6ed082368ad"
+    }
+  ]
+}

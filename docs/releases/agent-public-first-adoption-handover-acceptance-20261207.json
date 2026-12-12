@@ -1,0 +1,195 @@
+{
+  "schemaVersion": "agent-public-first-adoption-handover-acceptance-v1",
+  "date": "2026-12-07",
+  "result": "RAW_LEGACY169_FIRST_ADOPTION_AND_COMPAT_HANDOVER_LOCAL_ACCEPTED",
+  "proof": {
+    "path": "E:/CodexData/build/Right/agent-public-first-adoption-handover-20261207-t2/acceptance.json",
+    "sha256": "13737529acc5e2bca297243d39124035d31150e988de75979c9e262a8efa442b"
+  },
+  "sourceInitializationRevision": {
+    "path": "docs/releases/agent-public-first-adoption-source-initialization-revisions-20261207.json",
+    "sha256": "377b82b31fe9efdc3873acfa9dcdf3dfe69ca0326c837c3a0dc00008525360f6"
+  },
+  "releaseEnvironmentRevision": {
+    "path": "docs/releases/agent-public-release-environment-revisions-20261207.json",
+    "sha256": "ae9dc93779c5db946dfd6c09c9c7242bcf58a88bd441c4f032909ff5852c1063"
+  },
+  "verificationFileSha256": {
+    "scripts/verify-agent-public-application-handover-local.mjs": "dd57e622632f5818fdb2133017e82d4a329600d1e342f5e610a942e9a5716c50",
+    "tests/platform/agent-public-handover-source-fixture.mjs": "21e3efc448b271992b154dcc350a862d3578b75962187ba5acc8d2dd60bbd8b0",
+    "tests/platform/agent-public-auth-activity-proof.mjs": "c40bbc8b280cec1b0c1cb4c40c9358b9e17a6bcd1f3549c30711f7a6f0b8dff1",
+    "tests/platform/agent-public-handover-fixture-flags.mjs": "8b0660ca1fc3a5a7a7cfcc4194a01111021bdc3835bfc7505912e598f7d6edaa",
+    "tests/platform/agent-public-unadopted-legacy-fixture.mjs": "55e37912e8a8b8a1190747e69d7db13410372383738b49fe646ee6344464fee1",
+    "scripts/agent-public-controlled-handover.mjs": "e827db43b551b30640043d0f43b00e9257503acdfcd8b026010b2c4e55fbf485",
+    "scripts/agent-public-host-barrier.mjs": "5f502845c45c067cb2af3e43600e2410df4fa76c9947ad9675cb8434ab27f933",
+    "scripts/agent-public-replacement-profile.mjs": "d0678d5ff7f1b3e18ab71f1273dc5eb16024ff7b95b8e50173e16de02a8e5562",
+    "scripts/agent-public-versioned-backup.mjs": "77e0a4251004a3c27d9275b4371a1e4c2758debc68aaffdd1ec5f2f6a066583a",
+    "scripts/agent-public-database-window.mjs": "753ca3753c1c2a9e18388c83900d90f1a63204123888a4e83f45a618f0233b77",
+    "shared/publication-fence.mjs": "7793527b5d1e5ab0353f325e90f0bf4ded442f2f3fb723923c4a0838e4846975"
+  },
+  "sourceProcessFixture": {
+    "baseImage": "sha256:29052bd6dc4470cc0586a48ab447a7fdb096a215ebbfaae3f94e023b77185266",
+    "image": "sha256:97b0950bb2b3c2efd3352ed665f2a1f5fad6a9a2a0c14907fbb3851b93285720",
+    "sourceApiAndConsumerSimulated": true,
+    "targetApplicationUnmodified": true,
+    "dependencyInstall": false,
+    "sourceInitialization": {
+      "guessBaikePuzzles": 6,
+      "customizedPuzzleRetained": true,
+      "performedBeforePreservationBaseline": true
+    }
+  },
+  "targetImages": {
+    "web": {
+      "tag": "codex-default-agent-public-web:20261204-317ff0165152",
+      "id": "sha256:6b9822bd9e1612e6cc327bbfae459a690ad3519d792502f48899c071033e476f"
+    },
+    "api": {
+      "tag": "codex-default-agent-public-api:20261204-6a85fe2f79ae",
+      "id": "sha256:e553645994a429cd538d565b28c5da130e718dabc4a6d5c87443c2469b48a047"
+    },
+    "qq": {
+      "tag": "codex-default-agent-public-qq:20261204-6a85fe2f79ae",
+      "id": "sha256:a1d343a4ca94443b40319c1bfa4d02b6e18d110b0022045093911e3d85975dc9"
+    }
+  },
+  "sourceProfile": "legacy169",
+  "initialCommonRevision": 0,
+  "initialCommonExecutionReceipts": 0,
+  "initialCommonObservations": 0,
+  "appliedUnits": [
+    "common-0091-schema-transitions",
+    "common-0092-schema-transition-index",
+    "common-0093-restore-identity"
+  ],
+  "legacyHistoryUnchanged": true,
+  "firstAdoptionObservationWritten": 1,
+  "commonUpgradeExecutionReceipts": 3,
+  "compatSwitchAppliedUnits": [],
+  "roleReplacements": 8,
+  "actualDefaultTargetApiAndConsumer": true,
+  "sourceApiAndConsumerSimulated": true,
+  "qqAndWebTransportProfileFixtures": true,
+  "sourcePostgresMajor": 16,
+  "qqFencePostgresMajor": 17,
+  "normalCases": [
+    {
+      "mode": "unified",
+      "schema": {
+        "before": {
+          "origin": "legacy169",
+          "major": 16,
+          "revision": 0,
+          "sourceSnapshotSha256": "0d6f87041d1114d3768c4ab37074a74c9aca9d4872d6ec6cae325d8f54202340",
+          "contractSha256": "0c161d504e94ec8bdb6b625727376d0207f9922eda2ae8392e3f905309e0e929",
+          "executionReceipts": 0,
+          "observations": 0,
+          "restoreBindings": 0,
+          "businessSha256": "2d47322a7f9d39616a70de5a135c4e270bfa209c30b3f6967bdc3b1e86ad9677"
+        },
+        "after": {
+          "origin": "legacy169",
+          "major": 16,
+          "revision": 3,
+          "sourceSnapshotSha256": "0d6f87041d1114d3768c4ab37074a74c9aca9d4872d6ec6cae325d8f54202340",
+          "contractSha256": "6345621ea20ce38263e37aad9363a29009f97bdba5fd5088e5ad6cbe08fd0392",
+          "executionReceipts": 3,
+          "observations": 1,
+          "restoreBindings": 0,
+          "businessSha256": "2d47322a7f9d39616a70de5a135c4e270bfa209c30b3f6967bdc3b1e86ad9677"
+        }
+      },
+      "schemaReceipt": {
+        "schemaVerified": true,
+        "applied": [
+          "common-0091-schema-transitions",
+          "common-0092-schema-transition-index",
+          "common-0093-restore-identity"
+        ],
+        "automaticRetry": false
+      },
+      "authenticationActivity": [
+        {
+          "mode": "unified",
+          "changedGrantRows": 0,
+          "changedFields": [],
+          "grantInventoryPreserved": true,
+          "allAuthorityAndExpiryFieldsPreserved": true,
+          "oldRowsDeleted": false
+        }
+      ]
+    },
+    {
+      "mode": "guarded-compat",
+      "schema": {
+        "before": {
+          "origin": "legacy169",
+          "major": 16,
+          "revision": 3,
+          "sourceSnapshotSha256": "0d6f87041d1114d3768c4ab37074a74c9aca9d4872d6ec6cae325d8f54202340",
+          "contractSha256": "6345621ea20ce38263e37aad9363a29009f97bdba5fd5088e5ad6cbe08fd0392",
+          "executionReceipts": 3,
+          "observations": 1,
+          "restoreBindings": 0,
+          "businessSha256": "2d47322a7f9d39616a70de5a135c4e270bfa209c30b3f6967bdc3b1e86ad9677"
+        },
+        "after": {
+          "origin": "legacy169",
+          "major": 16,
+          "revision": 3,
+          "sourceSnapshotSha256": "0d6f87041d1114d3768c4ab37074a74c9aca9d4872d6ec6cae325d8f54202340",
+          "contractSha256": "6345621ea20ce38263e37aad9363a29009f97bdba5fd5088e5ad6cbe08fd0392",
+          "executionReceipts": 3,
+          "observations": 1,
+          "restoreBindings": 0,
+          "businessSha256": "2d47322a7f9d39616a70de5a135c4e270bfa209c30b3f6967bdc3b1e86ad9677"
+        }
+      },
+      "schemaReceipt": {
+        "schemaVerified": true,
+        "applied": [],
+        "automaticRetry": false
+      },
+      "authenticationActivity": [
+        {
+          "mode": "guarded-compat",
+          "changedGrantRows": 2,
+          "changedFields": [
+            "last_seen_at"
+          ],
+          "grantInventoryPreserved": true,
+          "allAuthorityAndExpiryFieldsPreserved": true,
+          "oldRowsDeleted": false
+        }
+      ]
+    }
+  ],
+  "ordinaryDatabaseRoles": true,
+  "realDatabaseFenceAndVersionedBackup": true,
+  "sourceGameBankInitializedBeforeBaseline": true,
+  "customizedPuzzlePreserved": true,
+  "rawEmptyBusinessTableHostHandoverCovered": false,
+  "actualHistoricalOnlineApiProcessTested": false,
+  "currentProductionExecutionAdapterTested": false,
+  "lostCommitReplyFirstAdoptionProofPending": true,
+  "existingServicesChanged": false,
+  "modelsInvoked": false,
+  "realQQUsed": false,
+  "onlineTouched": false,
+  "oldTasksRetried": false,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "verificationLfSha256": {
+    "scripts/verify-agent-public-application-handover-local.mjs": "dd57e622632f5818fdb2133017e82d4a329600d1e342f5e610a942e9a5716c50",
+    "tests/platform/agent-public-handover-source-fixture.mjs": "21e3efc448b271992b154dcc350a862d3578b75962187ba5acc8d2dd60bbd8b0",
+    "tests/platform/agent-public-auth-activity-proof.mjs": "c40bbc8b280cec1b0c1cb4c40c9358b9e17a6bcd1f3549c30711f7a6f0b8dff1",
+    "tests/platform/agent-public-handover-fixture-flags.mjs": "8b0660ca1fc3a5a7a7cfcc4194a01111021bdc3835bfc7505912e598f7d6edaa",
+    "tests/platform/agent-public-unadopted-legacy-fixture.mjs": "55e37912e8a8b8a1190747e69d7db13410372383738b49fe646ee6344464fee1",
+    "scripts/agent-public-controlled-handover.mjs": "e827db43b551b30640043d0f43b00e9257503acdfcd8b026010b2c4e55fbf485",
+    "scripts/agent-public-host-barrier.mjs": "5f502845c45c067cb2af3e43600e2410df4fa76c9947ad9675cb8434ab27f933",
+    "scripts/agent-public-replacement-profile.mjs": "d0678d5ff7f1b3e18ab71f1273dc5eb16024ff7b95b8e50173e16de02a8e5562",
+    "scripts/agent-public-versioned-backup.mjs": "77e0a4251004a3c27d9275b4371a1e4c2758debc68aaffdd1ec5f2f6a066583a",
+    "scripts/agent-public-database-window.mjs": "753ca3753c1c2a9e18388c83900d90f1a63204123888a4e83f45a618f0233b77",
+    "shared/publication-fence.mjs": "7793527b5d1e5ab0353f325e90f0bf4ded442f2f3fb723923c4a0838e4846975"
+  }
+}

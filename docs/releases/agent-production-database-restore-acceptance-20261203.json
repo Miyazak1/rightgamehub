@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "agent-production-isolated-database-restore-v1",
+  "date": "2026-12-03",
+  "result": "FULL_LOGICAL_DATABASE_RESTORE_ISOLATED_ACCEPTED",
+  "source": "user screenshot codex-clipboard-748e5f75-47c5-4026-9dcc-1c8036bbfb15.png",
+  "execution": "Authorized command executed by user in BaoTa; no direct agent server shell",
+  "bundle": {
+    "name": "agent-recovery-drills-20261203-r4.tar.gz",
+    "sha256": "ace35ce56182c2c986ae9f8cd39a3450e05d9da5133fcc58660c4414c5efb50a",
+    "bytes": 21088
+  },
+  "checkNormalizationVersion": "named-table-check-and-v1",
+  "databases": [
+    {
+      "database": "api",
+      "fullLogicalRestore": true,
+      "tablesCompared": 308,
+      "rowsCompared": 48442,
+      "sequencesCompared": 12,
+      "backupBytes": 9580036,
+      "strictSchemaMatched": false,
+      "normalizedSchemaMatched": true,
+      "normalizedCheckCount": 1537,
+      "schemaOwnerAclAndOtherSQLMatched": true,
+      "allCopyDataMatched": true,
+      "priorEvidenceReused": true,
+      "oldFailureRecordRetained": true,
+      "originalTargetRestarted": false,
+      "applicationStarted": false,
+      "oldTasksRetried": false,
+      "roleCredentialsRestored": false
+    },
+    {
+      "database": "qq",
+      "sourceMajor": 17,
+      "fullLogicalRestore": true,
+      "tablesCompared": 9,
+      "rowsCompared": 451,
+      "sequencesCompared": 2,
+      "backupBytes": 53605,
+      "network": "none",
+      "publishedPorts": 0,
+      "strictSchemaMatched": true,
+      "normalizedSchemaMatched": true,
+      "normalizedCheckCount": 15,
+      "schemaOwnerAclAndOtherSQLMatched": true,
+      "allCopyDataMatched": true,
+      "retainedBackup": true,
+      "applicationStarted": false,
+      "oldTasksRetried": false,
+      "roleCredentialsRestored": false
+    }
+  ],
+  "productionPreserved": true,
+  "isolatedTargetsStopped": true,
+  "priorApiEvidenceReused": true,
+  "oldFailureRecordRetained": true,
+  "crossDatabaseAtomic": false,
+  "clusterRoleCredentialsCovered": false,
+  "externalVolumesCovered": false,
+  "applicationFailoverTested": false,
+  "onlineServicesRestarted": false,
+  "oldTasksRetried": false,
+  "modelsInvoked": false,
+  "paperServicesEnabled": false,
+  "limits": [
+    "Separate consistent logical backup snapshots; not a cross-database atomic snapshot",
+    "No cluster-global role credentials/memberships restoration",
+    "No physical/WAL/PITR or external volume restoration",
+    "No production database replacement, application failover or RTO/RPO assertion"
+  ],
+  "rowCountCorrection": {
+    "previousTranscription": 484442,
+    "correctApiRows": 48442,
+    "sealedR4ReadmeStillContainsOldTypo": true,
+    "sealedR4BundleRewritten": false,
+    "underlyingComparisonUnaffected": true
+  }
+}

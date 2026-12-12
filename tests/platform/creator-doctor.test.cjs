@@ -1,3 +1,4 @@
+const { assertLocalCopy } = require('../helpers/docker-copy-contract.cjs');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
@@ -47,11 +48,11 @@ test('developer center exposes the real protocol, template downloads and safe re
   assert.match(source,/creator\.multiplayer\.singlePlayer/);
   assert.match(messages,/私钥绝不交给作者/);
   assert.match(messages,/现有单机作品无需添加 multiplayer capability/);
-  assert.match(webDockerfile,/COPY packages\/rules-sdk\/package\.json packages\/rules-sdk\/package\.json/);
-  assert.match(webDockerfile,/COPY packages\/rules-sdk packages\/rules-sdk/);
-  assert.match(webDockerfile,/COPY templates\/multiplayer-turn-based templates\/multiplayer-turn-based/);
-  assert.match(webDockerfile,/COPY scripts\/build-multiplayer-templates\.mjs scripts\/build-multiplayer-templates\.mjs/);
-  assert.match(webDockerfile,/COPY scripts\/zip-fixture\.cjs scripts\/zip-fixture\.cjs/);
+  assertLocalCopy(webDockerfile,"packages/rules-sdk/package.json","packages/rules-sdk/package.json",{stage:"web-build"});
+  assertLocalCopy(webDockerfile,"packages/rules-sdk","packages/rules-sdk",{stage:"web-build"});
+  assertLocalCopy(webDockerfile,"templates/multiplayer-turn-based","templates/multiplayer-turn-based",{stage:"web-build"});
+  assertLocalCopy(webDockerfile,"scripts/build-multiplayer-templates.mjs","scripts/build-multiplayer-templates.mjs",{stage:"web-build"});
+  assertLocalCopy(webDockerfile,"scripts/zip-fixture.cjs","scripts/zip-fixture.cjs",{stage:"web-build"});
 });
 
 test('downloaded multiplayer starters include the complete SDK graph and executable bundled JavaScript',async()=>{

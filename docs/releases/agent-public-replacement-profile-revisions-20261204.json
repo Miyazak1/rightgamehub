@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "agent-public-replacement-profile-revisions-v1",
+  "status": "local-component-accepted-final-candidate-pending",
+  "revisions": [
+    {
+      "path": "scripts/agent-public-release-common.mjs",
+      "previousGitBlob": "d70607f37e09ea2af1e77992fedf231a3513de10",
+      "previousLfSha256": "a5fbc8d5191a57de06c03e6f86468cf7d421935fc0fc8612ad1ff9fc0dc1d029",
+      "lfSha256": "0ca1961aed3e0bb8f55f9822d33e77eebccfaa52f1ef7593f392af5c7cb85025"
+    },
+    {
+      "path": "scripts/agent-public-release-review.mjs",
+      "previousGitBlob": "09d1908a8f000c7eab562632be6d21ff514caf3e",
+      "previousLfSha256": "f1cc5b97058b5458104fb74bb82cd737b4d86c42bab3598df9cff8ccf9410fb1",
+      "lfSha256": "e976e18d7dbe716ea60694d1978cf9fbcbdcf8e08137164c762788dfcc323aad"
+    },
+    {
+      "path": "tests/platform/agent-public-release-common.test.mjs",
+      "previousGitBlob": "a76b67e3eefa338decc268bd16c9ac22d924ac4f",
+      "previousLfSha256": "7fbd52b1f991f7141043801d138eb33932b576313731503be8ae35adc191794e",
+      "lfSha256": "ad4cbc7683ec08d8a25f5edc566a8270ffdcf86e513fae6f4a577c05d6c4617e"
+    },
+    {
+      "path": "scripts/verify-agent-public-release-review-local.mjs",
+      "previousGitBlob": "c2769d131a401f745e2e6aa350d0debda1f6964d",
+      "previousLfSha256": "4ac816cfbae5373866f226d535be9dca04962d91bc8231fd1537ad0def9225a2",
+      "lfSha256": "67e3ef958b31d291449d3f9875d3407578c8ac76f79629642075d33d9517090b"
+    }
+  ],
+  "newImplementationFiles": [
+    "scripts/agent-public-replacement-profile.mjs"
+  ],
+  "newVerificationFiles": [
+    "tests/platform/agent-public-replacement-profile.test.mjs",
+    "scripts/verify-agent-public-replacement-profile-local.mjs"
+  ],
+  "implementationLfSha256": {
+    "scripts/agent-public-replacement-profile.mjs": "2252e8077d8be2a921a3a1a9c36ff7ea4c12eb209c2963004710735447482045"
+  },
+  "verificationLfSha256": {
+    "tests/platform/agent-public-replacement-profile.test.mjs": "6f395f2470215f2f090bdd1580a838f9838d2c6958e66f3a29cb19f87bf9426b",
+    "scripts/verify-agent-public-replacement-profile-local.mjs": "3d42e50ca6b31f597ae2933ef97eed534819b026e60fc6aafdf237be0dcbe827"
+  }
+}

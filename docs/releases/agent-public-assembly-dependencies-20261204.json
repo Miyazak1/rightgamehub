@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "agent-public-assembly-dependencies-v1",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "roots": [
+    "apps/api/src/agent-interaction-service.mjs",
+    "apps/api/src/agent-interaction-runtime.mjs",
+    "apps/api/src/platform-agent-tools.mjs",
+    "apps/api/src/practice/service.mjs",
+    "apps/api/src/practice/repository.mjs"
+  ],
+  "closureFiles": 116,
+  "files": [
+    {
+      "path": "apps/api/src/agent-research-evidence-repository.mjs",
+      "kind": "reviewed-public-subset",
+      "sourceCommit": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+      "sourceBlob": "23105213a97befb775357eb9e98dedf2fa19c20f",
+      "sourceLfSha256": "e149a30936697dcc4b5af42692cf6a71c226be842083b23ec096eb05c0493f90",
+      "lfSha256": "043be14c657c91eab04f81a606f976e0ffb51749732251e355913e801315b3ff"
+    },
+    {
+      "path": "packages/agent-capabilities/src/manifests/official-tools.mjs",
+      "kind": "reviewed-public-subset",
+      "sourceCommit": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+      "sourceBlob": "b2edf3427a04b5a4ac0f25e69ef6f3d849d8e365",
+      "sourceLfSha256": "bb37739987df520e6f39231ba8d298943fa26cec3c05a59e2aafcc79c17fd918",
+      "lfSha256": "52203cfef9f737c20b31ded7b6c3c2bc64c047f1b7ae86d5116b5bed3609e142"
+    },
+    {
+      "path": "packages/agent-capabilities/src/public-index.mjs",
+      "kind": "new-explicit-public-entry",
+      "sourceCommit": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+      "sourceBlob": null,
+      "sourceLfSha256": null,
+      "lfSha256": "369b154911c50368222c0051640566d7d5f071bba1b8431091d674b2f3f5e3f0"
+    },
+    {
+      "path": "apps/api/src/agent-capability-service.mjs",
+      "kind": "reviewed-public-import",
+      "sourceCommit": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+      "sourceBlob": "9f1aa6a64977cc4ea59ebe88ffcc7765a93ed1f4",
+      "sourceLfSha256": "c5707004407065eff6d8336ccd80a75e35eec0d8971cbdf0954124734dfa9d67",
+      "lfSha256": "da7e06a07850f6c19de54d7811a4f9d3864bd6d38a322fca305d3c86591a1138"
+    },
+    {
+      "path": "apps/api/src/platform-agent-tools.mjs",
+      "kind": "reviewed-public-navigation-allowlist",
+      "sourceCommit": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+      "sourceBlob": "a7ca5be7cd14f253bfc26a469279710004b5c1f7",
+      "sourceLfSha256": "c527e9ad128858f492ba5640bcc62fcb0d531de0cbf464f4d1e86969858535d2",
+      "lfSha256": "97454181d3a0d5cec9336a10b6e497d13755a402c72440ffffab092d1646b5cb"
+    },
+    {
+      "path": "apps/api/src/agent-source-adapter-contracts.mjs",
+      "kind": "unchanged-source-dependency",
+      "sourceCommit": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+      "sourceBlob": "94dc4214a02bd9a0e2a9453a0293842041fa7a55",
+      "sourceLfSha256": "8a609af34da5e4f0270febf27eea84d677a8c1d0991a5fc4e3b768bb2dc3ce42",
+      "lfSha256": "8a609af34da5e4f0270febf27eea84d677a8c1d0991a5fc4e3b768bb2dc3ce42"
+    },
+    {
+      "path": "packages/agent-capabilities/src/schema.mjs",
+      "kind": "unchanged-source-dependency",
+      "sourceCommit": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+      "sourceBlob": "719c0a49e428e9040e93ff386f52b7aede878321",
+      "sourceLfSha256": "949f54f6447c777a5e976d9b0c1d362713ecfb44ed111956e3cec269270fbe9a",
+      "lfSha256": "949f54f6447c777a5e976d9b0c1d362713ecfb44ed111956e3cec269270fbe9a"
+    },
+    {
+      "path": "packages/agent-capabilities/src/registry.mjs",
+      "kind": "unchanged-source-dependency",
+      "sourceCommit": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+      "sourceBlob": "95317ff9ed190c62fae73db08c11e1ce3a078127",
+      "sourceLfSha256": "114e3a1dbe0d4dabadacc0ebdc4787f58a80e9648a269b4d96566495b5ac1814",
+      "lfSha256": "114e3a1dbe0d4dabadacc0ebdc4787f58a80e9648a269b4d96566495b5ac1814"
+    },
+    {
+      "path": "packages/agent-capabilities/src/public-view.mjs",
+      "kind": "unchanged-source-dependency",
+      "sourceCommit": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+      "sourceBlob": "d0069bd4cb834b3ad8d271692fbce995fcf307e8",
+      "sourceLfSha256": "35f4708386f84bc040deff6de03d002b8afca65bc981b1df367471a90ce45d2c",
+      "lfSha256": "35f4708386f84bc040deff6de03d002b8afca65bc981b1df367471a90ce45d2c"
+    },
+    {
+      "path": "apps/api/src/practice/insights.mjs",
+      "kind": "unchanged-source-dependency",
+      "sourceCommit": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+      "sourceBlob": "c160e402ddbdc16766f869a12a28fcebbb5409c0",
+      "sourceLfSha256": "5e80a3a16bf57a5b05354b3f0026dfe0231488563708099fbd33265d5a018f56",
+      "lfSha256": "5e80a3a16bf57a5b05354b3f0026dfe0231488563708099fbd33265d5a018f56"
+    },
+    {
+      "path": "packages/agent-capabilities/src/manifests/learning-content.mjs",
+      "kind": "unchanged-source-dependency",
+      "sourceCommit": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+      "sourceBlob": "b2bf11862843ab0eb0ddf0fe887e61caab7ee34f",
+      "sourceLfSha256": "8dea64557787786a7ee7d0d035fe0675e6976baaf33d3609ce22e11ae010b852",
+      "lfSha256": "8dea64557787786a7ee7d0d035fe0675e6976baaf33d3609ce22e11ae010b852"
+    },
+    {
+      "path": "apps/api/src/practice/repository.mjs",
+      "kind": "unchanged-source-dependency",
+      "sourceCommit": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+      "sourceBlob": "fb0c2340067a5ec8f7b27724975c5cfc9cfbca91",
+      "sourceLfSha256": "cbb073fb0a8ea8d90889bfaba0e79af5430a028a15f95e104a2fe6fa027b7760",
+      "lfSha256": "cbb073fb0a8ea8d90889bfaba0e79af5430a028a15f95e104a2fe6fa027b7760"
+    }
+  ]
+}

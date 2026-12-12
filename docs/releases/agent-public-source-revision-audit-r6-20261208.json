@@ -1,0 +1,1454 @@
+{
+  "schemaVersion": "agent-public-source-revision-audit-v1",
+  "date": "2026-12-08",
+  "result": "PUBLIC_SOURCE_REVISION_CHAINS_REVIEW_REQUIRED",
+  "auditorLfSha256": "5e29038fd65330fecc45329874e2bd57b2db78f92eec6ced1858826853fcd4cb",
+  "method": "Early component LF source pins compared to current indexed-path worktree bytes; only explicit previous/before-to-after LF edges are followed. Finding an edge is not approval of its receipt or coverage.",
+  "baselineReceipts": [
+    "docs/releases/agent-common-schema-local-acceptance-20261204.json",
+    "docs/releases/agent-common-contract-adoption-acceptance-20261204.json",
+    "docs/releases/agent-common-evolution-acceptance-20261204.json",
+    "docs/releases/agent-public-assembly-acceptance-20261204.json",
+    "docs/releases/agent-public-management-acceptance-20261204.json",
+    "docs/releases/agent-public-entry-acceptance-20261204.json",
+    "docs/releases/agent-public-client-acceptance-20261204.json",
+    "docs/releases/agent-public-lifecycle-acceptance-20261204.json",
+    "docs/releases/agent-public-build-acceptance-20261204.json",
+    "docs/releases/agent-public-image-acceptance-20261204.json",
+    "docs/releases/agent-public-default-build-acceptance-20261204.json"
+  ],
+  "baselineReceiptsMissing": [],
+  "sourceAnchors": 475,
+  "explicitRevisionEdges": 108,
+  "changedAnchorCount": 52,
+  "changedSourcePaths": [
+    "apps/api/common-schema/evolution-index.json",
+    "apps/api/src/agent-blog-automation.mjs",
+    "apps/api/src/agent-blog-private-schedule.mjs",
+    "apps/api/src/agent-blog-public-schedule.mjs",
+    "apps/api/src/agent-common-schema-catalog.mjs",
+    "apps/api/src/agent-common-schema-contract.mjs",
+    "apps/api/src/agent-common-schema-evolution.mjs",
+    "apps/api/src/agent-common-schema.mjs",
+    "apps/api/src/agent-interaction-repository.mjs",
+    "apps/api/src/agent-interaction-worker-cli.mjs",
+    "apps/api/src/agent-public-composition.mjs",
+    "apps/api/src/agent-public-management.mjs",
+    "apps/api/src/agent-public-runtime.mjs",
+    "apps/api/src/agent-public-startup-window.mjs",
+    "apps/api/src/agent-runtime-repository.mjs",
+    "apps/api/src/agent-runtime-worker-cli.mjs",
+    "apps/api/src/change-radar-service.mjs",
+    "apps/api/src/database.mjs",
+    "apps/api/src/guess-baike-automation.mjs",
+    "apps/api/src/guess-baike-repository.mjs",
+    "apps/api/src/guess-baike-service.mjs",
+    "apps/api/src/practice/service.mjs",
+    "apps/api/src/research-topic-service.mjs",
+    "apps/api/src/server.mjs",
+    "apps/api/src/storage-capacity-service.mjs",
+    "deploy/Dockerfile.qq-channel",
+    "packages/agent-capabilities/package.json",
+    "packages/platform-client/package.json",
+    "scripts/build-agent-public-web-local.mjs",
+    "scripts/verify-agent-common-contract-local.mjs",
+    "scripts/verify-agent-public-client-local.mjs",
+    "scripts/verify-agent-public-default-docker-local.mjs",
+    "scripts/verify-agent-public-full-app-local.mjs",
+    "scripts/verify-agent-public-images-local.mjs",
+    "tests/platform/agent-common-evolution-db.test.mjs",
+    "tests/platform/agent-common-evolution.test.mjs",
+    "tests/platform/agent-public-assembly-db.test.mjs",
+    "tests/platform/agent-public-assembly.test.mjs",
+    "tests/platform/agent-public-entry-db.test.mjs"
+  ],
+  "missingChainCount": 0,
+  "mismatches": [
+    {
+      "path": "apps/api/src/agent-common-schema.mjs",
+      "hash": "71466c52dabb17c0e2210b0f65e2ce556a1fffeb8bcbb755c77e0f95f46ac4f5",
+      "receipt": "docs/releases/agent-common-contract-adoption-acceptance-20261204.json",
+      "jsonPath": "$.implementationLfSha256",
+      "receipts": [
+        "docs/releases/agent-common-contract-adoption-acceptance-20261204.json",
+        "docs/releases/agent-common-evolution-acceptance-20261204.json",
+        "docs/releases/agent-public-assembly-acceptance-20261204.json",
+        "docs/releases/agent-public-build-acceptance-20261204.json",
+        "docs/releases/agent-public-client-acceptance-20261204.json",
+        "docs/releases/agent-public-default-build-acceptance-20261204.json",
+        "docs/releases/agent-public-entry-acceptance-20261204.json",
+        "docs/releases/agent-public-image-acceptance-20261204.json",
+        "docs/releases/agent-public-lifecycle-acceptance-20261204.json",
+        "docs/releases/agent-public-management-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "e8cd930d99b4bf875b5187961a844634b3ab29a5ae32d4ef2d907018cce88cab",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "apps/api/src/agent-common-schema.mjs",
+          "before": "71466c52dabb17c0e2210b0f65e2ce556a1fffeb8bcbb755c77e0f95f46ac4f5",
+          "after": "e8cd930d99b4bf875b5187961a844634b3ab29a5ae32d4ef2d907018cce88cab",
+          "receipt": "docs/releases/agent-public-common-read-lock-revisions-20261206.json",
+          "jsonPath": "$.revisions.0"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "apps/api/src/agent-common-schema-catalog.mjs",
+      "hash": "6b6d7e18e8423b16527ad27282d5950fb4432720158d2384d24eb6ba1f49f36d",
+      "receipt": "docs/releases/agent-common-contract-adoption-acceptance-20261204.json",
+      "jsonPath": "$.implementationLfSha256",
+      "receipts": [
+        "docs/releases/agent-common-contract-adoption-acceptance-20261204.json",
+        "docs/releases/agent-common-evolution-acceptance-20261204.json",
+        "docs/releases/agent-public-assembly-acceptance-20261204.json",
+        "docs/releases/agent-public-build-acceptance-20261204.json",
+        "docs/releases/agent-public-client-acceptance-20261204.json",
+        "docs/releases/agent-public-default-build-acceptance-20261204.json",
+        "docs/releases/agent-public-entry-acceptance-20261204.json",
+        "docs/releases/agent-public-image-acceptance-20261204.json",
+        "docs/releases/agent-public-lifecycle-acceptance-20261204.json",
+        "docs/releases/agent-public-management-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "fd402360739647955b16ccc8027538349f6ee8999c192a3e88c5b62fa8f9f700",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "apps/api/src/agent-common-schema-catalog.mjs",
+          "before": "6b6d7e18e8423b16527ad27282d5950fb4432720158d2384d24eb6ba1f49f36d",
+          "after": "fd402360739647955b16ccc8027538349f6ee8999c192a3e88c5b62fa8f9f700",
+          "receipt": "docs/releases/agent-public-restored-contract-revisions-20261205.json",
+          "jsonPath": "$.revisions.0"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "apps/api/src/agent-common-schema-contract.mjs",
+      "hash": "d737215de93b4c4c7374dccd4f3415e29ecbfc2dd86f632ea511bd3ba0cc3db5",
+      "receipt": "docs/releases/agent-common-contract-adoption-acceptance-20261204.json",
+      "jsonPath": "$.implementationLfSha256",
+      "receipts": [
+        "docs/releases/agent-common-contract-adoption-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "ca2bdb0e23bd69ddd3a5b64049cf6de0ecabdc32fa40e0475980df6dbcaa0588",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "apps/api/src/agent-common-schema-contract.mjs",
+          "before": "d737215de93b4c4c7374dccd4f3415e29ecbfc2dd86f632ea511bd3ba0cc3db5",
+          "after": "ca2bdb0e23bd69ddd3a5b64049cf6de0ecabdc32fa40e0475980df6dbcaa0588",
+          "receipt": "docs/releases/agent-public-historical-source-revisions-20261208.json",
+          "jsonPath": "$.revisions.0"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "scripts/verify-agent-common-contract-local.mjs",
+      "hash": "1a7121ded243a4be6d87fdff7f651c2a6b28020b59a69f06b9f1ed10e385b52d",
+      "receipt": "docs/releases/agent-common-contract-adoption-acceptance-20261204.json",
+      "jsonPath": "$.testSourceLfSha256",
+      "receipts": [
+        "docs/releases/agent-common-contract-adoption-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "d8dd4e79565fbff9bc8de475a56168bc1db7790f216a2133eb67c2d1ce8af6ba",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "scripts/verify-agent-common-contract-local.mjs",
+          "before": "1a7121ded243a4be6d87fdff7f651c2a6b28020b59a69f06b9f1ed10e385b52d",
+          "after": "d8dd4e79565fbff9bc8de475a56168bc1db7790f216a2133eb67c2d1ce8af6ba",
+          "receipt": "docs/releases/agent-public-historical-source-revisions-20261208.json",
+          "jsonPath": "$.revisions.1"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "apps/api/src/agent-common-schema-contract.mjs",
+      "hash": "29fc325efe6d9d27a6c54c52845390e8b7ab06d9939026945750c409e40de98d",
+      "receipt": "docs/releases/agent-common-evolution-acceptance-20261204.json",
+      "jsonPath": "$.implementationLfSha256",
+      "receipts": [
+        "docs/releases/agent-common-evolution-acceptance-20261204.json",
+        "docs/releases/agent-public-assembly-acceptance-20261204.json",
+        "docs/releases/agent-public-build-acceptance-20261204.json",
+        "docs/releases/agent-public-client-acceptance-20261204.json",
+        "docs/releases/agent-public-default-build-acceptance-20261204.json",
+        "docs/releases/agent-public-entry-acceptance-20261204.json",
+        "docs/releases/agent-public-image-acceptance-20261204.json",
+        "docs/releases/agent-public-lifecycle-acceptance-20261204.json",
+        "docs/releases/agent-public-management-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "ca2bdb0e23bd69ddd3a5b64049cf6de0ecabdc32fa40e0475980df6dbcaa0588",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "apps/api/src/agent-common-schema-contract.mjs",
+          "before": "29fc325efe6d9d27a6c54c52845390e8b7ab06d9939026945750c409e40de98d",
+          "after": "9707fc39afe43b8b70e51143fe5a0a112d528a188545898fdab666cf33dd5fce",
+          "receipt": "docs/releases/agent-public-restored-contract-revisions-20261205.json",
+          "jsonPath": "$.revisions.1"
+        },
+        {
+          "path": "apps/api/src/agent-common-schema-contract.mjs",
+          "before": "9707fc39afe43b8b70e51143fe5a0a112d528a188545898fdab666cf33dd5fce",
+          "after": "ca2bdb0e23bd69ddd3a5b64049cf6de0ecabdc32fa40e0475980df6dbcaa0588",
+          "receipt": "docs/releases/agent-public-restore-identity-revisions-20261205.json",
+          "jsonPath": "$.revisions.2"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "apps/api/src/agent-common-schema-evolution.mjs",
+      "hash": "fcd3a7fdb858b021d1e3a76db1c08782d3a31b60641916558347c299697bb824",
+      "receipt": "docs/releases/agent-common-evolution-acceptance-20261204.json",
+      "jsonPath": "$.implementationLfSha256",
+      "receipts": [
+        "docs/releases/agent-common-evolution-acceptance-20261204.json",
+        "docs/releases/agent-public-assembly-acceptance-20261204.json",
+        "docs/releases/agent-public-build-acceptance-20261204.json",
+        "docs/releases/agent-public-client-acceptance-20261204.json",
+        "docs/releases/agent-public-default-build-acceptance-20261204.json",
+        "docs/releases/agent-public-entry-acceptance-20261204.json",
+        "docs/releases/agent-public-image-acceptance-20261204.json",
+        "docs/releases/agent-public-lifecycle-acceptance-20261204.json",
+        "docs/releases/agent-public-management-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "31472e05b0916e0e98a52b1c74df209e2b44b4813937e23265e3d658e62a770d",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "apps/api/src/agent-common-schema-evolution.mjs",
+          "before": "fcd3a7fdb858b021d1e3a76db1c08782d3a31b60641916558347c299697bb824",
+          "after": "31472e05b0916e0e98a52b1c74df209e2b44b4813937e23265e3d658e62a770d",
+          "receipt": "docs/releases/agent-public-restore-identity-revisions-20261205.json",
+          "jsonPath": "$.revisions.0"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "apps/api/common-schema/evolution-index.json",
+      "hash": "9746745c2db56b54408f71434121e79d53a187f48529986b43629e545e450c2a",
+      "receipt": "docs/releases/agent-common-evolution-acceptance-20261204.json",
+      "jsonPath": "$.implementationLfSha256",
+      "receipts": [
+        "docs/releases/agent-common-evolution-acceptance-20261204.json",
+        "docs/releases/agent-public-assembly-acceptance-20261204.json",
+        "docs/releases/agent-public-entry-acceptance-20261204.json",
+        "docs/releases/agent-public-lifecycle-acceptance-20261204.json",
+        "docs/releases/agent-public-management-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "9095fd7ce48d331b76f2a9a9a2abc71a718484abd8eca38bc813a7c983b1bc6c",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "apps/api/common-schema/evolution-index.json",
+          "before": "9746745c2db56b54408f71434121e79d53a187f48529986b43629e545e450c2a",
+          "after": "9095fd7ce48d331b76f2a9a9a2abc71a718484abd8eca38bc813a7c983b1bc6c",
+          "receipt": "docs/releases/agent-public-restore-identity-revisions-20261205.json",
+          "jsonPath": "$.revisions.1"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "scripts/verify-agent-common-contract-local.mjs",
+      "hash": "a151d8518ac64d9efd6356915a65e64863783f045704be7df211be03916e2401",
+      "receipt": "docs/releases/agent-common-evolution-acceptance-20261204.json",
+      "jsonPath": "$.testSourceLfSha256",
+      "receipts": [
+        "docs/releases/agent-common-evolution-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "d8dd4e79565fbff9bc8de475a56168bc1db7790f216a2133eb67c2d1ce8af6ba",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "scripts/verify-agent-common-contract-local.mjs",
+          "before": "a151d8518ac64d9efd6356915a65e64863783f045704be7df211be03916e2401",
+          "after": "d8dd4e79565fbff9bc8de475a56168bc1db7790f216a2133eb67c2d1ce8af6ba",
+          "receipt": "docs/releases/agent-public-historical-source-revisions-20261208.json",
+          "jsonPath": "$.revisions.2"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "tests/platform/agent-common-evolution-db.test.mjs",
+      "hash": "c135655d1cfb8935fe8f33796a6f93b0f4efad585f4f2582bd601d4545993654",
+      "receipt": "docs/releases/agent-common-evolution-acceptance-20261204.json",
+      "jsonPath": "$.testSourceLfSha256",
+      "receipts": [
+        "docs/releases/agent-common-evolution-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "ee82ab7e460035627e31569a44c1b7777894f95e2bed593dcfad059d924e189b",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "tests/platform/agent-common-evolution-db.test.mjs",
+          "before": "c135655d1cfb8935fe8f33796a6f93b0f4efad585f4f2582bd601d4545993654",
+          "after": "ee82ab7e460035627e31569a44c1b7777894f95e2bed593dcfad059d924e189b",
+          "receipt": "docs/releases/agent-public-restore-identity-revisions-20261205.json",
+          "jsonPath": "$.revisions.4"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "tests/platform/agent-common-evolution.test.mjs",
+      "hash": "fceccf72eaf53168cc1496d29adde07e6c980f7be5275ff41d502a3172632703",
+      "receipt": "docs/releases/agent-common-evolution-acceptance-20261204.json",
+      "jsonPath": "$.testSourceLfSha256",
+      "receipts": [
+        "docs/releases/agent-common-evolution-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "942e5e83274cd6d39321d0e89f73d9bb4841a4503231eedb027ac3f959d32ec1",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "tests/platform/agent-common-evolution.test.mjs",
+          "before": "fceccf72eaf53168cc1496d29adde07e6c980f7be5275ff41d502a3172632703",
+          "after": "942e5e83274cd6d39321d0e89f73d9bb4841a4503231eedb027ac3f959d32ec1",
+          "receipt": "docs/releases/agent-public-restore-identity-revisions-20261205.json",
+          "jsonPath": "$.revisions.3"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "apps/api/src/agent-common-schema.mjs",
+      "hash": "760fc3c53f6fe889c82a6061a3945e14be5acd916780660d519324a13d2500f9",
+      "receipt": "docs/releases/agent-common-schema-local-acceptance-20261204.json",
+      "jsonPath": "$.implementationLfSha256",
+      "receipts": [
+        "docs/releases/agent-common-schema-local-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "e8cd930d99b4bf875b5187961a844634b3ab29a5ae32d4ef2d907018cce88cab",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "apps/api/src/agent-common-schema.mjs",
+          "before": "760fc3c53f6fe889c82a6061a3945e14be5acd916780660d519324a13d2500f9",
+          "after": "e8cd930d99b4bf875b5187961a844634b3ab29a5ae32d4ef2d907018cce88cab",
+          "receipt": "docs/releases/agent-public-historical-source-revisions-20261208.json",
+          "jsonPath": "$.revisions.3"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "apps/api/src/agent-public-composition.mjs",
+      "hash": "5d8d0d53c3f104d2805f50845bc478481f4e5bd5e400595ea3512fccede2b0fc",
+      "receipt": "docs/releases/agent-public-assembly-acceptance-20261204.json",
+      "jsonPath": "$.implementationLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-assembly-acceptance-20261204.json",
+        "docs/releases/agent-public-management-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "8daa80ee041da40b0dfa7ac69412c7718bb85aee7d0a3abe59b7a89c4aa20abb",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "apps/api/src/agent-public-composition.mjs",
+          "before": "5d8d0d53c3f104d2805f50845bc478481f4e5bd5e400595ea3512fccede2b0fc",
+          "after": "8daa80ee041da40b0dfa7ac69412c7718bb85aee7d0a3abe59b7a89c4aa20abb",
+          "receipt": "docs/releases/agent-public-historical-source-revisions-20261208.json",
+          "jsonPath": "$.revisions.4"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "scripts/verify-agent-common-contract-local.mjs",
+      "hash": "a5a20468a7f4d665454af3a0fe864188224cedcea5a00b3c1b0af09200775b67",
+      "receipt": "docs/releases/agent-public-assembly-acceptance-20261204.json",
+      "jsonPath": "$.testSourceLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-assembly-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "d8dd4e79565fbff9bc8de475a56168bc1db7790f216a2133eb67c2d1ce8af6ba",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "scripts/verify-agent-common-contract-local.mjs",
+          "before": "a5a20468a7f4d665454af3a0fe864188224cedcea5a00b3c1b0af09200775b67",
+          "after": "d8dd4e79565fbff9bc8de475a56168bc1db7790f216a2133eb67c2d1ce8af6ba",
+          "receipt": "docs/releases/agent-public-historical-source-revisions-20261208.json",
+          "jsonPath": "$.revisions.5"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "tests/platform/agent-public-assembly-db.test.mjs",
+      "hash": "d5f08726ff6f798250c3315cb2f67300899930eecab357a3a822d7728de7eb4c",
+      "receipt": "docs/releases/agent-public-assembly-acceptance-20261204.json",
+      "jsonPath": "$.testSourceLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-assembly-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "069d8cba20579789f8bf1f5f75f09a6219e2cc14de10b375d25fb98d19904d08",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "tests/platform/agent-public-assembly-db.test.mjs",
+          "before": "d5f08726ff6f798250c3315cb2f67300899930eecab357a3a822d7728de7eb4c",
+          "after": "069d8cba20579789f8bf1f5f75f09a6219e2cc14de10b375d25fb98d19904d08",
+          "receipt": "docs/releases/agent-public-historical-source-revisions-20261208.json",
+          "jsonPath": "$.revisions.6"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "tests/platform/agent-public-assembly.test.mjs",
+      "hash": "e7c832c139ac3b383d990a8b510729764025b6a62da510d2de0cb991eb065d04",
+      "receipt": "docs/releases/agent-public-assembly-acceptance-20261204.json",
+      "jsonPath": "$.testSourceLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-assembly-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "8c28ed98f06318aa9f44bd989d13aed3ea93b431800796c5e90124a7cbd30d13",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "tests/platform/agent-public-assembly.test.mjs",
+          "before": "e7c832c139ac3b383d990a8b510729764025b6a62da510d2de0cb991eb065d04",
+          "after": "8c28ed98f06318aa9f44bd989d13aed3ea93b431800796c5e90124a7cbd30d13",
+          "receipt": "docs/releases/agent-public-historical-source-revisions-20261208.json",
+          "jsonPath": "$.revisions.7"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "apps/api/src/agent-runtime-worker-cli.mjs",
+      "hash": "7ea1886d815e7e34d424eee269f86c71bfa6ed2ccebfacec6fbfdaa13908dd3e",
+      "receipt": "docs/releases/agent-public-build-acceptance-20261204.json",
+      "jsonPath": "$.implementationLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-build-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "eebf904b80d8b917ddbb9948a4ad8347cc0723e9990ba5ca20eb6c4aa06af285",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "apps/api/src/agent-runtime-worker-cli.mjs",
+          "before": "7ea1886d815e7e34d424eee269f86c71bfa6ed2ccebfacec6fbfdaa13908dd3e",
+          "after": "af9dad5d52db8c48ca94d3bffc8c0464923d8cfa53ccd56cfd6809bc535495c0",
+          "receipt": "docs/releases/agent-public-publication-fence-revisions-20261204.json",
+          "jsonPath": "$.revisions.7"
+        },
+        {
+          "path": "apps/api/src/agent-runtime-worker-cli.mjs",
+          "before": "af9dad5d52db8c48ca94d3bffc8c0464923d8cfa53ccd56cfd6809bc535495c0",
+          "after": "eebf904b80d8b917ddbb9948a4ad8347cc0723e9990ba5ca20eb6c4aa06af285",
+          "receipt": "docs/releases/agent-public-promotion-revisions-20261204.json",
+          "jsonPath": "$.revisions.3"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "scripts/build-agent-public-web-local.mjs",
+      "hash": "4ff8ecaa5c4c9b2bcc9a86bca6662f3d96c5f1ee6eca68f03ef51d13d78471ff",
+      "receipt": "docs/releases/agent-public-build-acceptance-20261204.json",
+      "jsonPath": "$.verificationLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-build-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "85dfb543caa4e2d25544dcaad9a408feb436d9824dd5c69ce1214b698176ecb0",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "scripts/build-agent-public-web-local.mjs",
+          "before": "4ff8ecaa5c4c9b2bcc9a86bca6662f3d96c5f1ee6eca68f03ef51d13d78471ff",
+          "after": "85dfb543caa4e2d25544dcaad9a408feb436d9824dd5c69ce1214b698176ecb0",
+          "receipt": "docs/releases/agent-public-default-build-revisions-20261204.json",
+          "jsonPath": "$.verificationRevisions.0"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "scripts/verify-agent-public-client-local.mjs",
+      "hash": "eea7a004e1edb2bd52b509afa0d80f46d689bb10051159f25bb7353ce0ac6726",
+      "receipt": "docs/releases/agent-public-build-acceptance-20261204.json",
+      "jsonPath": "$.verificationLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-build-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "4e20fb17ee9c264131adee1d00e064c58ca1eaceccdf23e55efe1d10997fcfc4",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "scripts/verify-agent-public-client-local.mjs",
+          "before": "eea7a004e1edb2bd52b509afa0d80f46d689bb10051159f25bb7353ce0ac6726",
+          "after": "4e20fb17ee9c264131adee1d00e064c58ca1eaceccdf23e55efe1d10997fcfc4",
+          "receipt": "docs/releases/agent-public-default-build-revisions-20261204.json",
+          "jsonPath": "$.verificationRevisions.1"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "scripts/verify-agent-public-full-app-local.mjs",
+      "hash": "2a8902f7af4b0a23e06b70ece226b6af4b0b706de494c48e50fe909cf42507bc",
+      "receipt": "docs/releases/agent-public-build-acceptance-20261204.json",
+      "jsonPath": "$.verificationLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-build-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "20b84863d2d80b746d424ae6e26b21479990aaa492c6a3e7dfceac11b8f5fea3",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "scripts/verify-agent-public-full-app-local.mjs",
+          "before": "2a8902f7af4b0a23e06b70ece226b6af4b0b706de494c48e50fe909cf42507bc",
+          "after": "20b84863d2d80b746d424ae6e26b21479990aaa492c6a3e7dfceac11b8f5fea3",
+          "receipt": "docs/releases/agent-public-default-build-revisions-20261204.json",
+          "jsonPath": "$.verificationRevisions.2"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "packages/platform-client/package.json",
+      "hash": "e66284ee58692b7a44d94cd850cb0c9bd1c1323185ac613ca873ab1447f45cb1",
+      "receipt": "docs/releases/agent-public-build-acceptance-20261204.json",
+      "jsonPath": "$.manifestCanonicalLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-build-acceptance-20261204.json",
+        "docs/releases/agent-public-client-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "9eec91e4c2009b18bba9dea29c69c9b04bbe42b1389eb9b6f8b78ae2c51887bc",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "packages/platform-client/package.json",
+          "before": "e66284ee58692b7a44d94cd850cb0c9bd1c1323185ac613ca873ab1447f45cb1",
+          "after": "9eec91e4c2009b18bba9dea29c69c9b04bbe42b1389eb9b6f8b78ae2c51887bc",
+          "receipt": "docs/releases/agent-public-default-build-revisions-20261204.json",
+          "jsonPath": "$.revisions.0"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "apps/api/src/agent-runtime-repository.mjs",
+      "hash": "6c947ea6e42061d350dbcf1d939959e9b28b7b169be74bfc5ca084d2b5478ced",
+      "receipt": "docs/releases/agent-public-build-acceptance-20261204.json",
+      "jsonPath": "$.backendImportLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-build-acceptance-20261204.json",
+        "docs/releases/agent-public-client-acceptance-20261204.json",
+        "docs/releases/agent-public-default-build-acceptance-20261204.json",
+        "docs/releases/agent-public-image-acceptance-20261204.json",
+        "docs/releases/agent-public-lifecycle-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "c251eb1f892711122a59f50dadd412d44c95b70a226d10012c132369b1c9fba4",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "apps/api/src/agent-runtime-repository.mjs",
+          "before": "6c947ea6e42061d350dbcf1d939959e9b28b7b169be74bfc5ca084d2b5478ced",
+          "after": "7e42ae47fd823fa31a1d36dc311a60caeee03992e595d4495d7ade610e1fe501",
+          "receipt": "docs/releases/agent-public-publication-fence-revisions-20261204.json",
+          "jsonPath": "$.revisions.1"
+        },
+        {
+          "path": "apps/api/src/agent-runtime-repository.mjs",
+          "before": "7e42ae47fd823fa31a1d36dc311a60caeee03992e595d4495d7ade610e1fe501",
+          "after": "c251eb1f892711122a59f50dadd412d44c95b70a226d10012c132369b1c9fba4",
+          "receipt": "docs/releases/agent-public-promotion-revisions-20261204.json",
+          "jsonPath": "$.revisions.4"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "apps/api/src/agent-interaction-repository.mjs",
+      "hash": "93606afc12a1fa190f1e99c6de1013205eb6309fb565346d5ab6351d7f4b8d63",
+      "receipt": "docs/releases/agent-public-build-acceptance-20261204.json",
+      "jsonPath": "$.backendImportLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-build-acceptance-20261204.json",
+        "docs/releases/agent-public-client-acceptance-20261204.json",
+        "docs/releases/agent-public-default-build-acceptance-20261204.json",
+        "docs/releases/agent-public-image-acceptance-20261204.json",
+        "docs/releases/agent-public-lifecycle-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "c28c103369dca070e3e3673d5f54f950e6d5289fcc710e91c7a9efbd228e9b81",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "apps/api/src/agent-interaction-repository.mjs",
+          "before": "93606afc12a1fa190f1e99c6de1013205eb6309fb565346d5ab6351d7f4b8d63",
+          "after": "c28c103369dca070e3e3673d5f54f950e6d5289fcc710e91c7a9efbd228e9b81",
+          "receipt": "docs/releases/agent-public-publication-fence-revisions-20261204.json",
+          "jsonPath": "$.revisions.0"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "apps/api/src/database.mjs",
+      "hash": "b7e9caf14f13352523fa31ab5522b49e67113904eac6dca50be465e92da002e7",
+      "receipt": "docs/releases/agent-public-build-acceptance-20261204.json",
+      "jsonPath": "$.backendImportLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-build-acceptance-20261204.json",
+        "docs/releases/agent-public-client-acceptance-20261204.json",
+        "docs/releases/agent-public-default-build-acceptance-20261204.json",
+        "docs/releases/agent-public-image-acceptance-20261204.json",
+        "docs/releases/agent-public-lifecycle-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "6fb197294ced3eb12badbf4562d6147471c4200ca20021d5a60e17acc5cfe853",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "apps/api/src/database.mjs",
+          "before": "b7e9caf14f13352523fa31ab5522b49e67113904eac6dca50be465e92da002e7",
+          "after": "6fb197294ced3eb12badbf4562d6147471c4200ca20021d5a60e17acc5cfe853",
+          "receipt": "docs/releases/agent-public-publication-fence-revisions-20261204.json",
+          "jsonPath": "$.revisions.10"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "apps/api/src/agent-public-composition.mjs",
+      "hash": "516a9d5ca42aa78ddfb0dff8a2d040725cc4493ca7a5732edc7a1a55cf0bd095",
+      "receipt": "docs/releases/agent-public-build-acceptance-20261204.json",
+      "jsonPath": "$.backendImportLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-build-acceptance-20261204.json",
+        "docs/releases/agent-public-client-acceptance-20261204.json",
+        "docs/releases/agent-public-default-build-acceptance-20261204.json",
+        "docs/releases/agent-public-entry-acceptance-20261204.json",
+        "docs/releases/agent-public-image-acceptance-20261204.json",
+        "docs/releases/agent-public-lifecycle-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "8daa80ee041da40b0dfa7ac69412c7718bb85aee7d0a3abe59b7a89c4aa20abb",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "apps/api/src/agent-public-composition.mjs",
+          "before": "516a9d5ca42aa78ddfb0dff8a2d040725cc4493ca7a5732edc7a1a55cf0bd095",
+          "after": "8daa80ee041da40b0dfa7ac69412c7718bb85aee7d0a3abe59b7a89c4aa20abb",
+          "receipt": "docs/releases/agent-public-historical-source-revisions-20261208.json",
+          "jsonPath": "$.revisions.8"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "apps/api/src/agent-blog-public-schedule.mjs",
+      "hash": "e5eb4a860aee762ba8a497a87b98ee0eec61cf24d738c9e74b88771bca08eb71",
+      "receipt": "docs/releases/agent-public-build-acceptance-20261204.json",
+      "jsonPath": "$.backendImportLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-build-acceptance-20261204.json",
+        "docs/releases/agent-public-client-acceptance-20261204.json",
+        "docs/releases/agent-public-default-build-acceptance-20261204.json",
+        "docs/releases/agent-public-image-acceptance-20261204.json",
+        "docs/releases/agent-public-lifecycle-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "ec0207599aab06a99450afc77f263086b5b165e22b51e83f0c10f170e042a728",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "apps/api/src/agent-blog-public-schedule.mjs",
+          "before": "e5eb4a860aee762ba8a497a87b98ee0eec61cf24d738c9e74b88771bca08eb71",
+          "after": "ec0207599aab06a99450afc77f263086b5b165e22b51e83f0c10f170e042a728",
+          "receipt": "docs/releases/agent-public-publication-fence-revisions-20261204.json",
+          "jsonPath": "$.revisions.2"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "apps/api/src/agent-blog-private-schedule.mjs",
+      "hash": "3172941b1f9bb8ef6235ed722d9bd5076209826f36276ac282cffb341174e58c",
+      "receipt": "docs/releases/agent-public-build-acceptance-20261204.json",
+      "jsonPath": "$.backendImportLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-build-acceptance-20261204.json",
+        "docs/releases/agent-public-client-acceptance-20261204.json",
+        "docs/releases/agent-public-default-build-acceptance-20261204.json",
+        "docs/releases/agent-public-image-acceptance-20261204.json",
+        "docs/releases/agent-public-lifecycle-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "bb650cae5e5284d2c08a78c6e550ae5787094a3c26b4cdab5b8445e46dad8884",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "apps/api/src/agent-blog-private-schedule.mjs",
+          "before": "3172941b1f9bb8ef6235ed722d9bd5076209826f36276ac282cffb341174e58c",
+          "after": "bb650cae5e5284d2c08a78c6e550ae5787094a3c26b4cdab5b8445e46dad8884",
+          "receipt": "docs/releases/agent-public-publication-fence-revisions-20261204.json",
+          "jsonPath": "$.revisions.3"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "scripts/verify-agent-public-client-local.mjs",
+      "hash": "facb8a6245f6daf9915071a912a3eba62174e674431ad0408940fa2681eb5626",
+      "receipt": "docs/releases/agent-public-client-acceptance-20261204.json",
+      "jsonPath": "$.verificationLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-client-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "4e20fb17ee9c264131adee1d00e064c58ca1eaceccdf23e55efe1d10997fcfc4",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "scripts/verify-agent-public-client-local.mjs",
+          "before": "facb8a6245f6daf9915071a912a3eba62174e674431ad0408940fa2681eb5626",
+          "after": "eea7a004e1edb2bd52b509afa0d80f46d689bb10051159f25bb7353ce0ac6726",
+          "receipt": "docs/releases/agent-public-build-dependencies-20261204.json",
+          "jsonPath": "$.verificationRevisions.0"
+        },
+        {
+          "path": "scripts/verify-agent-public-client-local.mjs",
+          "before": "eea7a004e1edb2bd52b509afa0d80f46d689bb10051159f25bb7353ce0ac6726",
+          "after": "4e20fb17ee9c264131adee1d00e064c58ca1eaceccdf23e55efe1d10997fcfc4",
+          "receipt": "docs/releases/agent-public-default-build-revisions-20261204.json",
+          "jsonPath": "$.verificationRevisions.1"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "scripts/verify-agent-public-full-app-local.mjs",
+      "hash": "b75aba08fe9d9e67d6a50577b9803c4afe177a212fcf969b61b0980e28e3403c",
+      "receipt": "docs/releases/agent-public-client-acceptance-20261204.json",
+      "jsonPath": "$.verificationLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-client-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "20b84863d2d80b746d424ae6e26b21479990aaa492c6a3e7dfceac11b8f5fea3",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "scripts/verify-agent-public-full-app-local.mjs",
+          "before": "b75aba08fe9d9e67d6a50577b9803c4afe177a212fcf969b61b0980e28e3403c",
+          "after": "2a8902f7af4b0a23e06b70ece226b6af4b0b706de494c48e50fe909cf42507bc",
+          "receipt": "docs/releases/agent-public-build-dependencies-20261204.json",
+          "jsonPath": "$.verificationRevisions.1"
+        },
+        {
+          "path": "scripts/verify-agent-public-full-app-local.mjs",
+          "before": "2a8902f7af4b0a23e06b70ece226b6af4b0b706de494c48e50fe909cf42507bc",
+          "after": "20b84863d2d80b746d424ae6e26b21479990aaa492c6a3e7dfceac11b8f5fea3",
+          "receipt": "docs/releases/agent-public-default-build-revisions-20261204.json",
+          "jsonPath": "$.verificationRevisions.2"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "apps/api/src/practice/service.mjs",
+      "hash": "28a2d5f7f401d3bae78b05063d7036a8acf95772eec3192663d358ac0e0ad586",
+      "receipt": "docs/releases/agent-public-client-acceptance-20261204.json",
+      "jsonPath": "$.backendImportLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-client-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "6e04b17c4ee57c0e1b84ff1bb1c3d02249a463c251e4989f101e801238deb3a8",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "apps/api/src/practice/service.mjs",
+          "before": "28a2d5f7f401d3bae78b05063d7036a8acf95772eec3192663d358ac0e0ad586",
+          "after": "6e04b17c4ee57c0e1b84ff1bb1c3d02249a463c251e4989f101e801238deb3a8",
+          "receipt": "docs/releases/agent-public-lifecycle-revisions-20261204.json",
+          "jsonPath": "$.revisions.10"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "apps/api/src/agent-public-runtime.mjs",
+      "hash": "869157a686a526865899d6f6341ef99124cfaacf172f5057ab7d8efb7bb2ec2a",
+      "receipt": "docs/releases/agent-public-client-acceptance-20261204.json",
+      "jsonPath": "$.backendImportLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-client-acceptance-20261204.json",
+        "docs/releases/agent-public-entry-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "853f10e8d2f761c449fc8f32c1815f727dbfe2c43edc149d912292c09b9cbcd8",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "apps/api/src/agent-public-runtime.mjs",
+          "before": "869157a686a526865899d6f6341ef99124cfaacf172f5057ab7d8efb7bb2ec2a",
+          "after": "853f10e8d2f761c449fc8f32c1815f727dbfe2c43edc149d912292c09b9cbcd8",
+          "receipt": "docs/releases/agent-public-lifecycle-revisions-20261204.json",
+          "jsonPath": "$.revisions.9"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "apps/api/src/agent-public-management.mjs",
+      "hash": "0b24f8146d45da4b4a1acf715867888304675b2d6ccacf3458fb1e4c48e3cb6c",
+      "receipt": "docs/releases/agent-public-client-acceptance-20261204.json",
+      "jsonPath": "$.backendImportLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-client-acceptance-20261204.json",
+        "docs/releases/agent-public-entry-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "79fdaaf510c83441478300f2addcbf54c619c3cca985eafbaf5da29e373b8133",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "apps/api/src/agent-public-management.mjs",
+          "before": "0b24f8146d45da4b4a1acf715867888304675b2d6ccacf3458fb1e4c48e3cb6c",
+          "after": "79fdaaf510c83441478300f2addcbf54c619c3cca985eafbaf5da29e373b8133",
+          "receipt": "docs/releases/agent-public-lifecycle-revisions-20261204.json",
+          "jsonPath": "$.revisions.8"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "apps/api/src/guess-baike-service.mjs",
+      "hash": "6f5cebbbb3dd5bd3287d7f383595ca70f23b0bf777c313717b1e6a3a4824d6c6",
+      "receipt": "docs/releases/agent-public-client-acceptance-20261204.json",
+      "jsonPath": "$.backendImportLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-client-acceptance-20261204.json",
+        "docs/releases/agent-public-entry-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "516a93b878bf13fa1caa0b1cbe24ccbe575a8c5e1724e9135cb8bacf48279592",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "apps/api/src/guess-baike-service.mjs",
+          "before": "6f5cebbbb3dd5bd3287d7f383595ca70f23b0bf777c313717b1e6a3a4824d6c6",
+          "after": "516a93b878bf13fa1caa0b1cbe24ccbe575a8c5e1724e9135cb8bacf48279592",
+          "receipt": "docs/releases/agent-public-lifecycle-revisions-20261204.json",
+          "jsonPath": "$.revisions.4"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "apps/api/src/guess-baike-repository.mjs",
+      "hash": "6dbad0cd6b695e0a29b71f20a38b8c7a11bfdef1cb482cc97315eaee53ba3311",
+      "receipt": "docs/releases/agent-public-client-acceptance-20261204.json",
+      "jsonPath": "$.backendImportLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-client-acceptance-20261204.json",
+        "docs/releases/agent-public-entry-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "1edbeb4f179cbfa028e38c85a45c4821432aa3aee342951639e69a3514a0bc2b",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "apps/api/src/guess-baike-repository.mjs",
+          "before": "6dbad0cd6b695e0a29b71f20a38b8c7a11bfdef1cb482cc97315eaee53ba3311",
+          "after": "1edbeb4f179cbfa028e38c85a45c4821432aa3aee342951639e69a3514a0bc2b",
+          "receipt": "docs/releases/agent-public-lifecycle-revisions-20261204.json",
+          "jsonPath": "$.revisions.3"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "apps/api/src/guess-baike-automation.mjs",
+      "hash": "a993bd6333b6f0e827ff5e3accae76844519ae6b8bd66eff1d63326da2dfc8fe",
+      "receipt": "docs/releases/agent-public-client-acceptance-20261204.json",
+      "jsonPath": "$.backendImportLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-client-acceptance-20261204.json",
+        "docs/releases/agent-public-entry-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "28a150db13bff0655eef2e5ea9d87283ffff9e753d0acafc7cf52c7575aac2c3",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "apps/api/src/guess-baike-automation.mjs",
+          "before": "a993bd6333b6f0e827ff5e3accae76844519ae6b8bd66eff1d63326da2dfc8fe",
+          "after": "28a150db13bff0655eef2e5ea9d87283ffff9e753d0acafc7cf52c7575aac2c3",
+          "receipt": "docs/releases/agent-public-lifecycle-revisions-20261204.json",
+          "jsonPath": "$.revisions.2"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "apps/api/src/storage-capacity-service.mjs",
+      "hash": "a20eb59d185a7745f9217a8538bc311ae1c970c1aafc8266244da846eb41eb68",
+      "receipt": "docs/releases/agent-public-client-acceptance-20261204.json",
+      "jsonPath": "$.backendImportLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-client-acceptance-20261204.json",
+        "docs/releases/agent-public-entry-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "d90733da05e12d46ac816349bfba08fe358eac82bdcc94f83ea6b2e4cfa8c420",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "apps/api/src/storage-capacity-service.mjs",
+          "before": "a20eb59d185a7745f9217a8538bc311ae1c970c1aafc8266244da846eb41eb68",
+          "after": "d90733da05e12d46ac816349bfba08fe358eac82bdcc94f83ea6b2e4cfa8c420",
+          "receipt": "docs/releases/agent-public-lifecycle-revisions-20261204.json",
+          "jsonPath": "$.revisions.7"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "apps/api/src/change-radar-service.mjs",
+      "hash": "e21be12778e4057baca62340eefa5e97b7354038ab8ec6fd0fa4d6d9a80a07c9",
+      "receipt": "docs/releases/agent-public-client-acceptance-20261204.json",
+      "jsonPath": "$.backendImportLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-client-acceptance-20261204.json",
+        "docs/releases/agent-public-entry-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "2d22fb6cf9f49a516ea2ae39f9725c4373f949f4c91eea2771ef6e7afe23d9a0",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "apps/api/src/change-radar-service.mjs",
+          "before": "e21be12778e4057baca62340eefa5e97b7354038ab8ec6fd0fa4d6d9a80a07c9",
+          "after": "2d22fb6cf9f49a516ea2ae39f9725c4373f949f4c91eea2771ef6e7afe23d9a0",
+          "receipt": "docs/releases/agent-public-lifecycle-revisions-20261204.json",
+          "jsonPath": "$.revisions.1"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "apps/api/src/research-topic-service.mjs",
+      "hash": "bb1ae2ef5f565b4fa48a1b638deb5711162513e86655431d48444ea53797dbec",
+      "receipt": "docs/releases/agent-public-client-acceptance-20261204.json",
+      "jsonPath": "$.backendImportLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-client-acceptance-20261204.json",
+        "docs/releases/agent-public-entry-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "0b0913421fe57906c83f785a1676377e4321b95f0d8d121c00f61ef3214e1d22",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "apps/api/src/research-topic-service.mjs",
+          "before": "bb1ae2ef5f565b4fa48a1b638deb5711162513e86655431d48444ea53797dbec",
+          "after": "0b0913421fe57906c83f785a1676377e4321b95f0d8d121c00f61ef3214e1d22",
+          "receipt": "docs/releases/agent-public-lifecycle-revisions-20261204.json",
+          "jsonPath": "$.revisions.5"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "apps/api/src/agent-blog-automation.mjs",
+      "hash": "fdf8e21076e24fdf541dc5f5507eec9baea98607e550728335dd44efab3b1b67",
+      "receipt": "docs/releases/agent-public-client-acceptance-20261204.json",
+      "jsonPath": "$.backendImportLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-client-acceptance-20261204.json",
+        "docs/releases/agent-public-entry-acceptance-20261204.json",
+        "docs/releases/agent-public-management-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "4443c8ca88dad707341d8221acbba5f4c3bdcf78fd86e144bc5f8c3194cdf3d8",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "apps/api/src/agent-blog-automation.mjs",
+          "before": "fdf8e21076e24fdf541dc5f5507eec9baea98607e550728335dd44efab3b1b67",
+          "after": "4443c8ca88dad707341d8221acbba5f4c3bdcf78fd86e144bc5f8c3194cdf3d8",
+          "receipt": "docs/releases/agent-public-lifecycle-revisions-20261204.json",
+          "jsonPath": "$.revisions.0"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "deploy/Dockerfile.qq-channel",
+      "hash": "ded5622d49c89a612685f13fd8e4d172c31424bf6e5beb1e37619d03e40a93a1",
+      "receipt": "docs/releases/agent-public-default-build-acceptance-20261204.json",
+      "jsonPath": "$.implementationLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-default-build-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "27024133867ffe5200558c24714bb9e350903ed528d878f046bf68bf8e3c3b22",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "deploy/Dockerfile.qq-channel",
+          "before": "ded5622d49c89a612685f13fd8e4d172c31424bf6e5beb1e37619d03e40a93a1",
+          "after": "27024133867ffe5200558c24714bb9e350903ed528d878f046bf68bf8e3c3b22",
+          "receipt": "docs/releases/agent-public-publication-fence-revisions-20261204.json",
+          "jsonPath": "$.revisions.5"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "scripts/verify-agent-public-default-docker-local.mjs",
+      "hash": "6acf314bcf29e581b8df1ae764e3097d2548d49d7f20cd08b6769500fe4389d2",
+      "receipt": "docs/releases/agent-public-default-build-acceptance-20261204.json",
+      "jsonPath": "$.verificationLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-default-build-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "316f42620772ce494d6231f801cad20250c8b72578fa79476b2b67fb267bec70",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "scripts/verify-agent-public-default-docker-local.mjs",
+          "before": "6acf314bcf29e581b8df1ae764e3097d2548d49d7f20cd08b6769500fe4389d2",
+          "after": "316f42620772ce494d6231f801cad20250c8b72578fa79476b2b67fb267bec70",
+          "receipt": "docs/releases/agent-public-pending-evidence-reconciliation-20261208.json",
+          "jsonPath": "$.revisions.4"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "apps/api/src/agent-public-startup-window.mjs",
+      "hash": "087a30f24992618f00a62464a22f6513fea01a7f9f8a3df40b3222eed08427be",
+      "receipt": "docs/releases/agent-public-default-build-acceptance-20261204.json",
+      "jsonPath": "$.packagedObservedSourceLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-default-build-acceptance-20261204.json",
+        "docs/releases/agent-public-entry-acceptance-20261204.json",
+        "docs/releases/agent-public-image-acceptance-20261204.json",
+        "docs/releases/agent-public-lifecycle-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "f1e588521ea4816242d8196810e8cfaf4bf4e68b98f9fc4024e5786ec0e4c6fb",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "apps/api/src/agent-public-startup-window.mjs",
+          "before": "087a30f24992618f00a62464a22f6513fea01a7f9f8a3df40b3222eed08427be",
+          "after": "7d4db085d7bcf17a4f1ded8150e922b29d02549d344de24b2b40c046cd85e9ac",
+          "receipt": "docs/releases/agent-public-publication-fence-revisions-20261204.json",
+          "jsonPath": "$.revisions.6"
+        },
+        {
+          "path": "apps/api/src/agent-public-startup-window.mjs",
+          "before": "7d4db085d7bcf17a4f1ded8150e922b29d02549d344de24b2b40c046cd85e9ac",
+          "after": "f1e588521ea4816242d8196810e8cfaf4bf4e68b98f9fc4024e5786ec0e4c6fb",
+          "receipt": "docs/releases/agent-public-promotion-revisions-20261204.json",
+          "jsonPath": "$.revisions.0"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "apps/api/src/agent-interaction-worker-cli.mjs",
+      "hash": "7437aca756f21db61e6c345212b280d6f21b9869b9d5648f19ff82440c9e8938",
+      "receipt": "docs/releases/agent-public-default-build-acceptance-20261204.json",
+      "jsonPath": "$.packagedObservedSourceLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-default-build-acceptance-20261204.json",
+        "docs/releases/agent-public-entry-acceptance-20261204.json",
+        "docs/releases/agent-public-image-acceptance-20261204.json",
+        "docs/releases/agent-public-lifecycle-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "f7de84a431fbcfffac36a47a244a5e5051dda9911f49c8409a6cc48467bbbf5b",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "apps/api/src/agent-interaction-worker-cli.mjs",
+          "before": "7437aca756f21db61e6c345212b280d6f21b9869b9d5648f19ff82440c9e8938",
+          "after": "f7de84a431fbcfffac36a47a244a5e5051dda9911f49c8409a6cc48467bbbf5b",
+          "receipt": "docs/releases/agent-public-promotion-revisions-20261204.json",
+          "jsonPath": "$.revisions.2"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "packages/agent-capabilities/package.json",
+      "hash": "3e983835d598c4000b4c80ece4251fef6aee725b83821cde98eb37ff876dbe7d",
+      "receipt": "docs/releases/agent-public-entry-acceptance-20261204.json",
+      "jsonPath": "$.implementationLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-entry-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "d441d5269c3eab04f8a54bb9458ea077eb007cf986ac35487c993e8e590b0ad7",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "packages/agent-capabilities/package.json",
+          "before": "3e983835d598c4000b4c80ece4251fef6aee725b83821cde98eb37ff876dbe7d",
+          "after": "d441d5269c3eab04f8a54bb9458ea077eb007cf986ac35487c993e8e590b0ad7",
+          "receipt": "docs/releases/agent-public-client-dependencies-20261204.json",
+          "jsonPath": "$.priorIntegrationRevisions.0"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "apps/api/src/server.mjs",
+      "hash": "c7d3f73683b13a55ff592afdc3f90c88b4cb26cdc4322136608f6c81638bcb34",
+      "receipt": "docs/releases/agent-public-entry-acceptance-20261204.json",
+      "jsonPath": "$.implementationLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-entry-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "7632006fd422864f017fe3b60d38aa922fba628d32dea860affbc5772c68903b",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "apps/api/src/server.mjs",
+          "before": "c7d3f73683b13a55ff592afdc3f90c88b4cb26cdc4322136608f6c81638bcb34",
+          "after": "7632006fd422864f017fe3b60d38aa922fba628d32dea860affbc5772c68903b",
+          "receipt": "docs/releases/agent-public-lifecycle-revisions-20261204.json",
+          "jsonPath": "$.revisions.6"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "scripts/verify-agent-common-contract-local.mjs",
+      "hash": "01342d1369200b8dddd828492785c1f4c4884bd44b26cf8bff514454acd05d96",
+      "receipt": "docs/releases/agent-public-entry-acceptance-20261204.json",
+      "jsonPath": "$.testSourceLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-entry-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "d8dd4e79565fbff9bc8de475a56168bc1db7790f216a2133eb67c2d1ce8af6ba",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "scripts/verify-agent-common-contract-local.mjs",
+          "before": "01342d1369200b8dddd828492785c1f4c4884bd44b26cf8bff514454acd05d96",
+          "after": "d8dd4e79565fbff9bc8de475a56168bc1db7790f216a2133eb67c2d1ce8af6ba",
+          "receipt": "docs/releases/agent-public-historical-source-revisions-20261208.json",
+          "jsonPath": "$.revisions.9"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "tests/platform/agent-public-assembly.test.mjs",
+      "hash": "cd170a1324862d3ec2d8ce414ade93c2ca411be0fea01f7aa9e0e8c383cf663d",
+      "receipt": "docs/releases/agent-public-entry-acceptance-20261204.json",
+      "jsonPath": "$.testSourceLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-entry-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "8c28ed98f06318aa9f44bd989d13aed3ea93b431800796c5e90124a7cbd30d13",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "tests/platform/agent-public-assembly.test.mjs",
+          "before": "cd170a1324862d3ec2d8ce414ade93c2ca411be0fea01f7aa9e0e8c383cf663d",
+          "after": "8c28ed98f06318aa9f44bd989d13aed3ea93b431800796c5e90124a7cbd30d13",
+          "receipt": "docs/releases/agent-public-historical-source-revisions-20261208.json",
+          "jsonPath": "$.revisions.10"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "tests/platform/agent-public-entry-db.test.mjs",
+      "hash": "18d7ae4e07fa62feb6f15a7cdea98934be1acbb73c785fe91627d8e4cf3832fa",
+      "receipt": "docs/releases/agent-public-entry-acceptance-20261204.json",
+      "jsonPath": "$.testSourceLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-entry-acceptance-20261204.json",
+        "docs/releases/agent-public-lifecycle-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "ace37a624dd4d0316550832bd34b6d9fd990a068a578fc3af42970f7eca6d78c",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "tests/platform/agent-public-entry-db.test.mjs",
+          "before": "18d7ae4e07fa62feb6f15a7cdea98934be1acbb73c785fe91627d8e4cf3832fa",
+          "after": "ace37a624dd4d0316550832bd34b6d9fd990a068a578fc3af42970f7eca6d78c",
+          "receipt": "docs/releases/agent-public-metadata-v3-regression-revisions-20261206.json",
+          "jsonPath": "$.revisions.0"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "scripts/verify-agent-public-images-local.mjs",
+      "hash": "c2f7619f47af7c1be10b65d16aecfe666ccca0d43c1810a0f4201901b5d7997c",
+      "receipt": "docs/releases/agent-public-image-acceptance-20261204.json",
+      "jsonPath": "$.verificationLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-image-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "e1a8099e3245c71a907034c169fdc8d54afc0db9aad7e638d0f558f0b082d958",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "scripts/verify-agent-public-images-local.mjs",
+          "before": "c2f7619f47af7c1be10b65d16aecfe666ccca0d43c1810a0f4201901b5d7997c",
+          "after": "e1a8099e3245c71a907034c169fdc8d54afc0db9aad7e638d0f558f0b082d958",
+          "receipt": "docs/releases/agent-public-default-build-revisions-20261204.json",
+          "jsonPath": "$.verificationRevisions.3"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "apps/api/src/agent-public-management.mjs",
+      "hash": "1a2bc2609e4e723a247002ec5fc1098dac481fed9e058c57ef880b1baa768a5e",
+      "receipt": "docs/releases/agent-public-management-acceptance-20261204.json",
+      "jsonPath": "$.implementationLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-management-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "79fdaaf510c83441478300f2addcbf54c619c3cca985eafbaf5da29e373b8133",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "apps/api/src/agent-public-management.mjs",
+          "before": "1a2bc2609e4e723a247002ec5fc1098dac481fed9e058c57ef880b1baa768a5e",
+          "after": "79fdaaf510c83441478300f2addcbf54c619c3cca985eafbaf5da29e373b8133",
+          "receipt": "docs/releases/agent-public-historical-source-revisions-20261208.json",
+          "jsonPath": "$.revisions.11"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "scripts/verify-agent-common-contract-local.mjs",
+      "hash": "d02f27f0fb1f9902f5b25dd70238993f68797fa315717f0a796b9f68d390ee6b",
+      "receipt": "docs/releases/agent-public-management-acceptance-20261204.json",
+      "jsonPath": "$.testSourceLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-management-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "d8dd4e79565fbff9bc8de475a56168bc1db7790f216a2133eb67c2d1ce8af6ba",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "scripts/verify-agent-common-contract-local.mjs",
+          "before": "d02f27f0fb1f9902f5b25dd70238993f68797fa315717f0a796b9f68d390ee6b",
+          "after": "d8dd4e79565fbff9bc8de475a56168bc1db7790f216a2133eb67c2d1ce8af6ba",
+          "receipt": "docs/releases/agent-public-historical-source-revisions-20261208.json",
+          "jsonPath": "$.revisions.12"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "tests/platform/agent-public-assembly-db.test.mjs",
+      "hash": "6876c82e0ee35a874580cf14bd69a8239e69200942215e8ba37ab58158fef8b6",
+      "receipt": "docs/releases/agent-public-management-acceptance-20261204.json",
+      "jsonPath": "$.testSourceLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-management-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "069d8cba20579789f8bf1f5f75f09a6219e2cc14de10b375d25fb98d19904d08",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "tests/platform/agent-public-assembly-db.test.mjs",
+          "before": "6876c82e0ee35a874580cf14bd69a8239e69200942215e8ba37ab58158fef8b6",
+          "after": "069d8cba20579789f8bf1f5f75f09a6219e2cc14de10b375d25fb98d19904d08",
+          "receipt": "docs/releases/agent-public-historical-source-revisions-20261208.json",
+          "jsonPath": "$.revisions.13"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    },
+    {
+      "path": "tests/platform/agent-public-assembly.test.mjs",
+      "hash": "a74f212d5644759031983920630629da27ea41a286f767c710d5a43119a394e6",
+      "receipt": "docs/releases/agent-public-management-acceptance-20261204.json",
+      "jsonPath": "$.testSourceLfSha256",
+      "receipts": [
+        "docs/releases/agent-public-management-acceptance-20261204.json"
+      ],
+      "currentLfSha256": "8c28ed98f06318aa9f44bd989d13aed3ea93b431800796c5e90124a7cbd30d13",
+      "recordedPathExists": true,
+      "recordedEdges": [
+        {
+          "path": "tests/platform/agent-public-assembly.test.mjs",
+          "before": "a74f212d5644759031983920630629da27ea41a286f767c710d5a43119a394e6",
+          "after": "8c28ed98f06318aa9f44bd989d13aed3ea93b431800796c5e90124a7cbd30d13",
+          "receipt": "docs/releases/agent-public-historical-source-revisions-20261208.json",
+          "jsonPath": "$.revisions.14"
+        }
+      ],
+      "edgeReceiptsAcceptedByThisAudit": false
+    }
+  ],
+  "receiptIndexMismatches": [],
+  "sourceIndexMismatches": [],
+  "receiptSourceBindings": {
+    "docs/releases/agent-common-contract-adoption-acceptance-20261204.json": {
+      "lfSha256": "92a8cca0a1f817d01ccdb461706cc0fd6d2e5df8c4e208e148e64355de9e292e",
+      "indexBlob": "7357d0cf5886f6e1948fe20d03ecc947b2acfe00"
+    },
+    "docs/releases/agent-common-evolution-acceptance-20261204.json": {
+      "lfSha256": "b5f63c021ca30333dea008ea1bd018ea78e8b7d8d1ace5033e35f6da3c7607dd",
+      "indexBlob": "8adb3565dfbe67f478f910fe4f24e6f49a69f691"
+    },
+    "docs/releases/agent-common-schema-local-acceptance-20261204.json": {
+      "lfSha256": "c3f9bd680e6cbd92ad53806fe0bf092e5c0f6f5ebbba767d0878a1a01d4885c9",
+      "indexBlob": "d26f312c30e4d41825116682650aea2c3e5f1b0a"
+    },
+    "docs/releases/agent-public-assembly-acceptance-20261204.json": {
+      "lfSha256": "36cea2bd993af629efff4cd3a472394c0f9269cbb0729f858a2268886752e992",
+      "indexBlob": "39e2055cee1debf2dda28f696a593da2d3fb38b6"
+    },
+    "docs/releases/agent-public-backup-contract-revisions-20261206.json": {
+      "lfSha256": "eaf6032dcb4b1fd08d84e0d32cb53d516767e26eec8dd1d9bc5a6322b70f1758",
+      "indexBlob": "58baf10f0b3badb3f28294737ad6917a403fb10d"
+    },
+    "docs/releases/agent-public-build-acceptance-20261204.json": {
+      "lfSha256": "82eb1033d542329a208ae84d49d85d8e75fa6cacbe080f11e6916b22d29da282",
+      "indexBlob": "3d6e9e0263236b8a94116a129625bf3dd2eb7bf7"
+    },
+    "docs/releases/agent-public-build-dependencies-20261204.json": {
+      "lfSha256": "781a5ee9e4a1e435df0d8982da2ca8369b630084cec3b85c85377cdb088ca5a9",
+      "indexBlob": "07beea3d383bb597230654a274bae5a7df845b0b"
+    },
+    "docs/releases/agent-public-candidate-disposition-acceptance-20261208.json": {
+      "lfSha256": "1542df602ea320f50b158449d0b7f62c6f577f102ecbdc3367d721e8e12fc0c0",
+      "indexBlob": "6b7e8cc157d50181a033f778f78ea29401c2c38d"
+    },
+    "docs/releases/agent-public-client-acceptance-20261204.json": {
+      "lfSha256": "c6c8456557567b4daab70406051e564da0b682c7c8d3436a1e5c8ab55550ddc9",
+      "indexBlob": "edead8d4ef2eae6e1d9ac35792b3312324289c43"
+    },
+    "docs/releases/agent-public-client-dependencies-20261204.json": {
+      "lfSha256": "680728bece1abf183417ee1f18ea8147b2cf9a53661bcdabea9142474224d7e8",
+      "indexBlob": "4951302d061af8cd851768db85177db378637be1"
+    },
+    "docs/releases/agent-public-common-read-lock-revisions-20261206.json": {
+      "lfSha256": "cef938cff6e1aa9498ca9eb71fd47fcf68daef1f33b7f559ad304bc12e060699",
+      "indexBlob": "5e0d2e7a4af85e64cb1ad83bde0e14386485ecf6"
+    },
+    "docs/releases/agent-public-compatibility-qa-revisions-acceptance-20261208.json": {
+      "lfSha256": "e0823e5d8af801a1f0feb3b299c4c777b22d5d833069dcbb448e8d857aeaa87e",
+      "indexBlob": "dcec53c74a1f9b5568839d128c811b1a8fb9b7ef"
+    },
+    "docs/releases/agent-public-controlled-handover-revisions-20261205.json": {
+      "lfSha256": "c739f85d3f4a21629d68391525d7c30aeacce6eac1221a96af4d3fe05757bffd",
+      "indexBlob": "da85a19e348e29d76b8ac6e48408fceeab46b384"
+    },
+    "docs/releases/agent-public-current-qq-restore-acceptance-20261207.json": {
+      "lfSha256": "9b9cb0a55d4b778095991559c9b69ff2baf91b32385926a3b8e459e5e01a1c2b",
+      "indexBlob": "91c62d9b279471316f086e5861e88a50846c8027"
+    },
+    "docs/releases/agent-public-default-build-acceptance-20261204.json": {
+      "lfSha256": "d59d7168d28282460825207b8ebced8232e454e13a66e80800c1dcc417bb330f",
+      "indexBlob": "455c22f2aef83c2f81ddbd6a2d15416aee6e9d98"
+    },
+    "docs/releases/agent-public-default-build-revisions-20261204.json": {
+      "lfSha256": "f482550f7d3352a05d59d8b04ed8934c016d238129fcc6e9fc20075052635916",
+      "indexBlob": "8609d76fc4f11893490c790daa4fac5646bfa131"
+    },
+    "docs/releases/agent-public-entry-acceptance-20261204.json": {
+      "lfSha256": "df0803549d6b145f16b378cd4c6bfd995518f75b36bc29054bdbcc6e353cfbd2",
+      "indexBlob": "50185dc97e08814358c3c3a3ed2b883cf1324232"
+    },
+    "docs/releases/agent-public-first-adoption-source-initialization-revisions-20261207.json": {
+      "lfSha256": "377b82b31fe9efdc3873acfa9dcdf3dfe69ca0326c837c3a0dc00008525360f6",
+      "indexBlob": "6b0ac2cda7b7517ec2b7e8031b29a20e9bc4b3dd"
+    },
+    "docs/releases/agent-public-general-restore-fixture-revisions-20261207.json": {
+      "lfSha256": "4064746546d9f9a591b4c5ee02c21df45a747b967118b842add0d5e97fcbd16e",
+      "indexBlob": "06cbac02c9a0893abd3921f8bf46029171331ef4"
+    },
+    "docs/releases/agent-public-historical-source-revisions-20261208.json": {
+      "lfSha256": "e3c84d85d708865e8c054a2901b95fc6db2b3efee9af82a17a8ec3cb5711e36f",
+      "indexBlob": "6e0e615323fb8459de7862fd1bb79b7c3b2050c8"
+    },
+    "docs/releases/agent-public-image-acceptance-20261204.json": {
+      "lfSha256": "dee5c627ac4381e32a9d978ce62f06c6cd72a1710e56f03b51a4f42ffc366485",
+      "indexBlob": "83d2417599a97efed078986772287dd69fc9dc49"
+    },
+    "docs/releases/agent-public-lifecycle-acceptance-20261204.json": {
+      "lfSha256": "9b1cfcffcbb2aa4ebb5e83f4d0233b29344a1618b8c199ade90368a4e3960e3b",
+      "indexBlob": "86f96b94236152db05bc37f24c41d713108993ea"
+    },
+    "docs/releases/agent-public-lifecycle-revisions-20261204.json": {
+      "lfSha256": "51307987afe3d050b79aeb413e093902799e2c3927372dc8eff7e45e34e21c38",
+      "indexBlob": "86add993feac7c84b364b9e7ef1c9322c8746255"
+    },
+    "docs/releases/agent-public-management-acceptance-20261204.json": {
+      "lfSha256": "0de665dcd5cae080f3998102f89916b7838a3a98b7af088d8f527b4e4b9273d9",
+      "indexBlob": "92858871e5f0fc1f75ef285e1546462b40f83f7b"
+    },
+    "docs/releases/agent-public-manual-receive-recovery-acceptance-20261208.json": {
+      "lfSha256": "3400cfbac93a647895130748f359bd25b2868f24b987b39587fa87258a21283b",
+      "indexBlob": "b45bf80fa95ce37953d896cd7d96040ed98abe11"
+    },
+    "docs/releases/agent-public-metadata-v3-regression-revisions-20261206.json": {
+      "lfSha256": "ae730b60dd5ef67cb36bd4414f87da7be50f13ec8de5a4acd6de923373a99385",
+      "indexBlob": "c1db5deebeb9c85d75be82d26be2a4749851f92b"
+    },
+    "docs/releases/agent-public-native-gateway-contract-revisions-20261206.json": {
+      "lfSha256": "a7f604b849d08d8a8b882078e3f3ad0d4727027ffcb241301bcc08f36606c308",
+      "indexBlob": "1b4b55ccfeacc309257da4fd54d209d03d9751d6"
+    },
+    "docs/releases/agent-public-operational-audit-scope-followup-20261208.json": {
+      "lfSha256": "c9f5bc922dfdfbfa0f92e7a86902d2048bff0958909d05fe34a9856e4d204dc9",
+      "indexBlob": "c716b5ab3e1b5c020b4014023d722ea28a24b6e6"
+    },
+    "docs/releases/agent-public-pending-evidence-reconciliation-20261208.json": {
+      "lfSha256": "5497d50a91b2c3b03d1d032925cc10aab9bf8588c62664bd181f626af5a25a19",
+      "indexBlob": "c31bcb7b20d16c60ef42d4774ba37f2e9cf807a1"
+    },
+    "docs/releases/agent-public-promotion-revisions-20261204.json": {
+      "lfSha256": "fdc514d11cd1e346ea412693f3a3a0d03e468c88327e4d5f6c13879571c26098",
+      "indexBlob": "1c5a9a9463d553821f2fc66f16801c3754acd7f3"
+    },
+    "docs/releases/agent-public-publication-fence-revisions-20261204.json": {
+      "lfSha256": "755865b006ea285eead845a841fd84d5c93b82aa5a7dbad0ae22d9df3745f029",
+      "indexBlob": "f874dd911f1d654326b66bdf431c4acfedb89d2c"
+    },
+    "docs/releases/agent-public-recovery-contract-revisions-20261207.json": {
+      "lfSha256": "4e284fda1b9a4b3e67fb999026c505fa1f747fa83ec137ef664f77a769438c6c",
+      "indexBlob": "8edf558831685cb858f0136e0d2058a322cea015"
+    },
+    "docs/releases/agent-public-release-environment-revisions-20261207.json": {
+      "lfSha256": "ae9dc93779c5db946dfd6c09c9c7242bcf58a88bd441c4f032909ff5852c1063",
+      "indexBlob": "1b22f5ce9969df2779449471e3ef2567fea27cd1"
+    },
+    "docs/releases/agent-public-replacement-profile-revisions-20261204.json": {
+      "lfSha256": "2ded37cb8d56459db0b41ceed10d3134c1616f461fe470abd851a47b96e5150f",
+      "indexBlob": "f76975a2bedb3785ce95c140f873be9a2b9c54f3"
+    },
+    "docs/releases/agent-public-restore-diagnostic-acceptance-20261208.json": {
+      "lfSha256": "e08e43e589bcaf4927023e0f24eca8d2e72802100a349d27e15cf43cb50c582b",
+      "indexBlob": "6267e06baae6387019d918983006140813e01331"
+    },
+    "docs/releases/agent-public-restore-git-source-revisions-20261208.json": {
+      "lfSha256": "56e222f910377b4b8d501edf79d27201fa9e740b8c0c37a69dcebfbb0c748143",
+      "indexBlob": "20cec6dc9abe47708215b7e90bf98750c328d5c4"
+    },
+    "docs/releases/agent-public-restore-identity-revisions-20261205.json": {
+      "lfSha256": "bb1fd4b62e584b6aa2e6c82bce862ef5a7b7cac55625bb7179cdb6750b6b00a5",
+      "indexBlob": "1c43e9f052a2bca9d6f04a9328a9d7fb18dd9600"
+    },
+    "docs/releases/agent-public-restore-operation-revisions-20261207.json": {
+      "lfSha256": "d562be43aa2e40bd95e69f6321281f636af888d2f9054901b5466c49de98afd6",
+      "indexBlob": "cd50c4e65d99ee145871bfbfbe8fbb13c77c80c6"
+    },
+    "docs/releases/agent-public-restored-contract-revisions-20261205.json": {
+      "lfSha256": "b6e5349ad51810e91d7a97aa87344e674c04b22c315d7ff870ce22271151e2d2",
+      "indexBlob": "c6a3cf1cc407e7d2c65f469184a4beb649568d98"
+    },
+    "docs/releases/agent-public-schema-handover-revisions-20261206.json": {
+      "lfSha256": "04618ca35418ff2652f4614b1d3a9adf5f7711bcafe49e37e6854eabad944ffa",
+      "indexBlob": "bb82ee5e30aa0ce06812aff4cc732d63946dc0a7"
+    }
+  },
+  "historicalCodeExecuted": false,
+  "hashesAutomaticallyAccepted": false,
+  "candidateScopeChanged": false,
+  "onlineTouched": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

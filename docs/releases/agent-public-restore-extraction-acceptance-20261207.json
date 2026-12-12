@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "agent-public-restore-extraction-acceptance-v1",
+  "date": "2026-12-07",
+  "result": "PUBLIC_RESTORE_EXTRACTION_AND_UNIT_CONTRACTS_ACCEPTED",
+  "manifestLfSha256": "b0044d876872abff6b8e37311f01fdc25c95b7718590febf5c435101973fe8e2",
+  "sourceEquivalenceProof": {
+    "path": "E:/CodexData/temp/agent-public-restore-extraction-20261207-t2/acceptance.json",
+    "sha256": "009906ae33df12d3936eef50af3e623072492f717f3dfd749b41cc631895b821",
+    "declarations": 28
+  },
+  "unitProof": {
+    "path": "E:/CodexData/temp/agent-public-restore-extracted-units-20261207-t1/tests.tap",
+    "sha256": "77bc5ec439ee28a5ae5488f145fbc712d5577e0b38db87720866d860da4838a8",
+    "tests": 6,
+    "pass": 6,
+    "fail": 0
+  },
+  "verificationLfSha256": {
+    "tests/platform/agent-public-logical-restore.test.mjs": "fce2a4efca6cad7d27b34c60287cc9ff7de87c9f29ce6e8d807d33424f80064c",
+    "tests/platform/agent-public-restore-evidence.test.mjs": "aeab12ce06d8d8114975f89b073ff936d2e952d45244a32d612cc40459731221",
+    "tests/platform/agent-public-restore-operation.test.mjs": "9755ae983960cd9769a6c4bf6dc0a62704585da32557fc196633011c5e01438f"
+  },
+  "historicalDeploymentEntrypointsIncluded": false,
+  "realDatabaseRestoreInNewModulePathTested": false,
+  "currentLongRunningRestoreUnchanged": true,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

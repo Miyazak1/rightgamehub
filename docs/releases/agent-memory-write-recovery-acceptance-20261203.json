@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "agent-memory-write-recovery-local-acceptance-v1",
+  "date": "2026-12-03",
+  "result": "MEMORY_WRITE_RECOVERY_LOCAL_FIX_ACCEPTED",
+  "reviewedHead": "c510e6d17037ee1700fa92acebf634387fa1b5b5",
+  "recordScope": "Local validation of the source digests below; dedicated-branch synchronization is tracked in PR #11",
+  "fixes": [
+    {
+      "reviewFinding": "F1",
+      "file": "packages/platform-client/src/AgentMemoryManager.jsx",
+      "behavior": [
+        "Capture a single request ID, command payload and scope before dispatch",
+        "Block new mutations while a write is unresolved; reconcile only on explicit user action",
+        "Reuse the original command for an unacknowledged write so the existing backend can replay its receipt",
+        "After an acknowledged write, recover failed workspace reads without dispatching the write again",
+        "Keep unresolved state after a denied reconciliation; do not reinterpret it as a rejected original write",
+        "Ignore stale completions on account/scope changes and prevent rapid double dispatch"
+      ],
+      "backendOrSchemaChanged": false
+    },
+    {
+      "reviewFinding": "F2",
+      "file": "docs/xiaomoyu-unified-release-candidate-20261202.zh-CN.md",
+      "behavior": "Distinguish previously pushed dedicated-branch changes from uncommitted local review fixes; main remains unmerged"
+    }
+  ],
+  "browser": {
+    "result": "MEMORY_MANAGEMENT_WRITE_RECOVERY_UI_ACCEPTED",
+    "realReactComponent": true,
+    "apiFixture": true,
+    "realDatabaseRetested": false,
+    "scenarios": 18,
+    "operations": [
+      "propose",
+      "correct",
+      "confirm",
+      "revoke",
+      "forget"
+    ],
+    "perOperationFaults": [
+      "write committed but response lost",
+      "write acknowledged but workspace read failed"
+    ],
+    "additionalScenarios": [
+      "repeated lost acknowledgements",
+      "network exception without HTTP response",
+      "failure before dispatch",
+      "header refresh after acknowledged write",
+      "reconciliation denied without unlocking new writes",
+      "known revision rejection permits a new command",
+      "rapid double click",
+      "account change while an old write completes"
+    ],
+    "oneEffectPerLogicalOperation": true,
+    "sameRequestAndScopeOnUnacknowledgedReconciliation": true,
+    "noSecondPostAfterAcknowledgedWrite": true,
+    "pageErrors": [],
+    "evidenceDirectory": "E:/CodexData/build/Right/pr11-memory-recovery-fix-20261203-r3",
+    "command": "node scripts/verify-agent-memory-recovery-local.mjs --out-dir <fresh-output-directory> --dependencies-worktree <existing-dependencies-worktree>"
+  },
+  "clientEntryCompilation": {
+    "entries": 3,
+    "barePackageImportsExternal": true,
+    "memoryComponentIncludedInEntryGraph": true,
+    "metafile": "client-entry-metafile.json"
+  },
+  "relatedChecks": {
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "command": "node --test tests/client/agent-session-transports.test.cjs tests/platform/agent-unified-architecture.test.mjs tests/platform/agent-memory-lifecycle.test.mjs"
+  },
+  "fullProductionWebBuild": {
+    "passed": true,
+    "result": "FULL_APP_LOCAL_BUILD_ACCEPTED",
+    "entry": "apps/web/src/main.jsx",
+    "sourceFilesVerified": 163,
+    "outputFiles": 88,
+    "outputBytes": 18992147,
+    "indexSha256": "fc2f17d18015e25f04b4c77e325d20e34eaceb92a5961687e8fc865929c7aa72",
+    "evidenceDirectory": "E:/CodexData/build/Right/pr11-web-final-20261203-r1/web-dist",
+    "command": "node scripts/build-agent-full-app-local.mjs <isolated-dependencies-worktree> <fresh-E-build-directory>",
+    "originalFailureRetained": "Original local Vite junction was missing its target. Original node_modules was not repaired or reinstalled.",
+    "isolatedDependencies": {
+      "directPackages": 20,
+      "installedPackages": 194,
+      "source": "Exact direct versions, package integrity values and transitive snapshots from the existing pnpm-lock.yaml; only the Web dependency closure retained",
+      "frozenLockfile": true,
+      "supplyChainPolicyCheckPassed": true,
+      "installScriptsExecuted": false,
+      "packageImportMethod": "hardlink",
+      "vitePackageLinkCount": 2,
+      "missingCacheDownloaded": true,
+      "originalProjectDependenciesOrStoreConfigurationChanged": false
+    },
+    "storage": {
+      "singleBuildOutput": true,
+      "repositoryCopied": false,
+      "oldEvidenceOrBuildsCopied": false,
+      "filesDeleted": false,
+      "observedEFreeGiBBefore": 30.3,
+      "observedEFreeGiBAfterBuild": 29.9,
+      "freeSpaceDeltaIsApproximateAndMayIncludeConcurrentActivity": true
+    },
+    "warning": "Vite externalized stream for JSZip browser compatibility; build completed",
+    "existingBuildScriptModified": false,
+    "liveApiOrQQRetested": false
+  },
+  "sourceSha256": {
+    "packages/platform-client/src/AgentMemoryManager.jsx": "30310f807b1875b1b2883a232c75ee20fae28d6f2356765d7e29f40491ad8ee0",
+    "tests/browser/agent-memory-recovery-harness.jsx": "9340a97dbe64ec3794952f6fa07a62114517261f1e3f2a98ec58dcc10b26f5ad",
+    "scripts/verify-agent-memory-recovery-local.mjs": "3d1e980b14f8ce3492a0b5d45bcf3404ce1a5fbe4713529cacfbc7093856c871"
+  },
+  "preservation": {
+    "mainMerged": false,
+    "onlineTouched": false,
+    "existingServicesChanged": false,
+    "originalProjectDependenciesChanged": false,
+    "dataOrOldLocksModified": false,
+    "permissionsOrBudgetsChanged": false,
+    "schedulesChanged": false,
+    "loginOrHistoryChanged": false,
+    "oldTasksRetried": false,
+    "realModelCalls": 0,
+    "paperEnabled": false,
+    "onlineD5Enabled": false
+  },
+  "notCovered": [
+    "New live database, QQ or real-model acceptance",
+    "Browser reload persistence of an unresolved form (forms reset on remount; no automatic dispatch)",
+    "24-hour stability and real multi-member D5 remain deferred",
+    "Main-branch upstream paper/non-paper separation remains outside this fix"
+  ]
+}

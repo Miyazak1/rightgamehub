@@ -1,0 +1,12 @@
+import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import assert from 'node:assert/strict';import{spawn,spawnSync}from'node:child_process';
+const archive=path.resolve(process.argv[2]??''),dir=path.resolve(process.argv[3]??''),base='e:/codexdata/build/right/agent-server-preflight/20261201/';
+assert([archive,dir].every(p=>p.replaceAll('\\','/').toLowerCase().startsWith(base)));
+const sums=new Map(fs.readFileSync(path.join(dir,'SHA256SUMS'),'utf8').trim().split('\n').map(l=>[l.slice(66),l.slice(0,64)]));
+const listing=spawnSync('tar',['-tf',archive],{encoding:'utf8',windowsHide:true,timeout:300000});assert.equal(listing.status,0);
+const names=listing.stdout.trim().split(/\r?\n/);assert.equal(names[0],'SHA256SUMS');assert.equal(new Set(names).size,names.length);assert.deepEqual(new Set(names.slice(1)),new Set(sums.keys()));
+const files=names.map(name=>{assert(!path.isAbsolute(name)&&!name.split('/').includes('..'));const file=path.join(dir,name),stat=fs.lstatSync(file);assert(stat.isFile()&&!stat.isSymbolicLink());return{name,size:stat.size,hash:crypto.createHash('sha256')};});
+let index=0,offset=0;const child=spawn('tar',['-xOf',archive],{windowsHide:true,stdio:['ignore','pipe','pipe']}),completion=new Promise((resolve,reject)=>{child.on('error',reject);child.on('exit',code=>code===0?resolve():reject(Error('ARCHIVE_STREAM_FAILED')));});child.stderr.resume();
+for await(const chunk of child.stdout){let start=0;while(start<chunk.length){const entry=files[index];assert(entry,'Unexpected archive content');const take=Math.min(chunk.length-start,entry.size-offset);entry.hash.update(chunk.subarray(start,start+take));start+=take;offset+=take;if(offset===entry.size){const digest=entry.hash.digest('hex');assert.equal(digest,entry.name==='SHA256SUMS'?crypto.createHash('sha256').update(fs.readFileSync(path.join(dir,entry.name))).digest('hex'):sums.get(entry.name),entry.name);index++;offset=0;}}}
+await completion;assert.equal(index,files.length);assert.equal(offset,0);
+const hash=crypto.createHash('sha256');for await(const b of fs.createReadStream(archive))hash.update(b);const digest=hash.digest('hex');assert.equal(digest,fs.readFileSync(archive+'.sha256','utf8').slice(0,64));
+console.log(JSON.stringify({result:'SHARED_ARCHIVE_STREAM_VERIFIED',at:new Date().toISOString(),archive,archiveSha256:digest,members:files.length,bytes:fs.statSync(archive).size,allMemberDigestsMatched:true,noLargeExtractionDirectory:true,onlineTouched:false}));

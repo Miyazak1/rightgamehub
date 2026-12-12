@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "public-authorized-readonly-controls-v1",
+  "kind": "closed-state-health-readonly-probe",
+  "source": {
+    "commit": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+    "path": "scripts/authorized-agent-upgrade.mjs",
+    "lfSha256": "3edb2a410aaa2cd306b277088ba842881195eaca2556bf66e030eb7e3c9fc732"
+  },
+  "desktopReadyProbe": "fetch('http://127.0.0.1:3090/ready-desktop-business',{signal:AbortSignal.timeout(8000)}).then(async r=>{const b=await r.json();if(r.status!==200||b.data?.paperStudy?.enabled!==false)process.exitCode=1;else console.log('READY_PAPER_OFF')}).catch(()=>process.exitCode=1)",
+  "applicationModulesImported": false,
+  "servicesRestarted": false,
+  "authorityGranted": false,
+  "lockedTool": {
+    "name": "agent-server-cutover.mjs",
+    "lfSha256": "1dcbf5e2e9202867fec8f76de9f3f63b43585c87b27f1bcbd784cf8c352606b6",
+    "purpose": "immutable historical data checked by hash; never imported or executed"
+  }
+}

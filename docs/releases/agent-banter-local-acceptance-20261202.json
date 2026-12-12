@@ -1,0 +1,441 @@
+{
+  "schemaVersion": "agent-banter-local-acceptance-v1",
+  "result": "D5_LOCAL_SINGLE_MEMBER_ACCEPTED",
+  "at": "2026-12-02T05:13:01.834Z",
+  "status": "accepted-local-single-member",
+  "regression": {
+    "passedTests": 269,
+    "frozenSourcesChecked": 388
+  },
+  "management": {
+    "fullApplication": true,
+    "realIsolatedApi": true,
+    "mockedResponses": false,
+    "checks": {
+      "restoredExistingAuthorizedConversation": true,
+      "realSessionBootstrap": true,
+      "preferenceConfirmedAndTraceable": true,
+      "preferenceRevoked": true,
+      "topicCreated": true,
+      "topicRenamed": true,
+      "reloadRetainedAnchorAndTopic": true,
+      "mobile390": true,
+      "topicClosed": true,
+      "otherAccountDenied": [
+        {
+          "path": "/v1/me/agent/sessions",
+          "status": 404
+        },
+        {
+          "path": "/v1/me/agent/memory/workspace",
+          "status": 404
+        },
+        {
+          "path": "/v1/me/agent/conversation-projection",
+          "status": 404
+        }
+      ],
+      "presentationPlugin": {
+        "defaultDisabled": true,
+        "refresh": true,
+        "qqNavigation": true,
+        "noMisleadingConnection": true,
+        "mobile390": true,
+        "nonOperatorDenied": 403
+      },
+      "logoutClearedBrowserSession": true
+    },
+    "pageErrors": []
+  },
+  "ledger": {
+    "providerCalls": 0,
+    "toolCalls": 0,
+    "schedules": 0
+  },
+  "channelPipeline": {
+    "result": "AGENT_BANTER_CHANNEL_PIPELINE_ACCEPTED",
+    "nativeBackend": "synthetic",
+    "providerBackend": "synthetic",
+    "realProviderCalls": 0
+  },
+  "soak": {
+    "seconds": 900,
+    "proof": {
+      "result": "QQ_SOCKET_SOAK_ACCEPTED",
+      "elapsedMilliseconds": 900003,
+      "reconnectCycles": 60,
+      "nativeSamples": 180,
+      "statusReads": 60000,
+      "uniqueSyntheticMessages": 60,
+      "duplicateFrames": 9,
+      "wrongGroupIgnored": 4,
+      "acknowledgedSends": 59,
+      "uncertainSends": 1,
+      "pendingActions": 0,
+      "peakSocketClients": 1,
+      "backendTaskStayedBlocked": true,
+      "nativeBackend": "synthetic; real sampling timers",
+      "banterAdmissionEnabled": true,
+      "modeProbes": 29,
+      "modeOutagesIgnored": 6,
+      "modeBackend": "synthetic mode API; real worker admission",
+      "realQQLoginUsed": false,
+      "realModelCalls": 0,
+      "oldTasksRetried": false
+    },
+    "sourceUnchanged": true,
+    "existingContainersUnchanged": true
+  },
+  "candidateSourceDigests": {
+    "apps/api/src/agent-context-service.mjs": "161cc565cf997ae0df677e0afd36145b2bd3fbc55586fdc577c12e55e8ef427c",
+    "apps/api/src/agent-context-conversation.mjs": "8c6c63ac064f5dc292c6cd4d42128239283c65d1003a29b194982d599bdde37c",
+    "apps/api/src/agent-message-envelope.mjs": "6e98b69e5ce51bd153b4cd907a775b3cd34fed8224f01930e0edb51dfc072017",
+    "apps/api/src/agent-interaction-conversation.mjs": "247e19a6914128244e835ed46d81ca324cdb7bc31c05426f2c1a24135aad8b37",
+    "apps/api/src/platform-assistant.mjs": "94327c248145bbd6a2f0984137ee8dc8f1b574cc58a6c25dbf02fbf41c91e2e7",
+    "apps/api/src/agent-memory-readonly.mjs": "db5472d2da10382f0ad6490212d10d641a8ce77e094d08e5b730485babc544f4",
+    "apps/api/src/agent-memory-readonly-contracts.mjs": "8beb16d3656a134238a0445c48464bda17ba999b5e1fcb8b93c04fb859d2112b",
+    "apps/api/src/agent-memory-readonly-adapters.mjs": "c1ae2e375c94e1fd74868c044ce4abf271c5bc1202d1bddd1ebdad7e05b7396f",
+    "apps/api/src/agent-memory-readonly-transaction.mjs": "3c39c19c445eae91d7dedef207e51bbdbef5574a014f6bb2285f79af282dba5e",
+    "apps/api/src/agent-channel-message-contracts.mjs": "0e8fa45f20ec7118f2b44e5ecc0f3bd23076c2b07caac4d161a050b559a89914",
+    "apps/api/src/agent-channel-context-protocol.mjs": "672579e31d9acfcde27a2923e45eaee7bd471d15a8fcaff363d3a34c51960acd",
+    "apps/api/src/agent-channel-message-service.mjs": "14075a9fa9a0a922515677148efcf496365852caa94f9d386e96402fb0df0568",
+    "apps/api/src/agent-channel-message-routes.mjs": "e1ea6fadd59cebf1feb03198413bbdbf7deac1526b1b8be8a8487d7fa387c2ee",
+    "apps/qq-channel/src/message-context.mjs": "71045c3861445e6eb6941c57f4f5144b181389b21ca59a16194c0f5feb1b36a3",
+    "apps/qq-channel/src/repository.mjs": "f101b47e3a040f03025bfa91bdf2e8cf9f73413cca2256448928385cd0d20b96",
+    "apps/qq-channel/src/service.mjs": "4cefe743fe78c4b979e76f0762c09b6a35ceaf8c73b1bfcd4a8660afa95b2168",
+    "apps/qq-channel/src/agent-bridge.mjs": "fd52695db82278c7706bf5dd6a8f1263eaa281f7ba03e82f294e3a02e72762e9",
+    "apps/qq-channel/src/onebot.mjs": "e4ada4477fdbe28ad8882e574a31d3e61e1814cf15da34ef82c6e68b2d837f0a",
+    "apps/qq-channel/src/plugins/qq/runtime.mjs": "b619a5bb818b40fb4a2b0167cb7f4c39ed587c8331935b328b3db9a2a0452897",
+    "apps/qq-channel/src/control-store.mjs": "547f0fbf9f14b27080643a2d158dd52b4d54430b820588220cfe3a9c423a833f",
+    "apps/qq-channel/src/control-server.mjs": "f1a28576939500894e96e6c8f0c8afb86e0a04d365a54754be6025b8c3598346",
+    "apps/api/src/qq-admin-protocol.mjs": "2f6d26af1fca44cb86ec7d45ec95e5cc0ec399c23ce8131ac3efba4fbecf8d17",
+    "apps/api/src/agent-qq-admin-service.mjs": "fd3f3f6d4df6139616ebde0b74c2e7d599a52e2f6c67a77c97baf0a47d6e30b9",
+    "apps/api/migrations/0167_agent_memory_lifecycle.sql": "42fda220135e7672efd8c2bea0f9853174d6654ff193c288c5cd10cc8f099666",
+    "apps/api/src/agent-memory-management-contracts.mjs": "580a719e82818746cc33f34763d1d61e06ed083cf583acc47fe39819345a70b6",
+    "apps/api/src/agent-memory-management-service.mjs": "f69787a5717efff89d6cbdecf3e81ed21e421809d61943a04be51500d2228836",
+    "apps/api/src/agent-memory-command-execution.mjs": "aa47a474a8d5e803afe40d103f3143e6f9be42a3e6b0c95a013eb7c3b840c901",
+    "apps/api/src/agent-memory-management-routes.mjs": "861cad5650c580e59e4b96853850c174aa0c475b41fefec9bcb4a0b6dd4ea893",
+    "apps/api/src/agent-memory-governed-context.mjs": "a0b539ff259915ff2fe97d04e4fc1f2900d70149e35d2fe7a76687bbd2572f9a",
+    "apps/api/src/agent-memory-web-access.mjs": "1f062c51bc32557435a87e12c4248600bebaa12107ab57a0413ca85fc81ab194",
+    "apps/api/src/agent-unified-tool-invocation.mjs": "e2eff848b303cbd071c867be6d8a5199c1f925d5bc21ecb6be803a5d0a832624",
+    "apps/api/src/agent-unified-architecture.mjs": "49bb5fc86e4841ebc0c04b672ceee257d75f414c52ebb08e5318861e14113e19",
+    "packages/platform-api-client/src/agent-memory.mjs": "fff3f6a70a7612c5334c4d84d02ba41216719ce48d4fdab176996a3e5dda2fe1",
+    "packages/platform-api-client/src/index.mjs": "a48198cffc264d38111b2b668cd51d393d1ef7916e810d4a101700a1313f62a6",
+    "packages/platform-api-client/src/practice.mjs": "b2c844e1b8b8bf5260869dfe08d023e9a026f6bbc5c7e66aa2bca56c25a12c50",
+    "packages/platform-client/src/AgentMemoryManager.jsx": "42750981f4a66823fd23ef84d4aa867d4b584bb2195fc1acd1e2aa3469f68121",
+    "packages/platform-client/src/AgentMemoryManager.css": "2f3abf8a81bb81614d9ff6c544a938e24974132112b129523ff3a48b992f4037",
+    "packages/platform-client/src/PlatformAssistant.jsx": "948248e447cf2dd6d891442cd0abeb8457549abd4766b2fa477d4801eee0c8c2",
+    "packages/platform-client/src/AgentAdmin.jsx": "00946de76773504239424018e872b1b82cf1680fc04c9790c02e904d3ef98882",
+    "packages/platform-client/src/App.jsx": "4abfaf473c5c71eb4fa136809cba988cdbee00a3533d391571ea4cf1f148c275",
+    "apps/api/src/agent-memory-chat-control.mjs": "2db6b5c8600600f4cc2d63a2766f5ce3616090892126d992ad3dd720966f6242",
+    "apps/api/src/agent-interaction-config.mjs": "34b05432b488619acc4aed26df80feb81191a39505a09216cf6440ddcf65f631",
+    "apps/api/src/agent-interaction-bootstrap.mjs": "e883e2d499eeebd11dc87211c59a65584d5503b130ef891795698c3ec3c60e88",
+    "apps/api/src/agent-interaction-bootstrap-cli.mjs": "77ec387095b849743483d97216cc52a50f989e00b6f826dc5c5dbdeae38305ae",
+    "apps/api/src/agent-interaction-runtime.mjs": "a7775b4e30ebaca4fea1a9bfd5829600e6f37b0d5200e51485ad4d2b28c3027c",
+    "apps/api/src/agent-interaction-worker-cli.mjs": "3e42e9ad6ab8a22fd2d67e746d27ea1df81f384ee4cd01f05318798e41920165",
+    "apps/api/src/runtime.mjs": "e5da539a098c5d3049d9a27af8e09475c9f73ed9ecf5deb40952fe2d58821108",
+    "apps/api/src/app.mjs": "e59f218e168bd0c031a2cdab46966fc8217c710aa0631eae454cc1903abbf2e6",
+    "apps/api/src/agent-interaction-entry-authority.mjs": "eb455eeeaca904d46867bd5b2658cb4cf4bdb669b86251eca70e4d480b53caae",
+    "apps/api/src/agent-interaction-tool-contracts.mjs": "40ae1cbbdca785964184291edbbe5ba203b88d3390cfb1d84bf879896f42f918",
+    "apps/api/src/agent-runtime-repository.mjs": "f0e42c920f759a46aca7ae862689b2da6646575cd72ecaf4e87e612083587dbb",
+    "apps/api/src/agent-runtime-policy-service.mjs": "2ed564aca95910c92b90dde92ff63ea2cece805e492c4d8561df3154948ba904",
+    "apps/api/src/agent-interaction-service.mjs": "0979b75dba3bc0415206f98f5b6b0a0c13b2e1bb2ac0c7050c71de98fb999d62",
+    "apps/api/migrations/0168_agent_shared_conversations.sql": "da98c038695897e3c4bde6fde947cd6cc3c0fb6d6a6f917c2890300c6959b616",
+    "apps/api/src/agent-shared-session-contracts.mjs": "b34cbb1dda687e278bd53a4f112fb466ec006e1b9e8a2d3dc29d66451b58e03b",
+    "apps/api/src/agent-shared-session-service.mjs": "8be838ea3ed9c454d557a503e6a934bf9a8a893fda382a37235d49d532cf7383",
+    "apps/api/src/agent-shared-session-control.mjs": "9c3b335d218527e53c0f51c1478a75939d4d394f5841fe3d9e34cac5bd2568f1",
+    "apps/api/src/agent-shared-session-routes.mjs": "62705faf8accf6cd7a350f2da8039b18b643e0cfeede783b2c75f0fe0e99684d",
+    "apps/api/src/agent-conversation-summary.mjs": "899d5dd8908cb2240b52674c70c2b5d01260d9d1005b2e69985894a7359acce9",
+    "apps/api/src/agent-conversation-projection-service.mjs": "83aa239ebc721147d83d97ab62e070b66fa0535a9c696b2eae47df95cfd2246e",
+    "apps/api/src/agent-common-conversation-context.mjs": "0b0dcea105274aa7cc0145aea41e0e4a82fdd5a5835a9c0fd3ca79b277b775bd",
+    "apps/api/src/agent-interaction-repository.mjs": "da3e36c6e35b47f8c4e92b3132d450fa2d0272bda16fbeb820612af48663002e",
+    "packages/platform-api-client/src/agent-sessions.mjs": "b447efb19aeb58dc80f712d54b1754c479d211b13d5938a97e62db50d2eac9bf",
+    "packages/platform-client/src/AgentSessionManager.jsx": "a85c39b79344511f34c7638464d7ee8e55ebe13479251af128010db90caef7bc",
+    "packages/platform-client/src/AgentSessionManager.css": "372534b06ca7399072360eaebf28281ff024a1b15dc54c701d5d2cdc96940039",
+    "apps/api/src/agent-conversation-task-context.mjs": "1ebdfe3c2e4f557d40a75df5b5fe4deadbbaf8d37f090663614874813ab41c5e",
+    "apps/api/migrations/0169_agent_session_modes.sql": "77fee1a7ed5c0475a7a204737ed7c0738ca4b1dbe3b11d3414f6e1009ecbe5d7",
+    "apps/api/src/agent-presentation-context.mjs": "adaf5a62c63d5a16e3ba3cefb49c781c1a988b4378ca50d0fbad32c54206eea0",
+    "apps/api/src/agent-plugins/banter/contracts.mjs": "217ef95d7db88c49dadd4100b3d5996191b78eed586fc5bb5f4bcbaa7da0621f",
+    "apps/api/src/agent-plugins/banter/service.mjs": "6944feec20f99c62e036a136135dd701dad706b54049a6d527d47a0e6c298d6d",
+    "apps/api/src/agent-plugins/banter/index.mjs": "c0e9818594c3702189798a6eb2190d03f9b29627a493237dfe0627e07955be2a",
+    "apps/api/src/agent-plugin-catalog.mjs": "429b9db00ae4c0e5f0fb49c9a324912acb428b4525c0e22554c22c66b0dbd18d",
+    "apps/api/src/agent-plugin-config.mjs": "8cc1af59837508ccf8b405a8dab695f128f70fff93d8da45b9e94d35ea075803",
+    "apps/api/src/agent-plugin-host.mjs": "22023b6d40b467dce85c68f47bf81ea8e2dda8e0bedd4afc0c6d4674537635bb",
+    "apps/api/src/agent-plugin-admin.mjs": "6c8a7585d0ccd58bc46d926a75e2a8c6626313d17750437b6b7c27101de54c3e",
+    "packages/platform-client/src/AgentPluginAdmin.jsx": "c40aaa459fecd472e40d570715849d9a775af9cd5acb8cb05e5b1e16d7bb02a8"
+  },
+  "evidenceFiles": [
+    {
+      "localPath": "E:\\CodexData\\build\\Right\\agent-server-preflight\\20261202\\d5-final-full-r1\\acceptance.json",
+      "sha256": "13eff6ce62659c6bfd60ceab3367e97e89311600fb3273dd6cad7a933a44f2d3"
+    },
+    {
+      "localPath": "E:\\CodexData\\build\\Right\\agent-server-preflight\\20261202\\d5-full-app-management-r1\\acceptance.json",
+      "sha256": "cb84185d8d9726814e1152fd669b585467e1399f201fe88818f5e9dfe3aac358"
+    },
+    {
+      "localPath": "E:\\CodexData\\build\\Right\\agent-server-preflight\\20261202\\d5-full-app-management-r1\\ledger-audit.json",
+      "sha256": "271924c0b072f6295b4113c4334f1da2540b423688c2540b98e5ccc64cf22a23"
+    },
+    {
+      "localPath": "E:\\CodexData\\build\\Right\\agent-server-preflight\\20261202\\d5-enabled-soak-15min-r2\\acceptance.json",
+      "sha256": "baf34a6f43b680e912b36f9fb371c68f0749b7a01187c5709d369232d9bb088c"
+    },
+    {
+      "localPath": "E:\\CodexData\\build\\Right\\agent-server-preflight\\20261202\\d5-channel-pipeline-r2\\tests.tap",
+      "sha256": "ced8a18785b1de6473dc389addbeeb9e90c975d6ee30ce6ed024619bb348bdf2"
+    },
+    {
+      "localPath": "E:\\CodexData\\build\\Right\\agent-server-preflight\\20261202\\d5-real-qq-lab-r3\\audit-1796197093486.json",
+      "sha256": "fca154fa51134edc530a072930113494eae1eec7bb87f498e90387457fa2024d"
+    },
+    {
+      "localPath": "E:/CodexData/build/Right/agent-server-preflight/20261202/d5-real-qq-lab-r3/audit-1796191733812.json",
+      "sha256": "039f9b8dc8640870843952183fd695f20832f9883618bca28105feade9b976d3"
+    },
+    {
+      "localPath": "E:\\CodexData\\build\\Right\\agent-server-preflight\\20261202\\d5-real-qq-lab-r3\\stop-readonly-1796197206106.json",
+      "sha256": "2e5da51c06f76ca82d99c1ac4b813d640c5e8d74b7196ac2362ed5c9f13bb811"
+    },
+    {
+      "localPath": "E:\\CodexData\\build\\Right\\agent-server-preflight\\20261202\\d5-real-qq-lab-r3\\provider-cap-readonly-1796197202605.json",
+      "sha256": "29a5832f2c6d426f953eb34d5ab67e8840b2cf74e5523e15c9ed9520a33601a5"
+    },
+    {
+      "localPath": "E:\\CodexData\\build\\Right\\agent-server-preflight\\20261202\\d5-real-qq-lab-r3\\fixed-image-recovery-1796191829184.json",
+      "sha256": "b7d99a924c7b8506334323ae393e6f689d5082fefa2877d9e77921308714b873"
+    },
+    {
+      "localPath": "E:/CodexData/build/Right/agent-server-preflight/20261202/d5-real-login-observation-15min-r1/acceptance.json",
+      "sha256": "e09c8fe9c47072cce747af40e4222ebcaa66896306661d1359b27dc1895f26f6"
+    },
+    {
+      "localPath": "E:/CodexData/build/Right/agent-server-preflight/20261202/d5-format-fix-full-r1/acceptance.json",
+      "sha256": "140d21d41fe52a10692fbbfc5e2edc95c8175b78bdd94e9b7e7d66da69e36993"
+    },
+    {
+      "localPath": "E:/CodexData/build/Right/agent-server-preflight/20261202/d5-full-app-management-r1/acceptance.json",
+      "sha256": "cb84185d8d9726814e1152fd669b585467e1399f201fe88818f5e9dfe3aac358"
+    },
+    {
+      "localPath": "E:/CodexData/build/Right/agent-server-preflight/20261202/d5-enabled-soak-15min-r2/acceptance.json",
+      "sha256": "baf34a6f43b680e912b36f9fb371c68f0749b7a01187c5709d369232d9bb088c"
+    },
+    {
+      "localPath": "E:/CodexData/build/Right/agent-server-preflight/20261202/d5-format-candidate-r1/acceptance.json",
+      "sha256": "f38b321786fa7c1556cbc7eb70173684b2c62c8d8eb0078b1faaad230d01adae"
+    }
+  ],
+  "realAcceptance": {
+    "nativeLogin": true,
+    "providerCalls": 8,
+    "additionalWindowAuthorized": true,
+    "previousWindowPreserved": true,
+    "nativeLoginCheckedAt": "2026-12-02T05:20:08.293Z",
+    "nativeAccountAndGroupMatched": true,
+    "additionalWindowLimit": 8,
+    "failedAttemptsCount": true,
+    "authorizationAt": "2026-12-02T05:19:35.644Z",
+    "authorizationExpiresAt": "2026-12-02T08:31:54.310Z",
+    "pending": [],
+    "participantScope": "single-existing-member-9022",
+    "whitelistModified": false,
+    "crossMemberRealTest": "not-covered; second existing participant unavailable",
+    "unmentionedRealResponse": {
+      "passed": true,
+      "interactionId": "bff57023-971a-5cfb-8d95-d7bb73f5fbff",
+      "sourceVersion": "qq-message-source-v3",
+      "mentions": [],
+      "workflowVersion": 5,
+      "replySha256": "0c6f36bdae4277e6bee4887a123d53c37ca43fef5062b396bdb1330fc02fb77b",
+      "deliveredNativeId": "527419906"
+    },
+    "duplicateNativeEvent": {
+      "passed": true,
+      "additionalCalls": 0,
+      "additionalInteractions": 0,
+      "evidence": "E:\\CodexData\\build\\Right\\agent-server-preflight\\20261202\\d5-real-qq-lab-r3\\duplicate-test-1796189100020.json"
+    },
+    "exactShortAnswer": {
+      "initialAttemptPassed": false,
+      "localFixApplied": true,
+      "regressionPassed": 269,
+      "realRetestPassed": true,
+      "interactionId": "cfdc49a5-16e9-5923-88dd-facbf22ba8e1",
+      "sourceVersion": "qq-message-source-v3",
+      "mentions": [],
+      "replySha256": "d951157dbbfe895ac299b439d71b77bc22bab62410008172aaa209da108c27c2",
+      "deliveredNativeId": "644191059"
+    },
+    "previousPrivateConfigurationDigestsUnchanged": true,
+    "sameMemberNativeQuote": {
+      "passed": true,
+      "withMention": true,
+      "withoutMention": false,
+      "interactionId": "2050c593-92a8-5e8d-8f7a-2c089e1cbbaf",
+      "sourceInteractionId": "bff57023-971a-5cfb-8d95-d7bb73f5fbff",
+      "nativeQuotedMessageId": "527419906",
+      "sourceValueSha256": "1c08bab63059c58221b8b421d9842b9aec08856b5f49ac9526ade0e5d2279d17",
+      "exactReplyMatched": true
+    },
+    "transportRecovery": {
+      "passed": true,
+      "elapsedMilliseconds": 5231,
+      "newMessageConfirmed": true,
+      "interactionId": "6f3952cd-1ca5-5148-8919-5f44cbc11207",
+      "sourceVersion": "qq-message-source-v3",
+      "mentions": [],
+      "exactReplyMatched": true,
+      "nativeLoginRetained": true,
+      "servicesRestarted": false
+    },
+    "ownedTestProcessReplacement": {
+      "allDatabaseRowsUnchanged": true,
+      "protectedContainersUnchanged": true,
+      "originalServicesRestarted": false,
+      "nativeAndDatabaseRestarted": false,
+      "providerAttemptsRetained": 3,
+      "evidence": "E:/CodexData/build/Right/agent-server-preflight/20261202/d5-format-candidate-r1/acceptance.json"
+    },
+    "closedTopicQuoteRejection": {
+      "observed": true,
+      "interactionId": "09622908-cf44-51d6-8b82-414550362f8b",
+      "sourceInteractionId": "cfdc49a5-16e9-5923-88dd-facbf22ba8e1",
+      "sourceSessionState": "closed",
+      "requestSessionId": "a31c4a70-9d10-44b7-af70-bb9b2a808345",
+      "errorCode": "AGENT_SESSION_QUOTE_UNAVAILABLE",
+      "providerAttemptsUnchanged": 4,
+      "notRetried": true,
+      "whitelistChanged": false,
+      "evidence": "E:/CodexData/build/Right/agent-server-preflight/20261202/d5-real-qq-lab-r3/audit-1796190656817.json"
+    },
+    "secondPostFixExactReply": {
+      "passed": true,
+      "interactionId": "f30046b7-7111-58da-8f39-ade9c09b5873",
+      "sourceVersion": "qq-message-source-v3",
+      "mentions": [],
+      "replySha256": "727fde0b8aa18d72ee8b0a015cc719d6f75b2eb768857e506fc7c5a9e529d8c6"
+    },
+    "quoteRateLimitIncident": {
+      "nativeReceived": true,
+      "nativeMessageId": "326558995",
+      "nativeQuoteSourceId": "807587517",
+      "parseCandidateValid": true,
+      "actualMentions": [
+        "3922489710"
+      ],
+      "userRecent": 3,
+      "userMinuteLimit": 3,
+      "admitted": false,
+      "additionalProviderCalls": 0,
+      "limitsChanged": false,
+      "notRetried": true,
+      "evidence": "E:\\CodexData\\build\\Right\\agent-server-preflight\\20261202\\d5-real-qq-lab-r3\\quote-admission-diagnosis-1796191045995.json"
+    },
+    "unmentionedNativeQuote": {
+      "passed": false,
+      "status": "not-covered; actual native quote retained bot mention and was rate-limited"
+    },
+    "postFixSameSessionQuote": {
+      "passed": true,
+      "interactionId": "dac52c25-93df-573f-87cb-aace1b36b120",
+      "sourceInteractionId": "c73ba029-d213-56f8-8e36-32e476f7330a",
+      "sessionId": "c58c6b84-caca-4ac4-91b3-91fb0713b61a",
+      "nativeQuoteId": "1145241703",
+      "sourceValueSha256": "1c613519b1bd7de2c40e2083a221dc04968badbd19c3a41646c281878f901a26",
+      "withMention": true,
+      "exactReplyMatched": true,
+      "sourceWasUnmentioned": true,
+      "sourceVersion": "qq-message-source-v3"
+    },
+    "windowRenewals": [
+      {
+        "at": "2026-12-02T07:31:54.309Z",
+        "previousExpiresAt": "2026-12-02T07:19:35.645Z",
+        "expiresAt": "2026-12-02T08:31:54.310Z",
+        "remainingCalls": 1,
+        "totalCapUnchanged": 8,
+        "basis": "existing explicit authorization; no additional calls granted"
+      }
+    ],
+    "remainingCalls": 0,
+    "finalNaturalReply": {
+      "passed": true,
+      "elapsedMilliseconds": 5252,
+      "nativeLoginRetained": true,
+      "newNaturalResponseDelivered": true,
+      "interactionId": "e0898e92-3dd0-5bd4-8ad4-23b799d19cd8",
+      "replySha256": "85a1bc9724e0c251b30212215748436852142ff2623a9b9d07539e3963f7c825",
+      "replyBytes": 129
+    },
+    "unmentionedStop": {
+      "passed": true,
+      "interactionId": "0608b5f9-d8ad-5afb-85fc-9cf9c5837ddc",
+      "modeClosed": true,
+      "receiptDelivered": true
+    },
+    "postStop": {
+      "nativeReceived": true,
+      "noMention": true,
+      "readOnlyAdmissionAllowed": false,
+      "noQQTaskPersisted": true,
+      "noApiTaskPersisted": true
+    },
+    "callCapBoundary": {
+      "passed": true,
+      "realProviderRequests": 0,
+      "ledgerUnchangedAt8": true,
+      "evidence": "E:\\CodexData\\build\\Right\\agent-server-preflight\\20261202\\d5-real-qq-lab-r3\\provider-cap-readonly-1796197202605.json"
+    }
+  },
+  "notCovered": [
+    "real D5 multi-member interaction and cross-member native quote; member 9347 unavailable",
+    "real native quote with an empty mention list; actual real quote events contained a bot mention, synthetic path tested",
+    "24-hour native endurance",
+    "native kick, host failure or a database outage",
+    "production mixed versions, rollout and migration",
+    "external login provider flow",
+    "ordinary model response after stop in this revision; compatibility covered by local regressions"
+  ],
+  "firstSoak": {
+    "functionalProofPassed": true,
+    "wrapperPassed": false,
+    "reason": "Docker mount array order was unstable; sorted comparison and full repeat passed",
+    "evidence": "E:\\CodexData\\build\\Right\\agent-server-preflight\\20261202\\d5-enabled-soak-15min-r1\\acceptance.json"
+  },
+  "paperEnabled": false,
+  "onlineTouched": false,
+  "existingServicesRestarted": false,
+  "oldTasksRetried": false,
+  "committed": false,
+  "pushed": false,
+  "automatedAcceptanceRevisions": [
+    {
+      "at": "2026-12-02T05:33:39.038Z",
+      "passedTests": 269,
+      "evidence": "E:/CodexData/build/Right/agent-server-preflight/20261202/d5-format-fix-full-r1/acceptance.json",
+      "reason": "explicit current-turn output format takes precedence over default presentation style"
+    }
+  ],
+  "soakApplicability": {
+    "transportSoakCompletedBeforePresentationInstructionFix": true,
+    "qqSourceTreeChanged": false,
+    "nativeRecoverySourceChanged": false,
+    "presentationOnlyFixFullyRegressed": true
+  },
+  "realNativeObservation": {
+    "status": "accepted",
+    "elapsedMilliseconds": 900236,
+    "samples": 91,
+    "healthySamples": 91,
+    "distinctVerifiedSnapshots": 91,
+    "sourceUnchanged": true,
+    "containersUnchanged": true,
+    "extraProviderCallsRequested": 0,
+    "nativeManagementAuthenticationRequested": false,
+    "evidence": "E:/CodexData/build/Right/agent-server-preflight/20261202/d5-real-login-observation-15min-r1/acceptance.json"
+  },
+  "updatedAt": "2026-12-02T06:32:22.546Z",
+  "completedAt": "2026-12-02T07:46:17.913Z",
+  "finalRealAcceptanceRecord": "docs/releases/agent-banter-real-acceptance-20261202.json"
+}

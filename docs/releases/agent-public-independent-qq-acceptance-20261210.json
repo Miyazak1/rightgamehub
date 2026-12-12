@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "agent-public-independent-qq-acceptance-v1",
+  "date": "2026-12-10",
+  "result": "PUBLIC_INDEPENDENT_QQ_FULL_HOST_FLOW_AND_QUALIFIED_LEGACY_PACKAGE_LOCAL_ACCEPTED",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "implementationAndVerificationLfSha256": {
+    "scripts/agent-public-independent-qq.mjs": "59a6f6960f7acd2726e43ea09f11a4da8c75aaf3c84ea3d85452dea2961d3c6e",
+    "scripts/agent-public-independent-retained-tooling.mjs": "eb5cc5a984095a052366314679fd4cea8653d7d3d48770b8cb4e6c92bc6145bc",
+    "tests/platform/agent-public-independent-qq.test.mjs": "e8cd48e4f3ce3f4c667eb7d66638963d56401adb6c50d2864e06fd84921cf5a6",
+    "tests/platform/fixtures/public-independent-qq-driver.cjs": "a63e3a516fd1c3b7370a4057b7eca651f7a5728ccd8f5cbd034d4e0a3d822324",
+    "deploy/qq/public-independent-plugin/mooyu-qq-guardian.service.in": "90099089dff5db1f895bdf892ad8144918b9071df69ee7c1b9d8d5c33a67c8c4",
+    "deploy/qq/public-independent-plugin/mooyu-qq-guardian.timer.in": "74083b931fbd676c0fcc32db3ab5c8c1f24ae1575be2832e6e5f4704875d338c",
+    "scripts/package-qq-independent-release.mjs": "9c2f053a20cdf694a78504b9d7824de05c65a8cf3d28f9c257a232c012cd57e0",
+    "scripts/verify-agent-main-nonpaper-candidate.mjs": "d8dd4eaf3388a259289d545f7e5452753ed3bb9838c1b9d0da7bf24d36364bb6",
+    "scripts/agent-public-selected-revisions.mjs": "6f16f442af658ec598572f7270b8e724511fccb2477daa907a4090e47f105145",
+    "tests/platform/agent-public-selected-revisions.test.mjs": "e677a5abbcb65abb62fd3c54bbc92f8e33f63b60fed8ce83093a363ca8eda003"
+  },
+  "sourceReview": {
+    "path": "E:/CodexData/temp/agent-public-independent-delivery-review-20261210.json",
+    "sha256": "35560ed50f31fb79c1298aaca1f6b20859b0469c4ce1440e52c7de9b6394555c"
+  },
+  "hostFixture": {
+    "path": "E:/CodexData/temp/agent-public-independent-qq-fixture-20261210-t4.json",
+    "sha256": "96dec910bed696faf54c8e836715b736ca78c4a507d6251d62982965d2419df7"
+  },
+  "linux": {
+    "tests": 9,
+    "pass": 9,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "sourceClosure": 23,
+  "bundleEntries": 24,
+  "originalFourIndependentCasesRetained": true,
+  "completeFlowAndRootScanAndGeneratedRecordRollbackActuallyExecuted": true,
+  "readonlySharedReaderAndCallerScopedLifecyclePreserved": true,
+  "originalThreeRolesGuardianLeaseAndRecoveryCapsPreserved": true,
+  "unknownLeaseAndThreeOldRecordsLoginHistoryAndProtectedServicesPreserved": true,
+  "backupFailureStopsAndBothExplicitRollbackPathsVerified": true,
+  "onlyDeliveredConfirmedExpectedReplyPassesAcceptance": true,
+  "changedOwnedUnitRejectedAndRepeatedRollbackNoops": true,
+  "hostDockerSystemdBuildAndDatabaseDumpRepliesSynthetic": true,
+  "actualSyntheticLoginTarFullyDecoded": true,
+  "longWaitsShortenedAndRecorded": true,
+  "retainedView": {
+    "path": "E:/CodexData/build/Right/agent-server-preflight/20261210-public-independent-retained-tooling-t2/build-proof-final.json",
+    "sha256": "4e0652baa6473d096ef967b7d2af50e1dda5ba7edbf3f81c8fa8dce58361386e"
+  },
+  "qualifiedHistoricalPackageProof": {
+    "path": "E:/CodexData/build/Right/agent-server-preflight/20261210-public-independent-retained-tooling-t2/package-result.json",
+    "sha256": "025ab1b0390a1a9b74e74144a94fd11c2148fe4c5755dc8da63b0472635c172e"
+  },
+  "qualifiedHistoricalArchive": {
+    "path": "E:\\CodexData\\build\\Right\\agent-server-preflight\\20261210-public-independent-retained-tooling-t2\\qq-independent-plugin-20261124-r1.tar.gz",
+    "sha256": "32158115abe542df606033f599e29ec983e4fc67137d82e5e2f9c9cf2c409227"
+  },
+  "archiveBytes": 485159898,
+  "actualCachedImageConfigurationLayerAndSourceChecks": 3,
+  "actualOriginalWorkerSourceReferenceImage": "sha256:59aa36815825b97d4acddc02b1dd29cb6d6fb3779aac8a5357cf9c626972ba63",
+  "serverWorkerBaseImage": "sha256:7c617838dc3b53987886cf132344dc39b6ac4c69280486ab2107e67cd476797b",
+  "serverWorkerBaseReverified": false,
+  "serverFixedBaseAndOriginalSourceGuardsRemainAtPreflight": true,
+  "retainedApplicationEvidenceNotCurrentCandidateAcceptance": true,
+  "noCurrentApplicationImageRebuiltOrReexported": true,
+  "originalTextControlTemplates": [
+    {
+      "source": "deploy/qq/independent-plugin/mooyu-qq-guardian.service.in",
+      "sourceBlob": "7c2eff807487714f1f6550a98c5c3ff5e424fa33",
+      "path": "deploy/qq/public-independent-plugin/mooyu-qq-guardian.service.in",
+      "bytes": 584,
+      "sha256": "90099089dff5db1f895bdf892ad8144918b9071df69ee7c1b9d8d5c33a67c8c4",
+      "exactOriginalText": true,
+      "templateNotInstalled": true
+    },
+    {
+      "source": "deploy/qq/independent-plugin/mooyu-qq-guardian.timer.in",
+      "sourceBlob": "527ccab32cdb32bd86327f8c34287f7642a234ae",
+      "path": "deploy/qq/public-independent-plugin/mooyu-qq-guardian.timer.in",
+      "bytes": 178,
+      "sha256": "74083b931fbd676c0fcc32db3ab5c8c1f24ae1575be2832e6e5f4704875d338c",
+      "exactOriginalText": true,
+      "templateNotInstalled": true
+    }
+  ],
+  "templateProvenance": {
+    "path": "E:/CodexData/temp/agent-public-independent-template-provenance-20261210.json",
+    "sha256": "9ca8a518bfd03d5ecf1b31e7d67682a9767b3155b5f11febe82d3646b9b0dac1"
+  },
+  "originalHeldPathsAndSplitDecisionsUnchanged": true,
+  "all24ModuleBytesManifestChecksumsAndOciDigestChainsReadBack": true,
+  "ociExportImages": 4,
+  "negativeProofCases": [
+    {
+      "mode": "missing-host",
+      "code": "CURRENT_PUBLIC_INDEPENDENT_HOST_PROOF_REQUIRED",
+      "acceptedOutputNotCreated": true
+    },
+    {
+      "mode": "changed-host",
+      "code": "CURRENT_PUBLIC_INDEPENDENT_HOST_SOURCE_CHANGED",
+      "acceptedOutputNotCreated": true
+    },
+    {
+      "mode": "missing-closure",
+      "code": "EXACT_RETAINED_INDEPENDENT_TOOLS_PROOF_REQUIRED",
+      "acceptedOutputNotCreated": true
+    },
+    {
+      "mode": "historical-as-current",
+      "code": "WORKER_SOURCE_CHANGED_AFTER_TEST",
+      "acceptedOutputNotCreated": true
+    },
+    {
+      "mode": "wrong-image",
+      "code": "EXACT_SUCCESSFUL_ACCEPTANCE_REQUIRED",
+      "acceptedOutputNotCreated": true
+    },
+    {
+      "mode": "helper-changed-host",
+      "code": "CURRENT_PUBLIC_INDEPENDENT_HOST_SOURCE_CHANGED",
+      "hostCalls": 0,
+      "acceptedOutputNotCreated": true
+    }
+  ],
+  "partialFailedPackageRetainedWithoutDeletion": true,
+  "verifierFollowup": {
+    "path": "scripts/verify-agent-main-nonpaper-candidate.mjs",
+    "previousLfSha256": "be70edbeebce3677c86438b0f343fd29943587cacbcdc8bf90864ccce3634d13",
+    "lfSha256": "d8dd4eaf3388a259289d545f7e5452753ed3bb9838c1b9d0da7bf24d36364bb6",
+    "onlySevenExactReviewPathsAdded": true,
+    "logicRelaxed": false
+  },
+  "realQQModelsNativeLoginActualSystemdAndLongStabilityNotProven": true,
+  "currentApplicationAndWebSourcesChanged": false,
+  "onlineTouched": false,
+  "existingServicesChanged": false,
+  "oldTasksRetried": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

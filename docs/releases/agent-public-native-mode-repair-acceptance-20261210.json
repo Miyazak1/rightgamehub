@@ -1,0 +1,139 @@
+{
+  "schemaVersion": "agent-public-native-mode-repair-acceptance-v1",
+  "date": "2026-12-10",
+  "result": "PUBLIC_NATIVE_MODE_REPAIR_AND_SHARED_CLOSED_CONTROLS_LOCAL_ACCEPTED",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "implementationAndVerificationLfSha256": {
+    "scripts/agent-public-native-mode-repair.mjs": "32241458cc16f9318cf11b41c6d0fdbfd9ecf60b50c947848330819f5d5b7afd",
+    "scripts/agent-public-observation-closed-controls.mjs": "069b18c816fe3ac13f5e3f7e189014fdc59070a4e021e63968dc1a6ec471df8e",
+    "scripts/agent-public-login-archive.mjs": "c58362a4906156e9619ca4a11ff520ed472ccced4d9e7720483baf2294e2c7fb",
+    "scripts/agent-public-gateway-mode-executor.mjs": "11b8a741d6bab195da98c056319136dce63feb905cbc6cdc0118d0931be2942f",
+    "tests/platform/agent-public-native-mode-repair.test.mjs": "8ef11772160bce09df6ea74bc8088b2abaf30f8c96fe58f105658a9181e142c2",
+    "tests/platform/fixtures/native-mode-repair-driver.cjs": "39944e21fd61072517a6a529183247795c3bc3594d95ad49bc9b701e575a4469",
+    "scripts/agent-public-worker-observation.mjs": "40e1e7d9ef39d1347a20c096bdeb514c8bd416c084c0bda07f967587666b6b80",
+    "scripts/build-napcat-mode-repair-command.mjs": "6ffba9534f5817dcde3d6a06da276807185e87c8965bc13c24505583dc2505b2",
+    "scripts/verify-agent-main-nonpaper-candidate.mjs": "fcfb51af7db797507dd9315bd7bede156a076b6b841883209eb651fca8251202",
+    "scripts/agent-public-selected-revisions.mjs": "886ef8c8887dd00e835955e0c6b7c83b517542e9036cd49f8460dd68f4a987f9",
+    "tests/platform/agent-public-selected-revisions.test.mjs": "148b27f4a195c6486f3626af3985a4ecc6e0f800e2d64a624e90edcae6b055ea"
+  },
+  "sourceReview": {
+    "path": "E:/CodexData/temp/agent-public-native-mode-source-and-builder-v3-20261210.json",
+    "sha256": "e00847be07ceb987deb269b66912ee7a8ffabb278613b733e31868dcc4cae3b6"
+  },
+  "nativeFlow": {
+    "path": "E:/CodexData/temp/agent-public-native-mode-repair-fixture-20261210-t5.json",
+    "sha256": "5b43e318f3ae707476fc8d113f8c1f37bc6ec8800a0416239877156139d5a327"
+  },
+  "workerFlow": {
+    "path": "E:/CodexData/temp/agent-public-worker-observation-fixture-20261210-t3.json",
+    "sha256": "e6fd9982ab32a822bcee2b666368b0b0f12027a9f0b3722d6f9280c8cf204272"
+  },
+  "workerPackageMechanics": {
+    "path": "E:/CodexData/temp/agent-public-worker-shared-controls-and-package-20261210.json",
+    "sha256": "b3abe931c6317426a35b20a10a52fa302e238ff6f2f9a31cd7620e9352b1f892"
+  },
+  "nativeLinux": {
+    "tests": 5,
+    "pass": 5,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "nativeWindows": {
+    "tests": 5,
+    "pass": 4,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 1
+  },
+  "workerLinux": {
+    "tests": 6,
+    "pass": 6,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "workerWindows": {
+    "tests": 6,
+    "pass": 5,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 1
+  },
+  "nativeToolClosure": 17,
+  "workerToolClosure": 19,
+  "fixedOriginalOperationBodyPreservedExceptExplicitReviewedChanges": true,
+  "dynamicPrivateCoreLoadRemoved": true,
+  "sharedReaderHasNoWriteMethods": true,
+  "writeCapabilitySeparateAndGatewayOnly": true,
+  "exactModeOverlayNoBuildNoPullNoDepsRequired": true,
+  "sharedClosedParserDeclarationsMovedExactly": true,
+  "closedIdentityDataUnchanged": true,
+  "archiveCopyAndHashCapabilitiesExplicit": true,
+  "tarHeadersAndFullSyntheticLoginContentsActuallyRead": true,
+  "generatedEmbeddedBodyActuallyExecutedInIsolatedFixture": true,
+  "generatedEmbeddedBody": {
+    "path": "E:/CodexData/build/Right/agent-server-preflight/20261210-public-native-mode-builder-fixture-t3/embedded-body.mjs",
+    "sha256": "5f9dc9188093e8ae238da82841ccbf397c75a1b93b44efc9fafacd8463372e83"
+  },
+  "originalOuterRuntimeHashAndSpaceGuardsPreservedButNotExecuted": true,
+  "activeWorkAndDotenvConflictStopBeforeBackupOrLifecycle": true,
+  "corruptColdArchiveStopsForManualReview": true,
+  "partialFailureEvidenceRetained": true,
+  "originalLocksLoginVolumeAndOtherContainersRetainedInFixtures": true,
+  "allDockerRepliesSynthetic": true,
+  "realNativeQQLoginOrRecoveryNotTested": true,
+  "realDatabaseRestoreNotTestedByTheseFixtures": true,
+  "realLongTermStabilityNotClaimed": true,
+  "commandBuilderAndWorkerPackageProofInputsSyntheticOnly": true,
+  "fixtureArtifactsNotDeployable": true,
+  "verifierFollowup": {
+    "path": "scripts/verify-agent-main-nonpaper-candidate.mjs",
+    "previousLfSha256": "c7b007c18995e44dc61895e449b42dece01841652df47b10140ceafd591c7e73",
+    "lfSha256": "0af392659c3d1820b82894b627e460702893e39de99fc0c8b8db50226ee7eed6",
+    "onlySevenExactReviewPathsAdded": true,
+    "logicRelaxed": false
+  },
+  "originalWholeUnitSuitePredatesThisFollowup": true,
+  "onlineTouched": false,
+  "existingServicesChanged": false,
+  "modelsInvoked": false,
+  "oldTasksRetried": false,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "previousScopedNativeProofs": [
+    {
+      "sourceReview": {
+        "path": "E:/CodexData/temp/agent-public-native-mode-source-and-builder-20261210.json",
+        "sha256": "9db4be337e5cd94d39d052e4e841614db8378e5bd8126fa8dd0e0f2c196fd99d"
+      },
+      "nativeFlow": {
+        "path": "E:/CodexData/temp/agent-public-native-mode-repair-fixture-20261210-t3.json",
+        "sha256": "ad01a24c76760a9ed6b3cff1628fd39160150c8c46c1da81ee3381b5ffc7eb0a"
+      },
+      "qualification": "Passed before the rollback self-path correction; does not cover direct public source entry."
+    },
+    {
+      "sourceReview": {
+        "path": "E:/CodexData/temp/agent-public-native-mode-source-and-builder-v2-20261210.json",
+        "sha256": "85ba1191636e9c6977aeeb90d9f9ff6312c22094d2ff3ab00c9f727a268edbb1"
+      },
+      "nativeFlow": {
+        "path": "E:/CodexData/temp/agent-public-native-mode-repair-fixture-20261210-t4.json",
+        "sha256": "51302f0a8df64aa051eb2412638158abe666938c54cb5ed021a26282b286e845"
+      },
+      "qualification": "Before sharing the unchanged gateway argument-validation body across fixed mode/owner wrappers."
+    }
+  ],
+  "rollbackSelfPathCorrection": {
+    "reason": "Full indexed operational audit detected a real retained legacy filename in the generated rollback command. Bind the exact executing module URL with fileURLToPath so direct public source and old-name bundle aliases both produce valid rollback paths.",
+    "sourceAndAliasedEntryBothRun": true,
+    "actualDirectSourceApplyAndRollback": true,
+    "actualGeneratedBodyApplyAndAliasedRollback": true,
+    "legacyRootNotWaived": true
+  },
+  "sharedExecutorFollowup": {
+    "path": "docs/releases/agent-public-websocket-operator-acceptance-20261210.json",
+    "sha256": "43bea6e3576280a65b2fef464124ea713cc0f1ceda4efcd40fdfa285c13dcc90"
+  }
+}

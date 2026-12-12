@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "agent-public-worker-observation-acceptance-v1",
+  "date": "2026-12-10",
+  "result": "PUBLIC_WORKER_OBSERVATION_AND_SHARED_COMPOSE_READER_LOCAL_ACCEPTED",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "implementationAndVerificationLfSha256": {
+    "scripts/agent-public-compose-model-reader.mjs": "1b411f529de9056204da96cb80c52bd152189815cfcddefa2030f773c944d89d",
+    "scripts/agent-public-worker-observation.mjs": "f8b58f81e2e82cd0dfbd08f2d8c37e327132b494d666b9f1fbee47f2cf34abb4",
+    "docs/releases/agent-public-observation-protected-identities-20261210.json": "fb063029d820925626a33a731ab3fa249c3a7723d6b8c2f6c880aad7eba1316e",
+    "tests/platform/agent-public-worker-observation.test.mjs": "5e183424d7b5e63bce4237954d790a9c00a097badf75874fe126f52394b1e055",
+    "tests/platform/fixtures/worker-observation-driver.cjs": "6001bf62b753ce6f5016b567ca0805fab2ff908d716259ecc669afec851e446c",
+    "scripts/agent-public-native-mode-reader.mjs": "1b36cd03a1e4292ad9690cdb81b986bd37faf0c54b97e3080a594bb4d3a22b38",
+    "scripts/agent-public-readonly-command.mjs": "399b9d047e227d1db76ae5a08fcfd3d3ead2b79a62bd5849ab6ccaffbee0e313",
+    "scripts/package-qq-observation-release.mjs": "499d52fbe2d1fe44eb69b3c990c6858d5994602ef7bbf9e88ece4be01adfea39",
+    "scripts/verify-agent-main-nonpaper-candidate.mjs": "c7b007c18995e44dc61895e449b42dece01841652df47b10140ceafd591c7e73",
+    "scripts/agent-public-selected-revisions.mjs": "613eef3a2c17ee5532cd5d2487fbe79f08f6c7b58974d02a170bdafb45e5d9d4",
+    "tests/platform/agent-public-selected-revisions.test.mjs": "aecb60262e58ca37839e3ee5b0198cdff2cf99fadffe54a4e85593781b28a93c"
+  },
+  "sourceReview": {
+    "path": "E:/CodexData/temp/agent-public-worker-projection-and-package-20261210.json",
+    "sha256": "a3a536692d1c11d44bc303a7a480cf2cc7ba85218d6bb04186ceae8b04f12f9a"
+  },
+  "workerFlow": {
+    "path": "E:/CodexData/temp/agent-public-worker-observation-fixture-20261210-t2.json",
+    "sha256": "561ff225629fb3cc2389ce18cef0a4b93b3e9f395349cc87d6c105f09e650a18"
+  },
+  "realCompose": {
+    "path": "E:/CodexData/build/Right/agent-server-preflight/20261128/public-compose-model-20261210-t2/acceptance.json",
+    "sha256": "d834d6fced9eb24fa834a9a1a3e12f03306bb351ebd6d80086ec49671c148e0b"
+  },
+  "nativeAndDomain": {
+    "path": "E:/CodexData/temp/agent-public-domain-native-fixtures-20261210-t4.json",
+    "sha256": "e97108d19f6d14e1b1c6630cf9249c0b9aead78d4b43ed5ddb77b6b0d4262dbf"
+  },
+  "qqReadonly": {
+    "path": "E:/CodexData/temp/agent-public-current-ws-readonly-20261210-t3.json",
+    "sha256": "5f62e755c40590f6fb41cd53fbc7b0925a506bd963bed5a0a70870c43ed09bd2"
+  },
+  "fixedViewClosure": {
+    "path": "E:/CodexData/temp/agent-public-readonly-source-closure-20261210-r3.json",
+    "sha256": "7247828b5f12503cef0299533fb9c2c56d053db000da1cea43c11e4b089e5a66"
+  },
+  "workerFlowLinux": {
+    "tests": 6,
+    "pass": 6,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "workerFlowWindows": {
+    "tests": 6,
+    "pass": 5,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 1
+  },
+  "nativeAndDomainLinux": {
+    "tests": 13,
+    "pass": 13,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "qqReadonlyLinux": {
+    "tests": 9,
+    "pass": 9,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "workerStaticClosure": 18,
+  "nativeSourceClosure": 17,
+  "qqSourceClosure": 6,
+  "workerProjectionPreservesFullOperationBodyExceptExplicitReviewedChanges": true,
+  "closedWorkerNamesAndFalseAdmissionCopiedFromFixedOriginal": true,
+  "closedStateDataHashRequiredBeforeUse": true,
+  "captureRoleBodyMovedExactly": true,
+  "modelChanges": [
+    "caller must supply string-only environment",
+    "base and overlay capability explicit and bounded",
+    "Compose doubled-dollar decoding for effective environment"
+  ],
+  "legacySchema166RefusalRetained": true,
+  "currentSchema169DeploymentNotAuthorizedByLegacyFlow": true,
+  "originalTaskScheduleBudgetAndHistoryGuardsRetained": true,
+  "workerRollbackRepeatNoopAndBackupFailureCovered": true,
+  "workerDockerResponsesAndArchiveBytesSynthetic": true,
+  "workerTimersShortenedOnlyInFixture": true,
+  "realBackupRestoreNotTestedByWorkerFixture": true,
+  "realCooldownDurationNotProven": true,
+  "realComposeUsesSyntheticNodeServices": true,
+  "realQQOrModelStarted": false,
+  "packagerFixtureUsesSyntheticProofsOnly": true,
+  "packagerFixtureNotDeployable": true,
+  "finalArtifactRequiresActualProofs": true,
+  "verifierFollowup": {
+    "path": "scripts/verify-agent-main-nonpaper-candidate.mjs",
+    "previousLfSha256": "d62fcad041af34a1a0d0d6203f1ee49beb92cebcff2802e8362e320a69765a76",
+    "lfSha256": "c7b007c18995e44dc61895e449b42dece01841652df47b10140ceafd591c7e73",
+    "onlySixExactReviewPathsAdded": true,
+    "logicRelaxed": false
+  },
+  "originalWholeUnitSuitePredatesThisFollowup": true,
+  "onlineTouched": false,
+  "existingServicesChanged": false,
+  "modelsInvoked": false,
+  "oldTasksRetried": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

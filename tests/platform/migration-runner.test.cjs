@@ -5,12 +5,13 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { makeZip } = require('../../scripts/zip-fixture.cjs');
+const { withLegacyMainMigrationFixture } = require('./support/agent-public-main-migrations.cjs');
 
 const root = path.resolve(__dirname, '../..');
 const migrationUrl = pathToFileURL(path.join(root, 'apps/api/src/migrations.mjs'));
 const migrationDir = path.join(root, 'apps/api/migrations');
 
-test('migration runner loads ordered immutable checksums and strips file transaction wrappers', async () => {
+test('migration runner loads ordered immutable checksums and strips file transaction wrappers', async () => withLegacyMainMigrationFixture(async migrationDir => {
   const { loadMigrations } = await import(migrationUrl);
   const migrations = await loadMigrations(migrationDir);
   assert.equal(migrations.length, 69);
@@ -64,9 +65,9 @@ test('migration runner loads ordered immutable checksums and strips file transac
     assert.doesNotMatch(migration.body, /^BEGIN;/i);
     assert.doesNotMatch(migration.body, /COMMIT;\s*$/i);
   }
-});
+}));
 
-test('real PostgreSQL migration and schema checks run when GAMEHUB_TEST_DATABASE_URL is provided', { skip: !process.env.GAMEHUB_TEST_DATABASE_URL }, async () => {
+test('real PostgreSQL migration and schema checks run when GAMEHUB_TEST_DATABASE_URL is provided', { skip: !process.env.GAMEHUB_TEST_DATABASE_URL }, async () => withLegacyMainMigrationFixture(async migrationDir => {
   const { applyMigrations, migrationStatus } = await import(migrationUrl);
   const { createDatabase } = await import(pathToFileURL(path.join(root, 'apps/api/src/database.mjs')));
   const { PostgresAuthRepository } = await import(pathToFileURL(path.join(root, 'apps/api/src/auth-repository.mjs')));
@@ -453,4 +454,18 @@ test('real PostgreSQL migration and schema checks run when GAMEHUB_TEST_DATABASE
       assert.equal((await app.inject({ url: '/v1/me', headers: { authorization: `Bearer ${authorAuth.accessToken}` } })).statusCode, 401);
     } finally { await Promise.all([app.close(), runtimeEdgeApp.close()]); }
   } finally { await database.close(); }
+}));
+
+test('current legacy directory gap remains rejected while the default public catalogue loads all 93 units', async () => {
+  const { loadMigrations } = await import(migrationUrl);
+  await assert.rejects(loadMigrations(migrationDir), /migration sequence gap at 0154/);
+  const { loadCommonSchemaBundle } = await import(pathToFileURL(path.join(root, 'apps/api/src/agent-common-schema.mjs')));
+  const { loadCommonEvolution } = await import(pathToFileURL(path.join(root, 'apps/api/src/agent-common-schema-evolution.mjs')));
+  const bundle = await loadCommonSchemaBundle(root), evolution = await loadCommonEvolution(root);
+  assert.equal(bundle.base.length, 69);
+  assert.deepEqual(bundle.units.map(u => u.unitId), Array.from({ length: 90 }, (_, i) => 'common-' + String(i + 1).padStart(4, '0')));
+  assert.deepEqual(evolution.releases.map(r => r.revision), [1, 2, 3]);
+  assert.equal(bundle.units.length + evolution.releases.reduce((n, r) => n + r.units.length, 0), 93);
+  assert.equal(bundle.manifest.legacy169DdlReplayAllowed, false);
+  for (const unit of [...bundle.base, ...bundle.units, ...evolution.releases.flatMap(r => r.units)]) assert(unit.body.trim().length > 0);
 });

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "agent-public-first-adoption-handover-verification-v1",
+  "date": "2026-12-06",
+  "status": "syntax-and-options-checked-real-combination-pending",
+  "verificationLfSha256": {
+    "scripts/verify-agent-public-application-handover-local.mjs": "137fea9a0938641a0062256c865a5f65db62af4981d75db6f43af2cad7a0aa38",
+    "tests/platform/agent-public-handover-source-fixture.mjs": "9e8c6172df2ec34f90f0bc639b5ba1867b007081fefaa5aa6b52715510acfee0",
+    "tests/platform/agent-public-handover-fixture-flags.mjs": "8b0660ca1fc3a5a7a7cfcc4194a01111021bdc3835bfc7505912e598f7d6edaa",
+    "tests/platform/agent-public-handover-fixture-flags.test.mjs": "8a0932565caf4ed2fb35ebc5f74c745dbd74b50377de5b8f8d1308ab70a7decd",
+    "tests/platform/agent-public-unadopted-legacy-fixture.mjs": "0955d8c1190d1ec16b6593ab302fcd3ae90cde096ce2b942375da2940ac8591b"
+  },
+  "sourceSchema": "original-legacy169-without-common-lineage",
+  "sourceApiAndConsumerSimulated": true,
+  "targetOrdinaryApplicationUnmodified": true,
+  "priorIndependentDefaultMigrationAcceptanceRetained": true,
+  "applicationImplementationChanged": false,
+  "readyToMerge": false,
+  "readyToDeploy": false,
+  "readOnlyPreviewUsesExistingSignedCatalog": true,
+  "schemaReceiptAndObservationCountsExplicit": true,
+  "original169HistoryPreservationChecked": true
+}

@@ -1,0 +1,131 @@
+{
+  "schemaVersion": "agent-public-historical-readonly-window-extraction-v1",
+  "date": "2026-12-09",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "origins": [
+    {
+      "path": "scripts/agent-server-cutover.mjs",
+      "sourceBlob": "3ad3412475c9ca010b07eb34e919880732490291",
+      "sourceLfSha256": "1dcbf5e2e9202867fec8f76de9f3f63b43585c87b27f1bcbd784cf8c352606b6"
+    },
+    {
+      "path": "scripts/qq-websocket-window-readonly.mjs",
+      "sourceBlob": "318767c4673a399c6e74f3dc35f07b57f294ece2",
+      "sourceLfSha256": "9baa2ea199576f5c32d3332915ff875873cc6f78205670446880e256f4dbb4e9"
+    },
+    {
+      "path": "scripts/qq-websocket-outbox-readonly.mjs",
+      "sourceBlob": "b7ef82de08a5294e7d320da50c8642d898d7ed94",
+      "sourceLfSha256": "b1cdd0f911309982f40324ee0368177dafa8e87d17e709054455427cf311faff"
+    }
+  ],
+  "parts": [
+    {
+      "name": "WINDOW_QUERIES",
+      "sourcePath": "scripts/agent-server-cutover.mjs",
+      "sourceFragment": "WINDOW_QUERIES=[\n ['api','agent_runs',\"status IN ('queued','running','waiting','uncertain')\"],\n ['api','agent_blog_runs',\"status IN ('queued','generating','checking')\"],\n ['api','agent_schedule_fires',\"status IN ('running','uncertain')\"],\n ['api','agent_runtime_outbox',\"status <> 'delivered'\"],\n ['api','agent_provider_calls',\"status IN ('reserved','sending','acknowledged','uncertain')\"],\n ['api','agent_budget_reservations',\"status IN ('reserved','uncertain')\"],\n ['api','agent_run_stages',\"status IN ('leased','running','uncertain')\"],\n ['api','agent_paper_research_executions',\"status IN ('queued','running')\"],\n ['api','agent_paper_research_queue_items',\"state IN ('queued','blocked')\"],\n ['api','paper_study_tasks',\"COALESCE(to_jsonb(t)->>'status',to_jsonb(t)->>'state','') IN ('queued','running','processing')\"],\n ['api','agent_interactions',\"state IN ('queued','running','waiting','needs-review')\",true],\n ['api','agent_blog_public_requests',\"COALESCE(to_jsonb(t)->>'status',to_jsonb(t)->>'state','') IN ('running','waiting','uncertain','pending','claimed') OR (to_jsonb(t)->>'status'='needs-review' AND COALESCE(to_jsonb(t)->>'safe_for_next','false')<>'true')\"],\n ['qq','mooyu_qq.messages',\"status NOT IN ('delivered','failed')\"],\n ['qq','mooyu_qq.agent_links','task_id IS NOT NULL AND NOT task_settled',true],\n ['qq','mooyu_qq.agent_image_pages',\"EXISTS(SELECT 1 FROM mooyu_qq.messages m WHERE m.channel_id=t.channel_id AND m.message_id=t.message_id AND m.status<>'delivered')\",true]\n]",
+      "prefix": "export const ",
+      "suffix": ";",
+      "publicSubset": {
+        "kind": "public-window-ledgers-v1",
+        "retainedElementIndices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "renderedFragment": "WINDOW_QUERIES=[[\"api\",\"agent_runs\",\"status IN ('queued','running','waiting','uncertain')\"],[\"api\",\"agent_blog_runs\",\"status IN ('queued','generating','checking')\"],[\"api\",\"agent_schedule_fires\",\"status IN ('running','uncertain')\"],[\"api\",\"agent_runtime_outbox\",\"status <> 'delivered'\"],[\"api\",\"agent_provider_calls\",\"status IN ('reserved','sending','acknowledged','uncertain')\"],[\"api\",\"agent_budget_reservations\",\"status IN ('reserved','uncertain')\"],[\"api\",\"agent_run_stages\",\"status IN ('leased','running','uncertain')\"],[\"api\",\"agent_interactions\",\"state IN ('queued','running','waiting','needs-review')\",true],[\"api\",\"agent_blog_public_requests\",\"COALESCE(to_jsonb(t)->>'status',to_jsonb(t)->>'state','') IN ('running','waiting','uncertain','pending','claimed') OR (to_jsonb(t)->>'status'='needs-review' AND COALESCE(to_jsonb(t)->>'safe_for_next','false')<>'true')\"],[\"qq\",\"mooyu_qq.messages\",\"status NOT IN ('delivered','failed')\"],[\"qq\",\"mooyu_qq.agent_links\",\"task_id IS NOT NULL AND NOT task_settled\",true],[\"qq\",\"mooyu_qq.agent_image_pages\",\"EXISTS(SELECT 1 FROM mooyu_qq.messages m WHERE m.channel_id=t.channel_id AND m.message_id=t.message_id AND m.status<>'delivered')\",true]]",
+        "renderedFragmentLfSha256": "a51f39fdda209ff1f9da9060fb4430af12a3648d09fc31768419c2a913a71c34"
+      },
+      "sourceFragmentLfSha256": "12b3bd05af2a593d815f7facb8cebc0ed940c69582a1fe71b181051bed28f6a5"
+    },
+    {
+      "name": "collectWSWindow",
+      "sourcePath": "scripts/qq-websocket-window-readonly.mjs",
+      "sourceFragment": "export function collectWSWindow(reader,databases,emit=console.log){\n const blocking=[],missing=[];\n for(const [db,table,where,optional]of WINDOW_QUERIES){\n  if(!reader.exists(databases[db],table)){emit(JSON.stringify({section:'window',database:db,table,missing:true,optional:!!optional}));if(!optional)missing.push(table);continue;}\n  if(table==='agent_runtime_outbox'){\n   const summary=assessOutboxWindow(JSON.parse(reader.sql(databases[db],OUTBOX_WINDOW_SQL)));emit(JSON.stringify({section:'window',database:db,table,...summary}));if(summary.blocking)blocking.push({database:db,table,count:summary.blocking});continue;\n  }\n  const count=Number(reader.sql(databases[db],`SELECT count(*) FROM ${table} t WHERE ${where}`));if(!Number.isSafeInteger(count)||count<0)throw Error('INVALID_WINDOW_COUNT');\n  const row={section:'window',database:db,table,count};\n  if(count){\n   row.sample=JSON.parse(reader.sql(databases[db],`SELECT COALESCE(json_agg(s),'[]'::json) FROM (SELECT json_build_object('id',COALESCE(to_jsonb(t)->>'id',to_jsonb(t)->>'message_id'),'state',COALESCE(to_jsonb(t)->>'status',to_jsonb(t)->>'state'),'createdAt',to_jsonb(t)->>'created_at','updatedAt',to_jsonb(t)->>'updated_at','finishedAt',to_jsonb(t)->>'finished_at','leaseUntil',to_jsonb(t)->>'lease_until','attempts',COALESCE(to_jsonb(t)->>'attempts',to_jsonb(t)->>'attempt_count'),'runId',to_jsonb(t)->>'run_id','workflowKey',to_jsonb(t)->>'workflow_key','kind',to_jsonb(t)->>'kind') AS item FROM ${table} t WHERE ${where} ORDER BY COALESCE(to_jsonb(t)->>'created_at',to_jsonb(t)->>'updated_at','') LIMIT 3) s`));\n   blocking.push({database:db,table,count});\n  }\n  emit(JSON.stringify(row));\n }\n const result={result:'QQ_WEBSOCKET_WINDOW_READONLY_COMPLETE',blocking,missing,atomicAcrossTables:false,servicesRestarted:false,tasksRetried:false,configurationWritten:false,locksModified:false,qqLoginOrQrRequested:false,rawMessagesOrCredentialsPrinted:false};emit(JSON.stringify(result));return result;\n}",
+      "prefix": "",
+      "suffix": "",
+      "sourceFragmentLfSha256": "7be46667f8deeae0816b829814b528bc9e053fdcf0bb24dd4e917794244afc07"
+    },
+    {
+      "name": "WS_WINDOW_READONLY_NODE",
+      "sourcePath": "scripts/qq-websocket-window-readonly.mjs",
+      "sourceFragment": "WS_WINDOW_READONLY_NODE=String.raw`\nimport {spawnSync} from 'node:child_process';\nimport {Cutover,WINDOW_QUERIES,OUTBOX_WINDOW_SQL,assessOutboxWindow} from '/www/backup/gamehub/qq-websocket-owner-release-20261127-r1/scripts/agent-server-cutover.mjs';\nconst inspect=name=>{const r=spawnSync('docker',['inspect',name],{encoding:'utf8',timeout:10000,maxBuffer:1048576});if(r.status!==0)throw Error('CONTAINER_READ_FAILED');return JSON.parse(r.stdout)[0];};\nconst reference=(name,key,container)=>{const c=inspect(name),entry=c.Config.Env.find(v=>v.startsWith(key+'='));if(!entry)throw Error('DATABASE_REFERENCE_REQUIRED');const u=new URL(entry.slice(key.length+1)),user=decodeURIComponent(u.username),database=decodeURIComponent(u.pathname.slice(1));if(!/^[A-Za-z_][A-Za-z0-9_]*$/.test(user)||!/^\\w+$/.test(database))throw Error('DATABASE_REFERENCE_INVALID');return {container,user,database};};\nconst databases={api:reference('gamehub-production-api-1','DATABASE_URL','gamehub-production-postgres-1'),qq:reference('mooyu-qq-worker-1','QQ_DATABASE_URL','mooyu-qq-postgres-1')};\nconst reader=new Cutover('/www/backup/gamehub/qq-websocket-owner-release-20261127-r1');\n`",
+      "prefix": "export const ",
+      "suffix": ";",
+      "sourceFragmentLfSha256": "1cf9f79f47ed29f324940e5f656ae171a46ee1244d5be406ef9818119e2a4134"
+    },
+    {
+      "name": "wsWindowReadonlyCommand",
+      "sourcePath": "scripts/qq-websocket-window-readonly.mjs",
+      "sourceFragment": "export function wsWindowReadonlyCommand(){\n return `(\nset -euo pipefail\nbase='/www/backup/gamehub/qq-websocket-owner-release-20261127-r1'\ncd \"$base\"\nsha256sum --check SHA256SUMS\nruntime=''\nfor candidate in /root/mooyu-qq-gateway-runtime-20261124-*/node /root/mooyu-github-search-runtime-20261124-*/node; do\n  if test -f \"$candidate\" && test -x \"$candidate\" && test ! -L \"$candidate\"; then\n    case \"$(\"$candidate\" --version)\" in v22.*) runtime=\"$candidate\"; break ;; esac\n  fi\ndone\ntest -n \"$runtime\" || { echo VERIFIED_PRIVATE_NODE_NOT_FOUND; exit 2; }\n\"$runtime\" --input-type=module <<'NODE'\n${WS_WINDOW_READONLY_NODE}\n${collectWSWindow.toString()}\ntry { collectWSWindow(reader,databases); }\ncatch(e) { console.log(JSON.stringify({result:'QQ_WEBSOCKET_WINDOW_READ_FAILED',code:/^[A-Z0-9_]+$/.test(e.message??'')?e.message:'READ_FAILED',servicesRestarted:false,tasksRetried:false}));process.exitCode=1; }\nNODE\n)\n`;\n}",
+      "prefix": "",
+      "suffix": "",
+      "sourceFragmentLfSha256": "d5a4617b635ffdb54e4ae36fac7105d21413e0298eb46c9e7c05e101e2bfe92b"
+    },
+    {
+      "name": "wsOutboxReadonlyCommand",
+      "sourcePath": "scripts/qq-websocket-outbox-readonly.mjs",
+      "sourceFragment": "export function wsOutboxReadonlyCommand() {\n  const command = wsWindowReadonlyCommand();\n  const start = command.indexOf('function collectWSWindow(');\n  const end = command.lastIndexOf('\\nNODE\\n');\n  if (start < 0 || end < start) throw Error('EXACT_WINDOW_COMMAND_REQUIRED');\n  return command.slice(0, start) + outboxClassificationSQL.toString() + '\\n'\n    + collectOutboxClassification.toString()\n    + \"\\ntry { collectOutboxClassification(reader,databases.api,OUTBOX_WINDOW_SQL); }\"\n    + \"\\ncatch(e) { console.log(JSON.stringify({result:'QQ_WEBSOCKET_OUTBOX_CLASSIFICATION_READ_FAILED',code:/^[A-Z0-9_]+$/.test(e.message??'')?e.message:'READ_FAILED',eventsModified:false,servicesRestarted:false,tasksRetried:false}));process.exitCode=1; }\"\n    + command.slice(end);\n}",
+      "prefix": "",
+      "suffix": "",
+      "sourceFragmentLfSha256": "4cf7924549567d1b6d68548661ed551febdc114579a4222c5406de8afd98e692"
+    }
+  ],
+  "header": "// Public-only historical window collection contracts; supplied readers only.\n// Historical command renderers return frozen incident text, never a current deployment command.\nimport {OUTBOX_WINDOW_SQL,outboxClassificationSQL,collectOutboxClassification} from './agent-public-historical-outbox-classification.mjs';\nimport {assessOutboxWindow} from './agent-public-historical-window-proof-contracts.mjs';\nexport {OUTBOX_WINDOW_SQL,outboxClassificationSQL,collectOutboxClassification};\n",
+  "modulePath": "scripts/agent-public-historical-readonly-window-contracts.mjs",
+  "moduleLfSha256": "b929ad41dcc675504303972d4a87d1b0bfe65c45c6d13ca38e1b6408e97eb10c",
+  "testRevisions": [
+    {
+      "path": "tests/platform/qq-websocket-window-readonly.test.mjs",
+      "sourceBlob": "175fe382d373268d7ae0b56c616ed50123267520",
+      "previousLfSha256": "ed02d28c4cc5c2ab66462d838f1eb6bf832e300e5e273c38ff24310b73ed3781",
+      "lfSha256": "0e4c85bb3047b293e2d684ba5af82eba2e8b948f0ebb92f89c3e2ed5c16afae9",
+      "importReplacements": [
+        {
+          "from": "../../scripts/qq-websocket-window-readonly.mjs",
+          "to": "../../scripts/agent-public-historical-readonly-window-contracts.mjs"
+        }
+      ],
+      "change": "Only import paths change; all original test names, bodies and assertions remain byte-identical."
+    },
+    {
+      "path": "tests/platform/qq-websocket-outbox-readonly.test.mjs",
+      "sourceBlob": "804528eff245805d96184810d9dd1f498c15d030",
+      "previousLfSha256": "1e12b0a9a67114a4613311c9473fd8469b9c64eeef5538c4197249665d612e1d",
+      "lfSha256": "d9a7e183bf549dc3ac1a596c481ee604d88b04612b018e5096c2737319dfb16f",
+      "importReplacements": [
+        {
+          "from": "../../scripts/agent-server-cutover.mjs",
+          "to": "../../scripts/agent-public-historical-readonly-window-contracts.mjs"
+        },
+        {
+          "from": "../../scripts/qq-websocket-outbox-readonly.mjs",
+          "to": "../../scripts/agent-public-historical-readonly-window-contracts.mjs"
+        }
+      ],
+      "change": "Only import paths change; all original test names, bodies and assertions remain byte-identical."
+    }
+  ],
+  "publicWindowSubset": {
+    "originalRows": 15,
+    "publicRows": 12,
+    "privateRowsExcluded": 3,
+    "originalCollectorBodyUnchanged": true
+  },
+  "historicalCommandStringsForReviewOnly": true,
+  "privateHostEntrypointsRestored": false,
+  "wholeHistoricalModulesCopied": false,
+  "executionAuthorized": false,
+  "fullRegressionAccepted": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}

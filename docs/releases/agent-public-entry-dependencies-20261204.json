@@ -1,0 +1,609 @@
+{
+  "schemaVersion": "agent-public-entry-dependencies-v1",
+  "source": "0521efdfba93ebeaa95e1f7989f30b18344b3c06",
+  "status": "local-public-entry-accepted-product-integration-still-blocked",
+  "files": [
+    {
+      "path": "apps/api/src/agent-public-config.mjs",
+      "sourcePath": "apps/api/src/config.mjs",
+      "sourceBlob": "eadbef15e4f28209c86f732bc294b325f9f457b7",
+      "sourceLfSha256": "c47318497d2939daec524af3a00381db34a1e2e9289175b3127b148bf1312de1",
+      "lfSha256": "ff8e82967b8b731bbf44c1d022925c65ab41f8ef6c4143f0cd8af766c855b1b7",
+      "kind": "reviewed-public-subset",
+      "review": "Retain all public configuration and defaults; remove the separate domain configuration import and field only."
+    },
+    {
+      "path": "apps/api/src/agent-public-app.mjs",
+      "sourcePath": "apps/api/src/app.mjs",
+      "sourceBlob": "e45595956fc57f6cbf4073e53249ff683dab8475",
+      "sourceLfSha256": "8a1cb801ff55ec50feaa2c054732de805806bc35c714abbfdc79793f6d9f1b3c",
+      "lfSha256": "69d6def4ee25009d97853660fd9118744071f3c544ce8ee0a7f4b97a6a8a5119",
+      "kind": "reviewed-public-subset",
+      "review": "Retain all public routes/error classes/readiness checks; remove separate-domain routes, services, errors and upload headers. Use reviewed public account route module."
+    },
+    {
+      "path": "apps/api/src/agent-public-runtime-read-service.mjs",
+      "sourcePath": "apps/api/src/agent-runtime-read-service.mjs",
+      "sourceBlob": "2e5c71df259281eb81a5420eed20898e451933d2",
+      "sourceLfSha256": "8957829a169c17d209c40463aab08083b55ea07349a12fb3423b635817df87b9",
+      "lfSha256": "5b66a5c0f6215210a5984dbc76d48fc0574bdb0e09165d3d2b06ac070a5ea797",
+      "kind": "reviewed-public-subset",
+      "review": "Keep public overview, runtime timeline, draft, budget and evidence reads; remove dedicated assessment queries, joins and response fields."
+    },
+    {
+      "path": "apps/api/src/agent-public-runtime.mjs",
+      "sourcePath": "apps/api/src/runtime.mjs",
+      "sourceBlob": "f9aff9991045326d55776a93fb0627c5f518f1be",
+      "sourceLfSha256": "b08be4866d98fa82c99f6da7236522d6567061753036526ac3a1ff407ed497f2",
+      "lfSha256": "869157a686a526865899d6f6341ef99124cfaacf172f5057ab7d8efb7bb2ec2a",
+      "kind": "reviewed-public-subset",
+      "review": "Public root reuses one governed composition and management service graph, explicit common migration port, shared-pool ownership and awaited owned worker closure; no automatic constructor work."
+    },
+    {
+      "path": "apps/api/src/practice/engine.mjs",
+      "sourcePath": "apps/api/src/practice/engine.mjs",
+      "sourceBlob": "43ba079d7e089ca6288d02cbb796d54d8a7b92b0",
+      "sourceLfSha256": "d164180e117cad94bc93e6da0bec1253a2a9fde0ffc0224302249bdc9e119872",
+      "lfSha256": "d164180e117cad94bc93e6da0bec1253a2a9fde0ffc0224302249bdc9e119872",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/blog-repository.mjs",
+      "sourcePath": "apps/api/src/blog-repository.mjs",
+      "sourceBlob": "bb60ed0dd2c5d4a3d019d20b89917d1e658b502d",
+      "sourceLfSha256": "f10193530d7151ad88aabeb06e56574e7edb0faedde6710de673300a68d8f966",
+      "lfSha256": "f10193530d7151ad88aabeb06e56574e7edb0faedde6710de673300a68d8f966",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/blog-service.mjs",
+      "sourcePath": "apps/api/src/blog-service.mjs",
+      "sourceBlob": "a83fe47b3dcc1a41cdbe8f67a7b8ea1f4b975586",
+      "sourceLfSha256": "65a0b721cbfdbda5f39761e25767cebbce7323caecdfb51f18507072f03fe10f",
+      "lfSha256": "65a0b721cbfdbda5f39761e25767cebbce7323caecdfb51f18507072f03fe10f",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/agent-blog-runtime-shadow.mjs",
+      "sourcePath": "apps/api/src/agent-blog-runtime-shadow.mjs",
+      "sourceBlob": "a00d34b58c164c922b250289876c973d92757e67",
+      "sourceLfSha256": "0ce78126f7d5c071efe6d2f410e61086978091cbdc94d93fab65d99679bca550",
+      "lfSha256": "0ce78126f7d5c071efe6d2f410e61086978091cbdc94d93fab65d99679bca550",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/agent-blog-follow-up.mjs",
+      "sourcePath": "apps/api/src/agent-blog-follow-up.mjs",
+      "sourceBlob": "6df3200c086fc031c2a04e23ba89da8fdc5e6c15",
+      "sourceLfSha256": "b9ff1de01bba12b9eb0f35f36e11932ede4fbb2bbdb140f117540aa4eee1410e",
+      "lfSha256": "b9ff1de01bba12b9eb0f35f36e11932ede4fbb2bbdb140f117540aa4eee1410e",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/agent-capability-execution-service.mjs",
+      "sourcePath": "apps/api/src/agent-capability-execution-service.mjs",
+      "sourceBlob": "ee122acbdd3f9b57b833dd18f5e242af594dc7e6",
+      "sourceLfSha256": "dc3ee0e6c0bb9b14183ff8344675413fed9234f7b74cfd6ae877c6dd16e8b259",
+      "lfSha256": "8788a36a86669e0acf0657a256bd181f44345833ab5f5e0e3a844bfcec7f08f6",
+      "kind": "reviewed-public-subset",
+      "review": "Import public execution contract directly, avoiding the mixed SDK root."
+    },
+    {
+      "path": "apps/api/src/agent-capability-host-service.mjs",
+      "sourcePath": "apps/api/src/agent-capability-host-service.mjs",
+      "sourceBlob": "e4a0295c7ff53291d8e7ba026a72d612a182d427",
+      "sourceLfSha256": "c61443e78ad2312e3b6a1dff0d82655f781bf742b0ddec9ad22b3dc39c5e9a95",
+      "lfSha256": "c61443e78ad2312e3b6a1dff0d82655f781bf742b0ddec9ad22b3dc39c5e9a95",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/agent-execution-node-access-service.mjs",
+      "sourcePath": "apps/api/src/agent-execution-node-access-service.mjs",
+      "sourceBlob": "48c5b56fcc902326df79ccbeff402baa8f52d17d",
+      "sourceLfSha256": "8b629764682a9fc7b99b9424d799b1f9541b3f0ea3a0456e922be2b3c10abb49",
+      "lfSha256": "8b629764682a9fc7b99b9424d799b1f9541b3f0ea3a0456e922be2b3c10abb49",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/agent-blog-public-operations-service.mjs",
+      "sourcePath": "apps/api/src/agent-blog-public-operations-service.mjs",
+      "sourceBlob": "e7ad1c9e6ee8d5508b27d7301389a2670d5a868e",
+      "sourceLfSha256": "8a5dfef1f825d8b3373acddc7fb0dd62252f847eb165dc835e0afe209d58f0ac",
+      "lfSha256": "8a5dfef1f825d8b3373acddc7fb0dd62252f847eb165dc835e0afe209d58f0ac",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/change-radar-service.mjs",
+      "sourcePath": "apps/api/src/change-radar-service.mjs",
+      "sourceBlob": "97650b424e9e9033302c42d368fa69797b9bb9e4",
+      "sourceLfSha256": "e21be12778e4057baca62340eefa5e97b7354038ab8ec6fd0fa4d6d9a80a07c9",
+      "lfSha256": "e21be12778e4057baca62340eefa5e97b7354038ab8ec6fd0fa4d6d9a80a07c9",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/research-topic-service.mjs",
+      "sourcePath": "apps/api/src/research-topic-service.mjs",
+      "sourceBlob": "8b0fc4eb9f6eced9e90b715b44f9ce91ac55ea8e",
+      "sourceLfSha256": "bb1ae2ef5f565b4fa48a1b638deb5711162513e86655431d48444ea53797dbec",
+      "lfSha256": "bb1ae2ef5f565b4fa48a1b638deb5711162513e86655431d48444ea53797dbec",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/research-feed-adapter.mjs",
+      "sourcePath": "apps/api/src/research-feed-adapter.mjs",
+      "sourceBlob": "9db8212f53fc0b9aac69fa7d4990ed7211968608",
+      "sourceLfSha256": "b7763b1e267511d4c3bc2b57d8e3354af801f8b9e9d101edab6d312d04e6b2c7",
+      "lfSha256": "b7763b1e267511d4c3bc2b57d8e3354af801f8b9e9d101edab6d312d04e6b2c7",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/research-github-adapter.mjs",
+      "sourcePath": "apps/api/src/research-github-adapter.mjs",
+      "sourceBlob": "6ff1ab3ff7479236e0f74a50af6cc45b5980ad8f",
+      "sourceLfSha256": "fee2062280666187e78592dd9a1899e79f63f4869f5b593f81c19e5f54808509",
+      "lfSha256": "fee2062280666187e78592dd9a1899e79f63f4869f5b593f81c19e5f54808509",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/research-candidate-assessment-adapter.mjs",
+      "sourcePath": "apps/api/src/research-candidate-assessment-adapter.mjs",
+      "sourceBlob": "a2f8b2d07695c4b91c1127d73301ca5b041e2afe",
+      "sourceLfSha256": "67abebf90ba58e7c06f4cda981a00c04b6d9d411e11abaf62aea745eaeaa1a4e",
+      "lfSha256": "67abebf90ba58e7c06f4cda981a00c04b6d9d411e11abaf62aea745eaeaa1a4e",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/researcher-collaboration-service.mjs",
+      "sourcePath": "apps/api/src/researcher-collaboration-service.mjs",
+      "sourceBlob": "e172b6543260905067c5a04543afc4d958c51e8d",
+      "sourceLfSha256": "839a27788b80b95e30b66653a1bf606a33b5dfef8406a5030bedf7fee1bb89b6",
+      "lfSha256": "839a27788b80b95e30b66653a1bf606a33b5dfef8406a5030bedf7fee1bb89b6",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "question-engine/math-v143/runtime.cjs",
+      "sourcePath": "question-engine/math-v143/runtime.cjs",
+      "sourceBlob": "6b82c58e47d3843400bf68039e2d3f366d48beb2",
+      "sourceLfSha256": "865d06e1a4e04ad16841b11cd94c5c324daff1847972afa070ad27f0ff58a3a8",
+      "lfSha256": "865d06e1a4e04ad16841b11cd94c5c324daff1847972afa070ad27f0ff58a3a8",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/researcher-qa-http-routes.mjs",
+      "sourcePath": "apps/api/src/researcher-qa-http-routes.mjs",
+      "sourceBlob": "d3338151cbc579b384291de7dfcc6a7c105a59e0",
+      "sourceLfSha256": "dd16cf110693948b0f307980dac1e730426b000929cbfbd2fcbaed8bda32bf02",
+      "lfSha256": "dd16cf110693948b0f307980dac1e730426b000929cbfbd2fcbaed8bda32bf02",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/blog-routes.mjs",
+      "sourcePath": "apps/api/src/blog-routes.mjs",
+      "sourceBlob": "e2a2d4e268301e248635e6f7af67cdb5e0c03849",
+      "sourceLfSha256": "1dc82c3c25cf0d9b30b098e13775dd833ac89f238aff2ba8d4fe3b3b62c86a97",
+      "lfSha256": "1dc82c3c25cf0d9b30b098e13775dd833ac89f238aff2ba8d4fe3b3b62c86a97",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/agent-capability-execution-routes.mjs",
+      "sourcePath": "apps/api/src/agent-capability-execution-routes.mjs",
+      "sourceBlob": "ae4c68cf59774c30d92d1566662098696443d8f4",
+      "sourceLfSha256": "7d5cd35c9a7f0732c4ae5610ddc3f9bfe32e83864a4c7615ebd094faeafcdf35",
+      "lfSha256": "7d5cd35c9a7f0732c4ae5610ddc3f9bfe32e83864a4c7615ebd094faeafcdf35",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/agent-capability-host-routes.mjs",
+      "sourcePath": "apps/api/src/agent-capability-host-routes.mjs",
+      "sourceBlob": "9c92446b2aee15a1622861bda416147f2c04d8ab",
+      "sourceLfSha256": "60cb2cbeaf2c0ef70131495a150d3c88ffcb74fd7ab70606bc680d0f3fdba54f",
+      "lfSha256": "60cb2cbeaf2c0ef70131495a150d3c88ffcb74fd7ab70606bc680d0f3fdba54f",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/agent-execution-node-access-routes.mjs",
+      "sourcePath": "apps/api/src/agent-execution-node-access-routes.mjs",
+      "sourceBlob": "2f4258bc3e531a4fe4d8ffa9e23b6fe65e3ccd02",
+      "sourceLfSha256": "1b24799199f01f6dd5ffb07885b09c55606e97933887fb7ef09c4060131a12f4",
+      "lfSha256": "1b24799199f01f6dd5ffb07885b09c55606e97933887fb7ef09c4060131a12f4",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/change-radar-mcp-server.mjs",
+      "sourcePath": "apps/api/src/change-radar-mcp-server.mjs",
+      "sourceBlob": "12f2de8a4e438d6a6e3007eaa782178335b590fa",
+      "sourceLfSha256": "f635408da2d4a9b416fd5384e3122a7d34be3f58ed841e74ec2dd54165942fbb",
+      "lfSha256": "84fceeabe569417380d2f3d86dce909b3b876b468a01476d8710e31cfccd03aa",
+      "kind": "reviewed-public-subset",
+      "review": "Use the matching public widget contract; all radar tools unchanged."
+    },
+    {
+      "path": "apps/api/src/change-radar-routes.mjs",
+      "sourcePath": "apps/api/src/change-radar-routes.mjs",
+      "sourceBlob": "7a9eea8fa1511a3b70ddc4ae1a5d3c7fecfadaa2",
+      "sourceLfSha256": "30147886af4aff4463e73b93755b0b649b7c1c85324f7d41de557308b3174a79",
+      "lfSha256": "30147886af4aff4463e73b93755b0b649b7c1c85324f7d41de557308b3174a79",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/research-topic-routes.mjs",
+      "sourcePath": "apps/api/src/research-topic-routes.mjs",
+      "sourceBlob": "46f2ea750fb727af440a095d7c9e8144fa1d65f0",
+      "sourceLfSha256": "32d4a2deb51ed2cdfb351de4a825d47080ddd93112e5c4ee61736b7b78ac1f6d",
+      "lfSha256": "32d4a2deb51ed2cdfb351de4a825d47080ddd93112e5c4ee61736b7b78ac1f6d",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/researcher-collaboration-routes.mjs",
+      "sourcePath": "apps/api/src/researcher-collaboration-routes.mjs",
+      "sourceBlob": "2631d9e5004566f8f1b5b402c8f5799bc2a4043c",
+      "sourceLfSha256": "a51c4133f43723be31064bf3c51379d321a5ea1befe7bd59468244e514f1d7f8",
+      "lfSha256": "a51c4133f43723be31064bf3c51379d321a5ea1befe7bd59468244e514f1d7f8",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/agent-disclosure.mjs",
+      "sourcePath": "apps/api/src/agent-disclosure.mjs",
+      "sourceBlob": "a3725856f278624a66936fe3a9a526ce25499bd6",
+      "sourceLfSha256": "dd474c88180dc3c2fcd69b995d7d927970e76453d1f1c7f20d2fd4e7882f1c6a",
+      "lfSha256": "dd474c88180dc3c2fcd69b995d7d927970e76453d1f1c7f20d2fd4e7882f1c6a",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/agent-blog-canary-acceptance.mjs",
+      "sourcePath": "apps/api/src/agent-blog-canary-acceptance.mjs",
+      "sourceBlob": "da4115b1cb57bfe982c23ef645d4e87f11dae13a",
+      "sourceLfSha256": "a3da04abe04ef1443fa03c1e7967d277337999315cbc29aade6b3622d0355e33",
+      "lfSha256": "a3da04abe04ef1443fa03c1e7967d277337999315cbc29aade6b3622d0355e33",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/agent-blog-public-operations-readiness.mjs",
+      "sourcePath": "apps/api/src/agent-blog-public-operations-readiness.mjs",
+      "sourceBlob": "2fb22e21eaf3540e544ce76017ccbd984334abe2",
+      "sourceLfSha256": "89708df886ce0c891fb8622e078d854efb1a3471d583392acb42a4f4a6e6dc8e",
+      "lfSha256": "89708df886ce0c891fb8622e078d854efb1a3471d583392acb42a4f4a6e6dc8e",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "packages/agent-capabilities/package.json",
+      "sourcePath": "packages/agent-capabilities/package.json",
+      "sourceBlob": "2d40739a4f49214a75e0bc82fca04967a7d4f0f2",
+      "sourceLfSha256": "83eea8ee8d793f6067dff8dd438f2ab4dfbe0ad6d1ca2db47c93042273cb0846",
+      "lfSha256": "3e983835d598c4000b4c80ece4251fef6aee725b83821cde98eb37ff876dbe7d",
+      "kind": "reviewed-public-subset",
+      "review": "Expose public metadata and execution contracts only; mixed historical root remains immutable and unreachable through package exports."
+    },
+    {
+      "path": "apps/api/src/change-radar-diff.mjs",
+      "sourcePath": "apps/api/src/change-radar-diff.mjs",
+      "sourceBlob": "eebbd0b7548c8dced06166c5fe4821234114fc65",
+      "sourceLfSha256": "6d0e6487c0c135c66691f1683980d44dd2bf5ec259a10b59312a980eba8e7a85",
+      "lfSha256": "6d0e6487c0c135c66691f1683980d44dd2bf5ec259a10b59312a980eba8e7a85",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/research-news-source-catalog.mjs",
+      "sourcePath": "apps/api/src/research-news-source-catalog.mjs",
+      "sourceBlob": "3a9874756513b92f3f654d7a28268ca0f90d9365",
+      "sourceLfSha256": "4e6cf82e4cfb37fd4f58f9a25c2d8b638bc3f0b3bafe1fa997871c958348d044",
+      "lfSha256": "4e6cf82e4cfb37fd4f58f9a25c2d8b638bc3f0b3bafe1fa997871c958348d044",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/metric-unit-conversion.mjs",
+      "sourcePath": "apps/api/src/metric-unit-conversion.mjs",
+      "sourceBlob": "c960021b34c45edb07c0eb2cd7b5a9e2b986e0f7",
+      "sourceLfSha256": "70237dd281b52be05dd5848928e299c5731994f31a6d4a24525362bd2616b3e1",
+      "lfSha256": "70237dd281b52be05dd5848928e299c5731994f31a6d4a24525362bd2616b3e1",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "question-engine/math-v143/integration.json",
+      "sourcePath": "question-engine/math-v143/integration.json",
+      "sourceBlob": "856d94ca5106e96e41d4352e5a9e1c7ad3a4336d",
+      "sourceLfSha256": "ffb722fcb5bafe9021e7b57ad1442ba00b344b0846a5c5e835fabb8d0472ef78",
+      "lfSha256": "ffb722fcb5bafe9021e7b57ad1442ba00b344b0846a5c5e835fabb8d0472ef78",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "question-engine/math-v143/install.cjs",
+      "sourcePath": "question-engine/math-v143/install.cjs",
+      "sourceBlob": "d23d991ad87362e2034398e50315048b69a4e60f",
+      "sourceLfSha256": "b5a476efeea9337e7517c90407c3dfb053f600922dc1457480f617a57ca506d5",
+      "lfSha256": "b5a476efeea9337e7517c90407c3dfb053f600922dc1457480f617a57ca506d5",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/researcher-qa-ledger.mjs",
+      "sourcePath": "apps/api/src/researcher-qa-ledger.mjs",
+      "sourceBlob": "bd7ac1f21b24666ae0f2826bbc6e97bb6551cd78",
+      "sourceLfSha256": "e6efeebf8aad3173b797276460610784aa6a42842fb47ecbdd66a1ec4a0934b3",
+      "lfSha256": "e6efeebf8aad3173b797276460610784aa6a42842fb47ecbdd66a1ec4a0934b3",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/researcher-qa-protocol/qa-gateway-contract.mjs",
+      "sourcePath": "apps/api/src/researcher-qa-protocol/qa-gateway-contract.mjs",
+      "sourceBlob": "23b8313a0f52a75ff703ef0cb4e7f03213ae710a",
+      "sourceLfSha256": "04461c514c89db444984f9ce45ff8ab1b67076911a4ce5965be037af6a5f8f6f",
+      "lfSha256": "04461c514c89db444984f9ce45ff8ab1b67076911a4ce5965be037af6a5f8f6f",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/researcher-qa-protocol/qa-gateway-control-contract.mjs",
+      "sourcePath": "apps/api/src/researcher-qa-protocol/qa-gateway-control-contract.mjs",
+      "sourceBlob": "910acd48b111503a4e49e0f73c264cf227db3df2",
+      "sourceLfSha256": "396e8ce9fb602a4960ecee5c202e0750587470308e2b4f7e1f41fb3f647225cf",
+      "lfSha256": "396e8ce9fb602a4960ecee5c202e0750587470308e2b4f7e1f41fb3f647225cf",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/blog-seo.mjs",
+      "sourcePath": "apps/api/src/blog-seo.mjs",
+      "sourceBlob": "e17e499f37721b6badfaff4f998f484123c2d3d9",
+      "sourceLfSha256": "908b210d59e840292de0f65a715b5c54660769d44c4620803aa0103af903601e",
+      "lfSha256": "908b210d59e840292de0f65a715b5c54660769d44c4620803aa0103af903601e",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "packages/agent-capabilities/src/execution.mjs",
+      "sourcePath": "packages/agent-capabilities/src/execution.mjs",
+      "sourceBlob": "e9a5b2f95d8a30b63a44751e2b11dda04f4bd384",
+      "sourceLfSha256": "b9ff29f40a0dc4635e01f4d36448c02ff486c47a775d6461439a7af101a52170",
+      "lfSha256": "b9ff29f40a0dc4635e01f4d36448c02ff486c47a775d6461439a7af101a52170",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/researcher-qa-protocol/usage-receipt.mjs",
+      "sourcePath": "apps/api/src/researcher-qa-protocol/usage-receipt.mjs",
+      "sourceBlob": "aa5110e3616966d5ec4375b6a869aecd60557a39",
+      "sourceLfSha256": "9e94c46201a51caa74af9ce1054f367018b3cd702c6cc73a55544590da7ccd81",
+      "lfSha256": "9e94c46201a51caa74af9ce1054f367018b3cd702c6cc73a55544590da7ccd81",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/competition-service.mjs",
+      "sourcePath": "apps/api/src/competition-service.mjs",
+      "sourceBlob": "8c87901df64d48c638262b43ff8cab1138f17366",
+      "sourceLfSha256": "a79442b70ebb015b97535b3b1f919dc0b64b12e4279bfb56d3d84e9af0db9b3a",
+      "lfSha256": "a79442b70ebb015b97535b3b1f919dc0b64b12e4279bfb56d3d84e9af0db9b3a",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/auth-repository.mjs",
+      "sourcePath": "apps/api/src/auth-repository.mjs",
+      "sourceBlob": "524990fc607fab92227ed596cf49203cb09ef253",
+      "sourceLfSha256": "83ea8ba83a3758a4919ccce7e2da6477fb21e55ef59005b06fcd4f5d73c696fe",
+      "lfSha256": "83ea8ba83a3758a4919ccce7e2da6477fb21e55ef59005b06fcd4f5d73c696fe",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/auth-service.mjs",
+      "sourcePath": "apps/api/src/auth-service.mjs",
+      "sourceBlob": "b709f684758479862b584c78e318e035b4ecaf0e",
+      "sourceLfSha256": "c1173f9e002a6f4801cdd02adfdf80d7f5d4f327cd021c49f3a00258e13f88a3",
+      "lfSha256": "c1173f9e002a6f4801cdd02adfdf80d7f5d4f327cd021c49f3a00258e13f88a3",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/local-object-store.mjs",
+      "sourcePath": "apps/api/src/local-object-store.mjs",
+      "sourceBlob": "9da1002a8f3993a4118cf413a62f1887b7570f40",
+      "sourceLfSha256": "3f878adb5380d6599e85cda5ccd8699fc3d033404ccf0bcec09cf245da91de1c",
+      "lfSha256": "3f878adb5380d6599e85cda5ccd8699fc3d033404ccf0bcec09cf245da91de1c",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/guess-baike-service.mjs",
+      "sourcePath": "apps/api/src/guess-baike-service.mjs",
+      "sourceBlob": "0dc0ffcb05752596d28527c44d2dfb44572f2897",
+      "sourceLfSha256": "6f5cebbbb3dd5bd3287d7f383595ca70f23b0bf777c313717b1e6a3a4824d6c6",
+      "lfSha256": "6f5cebbbb3dd5bd3287d7f383595ca70f23b0bf777c313717b1e6a3a4824d6c6",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/guess-baike-repository.mjs",
+      "sourcePath": "apps/api/src/guess-baike-repository.mjs",
+      "sourceBlob": "b5ccb45d42c9f19f5b03511a23743397e82d6914",
+      "sourceLfSha256": "6dbad0cd6b695e0a29b71f20a38b8c7a11bfdef1cb482cc97315eaee53ba3311",
+      "lfSha256": "6dbad0cd6b695e0a29b71f20a38b8c7a11bfdef1cb482cc97315eaee53ba3311",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/guess-baike-automation.mjs",
+      "sourcePath": "apps/api/src/guess-baike-automation.mjs",
+      "sourceBlob": "fffdb12408f95ab29e867d658b71f2077f35783e",
+      "sourceLfSha256": "a993bd6333b6f0e827ff5e3accae76844519ae6b8bd66eff1d63326da2dfc8fe",
+      "lfSha256": "a993bd6333b6f0e827ff5e3accae76844519ae6b8bd66eff1d63326da2dfc8fe",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/social-repository.mjs",
+      "sourcePath": "apps/api/src/social-repository.mjs",
+      "sourceBlob": "878ccb366f1e183dc1a67b07495979568d082511",
+      "sourceLfSha256": "6a64e3d09c2c63b9eb1b83f8e4e58de4471798c12a20a86fcc268cd8519f51eb",
+      "lfSha256": "6a64e3d09c2c63b9eb1b83f8e4e58de4471798c12a20a86fcc268cd8519f51eb",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/social-service.mjs",
+      "sourcePath": "apps/api/src/social-service.mjs",
+      "sourceBlob": "487690c36a73c57286413f897c01987e54f49b9b",
+      "sourceLfSha256": "405c5f44c0291b45f9bd0be36933277dff57a4094a8a871fbad3eecc0c7bc157",
+      "lfSha256": "405c5f44c0291b45f9bd0be36933277dff57a4094a8a871fbad3eecc0c7bc157",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/public-profile-repository.mjs",
+      "sourcePath": "apps/api/src/public-profile-repository.mjs",
+      "sourceBlob": "6d6adccf5bdbeecae7622b3b5551483ab736feab",
+      "sourceLfSha256": "f44d76cc383d697f573c7b7d946c615a33cfbcb91100f7c8a2d3da0ebd00ac5d",
+      "lfSha256": "f44d76cc383d697f573c7b7d946c615a33cfbcb91100f7c8a2d3da0ebd00ac5d",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/public-profile-service.mjs",
+      "sourcePath": "apps/api/src/public-profile-service.mjs",
+      "sourceBlob": "2b978208f47224b707fc7d89538b73f7f6e612b3",
+      "sourceLfSha256": "9720af1196a42c4e5b44cf37f86343034abc4ce171f08cf8054e765b73460e50",
+      "lfSha256": "9720af1196a42c4e5b44cf37f86343034abc4ce171f08cf8054e765b73460e50",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/mailer.mjs",
+      "sourcePath": "apps/api/src/mailer.mjs",
+      "sourceBlob": "ec5b8f2ff5266a9cab83b7b29a6eadea01424687",
+      "sourceLfSha256": "b1d33473cc6acb7d6263f3291e3abf1d06a46f8616bfa2da1242ef4788e40ebc",
+      "lfSha256": "b1d33473cc6acb7d6263f3291e3abf1d06a46f8616bfa2da1242ef4788e40ebc",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/analytics-service.mjs",
+      "sourcePath": "apps/api/src/analytics-service.mjs",
+      "sourceBlob": "7d84095be57cd2aaed166f55ccd5077a076187ae",
+      "sourceLfSha256": "ad3776803e908368595a41eb1a3a1d7d4b6f61c8e35d6925dcdcef7f9ce3fa1b",
+      "lfSha256": "ad3776803e908368595a41eb1a3a1d7d4b6f61c8e35d6925dcdcef7f9ce3fa1b",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/storage-capacity-service.mjs",
+      "sourcePath": "apps/api/src/storage-capacity-service.mjs",
+      "sourceBlob": "21ac89ee5fe93cbb8ded35761a7a57a79c8311dd",
+      "sourceLfSha256": "a20eb59d185a7745f9217a8538bc311ae1c970c1aafc8266244da846eb41eb68",
+      "lfSha256": "a20eb59d185a7745f9217a8538bc311ae1c970c1aafc8266244da846eb41eb68",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/public-seo.mjs",
+      "sourcePath": "apps/api/src/public-seo.mjs",
+      "sourceBlob": "814bb3fe0ed386f18733fbd3dcd336605ae929b5",
+      "sourceLfSha256": "f8e3c440d7c82f949b9e25941c7d6524336db8e953d37ebaf681c14673a4f42a",
+      "lfSha256": "f8e3c440d7c82f949b9e25941c7d6524336db8e953d37ebaf681c14673a4f42a",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source blob public dependency."
+    },
+    {
+      "path": "apps/api/src/agent-public-mcp-widget.mjs",
+      "sourcePath": "apps/api/src/gamehub-mcp-widget.mjs",
+      "sourceBlob": "315842287b79d3032d387e26c34df7c5f615189c",
+      "sourceLfSha256": "f56e2f25df8300785836574a2c67c3aab5bbe159e0b30d86ba2602ab5f4c2cd6",
+      "lfSha256": "f56e2f25df8300785836574a2c67c3aab5bbe159e0b30d86ba2602ab5f4c2cd6",
+      "kind": "unchanged-source-dependency",
+      "review": "Exact source widget in a public entry path; retain the old widget for historical main consumers until default cutover."
+    },
+    {
+      "path": "apps/api/src/agent-public-mcp-server.mjs",
+      "sourcePath": "apps/api/src/gamehub-mcp-server.mjs",
+      "sourceBlob": "0e62eb31479296ee15839a9e614d80bb51ebd601",
+      "sourceLfSha256": "650edc7bf6f134a9bd945a469db112ebc977fc261439dc57ed56aeff97d3db64",
+      "lfSha256": "1f83fa89111df0b1e5e9fe67111336cda7a66c43c4496cdbf9269a47f6c9ea77",
+      "kind": "reviewed-public-subset",
+      "review": "Remove dedicated domain tool registration; retain every other MCP tool and public metadata contract."
+    },
+    {
+      "path": "apps/api/src/app.mjs",
+      "sourcePath": "apps/api/src/app.mjs",
+      "sourceBlob": "e45595956fc57f6cbf4073e53249ff683dab8475",
+      "sourceLfSha256": "8a1cb801ff55ec50feaa2c054732de805806bc35c714abbfdc79793f6d9f1b3c",
+      "lfSha256": "4534ae0f46410d650934519963ba503962801a1f623f2f39e6ed377ed83bd884",
+      "kind": "reviewed-public-entry-shim",
+      "review": "Default entry delegates to the reviewed public implementation; remove mixed legacy assembly from the default path."
+    },
+    {
+      "path": "apps/api/src/runtime.mjs",
+      "sourcePath": "apps/api/src/runtime.mjs",
+      "sourceBlob": "f9aff9991045326d55776a93fb0627c5f518f1be",
+      "sourceLfSha256": "b08be4866d98fa82c99f6da7236522d6567061753036526ac3a1ff407ed497f2",
+      "lfSha256": "4447e1f465ed52e381d2b8f5ff091cdc1da20837ba7437b8e9ca5cc4d90c89b4",
+      "kind": "reviewed-public-entry-shim",
+      "review": "Default entry delegates to the reviewed public implementation; remove mixed legacy assembly from the default path."
+    },
+    {
+      "path": "apps/api/src/config.mjs",
+      "sourcePath": "apps/api/src/config.mjs",
+      "sourceBlob": "eadbef15e4f28209c86f732bc294b325f9f457b7",
+      "sourceLfSha256": "c47318497d2939daec524af3a00381db34a1e2e9289175b3127b148bf1312de1",
+      "lfSha256": "d28c5520c8761f35400c3e0c129cc44fdaf8578ec19cbc82894f0bb1c774d202",
+      "kind": "reviewed-public-entry-shim",
+      "review": "Default entry delegates to the reviewed public implementation; remove mixed legacy assembly from the default path."
+    },
+    {
+      "path": "apps/api/src/agent-interaction-worker-cli.mjs",
+      "sourcePath": "apps/api/src/agent-interaction-worker-cli.mjs",
+      "sourceBlob": "803505f79de7ca5ddb73522083b767019789f988",
+      "sourceLfSha256": "513a4eae3e0e13c90b3c1bf8245975c6d8bba841a94102f6476c57772f029e76",
+      "lfSha256": "7437aca756f21db61e6c345212b280d6f21b9869b9d5648f19ff82440c9e8938",
+      "kind": "reviewed-public-entry-shim",
+      "review": "Default worker now uses the public retained-work guard and waits/drains its owned execution; explicit revision of one originally selected source file."
+    },
+    {
+      "path": "apps/api/src/server.mjs",
+      "sourcePath": "apps/api/src/server.mjs",
+      "sourceBlob": "e80aca7a6a13a1bb839f11d1bcc898d47f6da9db",
+      "sourceLfSha256": "1b79c3b0f7bc11f6281e5710fc574bda433d80429aeb103993caeed1d849c63f",
+      "lfSha256": "c7d3f73683b13a55ff592afdc3f90c88b4cb26cdc4322136608f6c81638bcb34",
+      "kind": "reviewed-public-entry-shim",
+      "review": "Retain public server services and explicit practice start; admit background work only after a read-only empty-work check, and serialize startup cancellation with owned shutdown."
+    }
+  ],
+  "newImplementationFiles": [
+    "apps/api/src/agent-public-migrations.mjs",
+    "apps/api/src/agent-public-startup-window.mjs"
+  ],
+  "integrationRevisions": [
+    "apps/api/src/agent-public-composition.mjs",
+    "apps/api/src/agent-public-management.mjs"
+  ]
+}

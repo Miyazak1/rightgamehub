@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "agent-public-first-adoption-source-initialization-revisions-v1",
+  "date": "2026-12-07",
+  "status": "fresh-raw-adoption-combination-running",
+  "previousVerification": {
+    "path": "docs/releases/agent-public-first-adoption-handover-verification-20261206.json",
+    "sha256": "4efb1aeb69ba9015cb41286974560eff28a5d24d71d7bedccb8213c90f2de241"
+  },
+  "revisions": [
+    {
+      "path": "scripts/verify-agent-public-application-handover-local.mjs",
+      "previousLfSha256": "137fea9a0938641a0062256c865a5f65db62af4981d75db6f43af2cad7a0aa38",
+      "lfSha256": "dd57e622632f5818fdb2133017e82d4a329600d1e342f5e610a942e9a5716c50"
+    },
+    {
+      "path": "tests/platform/agent-public-handover-source-fixture.mjs",
+      "previousLfSha256": "9e8c6172df2ec34f90f0bc639b5ba1867b007081fefaa5aa6b52715510acfee0",
+      "lfSha256": "21e3efc448b271992b154dcc350a862d3578b75962187ba5acc8d2dd60bbd8b0"
+    },
+    {
+      "path": "tests/platform/agent-public-unadopted-legacy-fixture.mjs",
+      "previousLfSha256": "0955d8c1190d1ec16b6593ab302fcd3ae90cde096ce2b942375da2940ac8591b",
+      "lfSha256": "55e37912e8a8b8a1190747e69d7db13410372383738b49fe646ee6344464fee1"
+    }
+  ],
+  "releaseEnvironmentRevision": {
+    "path": "docs/releases/agent-public-release-environment-revisions-20261207.json",
+    "sha256": "ae9dc93779c5db946dfd6c09c9c7242bcf58a88bd441c4f032909ff5852c1063"
+  },
+  "priorFailure": {
+    "path": "E:/CodexData/build/Right/agent-public-first-adoption-handover-20261207-t1/acceptance.json",
+    "sha256": "5cd228e0740c4c69741ac58c01a58148d16e630702c613deafadac8718307ae5",
+    "code": "ACTUAL_APPLICATION_BUSINESS_ROWS_CHANGED",
+    "businessChanges": [
+      {
+        "table": "guess_baike_puzzles",
+        "beforeRows": 0,
+        "afterRows": 6
+      }
+    ],
+    "existingServicesChanged": false,
+    "accepted": false
+  },
+  "reason": "Synthetic source processes did not initialize the game bank; actual target startup initialized six empty-bank rows and strict preservation correctly stopped completion.",
+  "correction": "Initialize the brand-new historical source fixture before its preservation baseline, then customize one existing puzzle to prove no target reseed overwrites it.",
+  "strictBusinessTableComparisonRetained": true,
+  "sourceSqlHistoryStillExact169": true,
+  "sourceApiAndConsumerSimulated": true,
+  "sourceDefaultStartupInitializationSimulated": true,
+  "targetOrdinaryApplicationUnmodified": true,
+  "emptyTableInitializationCoveredSeparatelyByEntryAcceptance": true,
+  "rawEmptyBusinessTableHostHandoverCovered": false,
+  "existingServicesChanged": false,
+  "onlineTouched": false,
+  "oldTasksRetried": false,
+  "readyToMerge": false,
+  "readyToDeploy": false
+}
