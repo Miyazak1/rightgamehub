@@ -1,3 +1,4 @@
+import {allowsQQCapability,QQ_PRIVATE_SCOPE} from '../../../shared/qq-capability-access.mjs';
 import {normalizeInteractionInput,normalizeInteractionOrigin,
  interactionFail,interactionUuid,INTERACTION_GITHUB_TOOLS} from './agent-interaction-contracts.mjs';
 import {createBuiltinAgentPluginHost} from './agent-plugin-catalog.mjs';
@@ -21,14 +22,14 @@ export function createAgentInteractionService({repository,agentId,readQQPolicy,p
   if(scope.policy&&stableHash(await scope.policy)!==stableHash(await fetchPolicy()))interactionFail('AGENT_CONTEXT_SOURCE_CHANGED',409);
   return result;
  }
- async function authorize(origin,{invoke=false}={}){
+ async function authorize(origin,{invoke=false,capability=origin.capability??'conversation'}={}){
   const agent=await repository.agent(agentId),principal=await repository.principal(agent,origin);
   if(origin.channel==='qq'){
    const policy=await currentPolicy();
    if(!policy||!Array.isArray(policy.allowedUsers))interactionFail('AGENT_INTERACTION_QQ_UNAVAILABLE',503);
-   if(policy.agentId!==agentId||policy.botId!==origin.botId||policy.groupId!==origin.groupId||!policy.enabled||!policy.allowedUsers.includes(origin.actorRef))interactionFail('AGENT_INTERACTION_CHANNEL_DENIED',403);
+   if(policy.agentId!==agentId||policy.botId!==origin.botId||!allowsQQCapability(policy,capability,origin.groupId,origin.actorRef))interactionFail('AGENT_INTERACTION_CHANNEL_DENIED',403);
   }
-  if(invoke&&!principal.canInvoke)interactionFail('AGENT_INTERACTION_INVOKE_DENIED',403);
+  if(invoke&&!principal.canInvoke&&!(origin.channel==='qq'&&origin.groupId===QQ_PRIVATE_SCOPE))interactionFail('AGENT_INTERACTION_INVOKE_DENIED',403);
   return {agent,principal};
  }
  async function view(row){
@@ -39,7 +40,7 @@ export function createAgentInteractionService({repository,agentId,readQQPolicy,p
  }
  return {
   agentId,authorize,pluginHost,withAuthorizationSnapshot,
-  async historicalReceipt(row,requestId){await authorize(row.origin_json);return refreshTaskReceipt(repository,row,requestId);},
+  async historicalReceipt(row,requestId){await authorize(row.origin_json,row.kind?.startsWith('github-')?{capability:'github'}:undefined);return refreshTaskReceipt(repository,row,requestId);},
   async articleImageAccess(rawOrigin,id){
    const origin=normalizeInteractionOrigin(rawOrigin);
    if(origin.channel!=='qq'||!interactionUuid(id))interactionFail('AGENT_INTERACTION_NOT_FOUND',404);
@@ -53,7 +54,7 @@ export function createAgentInteractionService({repository,agentId,readQQPolicy,p
    if(!article)interactionFail('AGENT_ARTICLE_IMAGE_NOT_AVAILABLE',404);
    return renderAgentArticlePage({...article,publication_state:value.publicationState},page);
   },
-  async authorizeTask(row){const policy=row.kind==='message'?{requiresInvoke:false}:pluginHost.taskPolicy(row);return authorize(row.origin_json,{invoke:policy.requiresInvoke});},
+  async authorizeTask(row){const policy=row.kind==='message'?{requiresInvoke:false}:pluginHost.taskPolicy(row);return authorize(row.origin_json,{invoke:policy.requiresInvoke,...(row.kind?.startsWith('github-')?{capability:'github'}:{})});},
   async capabilities(){const agent=await repository.agent(agentId),readiness=repository.readiness?await repository.readiness(agentId,{workflows:[{key:'agent.conversation.turn',version:2},...pluginHost.requiredWorkflows()]}):{ready:true};return {available:readiness.ready,reasonCode:readiness.code??null,mode:'agent',retention:'server-scoped',agent:{id:agent.id,displayName:agent.display_name},capabilities:['conversation',...pluginHost.publicCapabilities(),'agent-work'],plugins:pluginHost.status(),paperEnabled:false};},
   async receive(rawOrigin,rawInput){
    const origin=normalizeInteractionOrigin(rawOrigin),input=normalizeInteractionInput(rawInput);
@@ -64,26 +65,31 @@ export function createAgentInteractionService({repository,agentId,readQQPolicy,p
   },
   async status(rawOrigin,id){
    const origin=normalizeInteractionOrigin(rawOrigin);if(!interactionUuid(id))interactionFail('AGENT_INTERACTION_INPUT');
-   await authorize(origin);const row=await repository.get(id);
+   const row=await repository.get(id);
+   await authorize(origin,row?.kind?.startsWith('github-')?{capability:'github'}:undefined);
    if(!row||row.agent_user_id!==agentId||row.channel!==origin.channel||row.actor_ref!==origin.actorRef
-    ||(origin.channel==='qq'&&row.conversation_ref!==origin.conversationRef))interactionFail('AGENT_INTERACTION_NOT_FOUND',404);
+    ||(origin.channel==='qq'&&(row.conversation_ref!==origin.conversationRef||row.origin_json?.capability!==origin.capability)))interactionFail('AGENT_INTERACTION_NOT_FOUND',404);
    return view(row);
   },
   async tools(row,{platformTools=null,actor=null}={}){
    await authorize(row.origin_json);
-   const descriptions=[...pluginHost.descriptions(),INTERACTION_GITHUB_TOOLS.find(t=>t.name==='get_agent_work'),...(row.channel==='web'&&platformTools?platformTools.descriptions.filter(t=>!row.input_json.messageV2?.sharedSession||t.name!=='get_my_learning_data'):[])];
+   const githubAllowed=row.channel!=='qq'||allowsQQCapability(await currentPolicy(),'github',row.origin_json.groupId,row.origin_json.actorRef);
+   const pluginTools=pluginHost.descriptions().filter(tool=>githubAllowed||!tool.name.startsWith('github_'));
+   const descriptions=[...pluginTools,INTERACTION_GITHUB_TOOLS.find(t=>t.name==='get_agent_work'),...(row.channel==='web'&&platformTools?platformTools.descriptions.filter(t=>!row.input_json.messageV2?.sharedSession||t.name!=='get_my_learning_data'):[])];
    if(new Set(descriptions.map(d=>d.name)).size!==descriptions.length)interactionFail('AGENT_PLUGIN_EXPORT_COLLISION',503);
+   const authorizeNamedTool=name=>authorize(row.origin_json,name.startsWith('github_')?{capability:'github'}:undefined);
    return {descriptions,async authorizeTool(name,args={}){
-    await authorize(row.origin_json);
+    await authorizeNamedTool(name);
     // Admission is read-only. It rechecks plugin availability and the original
     // participant permission before dispatch AND before returning an old receipt.
     const admitted=await pluginHost.admit(name,args,{row,repository});
-    if(admitted?.task)await authorize(row.origin_json,{invoke:pluginHost.taskPolicy({...row,kind:admitted.task.kind,input_json:admitted.task}).requiresInvoke});
+    if(admitted?.task)await authorize(row.origin_json,{invoke:pluginHost.taskPolicy({...row,kind:admitted.task.kind,input_json:admitted.task}).requiresInvoke,capability:'github'});
    },async checkReply({reply,results}){if(!taskReplyNeedsCheck(reply))return {accepted:true};await authorize(row.origin_json);return checkTaskReply({reply,results,tasks:await repository.ownTasks(row)});},async execute(_ignored,name,args={}){
+    if(row.channel==='qq')await authorizeNamedTool(name);
     const admitted=await pluginHost.admit(name,args,{row,repository});
     if(admitted){
      if(admitted.error)return admitted;
-     const task=admitted.task;await authorize(row.origin_json,{invoke:pluginHost.taskPolicy({...row,kind:task.kind,input_json:task}).requiresInvoke});
+     const task=admitted.task;await authorize(row.origin_json,{invoke:pluginHost.taskPolicy({...row,kind:task.kind,input_json:task}).requiresInvoke,capability:'github'});
      const accepted=await repository.attachTask(row,task);
      return {name,result:{status:accepted.state,taskId:accepted.id,kind:accepted.kind},task:{id:accepted.id,kind:accepted.kind,state:accepted.state},reply:['queued','running','waiting'].includes(accepted.state)?'已交给小墨鱼处理，任务已保存，完成后会在当前会话回复。':taskStateReply(accepted)};
     }

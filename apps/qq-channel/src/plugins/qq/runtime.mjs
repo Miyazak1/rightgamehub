@@ -37,17 +37,19 @@ export function createQQChannelRuntime({config,pool,managed=false,useAgent=false
    const secret=managed?(channelSecret??await readFile(env.QQ_ADMIN_SECRET_FILE,'utf8')).trim():null;
    if(env.QQ_AGENT_BANTER_ENABLED==='true'){
     const modeClient=contextClient??createQQContextAgentClient({url:env.QQ_AGENT_API_URL??'http://api:3090',secret,agentId:env.QQ_ADMIN_AGENT_USER_ID});
-    repository.naturalAdmission=(current,input)=>modeClient({operation:'mode-probe',origin:{channel:'qq',actorRef:input.userId,botId:current.botId,groupId:current.groupId,conversationRef:[current.botId,current.groupId,input.userId].join(':'),eventRef:input.messageId},input:{schemaVersion:'agent-banter-probe-v1',message:input.text,source:input.channelSource}},{signal:controller.signal});
+    repository.naturalAdmission=(current,input)=>modeClient({operation:'mode-probe',origin:{channel:'qq',actorRef:input.userId,botId:current.botId,groupId:input.scope??current.groupId,conversationRef:[current.botId,input.scope??current.groupId,input.userId].join(':'),eventRef:input.messageId,...(input.capability?{capability:input.capability}:{})},input:{schemaVersion:'agent-banter-probe-v1',message:input.text,source:input.channelSource}},{signal:controller.signal});
    }
    let bridge=null;if(useAgent){await repository.enableAgentBridge();bridge=new QQAgentBridge({repository,client:client??createQQAgentClient({url:env.QQ_AGENT_API_URL??'http://api:3090',secret,agentId:env.QQ_ADMIN_AGENT_USER_ID}),contextClient:contextClient??(env.QQ_AGENT_CONTEXT_ENABLED==='true'?createQQContextAgentClient({url:env.QQ_AGENT_API_URL??'http://api:3090',secret,agentId:env.QQ_ADMIN_AGENT_USER_ID}):null)});}
    service=new QQService({config,repository,bridge,provider:useAgent?null:provider??createQQProvider({apiKey:env.DEEPSEEK_API_KEY,model:config.model}),log});
    gateway=gatewayFactory(config,{receive,log});service.gateway=gateway;
-   if(articleSettings)articleSubmissions=createQQArticleSubmissionPlugin({settings:articleSettings,botId:config.botId,gateway,signal:controller.signal,log});
+   if(articleSettings)articleSubmissions=createQQArticleSubmissionPlugin({settings:articleSettings,botId:config.botId,gateway,signal:controller.signal,log,readPolicy:()=>repository.check()});
    available();const address=await gateway.start();available();started=true;
    log({event:'listening',host:address.address,port:address.port,plugin:{...binding},paperEnabled:false});
    if(managed){
     napcat=napcatFactory({token:env.QQ_NAPCAT_TOKEN,accessToken:config.accessToken});
-    service.readiness=current=>napcat.isReady?napcat.isReady(current):napcat.readyGroup===current.groupId;
+    const groupReady=current=>napcat.isReady?napcat.isReady(current):napcat.readyGroup===current.groupId;
+    service.readiness=(current,row)=>row&&(!row.origin_group_id||row.origin_group_id===current.groupId)
+      ? groupReady(current) : napcat.isAccountReady?.(current)??groupReady(current);
     control=await controlFactory({secret,agentUserId:env.QQ_ADMIN_AGENT_USER_ID,store:new QQControlStore(repository),napcat,gateway,pluginStatus});available();
     log({event:'control-listening',port:control.address.port,plugin:{...binding}});
     // One background owner samples native state independently of platform API

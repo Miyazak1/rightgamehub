@@ -1,0 +1,269 @@
+{
+  "schemaVersion": "qq-capability-source-review-v1",
+  "predecessor": "a3bdf64e8394dacc94216fe74a48f555afc24045",
+  "reviewedProduct": "46537b34f7287cfe6defa0928aef6a47f36cf7d8",
+  "releaseAuthorized": false,
+  "scope": "QQ capability and group permissions, private chat allowlist, and authenticated native private Word download. PR 12 and PR 13 checks execute in their original checked-out trees.",
+  "acceptance": {
+    "realPrivateQuestionDelivered": true,
+    "exactWordSampleSavedAsOnePendingDraft": true,
+    "gatewayWordTemporaryCopiesRemaining": 0,
+    "realModelCallsDuringQQVerification": 0,
+    "groupArticleAcceptedAndQuestionAndGitHubDenied": true,
+    "localBrowserAdminAccepted": true,
+    "onlineQQRestoredAfterShortTest": true,
+    "realPrivateAcceptanceReceiptSha256": "a1d7d76ba12e9c6fa082c4eccd7a64bf85b8c6a5b26f88facf47f8dc5d650b4e",
+    "testedNativeImageSourceSha256": "0af3b82fcb931bcb1f859f1536f905aaca1964ecff6981a191aab9b4e9a32d3c",
+    "testedPrivateFilePatchSha256": "d216e50248b62163a39760e50f2d10c0337250a6f399345623d13744e34eff16"
+  },
+  "productChanges": [
+    {
+      "path": "apps/api/src/agent-channel-message-contracts.mjs",
+      "operation": "M",
+      "previousBlob": "cb50613e7b6aba716c5495051237468ef66e8cc7",
+      "blob": "11668b941029156630c470dacdc737a67e0ac049"
+    },
+    {
+      "path": "apps/api/src/agent-channel-message-service.mjs",
+      "operation": "M",
+      "previousBlob": "581c5a6c4cdd79449945dbaf846dd8af24ba7515",
+      "blob": "335d218b9a61a59cb6b908b77d18bf4bdc96ae7d"
+    },
+    {
+      "path": "apps/api/src/agent-interaction-contracts.mjs",
+      "operation": "M",
+      "previousBlob": "9994384f97aacb38e2fd090d77b3a9cf7696b4a7",
+      "blob": "3854e82e487dd562137ce56df7500956c1ce973c"
+    },
+    {
+      "path": "apps/api/src/agent-interaction-service.mjs",
+      "operation": "M",
+      "previousBlob": "4c2ee63fa14abbc5dc0e9e769a37556c14576720",
+      "blob": "fdc6cf74cefe7cc165eba1db096821dd44d24175"
+    },
+    {
+      "path": "apps/api/src/agent-message-envelope.mjs",
+      "operation": "M",
+      "previousBlob": "69d3fc3f83402dde56edf50be9574fc98e35eb7d",
+      "blob": "cad47f784db9f874d364df1a4002d5840fdc0f3f"
+    },
+    {
+      "path": "apps/api/src/agent-plugins/banter/service.mjs",
+      "operation": "M",
+      "previousBlob": "63a0468cca71efede4b88b795d227ab2f146b97d",
+      "blob": "687a2b7bdfb5f8d89bf009f9bd9b8d6663e3988f"
+    },
+    {
+      "path": "apps/api/src/agent-plugins/github/index.mjs",
+      "operation": "M",
+      "previousBlob": "42f402b4820a3c71216396077cb2626b9af5b54f",
+      "blob": "465908e72da86e0a9803fe7ee1a3dcd98288ca25"
+    },
+    {
+      "path": "apps/api/src/agent-qq-admin-routes.mjs",
+      "operation": "M",
+      "previousBlob": "17d233f741711d12de70e71619712eb4d874a2a0",
+      "blob": "7c6c0f37ca7b3ae772740fc83f9952a8b6e1f645"
+    },
+    {
+      "path": "apps/api/src/agent-shared-session-contracts.mjs",
+      "operation": "M",
+      "previousBlob": "8ac6554cdf4d0638e196d60c5d58b71fed93abfe",
+      "blob": "bbb3ba92cef0788bf5cd1614c0080e5c030a12da"
+    },
+    {
+      "path": "apps/api/src/agent-shared-session-service.mjs",
+      "operation": "M",
+      "previousBlob": "0986a60ff8e59c780f0cb6d53cd0cebde50c13fe",
+      "blob": "2a991ed6b8caea331388a6f78d9e824922cbc2ca"
+    },
+    {
+      "path": "apps/api/src/blog-submission-routes.mjs",
+      "operation": "M",
+      "previousBlob": "f84db474076da2b8c84573cd243141f488eb9307",
+      "blob": "4f1329a9a9ca6483ed865242482b0c73b89d8468"
+    },
+    {
+      "path": "apps/api/src/qq-admin-protocol.mjs",
+      "operation": "M",
+      "previousBlob": "1f34cb52b3d33e8c2b01c457ad796fb19da5a74f",
+      "blob": "c41d042a7e9b8766a8a50571dc213ff039987eb7"
+    },
+    {
+      "path": "apps/qq-channel/src/agent-bridge.mjs",
+      "operation": "M",
+      "previousBlob": "b5bf3d1b790054b84eb7ae3cad75e4b850755326",
+      "blob": "36d8e5cd88cc12e4da79cdfb6427f988dd68bfa3"
+    },
+    {
+      "path": "apps/qq-channel/src/config.mjs",
+      "operation": "M",
+      "previousBlob": "a6db03d62ced507ef320b0b0460855a8b4d94517",
+      "blob": "f8642a57ff9c649fb106c3438b19f3cbe0b35e4a"
+    },
+    {
+      "path": "apps/qq-channel/src/control-schema.sql",
+      "operation": "M",
+      "previousBlob": "1979b854f7b1ac712384b20f45bc2cbba258be5a",
+      "blob": "0fb21a00dfd6a55884d6b627aea855556e9d34e3"
+    },
+    {
+      "path": "apps/qq-channel/src/control-store.mjs",
+      "operation": "M",
+      "previousBlob": "3b7de853dce278f6e425fd7dee6800ecd3653571",
+      "blob": "3bbb60201b779e5daa29ef64f7435be04303caad"
+    },
+    {
+      "path": "apps/qq-channel/src/message-context.mjs",
+      "operation": "M",
+      "previousBlob": "5d29c5a2befbd8ecbd941e732b4c5d5f696b7d6c",
+      "blob": "949d2c8f44c19ef039c90a2d05c7f306d007a8fe"
+    },
+    {
+      "path": "apps/qq-channel/src/napcat-control.mjs",
+      "operation": "M",
+      "previousBlob": "169313048a2ffcc5b837ae3e4494e53d0ade8153",
+      "blob": "01168532b94062d882298e31fbddda756f3f9965"
+    },
+    {
+      "path": "apps/qq-channel/src/onebot.mjs",
+      "operation": "M",
+      "previousBlob": "60324eef4c02fb8ff803787c6fe47140689c394b",
+      "blob": "d994fdcc3f5fe625c8d452d75d288dfe98df6f76"
+    },
+    {
+      "path": "apps/qq-channel/src/plugins/article-submissions/docx.mjs",
+      "operation": "M",
+      "previousBlob": "82e5c5309c3535fa65110004c80820fc4a5d747f",
+      "blob": "40f5a68cfc89c16ed67f2b7d99950e68aadc6503"
+    },
+    {
+      "path": "apps/qq-channel/src/plugins/article-submissions/index.mjs",
+      "operation": "M",
+      "previousBlob": "36f7f6c9d6ddfdcb72d0c174fd2df70f8dda9d64",
+      "blob": "f12697b34fbb69921bff196aee0e828a73ca059e"
+    },
+    {
+      "path": "apps/qq-channel/src/plugins/qq/runtime.mjs",
+      "operation": "M",
+      "previousBlob": "69c6cfd09e3a2e9930c771dcb768b48b51220401",
+      "blob": "654b28e370e6b05618b696911b0796d1c9fd7eff"
+    },
+    {
+      "path": "apps/qq-channel/src/repository.mjs",
+      "operation": "M",
+      "previousBlob": "8b960e2c8b06c2323dc480146b9df8513ea98874",
+      "blob": "39d4b1ccfda0fd9a0e509d552d11ca9bbf1896fc"
+    },
+    {
+      "path": "apps/qq-channel/src/service.mjs",
+      "operation": "M",
+      "previousBlob": "316ddba374495acf0ea8137927134b68bb01b9c1",
+      "blob": "4106ed7bf9fd2bc76dc1bea7ebae8178bcec729e"
+    },
+    {
+      "path": "deploy/Dockerfile.web",
+      "operation": "M",
+      "previousBlob": "35bd35c7670bd6932878147018abf6c5f53d8b99",
+      "blob": "5809660716f4c03127676ba7900e65457b8c5783"
+    },
+    {
+      "path": "docs/qq-article-submissions.zh-CN.md",
+      "operation": "M",
+      "previousBlob": "dc78a9a65b204959c9aaf74ba2b7bda02eee59d3",
+      "blob": "79655577407c6a4a2338de3704705b764cc7b42a"
+    },
+    {
+      "path": "packages/platform-client/src/AgentQQAdmin.jsx",
+      "operation": "M",
+      "previousBlob": "68744058ed40d841d074859dd7e9d8adeffb50e9",
+      "blob": "8f1554e01bd6b13ba0edf070188276533813a9c3"
+    },
+    {
+      "path": "packages/platform-client/src/qq-admin-settings.mjs",
+      "operation": "M",
+      "previousBlob": "dff0f767894bb3fa904df10385345434ebf68ce8",
+      "blob": "8d387b0a9592178d17ba9fbe96fdf8fd8f2e0bdc"
+    },
+    {
+      "path": "scripts/patch-napcat-private-article-download.mjs",
+      "operation": "A",
+      "previousBlob": "0000000000000000000000000000000000000000",
+      "blob": "5d79c5beb7fa576b19334478146c74eb8e4bac4e"
+    },
+    {
+      "path": "shared/napcat-private-article-download.mjs",
+      "operation": "A",
+      "previousBlob": "0000000000000000000000000000000000000000",
+      "blob": "c5c20b71da3fd46d5288a1d18d8ddaccce8d060b"
+    },
+    {
+      "path": "shared/qq-article-file-contract.mjs",
+      "operation": "A",
+      "previousBlob": "0000000000000000000000000000000000000000",
+      "blob": "ba7f2d89ba878a95fac46d680a09fad53f64e25a"
+    },
+    {
+      "path": "shared/qq-capability-access.mjs",
+      "operation": "A",
+      "previousBlob": "0000000000000000000000000000000000000000",
+      "blob": "b0fc42e9b20faf63cff09430efe8c3fad69fb668"
+    },
+    {
+      "path": "tests/client/agent-qq-admin-browser.test.cjs",
+      "operation": "M",
+      "previousBlob": "f3d4cebdbd95fbe6c2cd503f241aaa3d45b460c5",
+      "blob": "0c4c73a8a8c0b3db7bbe0eb3d50ee47db580d7ff"
+    },
+    {
+      "path": "tests/platform/agent-channel-context-db.test.cjs",
+      "operation": "M",
+      "previousBlob": "4207ef673184d8eb738e27fb9819b28bb6d09675",
+      "blob": "33e693eb95817f717539c5c28faed340f03c33c8"
+    },
+    {
+      "path": "tests/platform/agent-github-question.test.mjs",
+      "operation": "M",
+      "previousBlob": "773fe0788bab6bd9ea8d447662dee89f29c453ff",
+      "blob": "d42cb35f7d3d8262bf83350d5adea1a5937ea1b9"
+    },
+    {
+      "path": "tests/platform/agent-qq-admin-db.test.cjs",
+      "operation": "M",
+      "previousBlob": "fa190d1421501e8985a902ac0fcd6e5b706364c8",
+      "blob": "0a56628230c8c1e8bb26e2d386966f58f8939e75"
+    },
+    {
+      "path": "tests/platform/qq-article-submissions.test.mjs",
+      "operation": "M",
+      "previousBlob": "0f356299b8637f8731419dc671f6ae58aa007fa7",
+      "blob": "291652dcb9c958f73f0d17fc0cfcb0c13d3e86db"
+    },
+    {
+      "path": "tests/platform/qq-capability-access.test.mjs",
+      "operation": "A",
+      "previousBlob": "0000000000000000000000000000000000000000",
+      "blob": "15780f7a6f30cf15430af614a6ac3e97a6c6d386"
+    }
+  ],
+  "verificationChanges": [
+    {
+      "path": ".github/workflows/public-agent-ci.yml",
+      "operation": "M",
+      "previousBlob": "39945f5cc0f32718966dcc8da4c09e889f00f797",
+      "blob": "776a5ac738f50b3fc60cda7cade21e320d780093"
+    },
+    {
+      "path": "scripts/run-agent-public-qq-capability-ci.mjs",
+      "operation": "A",
+      "previousBlob": "0000000000000000000000000000000000000000",
+      "blob": "79572ad235a6648db2522c12d61019ad64e9b58b"
+    },
+    {
+      "path": "tests/platform/agent-public-qq-capability-ci.test.mjs",
+      "operation": "A",
+      "previousBlob": "0000000000000000000000000000000000000000",
+      "blob": "565e5d47f883223aa73b6f6a1fa4006df6418b42"
+    }
+  ]
+}

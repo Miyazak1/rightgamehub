@@ -1,9 +1,10 @@
 import {createHmac,timingSafeEqual} from 'node:crypto';
+import {normalizeQQAccess} from '../../../shared/qq-capability-access.mjs';
 export const qqUuid=value=>typeof value==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[1-5][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/iu.test(value);
 export class QQAdminError extends Error{constructor(code,statusCode=400){super(code);this.code=code;this.statusCode=statusCode;this.retryable=false;}}
 export const qqAdminError=(code,statusCode=400)=>new QQAdminError(code,statusCode);
 export const qqMutableKeys=['enabled','groupId','allowedUsers','dailyCalls','dailyTokens','userDailyCalls','userMinuteMessages','groupMinuteMessages'];
-export const qqPolicyView=config=>Object.fromEntries(qqMutableKeys.map(key=>[key,structuredClone(config[key])]));
+export const qqPolicyView=config=>Object.fromEntries([...qqMutableKeys,...(config.access===undefined?[]:['access'])].map(key=>[key,structuredClone(config[key])]));
 export function qqSignature(secret,timestamp,requestId,body){return createHmac('sha256',secret).update(`qq-admin-v1\n${timestamp}\n${requestId}\n${body}`).digest('hex');}
 export function verifyQQSignature(secret,headers,body,now=Date.now()){
  const timestamp=headers['x-qq-time'],requestId=headers['x-qq-request'],signature=headers['x-qq-signature'];
@@ -17,7 +18,8 @@ export function validateQQCommand(body,requestId,agentUserId){
  if(!body.args||Object.getPrototypeOf(body.args)!==Object.prototype)throw qqAdminError('QQ_CONTROL_INPUT',400);
  const keys=body.operation==='configure'?['expectedRevision','settings']:body.operation==='refresh'?['expectedLoginRevision']:body.operation==='password'?['expectedLoginRevision','uin','password']:[];
  if(Object.keys(body.args).some(key=>!keys.includes(key))||keys.some(key=>!Object.hasOwn(body.args,key)))throw qqAdminError('QQ_CONTROL_INPUT',400);
- if(body.operation==='configure'&&(!Number.isSafeInteger(body.args.expectedRevision)||body.args.expectedRevision<1||!body.args.settings||Object.keys(body.args.settings).sort().join(',')!==[...qqMutableKeys].sort().join(',')))throw qqAdminError('QQ_CONTROL_INPUT',400);
+ if(body.operation==='configure'&&(!Number.isSafeInteger(body.args.expectedRevision)||body.args.expectedRevision<1||!body.args.settings||Object.keys(body.args.settings).filter(key=>key!=='access').sort().join(',')!==[...qqMutableKeys].sort().join(',')))throw qqAdminError('QQ_CONTROL_INPUT',400);
+ if(body.operation==='configure')normalizeQQAccess(body.args.settings.access);
  if(['refresh','password'].includes(body.operation)&&(!Number.isSafeInteger(body.args.expectedLoginRevision)||body.args.expectedLoginRevision<1))throw qqAdminError('QQ_CONTROL_INPUT',400);
  if(body.operation==='password'&&(typeof body.args.uin!=='string'||!/^[1-9][0-9]{4,15}$/u.test(body.args.uin)||!Number.isSafeInteger(Number(body.args.uin))||typeof body.args.password!=='string'||!body.args.password.length||Buffer.byteLength(body.args.password,'utf8')>256))throw qqAdminError('QQ_CONTROL_INPUT',400);
  return body;

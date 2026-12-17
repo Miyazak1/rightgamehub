@@ -1,3 +1,4 @@
+import {isQQId,QQ_PRIVATE_SCOPE} from '../../../shared/qq-capability-access.mjs';
 import {normalizeGitHubRepositoryLocator} from './agent-github-repository-tool.mjs';
 import {stableHash} from './researcher-qa-protocol/stable-json.mjs';
 
@@ -16,16 +17,15 @@ export function normalizeInteractionInput(input){
  return {requestId:input.requestId.toLowerCase(),message:input.message.trim(),context};
 }
 export function normalizeInteractionOrigin(input){
- if(!exact(input,['channel','actorRef','conversationRef','eventRef','botId','groupId','platformUserId'])||!['web','qq'].includes(input.channel))interactionFail('AGENT_INTERACTION_ORIGIN');
+ if(!exact(input,['channel','actorRef','conversationRef','eventRef','botId','groupId','platformUserId','capability'])||!['web','qq'].includes(input.channel))interactionFail('AGENT_INTERACTION_ORIGIN');
  if(input.channel==='web'){
-  if(!interactionUuid(input.platformUserId)||input.actorRef!==input.platformUserId||typeof input.conversationRef!=='string'||!interactionUuid(input.conversationRef)||!interactionUuid(input.eventRef))interactionFail('AGENT_INTERACTION_ORIGIN');
+  if(input.capability!==undefined||!interactionUuid(input.platformUserId)||input.actorRef!==input.platformUserId||typeof input.conversationRef!=='string'||!interactionUuid(input.conversationRef)||!interactionUuid(input.eventRef))interactionFail('AGENT_INTERACTION_ORIGIN');
   return {channel:'web',actorRef:input.actorRef,platformUserId:input.platformUserId,conversationRef:input.conversationRef,eventRef:input.eventRef};
  }
- const id=value=>typeof value==='string'&&/^[1-9][0-9]{4,15}$/u.test(value)&&Number.isSafeInteger(Number(value));
- if(!id(input.actorRef)||!id(input.botId)||!id(input.groupId)||input.actorRef===input.botId||typeof input.eventRef!=='string'||!/^[-0-9]{1,24}$/u.test(input.eventRef)||input.platformUserId!=null)interactionFail('AGENT_INTERACTION_ORIGIN');
+ if(!isQQId(input.actorRef)||!isQQId(input.botId)||(!isQQId(input.groupId)&&input.groupId!==QQ_PRIVATE_SCOPE)||(input.capability!==undefined&&!['github','banter'].includes(input.capability))||input.actorRef===input.botId||typeof input.eventRef!=='string'||!/^[-0-9]{1,24}$/u.test(input.eventRef)||input.platformUserId!=null)interactionFail('AGENT_INTERACTION_ORIGIN');
  const conversationRef=input.botId+':'+input.groupId+':'+input.actorRef;
  if(input.conversationRef!==conversationRef)interactionFail('AGENT_INTERACTION_ORIGIN');
- return {channel:'qq',actorRef:input.actorRef,botId:input.botId,groupId:input.groupId,conversationRef,eventRef:input.eventRef};
+ return {channel:'qq',actorRef:input.actorRef,botId:input.botId,groupId:input.groupId,conversationRef,eventRef:input.eventRef,...(input.capability?{capability:input.capability}:{})};
 }
 export function normalizeGitHubInteraction(input){
  if(!exact(input,['kind','topic','repositoryUrl','publication'])||!['github-search','github-article'].includes(input.kind)||typeof input.topic!=='string'||input.topic.trim().length<2||input.topic.length>1000)interactionFail('AGENT_INTERACTION_GITHUB_INPUT');

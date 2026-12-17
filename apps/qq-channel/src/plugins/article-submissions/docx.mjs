@@ -2,7 +2,8 @@ import { createHash } from 'node:crypto';
 import yauzl from 'yauzl';
 import sax from 'sax';
 
-export const MAX_DOCX_BYTES = 5 * 1024 * 1024;
+import { MAX_DOCX_BYTES } from '../../../../../shared/qq-article-file-contract.mjs';
+export { MAX_DOCX_BYTES };
 const MAX_XML_BYTES = 1024 * 1024;
 const MAX_EXPANDED_BYTES = 20 * 1024 * 1024;
 const WORD_NAMESPACES = new Set([

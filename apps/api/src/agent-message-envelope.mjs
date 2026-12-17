@@ -1,3 +1,4 @@
+import {QQ_PRIVATE_SCOPE} from '../../../shared/qq-capability-access.mjs';
 import { normalizeInteractionInput, normalizeInteractionOrigin, interactionUuid } from './agent-interaction-contracts.mjs';
 import { normalizeMemoryReference, memoryExact, memoryFail, memoryIso, freezeMemory } from './agent-memory-readonly-contracts.mjs';
 import { normalizeQQMessageSource, normalizeChannelReferenceResolution } from './agent-channel-message-contracts.mjs';
@@ -54,7 +55,7 @@ export function agentMessageEnvelope(agentId, row) {
   return freezeMemory({ schemaVersion: 'agent-message-envelope-v2', messageRef: row.id,
     sourceRef: { store: 'agent_interactions', recordId: row.id, field: 'input_json.message', inputSha256: row.input_sha256 },
     scope: { agentId, channel: origin.channel, actorRef: origin.actorRef, conversationRef: origin.conversationRef },
-    spaceRef: origin.channel === 'qq' ? { kind: 'group', botId: origin.botId, groupId: origin.groupId } : { kind: 'private', actorRef: origin.actorRef },
+    spaceRef: origin.channel === 'qq' && origin.groupId !== QQ_PRIVATE_SCOPE ? { kind: 'group', botId: origin.botId, groupId: origin.groupId } : { kind: 'private', actorRef: origin.actorRef },
     threadRef: origin.conversationRef, author: { kind: origin.channel === 'web' ? 'platform-user' : 'qq-user', id: origin.actorRef },
     channelMessageRef: { channel: origin.channel, eventRef: origin.eventRef, direction: 'inbound' },
     createdAt: memoryIso(row.created_at), segments: [{ type: 'text', text: input.message }],

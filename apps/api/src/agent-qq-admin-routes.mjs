@@ -1,8 +1,15 @@
 import {validateQQCommand} from './qq-admin-protocol.mjs';
 const params={type:'object',additionalProperties:false,required:['agentUserId'],properties:{agentUserId:{type:'string',format:'uuid'}}};
 const revision={type:'integer',minimum:1,maximum:2147483646};
+const qqId={type:'string',pattern:'^[1-9][0-9]{4,15}$'};
+const qqUsers={type:'array',maxItems:20,uniqueItems:true,items:qqId};
+const access={type:'object',additionalProperties:false,required:['privateUsers','groups'],properties:{
+ privateUsers:qqUsers,groups:{type:'array',maxItems:24,items:{type:'object',additionalProperties:false,required:['capability','groupId','mode','users'],properties:{
+  capability:{enum:['conversation','github','banter','article-submissions']},groupId:qqId,mode:{enum:['closed','selected','all']},users:qqUsers
+ }}}
+}};
 const policy={type:'object',additionalProperties:false,required:['enabled','groupId','allowedUsers','dailyCalls','dailyTokens','userDailyCalls','userMinuteMessages','groupMinuteMessages'],properties:{
- enabled:{type:'boolean'},groupId:{type:'string',pattern:'^[1-9][0-9]{4,15}$'},allowedUsers:{type:'array',minItems:1,maxItems:20,uniqueItems:true,items:{type:'string',pattern:'^[1-9][0-9]{4,15}$'}},
+ access,enabled:{type:'boolean'},groupId:{type:'string',pattern:'^[1-9][0-9]{4,15}$'},allowedUsers:{type:'array',minItems:1,maxItems:20,uniqueItems:true,items:{type:'string',pattern:'^[1-9][0-9]{4,15}$'}},
  dailyCalls:{type:'integer',minimum:1,maximum:200},dailyTokens:{type:'integer',minimum:1024,maximum:2000000},userDailyCalls:{type:'integer',minimum:1,maximum:100},userMinuteMessages:{type:'integer',minimum:1,maximum:10},groupMinuteMessages:{type:'integer',minimum:1,maximum:30}
 }};
 export function registerAgentQQAdminRoutes(app,{service,requireAuth}){

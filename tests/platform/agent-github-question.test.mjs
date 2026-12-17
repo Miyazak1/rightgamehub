@@ -42,8 +42,8 @@ test('answer citations must match fetched source lines and README cannot prove a
  assert.match(renderGitHubQuestionAnswer(validateGitHubQuestionAnswer({claims:[],limitations:['没有定位到相关源码。']}),{...evidence,sources:[]}),/没有定位到/);
 });
 test('question delegation is read-only, freezes current project and does not infer an ambiguous project',async()=>{
- let prior=null,spec;const row={id:'request',origin_json:{channel:'qq'},input_json:{message:'那它怎么保证唯一性？'}},agent={id:'agent'},repo={agent:async()=>agent,principal:async()=>({canInvoke:false}),researchContext:async()=>prior,attachTask:async(_row,value)=>{spec=value;return {id:'task',kind:value.kind,state:'queued'};}};
- const service=createAgentInteractionService({repository:repo,agentId:'10000000-0000-4000-8000-000000000001',readQQPolicy:async()=>({agentId:'10000000-0000-4000-8000-000000000001',enabled:true,allowedUsers:['caller']})});row.origin_json.actorRef='caller';
+ let prior=null,spec;const row={id:'request',origin_json:{channel:'qq',botId:'100001',groupId:'100010',actorRef:'100002'},input_json:{message:'那它怎么保证唯一性？'}},agent={id:'agent'},repo={agent:async()=>agent,principal:async()=>({canInvoke:false}),researchContext:async()=>prior,attachTask:async(_row,value)=>{spec=value;return {id:'task',kind:value.kind,state:'queued'};}};
+ const service=createAgentInteractionService({repository:repo,agentId:'10000000-0000-4000-8000-000000000001',readQQPolicy:async()=>({agentId:'10000000-0000-4000-8000-000000000001',enabled:true,botId:'100001',groupId:'100010',allowedUsers:['100002']})});
  const tools=await service.tools(row);
  assert.equal((await tools.execute(null,'github_answer_question',{question:'怎么保证唯一性？'})).error.code,'AGENT_INTERACTION_PROJECT_REQUIRED');
  prior={repositoryUrl:repository,revision,previous:{question:'如何实现？',reply:'先搜索再验证。'}};

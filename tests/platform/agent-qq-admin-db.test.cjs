@@ -18,6 +18,30 @@ test('QQ administrator controls use real isolated PostgreSQL, authenticated HTTP
   const row=async id=>(await pool.query('SELECT * FROM mooyu_qq.messages WHERE channel_id=$1 AND message_id=$2',[repo.id,String(id)])).rows[0];
   return {input,env,config,repo,service,calls,sends,event,row,store:new QQControlStore(repo),enable:()=>repo.enableControl()};
  }
+ await t.test('group and private policy survives updates, preserves legacy counters and revokes queued replies',async()=>{
+  const f=await fixture();await f.enable();
+  const baseline=await f.store.view();
+  const extra='200000009', visitor='300000009';
+  const access={privateUsers:[visitor],groups:[{capability:'conversation',groupId:extra,mode:'all',users:[]}]};
+  await f.store.mutate(crypto.randomUUID(),command({...baseline.settings,access}));
+  const current=await f.store.policy();assert.deepEqual(current.settings.access,access);
+  assert.deepEqual((await f.store.view()).status.budget,baseline.status.budget);
+  const privateEvent=id=>{const {group_id,...message}=f.event(id,extra,visitor);return {...message,message_type:'private',sub_type:'friend',message:[{type:'text',data:{text:'private text'}}]};};
+  assert.equal((await f.service.receive(f.event(901,extra,visitor))).accepted,true);
+  assert.equal((await f.service.receive(privateEvent(902))).accepted,true);
+  assert.equal((await f.row(901)).origin_group_id,extra);
+  assert.equal((await f.row(902)).origin_group_id,'private');
+  const legacySave={...current.settings};delete legacySave.access;
+  await f.store.mutate(crypto.randomUUID(),command(legacySave,current.revision));
+  assert.deepEqual((await f.store.policy()).settings.access,access);
+  await f.store.mutate(crypto.randomUUID(),command({...current.settings,access:{...access,privateUsers:[]}},current.revision+1));
+  for(let i=0;i<3;i++)await f.service.tick();
+  assert.equal(f.calls.length,1);
+  assert.deepEqual(f.sends.map(row=>row.group),[extra]);
+  assert.equal((await f.row(902)).error_code,'QQ_USER_NO_LONGER_ALLOWED');
+  assert.equal((await f.service.receive(privateEvent(903))).accepted,false);
+  assert.equal((await f.service.receive(f.event(904))).accepted,true);
+ });
  await t.test('fresh minimal policy reads preserve history, revisions, audit and budgets while observing revocation',async()=>{
   const f=await fixture();await f.enable();const before=await f.store.view();
   const first=await f.store.policy();assert.deepEqual(first.settings,before.settings);assert.equal(first.revision,before.revision);

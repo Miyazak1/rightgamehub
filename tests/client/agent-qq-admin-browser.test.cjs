@@ -14,7 +14,7 @@ test('QQ admin UI handles StrictMode, QR privacy, CAS conflicts, pause, dirty po
  const bundle=await build({stdin:{contents:entry,resolveDir:path.resolve(__dirname,'../..'),loader:'jsx'},bundle:true,write:false,platform:'browser',format:'iife',nodePaths:[path.resolve('packages/platform-client/node_modules')],logLevel:'silent'});
  app.get('/',async(_req,reply)=>reply.type('text/html').send('<!doctype html><html><meta charset="utf-8"><div id="root"></div><script src="/fixture.js"></script></html>'));app.get('/fixture.js',async(_req,reply)=>reply.type('text/javascript').send(bundle.outputFiles[0].text));
  await app.listen({host:'127.0.0.1',port:0});browser=await chromium.launch({headless:true,channel:process.env.GAMEHUB_BROWSER_CHANNEL});const page=await browser.newPage({viewport:{width:1100,height:1050}});page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:'+app.server.address().port);
- await page.getByLabel('唯一允许的群号').waitFor();assert.equal(await page.getByLabel('唯一允许的群号').inputValue(),'200000001');
+ await page.getByLabel('默认群号').waitFor();assert.equal(await page.getByLabel('默认群号').inputValue(),'200000001');
  await page.getByRole('status').filter({hasText:'扫码恢复登录'}).waitFor();
  await page.getByLabel('专用 QQ 号',{exact:true}).fill('100000001');await page.getByLabel('QQ 密码',{exact:true}).fill('synthetic-ui-password');
  await page.evaluate(()=>{window.__loginHold=true;window.__loginOutcome='verification_required';});await page.getByRole('button',{name:'使用密码登录',exact:true}).click();
@@ -31,12 +31,19 @@ test('QQ admin UI handles StrictMode, QR privacy, CAS conflicts, pause, dirty po
  assert.equal(await page.getByRole('alert').filter({hasText:'QQ 登录网关暂时不可用'}).isVisible(),true);
  await page.evaluate(()=>{window.__qrError=null;});
  await page.getByRole('button',{name:'显示登录二维码',exact:true}).click();await page.locator('.qq-admin-qr svg').waitFor();assert.equal(await page.getByRole('alert').count(),0);assert.equal(await page.evaluate(()=>Object.keys(localStorage).length),0);assert(!await page.locator('.qq-admin-qr').innerText().then(s=>s.includes('ptlogin2')));
- await page.getByLabel('唯一允许的群号').fill('200000002');await page.evaluate(()=>{window.__conflict=true;});await page.getByRole('button',{name:'保存 QQ 设置',exact:true}).click();await page.getByRole('alert').filter({hasText:'另一位管理员'}).waitFor();
- await page.evaluate(()=>{window.__state.revision=2;window.__state.settings.groupId='200000003';});await page.waitForTimeout(5200);assert.equal(await page.getByLabel('唯一允许的群号').inputValue(),'200000002');
+ await page.getByLabel('默认群号').fill('200000002');await page.evaluate(()=>{window.__conflict=true;});await page.getByRole('button',{name:'保存 QQ 设置',exact:true}).click();await page.getByRole('alert').filter({hasText:'另一位管理员'}).waitFor();
+ await page.evaluate(()=>{window.__state.revision=2;window.__state.settings.groupId='200000003';});await page.waitForTimeout(5200);assert.equal(await page.getByLabel('默认群号').inputValue(),'200000002');
  await page.getByRole('button',{name:'放弃修改并重新载入',exact:true}).click();await page.waitForFunction(()=>Array.from(document.querySelectorAll('input[inputmode=numeric]')).some(input=>input.value==='200000003'));
- await page.getByLabel('唯一允许的群号').fill('200000004');await page.evaluate(()=>{window.__conflict=false;window.__hold=true;});await page.getByRole('button',{name:'保存 QQ 设置',exact:true}).click();await page.waitForFunction(()=>!!window.__release);assert.equal(await page.getByLabel('唯一允许的群号').isDisabled(),true);
+ await page.getByLabel('默认群号').fill('200000004');await page.evaluate(()=>{window.__conflict=false;window.__hold=true;});await page.getByRole('button',{name:'保存 QQ 设置',exact:true}).click();await page.waitForFunction(()=>!!window.__release);assert.equal(await page.getByLabel('默认群号').isDisabled(),true);
  await page.evaluate(()=>{window.__hold=false;window.__release();});await page.getByRole('status').filter({hasText:'设置已保存'}).waitFor();assert.equal(await page.evaluate(()=>window.__saves.at(-1).expectedRevision),2);
- await page.getByLabel('启用群内 @文字回复').uncheck();await page.getByRole('button',{name:'保存 QQ 设置',exact:true}).click();await page.waitForFunction(()=>window.__state.settings.enabled===false);assert.equal(await page.evaluate(()=>window.__state.status.budget.calls),3);
+ await page.getByRole('button',{name:'添加群聊规则'}).click();
+ const rule=page.getByRole('group',{name:'群聊规则 1'});
+ await rule.getByLabel('插件').selectOption('article-submissions');await rule.getByLabel('群号').fill('200000005');
+ await rule.getByLabel('开放范围').selectOption('all');await page.getByRole('group',{name:'私聊白名单'}).getByLabel('授权 QQ').fill('300000009');
+ await page.getByRole('button',{name:'保存 QQ 设置',exact:true}).click();
+ await page.waitForFunction(()=>window.__state.settings.access?.privateUsers.includes('300000009'));
+ assert.deepEqual(await page.evaluate(()=>window.__state.settings.access.groups),[{capability:'article-submissions',groupId:'200000005',mode:'all',users:[]}]);
+ await page.getByLabel('启用 QQ 能力').uncheck();await page.getByRole('button',{name:'保存 QQ 设置',exact:true}).click();await page.waitForFunction(()=>window.__state.settings.enabled===false);assert.equal(await page.evaluate(()=>window.__state.status.budget.calls),3);
  await page.getByRole('button',{name:'显示登录二维码',exact:true}).click();await page.locator('.qq-admin-qr svg').waitFor();await page.evaluate(()=>{window.__state.runtime={available:true,loggedIn:true,coreReady:true,accountMatches:true,groupReady:true,connected:true,phase:'ready'};});await page.locator('.qq-admin-qr').waitFor({state:'detached',timeout:8000});await page.getByText('登录状态已保存在服务器',{exact:false}).waitFor();
  if(process.env.MOOYU_QQ_SCREENSHOT_DIR){await fs.mkdir(process.env.MOOYU_QQ_SCREENSHOT_DIR,{recursive:true});await page.screenshot({path:path.join(process.env.MOOYU_QQ_SCREENSHOT_DIR,'qq-admin-desktop.png'),fullPage:true});await page.setViewportSize({width:390,height:1000});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);await page.screenshot({path:path.join(process.env.MOOYU_QQ_SCREENSHOT_DIR,'qq-admin-mobile.png'),fullPage:true});}
  assert.equal(await page.getByRole('status').filter({hasText:'扫码恢复登录'}).count(),0);
@@ -49,5 +56,5 @@ test('QQ admin UI handles StrictMode, QR privacy, CAS conflicts, pause, dirty po
  await page.evaluate(()=>{window.__state.runtime={available:true,loggedIn:true,coreReady:true,accountMatches:true,groupReady:true,connected:true,phase:'ready'};});await page.getByRole('button',{name:'刷新状态',exact:true}).click();await page.locator('.qq-admin-qr').waitFor({state:'detached'});
  await page.evaluate(()=>{window.__state.runtime.connected=false;});await page.getByRole('button',{name:'刷新状态',exact:true}).click();await page.getByRole('status').filter({hasText:'无需重新扫码'}).waitFor();assert.equal(await page.getByRole('button',{name:'显示登录二维码',exact:true}).count(),0);
  await page.evaluate(()=>{window.__state.runtime={available:true,loggedIn:false,coreReady:false,accountMatches:false,groupReady:false,connected:false,phase:'waiting_qrcode'};});await page.getByRole('status').filter({hasText:'扫码恢复登录'}).waitFor({timeout:8000});await page.getByLabel('QQ 密码',{exact:true}).fill('synthetic-ui-password');
- await page.evaluate(()=>{window.__deny=true;});await page.getByRole('alert').filter({hasText:'管理员权限'}).waitFor({timeout:8000});assert.equal(await page.getByLabel('唯一允许的群号').count(),0);assert.equal(await page.locator('.qq-admin-qr').count(),0);assert.deepEqual(errors,[]);
+ await page.evaluate(()=>{window.__deny=true;});await page.getByRole('alert').filter({hasText:'管理员权限'}).waitFor({timeout:8000});assert.equal(await page.getByLabel('默认群号').count(),0);assert.equal(await page.locator('.qq-admin-qr').count(),0);assert.deepEqual(errors,[]);
 });

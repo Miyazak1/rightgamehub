@@ -1,6 +1,8 @@
 import React,{useEffect,useRef,useState} from 'react';
+import {QQ_GROUP_CAPABILITIES,QQ_MAX_GROUP_RULES} from '../../../shared/qq-capability-access.mjs';
 import {QRCodeSVG} from 'qrcode.react';
 import {buildQQSettings,qqForm,qqAdminErrorLabel,qqRuntimeView,qqRuntimeReadFailure} from './qq-admin-settings.mjs';
+const capabilityLabels={conversation:'普通问答',github:'GitHub 调研',banter:'轻松斗嘴','article-submissions':'Word 投稿'};
 const numericFields=[['dailyCalls','群每日模型调用',1,200],['userDailyCalls','每人每日模型调用',1,100],['dailyTokens','每日预留 Token',1024,2000000],['userMinuteMessages','每人每分钟消息',1,10],['groupMinuteMessages','群每分钟消息',1,30]];
 export default function AgentQQAdmin({api,agentId}){
  const [snapshot,setSnapshot]=useState(null),[form,setForm]=useState(null),[dirty,setDirty]=useState(false),[busy,setBusy]=useState(''),[error,setError]=useState(''),[actionError,setActionError]=useState(''),[notice,setNotice]=useState(''),[qr,setQR]=useState(null),[loginUin,setLoginUin]=useState('');
@@ -18,6 +20,8 @@ export default function AgentQQAdmin({api,agentId}){
  useEffect(()=>{clearPassword();setLoginUin('');setActionError('');alive.current=true;epoch.current++;loading.current=false;controller.current=new AbortController();load();const timer=setInterval(()=>load(),5000);return()=>{clearPassword();alive.current=false;clearInterval(timer);controller.current.abort();};},[agentId,api]);
  useEffect(()=>{if(!qr)return;const timer=setTimeout(()=>setQR(null),Math.max(0,new Date(qr.expiresAt).getTime()-Date.now()));return()=>clearTimeout(timer);},[qr]);
  const change=(key,value)=>{setForm(current=>({...current,[key]:value}));dirtyRef.current=true;setDirty(true);pending.current=null;setNotice('');};
+ const changeAccess=(key,value)=>{change(key,value);setForm(current=>({...current,accessEdited:true}));};
+ const changeRule=(index,key,value)=>changeAccess('groupRules',form.groupRules.map((rule,i)=>i===index?{...rule,[key]:value}:rule));
  const operation=async(kind,fn)=>{if(busy)return;setBusy(kind);setError('');setActionError('');setNotice('');try{await fn();}catch(e){if(alive.current)setActionError(e.code?qqAdminErrorLabel(e):e.message);}finally{if(alive.current)setBusy('');}};
  const save=()=>operation('save',async()=>{
   const settings=buildQQSettings(form),identity=JSON.stringify({expectedRevision:revision.current,settings});
@@ -44,7 +48,7 @@ export default function AgentQQAdmin({api,agentId}){
  });
  const runtime=snapshot?.runtime,connection=qqRuntimeView(runtime);
  return <section className="agent-control-card agent-qq-admin" aria-label="QQ 接入管理">
-  <header className="agent-control-card__title"><div><span className="kicker">QQ CHANNEL</span><h3>QQ 接入</h3><p>管理专用 QQ 的登录、群内 @文字问答和调用预算。</p></div><span className={connection.online?'agent-state is-ready':'agent-state'}>{connection.label}</span></header>
+  <header className="agent-control-card__title"><div><span className="kicker">QQ CHANNEL</span><h3>QQ 接入</h3><p>管理专用 QQ 的登录、群聊与私聊权限和调用预算。</p></div><span className={connection.online?'agent-state is-ready':'agent-state'}>{connection.label}</span></header>
   {(actionError||error)&&<p className="form-error" role="alert">{actionError||error}</p>}{notice&&<p className="admin-notice" role="status">{notice}</p>}
   {snapshot&&form?<>
    <div className="qq-admin-status"><span>回复：{snapshot.settings.enabled?'启用':'暂停'}</span>{snapshot.binding?.executionMode==='agent'?<span>调用与费用：由小墨鱼统一预算管理</span>:<><span>今日调用：{snapshot.status.budget.calls}/{snapshot.settings.dailyCalls}</span><span>预留 Token：{snapshot.status.budget.tokens}/{snapshot.settings.dailyTokens}</span></>}<span>待核对发送：{snapshot.status.review.length}</span></div>
@@ -62,14 +66,40 @@ export default function AgentQQAdmin({api,agentId}){
     {runtime.available&&runtime.loggedIn&&<p>登录状态已保存在服务器，关闭此页面不会退出 QQ。</p>}
     {qr&&<div className="qq-admin-qr"><QRCodeSVG value={qr.qrText} size={200} level="M" marginSize={4}/><p>用专用账号的手机 QQ 扫码，并在手机确认。二维码过期后可刷新。</p><button type="button" onClick={()=>setQR(null)}>隐藏二维码</button></div>}
    </div>
-   <fieldset disabled={!!busy} className="qq-admin-fields"><legend>白名单与预算</legend>
-    <label className="qq-admin-enabled"><input type="checkbox" checked={form.enabled} onChange={e=>change('enabled',e.target.checked)}/>启用群内 @文字回复</label>
-    <label>唯一允许的群号<input inputMode="numeric" value={form.groupId} onChange={e=>change('groupId',e.target.value)}/><small>换群后不混用旧群上下文，也不会重置今日预算。</small></label>
-    <label>允许提问的 QQ 号<textarea rows={4} value={form.users} onChange={e=>change('users',e.target.value)}/><small>每行一个，最多 20 个。群主或管理员头衔不会绕过白名单。</small></label>
+   <fieldset disabled={!!busy} className="qq-admin-fields"><legend>默认群与调用预算</legend>
+    <label className="qq-admin-enabled"><input type="checkbox" checked={form.enabled} onChange={e=>change('enabled',e.target.checked)}/>启用 QQ 能力</label>
+    <label>默认群号<input inputMode="numeric" value={form.groupId} onChange={e=>change('groupId',e.target.value)}/><small>未设置插件规则时，普通问答、GitHub 调研和斗嘴沿用默认群与名单。</small></label>
+    <label>默认名单<textarea rows={4} value={form.users} onChange={e=>change('users',e.target.value)}/><small>每行一个，最多 20 个。</small></label>
     {numericFields.map(([key,label,min,max])=><label key={key}>{label}<input type="number" min={min} max={max} value={form[key]} onChange={e=>change(key,e.target.value)}/></label>)}
    </fieldset>
+   <fieldset disabled={!!busy} className="qq-admin-fields">
+    <legend>群聊插件权限</legend>
+    <p>规则覆盖该插件在指定群的默认权限。删除规则会恢复默认权限。Word 投稿沿用原投稿配置，直到设置该群的规则。单独开放 GitHub 调研时，请在群消息开头写 GitHub。</p>
+    {form.groupRules.map((rule,index)=>
+     <fieldset key={index} className="qq-admin-fields">
+      <legend>群聊规则 {index+1}</legend>
+      <label>插件<select value={rule.capability} onChange={e=>changeRule(index,'capability',e.target.value)}>
+       {QQ_GROUP_CAPABILITIES.map(key=><option key={key} value={key}>{capabilityLabels[key]}</option>)}
+      </select></label>
+      <label>群号<input inputMode="numeric" value={rule.groupId} onChange={e=>changeRule(index,'groupId',e.target.value)}/></label>
+      <label>开放范围<select value={rule.mode} onChange={e=>changeRule(index,'mode',e.target.value)}>
+       <option value="closed">关闭</option><option value="selected">指定 QQ</option><option value="all">全体群友</option>
+      </select></label>
+      {rule.mode==='selected'&&<label>群聊授权 QQ<textarea rows={3} value={rule.userText} onChange={e=>changeRule(index,'userText',e.target.value)}/></label>}
+      <button type="button" className="button button--secondary" onClick={()=>changeAccess('groupRules',form.groupRules.filter((_,i)=>i!==index))}>删除此规则</button>
+     </fieldset>
+    )}
+    <button type="button" className="button button--secondary" disabled={form.groupRules.length>=QQ_MAX_GROUP_RULES}
+      onClick={()=>changeAccess('groupRules',[...form.groupRules,{capability:'conversation',groupId:form.groupId,mode:'closed',userText:''}])}>添加群聊规则</button>
+   </fieldset>
+   <fieldset disabled={!!busy} className="qq-admin-fields">
+    <legend>私聊白名单</legend>
+    <label>授权 QQ<textarea rows={3} value={form.privateUsers} onChange={e=>changeAccess('privateUsers',e.target.value)}/>
+     <small>每行一个。名单内的账号可以私聊使用全部已启用的聊天能力。留空时关闭私聊。</small>
+    </label>
+   </fieldset>
    <footer><button type="button" className="button button--primary" disabled={!!busy||!dirty} onClick={save}>{busy==='save'?'正在保存…':'保存 QQ 设置'}</button><button type="button" className="button button--secondary" disabled={!!busy} onClick={()=>{pending.current=null;load(true);}}>{dirty?'放弃修改并重新载入':'刷新状态'}</button></footer>
-   <p className="qq-admin-note">暂停会保留登录、历史和排队任务；恢复后重新检查权限与预算。图片、语音和私聊不参与问答。论文保持关闭。</p>
+   <p className="qq-admin-note">暂停会保留登录、历史和排队任务；恢复后重新检查权限与预算。聊天回复支持文字。Word 投稿共用文章审稿流程。论文保持关闭。</p>
    {snapshot.audit.length>0&&<details><summary>最近管理操作</summary><ul>{snapshot.audit.map((item,index)=><li key={item.requestId+':'+item.type+':'+index}>{new Date(item.at).toLocaleString()} · {item.type==='admin-password-login-requested'?'请求密码登录':item.type==='admin-password-login-completed'?'密码登录请求已处理':item.type==='admin-configured'?'更新 QQ 设置':item.type==='admin-qr-viewed'?'查看登录二维码':item.type==='admin-qr-refreshed'?'已刷新二维码':'请求刷新二维码'} · 操作人 {item.actorId?.slice(0,8)} · 版本 {item.revision??'—'}</li>)}</ul></details>}
   </>:!error&&<p role="status">正在读取 QQ 状态…</p>}
  </section>;

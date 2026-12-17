@@ -35,7 +35,7 @@ test('D2 channel ingress: native fake QQ and authenticated Web traverse the unif
     VALUES($1,$2,'provider.text.generate',1,'{}','L1','active',$3,'Isolated channel QA') ON CONFLICT DO NOTHING`, [randomUUID(), agentId, owner]);
   await db.query("INSERT INTO agent_blog_automation_settings(agent_user_id,model,topic_scope,updated_by_user_id) VALUES($1,'fixture-channel-context','Original plan preserved',$2)", [agentId, owner]);
   let currentConfig = null, centralEnabled = true;
-  const interaction = createAgentInteractionService({ repository, agentId, readQQPolicy: async () => ({ agentId, botId: currentConfig.botId, groupId: currentConfig.groupId, allowedUsers: currentConfig.allowedUsers, enabled: centralEnabled }) });
+  const interaction = createAgentInteractionService({ repository, agentId, readQQPolicy: async () => ({ agentId, botId: currentConfig.botId, groupId: currentConfig.groupId, allowedUsers: currentConfig.allowedUsers, access:currentConfig.access, enabled: centralEnabled }) });
   const memory = createAgentMemoryReadOnlyService({ pool: db, interactionService: interaction });
   const context = createAgentContextService({ pool: db, interactionService: interaction, memoryService: memory, repository });
   const channels = createAgentChannelMessageService({ repository, interactionService: interaction, contextService: context });
@@ -81,7 +81,8 @@ test('D2 channel ingress: native fake QQ and authenticated Web traverse the unif
     // without listening, signing in, creating a gateway client or any network.
     gateway.socket = { readyState: 1, send(payload, callback) {
       const value = JSON.parse(payload), remoteId = String(++remoteSequence); sends.push({ action: value, remoteId, confirmed: !uncertain });
-      assert.equal(value.action, 'send_group_msg'); assert.equal(value.params.group_id, Number(config.groupId));
+      if(value.action==='send_private_msg'){assert.equal(value.params.user_id,Number(user));assert.equal(value.params.group_id,undefined);}
+      else{assert.equal(value.action, 'send_group_msg');assert.equal(value.params.group_id,Number(config.groupId));}
       if (uncertain) { callback(Error('SYNTHETIC_SEND_UNKNOWN')); return; }
       callback(); const pending = gateway.pending.get(value.echo); clearTimeout(pending.timer); gateway.pending.delete(value.echo); pending.resolve(remoteId);
     } };
@@ -141,6 +142,35 @@ test('D2 channel ingress: native fake QQ and authenticated Web traverse the unif
     const before = prompts.length; assert.equal((await f.service.receive(f.event(2, '解释刚才的回答', first.qq.remote_message_id))).duplicate, true); await f.service.tick(); assert.equal(prompts.length, before); assert.equal(f.sends.length, 3);
     assert.equal((await f.service.receive(f.event(2, '解释刚才的回答', '1'))).code, 'QQ_MESSAGE_CONFLICT');
     assert.equal((await qqPool.query('SELECT count(*)::int AS n FROM mooyu_qq.attempts WHERE channel_id=$1', [f.config.channelId])).rows[0].n, 0);
+  });
+
+  await t.test('authorized QQ private messages use signed ingress, isolated history and private delivery',async()=>{
+    const f=await fixture({sharedQuotes:true}), group=await round(f,701,'Group only sentinel');
+    const {QQControlStore}=await import('../../apps/qq-channel/src/control-store.mjs');
+    const store=new QQControlStore(f.repo),before=await store.policy();
+    const access={privateUsers:[f.user],groups:[]};
+    await store.mutate(randomUUID(),{operation:'configure',actorId:owner,agentUserId:agentId,
+      args:{expectedRevision:before.revision,settings:{...before.settings,access}}});
+    currentConfig={...f.config,access};
+    const direct=(id,user,reply)=>({post_type:'message',message_type:'private',sub_type:'friend',self_id:Number(f.config.botId),
+      user_id:Number(user),message_id:id,message:[{type:'reply',data:{id:reply}},{type:'text',data:{text:'请解释这条引用'}}]});
+    assert.equal((await f.service.receive(direct(702,f.second,group.qq.remote_message_id))).accepted,false);
+    assert.equal((await f.service.receive(direct(702,f.user,group.qq.remote_message_id))).accepted,true);
+    const privateTurn=await ready(f);
+    assert.equal(privateTurn.row.conversation_ref,[f.config.botId,'private',f.user].join(':'));
+    const contextValue=await context.assemble({origin:privateTurn.row.origin_json,interactionId:privateTurn.row.id});
+    assert.equal(contextValue.message.spaceRef.kind,'private');
+    assert.equal(contextValue.quote.state,'missing');
+    assert.equal((await f.service.tick()).delivered,true);
+    assert.equal(f.sends.at(-1).action.action,'send_private_msg');
+    const target=(await f.row(702)).remote_message_id;
+    assert.equal((await f.service.receive(direct(703,f.user,target))).accepted,true);
+    const followup=await ready(f);
+    assert.equal((await context.assemble({origin:followup.row.origin_json,interactionId:followup.row.id})).quote.content.text,privateTurn.result.reply);
+    currentConfig={...currentConfig,access:{...access,privateUsers:[]}};
+    assert.equal((await f.service.tick()).messageAccessBlocked,true);
+    assert.equal((await f.row(703)).status,'failed');
+    assert.equal(f.sends.length,2);
   });
 
   await t.test('unknown and foreign native sources never fetch foreign text or widen group/user authority', async () => {

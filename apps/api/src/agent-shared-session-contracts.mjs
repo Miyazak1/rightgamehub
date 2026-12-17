@@ -1,8 +1,9 @@
+import {QQ_PRIVATE_SCOPE} from '../../../shared/qq-capability-access.mjs';
 import {normalizeInteractionOrigin,interactionUuid} from './agent-interaction-contracts.mjs';
 import {memoryExact,memoryFail} from './agent-memory-readonly-contracts.mjs';
 import {stableHash} from './researcher-qa-protocol/stable-json.mjs';
 export const SESSION_LIMITS=Object.freeze({members:20,openSessions:20,commandsPerMinute:20,commandsPerDay:200,maxAgeSeconds:600,maxTurns:30,recentTurns:6,summaryBytes:16000,cacheVersions:128,maxLifetimeSeconds:86400});
-export function sessionSpace(raw){const o=normalizeInteractionOrigin(raw),space=o.channel==='qq'?{channel:'qq',botId:o.botId,groupId:o.groupId}:{channel:'web'};return{origin:o,space,key:stableHash(space)};}
+export function sessionSpace(raw){const o=normalizeInteractionOrigin(raw),space=o.channel==='qq'?{channel:'qq',botId:o.botId,groupId:o.groupId,...(o.groupId===QQ_PRIVATE_SCOPE?{actorRef:o.actorRef}:{})}:{channel:'web'};return{origin:o,space,key:stableHash(space)};}
 export function normalizeSessionCommand(value){
  if(!memoryExact(value,['schemaVersion','requestId','operation','sessionId','expectedRevision','title','invitees','lifetimeSeconds'])||value.schemaVersion!=='agent-session-command-v1'||!interactionUuid(value.requestId)
   ||!['create','join','leave','close','rename','invite'].includes(value.operation))memoryFail('AGENT_SESSION_COMMAND_INVALID');

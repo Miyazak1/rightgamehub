@@ -1,4 +1,5 @@
 ALTER TABLE mooyu_qq.messages ADD COLUMN IF NOT EXISTS origin_group_id text;
+ALTER TABLE mooyu_qq.messages ADD COLUMN IF NOT EXISTS capability text CHECK(capability IN ('github','banter'));
 CREATE TABLE IF NOT EXISTS mooyu_qq.control_settings (
  channel_id text PRIMARY KEY REFERENCES mooyu_qq.settings(channel_id),
  bootstrap_hash text NOT NULL, revision integer NOT NULL DEFAULT 1 CHECK(revision>0),

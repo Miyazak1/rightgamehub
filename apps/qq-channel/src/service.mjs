@@ -1,3 +1,4 @@
+import {qqRowAllowed} from '../../../shared/qq-capability-access.mjs';
 import {parseInbound,reject} from './config.mjs';
 import {createAgentDeepSeekProviderAdapter} from '../../api/src/agent-deepseek-provider-adapter.mjs';
 import {parseAssistantOutput} from '../../api/src/assistant-output.mjs';
@@ -42,9 +43,10 @@ export class QQService {
       if(!this.config.enabled)return {paused:true};
       if(this.readiness&&!this.readiness(this.config))return {accountNotReady:true};
       if(!this.gateway.connected())return {offline:true};
-      if(this.bridge)await this.bridge.poll(c,this.config,this.controller.signal);
-      const row=await this.repository.next(c);if(!row)return {idle:true};
-      if(!this.config.allowedUsers.includes(row.user_id)||(row.origin_group_id&&row.origin_group_id!==this.config.groupId)){await this.repository.deny(c,row);return {policyRejected:true};}
+      if(this.bridge)await this.bridge.poll(c,this.config,this.controller.signal,this.readiness);
+      const defaultGroupReady=!this.readiness||this.readiness(this.config,{origin_group_id:this.config.groupId});
+      const row=await this.repository.next(c,{defaultGroupReady});if(!row)return {idle:true};
+      if(!qqRowAllowed(this.config,row)){await this.repository.deny(c,row);return {policyRejected:true};}
       if(row.status==='queued'){
         if(this.bridge)return this.bridge.queued(c,row,this.config,this.controller.signal);
         const messages=this.messages(await this.repository.history(c,row),row);
@@ -63,6 +65,12 @@ export class QQService {
         await this.fault('model-returned',claimed);
         await this.repository.generated(c,claimed,result.reply,result);
         return {generated:true};
+      }
+      // Task delivery can be queued by a regular chat turn. Recheck the task's
+      // own capability even when the original question is still permitted.
+      if(row.reply_to_message_id&&!row.image_data&&this.bridge?.verifyTaskReplyAccess){
+        try{await this.bridge.verifyTaskReplyAccess(c,row,this.config,this.controller.signal);}
+        catch(error){if(error.retryable)await this.repository.deferDelivery(c,row);else await this.repository.deny(c,row);return {messageAccessBlocked:true};}
       }
       // Persist send intent BEFORE touching the gateway. An uncertain send is
       // never retried automatically: OneBot has no exactly-once send primitive.

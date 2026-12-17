@@ -57,6 +57,9 @@ export class NapCatControl{
   return {...value,snapshotVersion:2,available:value.available&&fresh,observation:fresh?value.observation:value.checkedAt?'stale':'unknown',ready:fresh&&this.readyGroup===config.groupId&&value.accountMatches&&value.groupReady,transport:{...this.transport}};
  }
  isReady(config){return this.snapshot(config).ready;}
+ transportReady(config){return this.isReady(config)||Boolean(config.access&&
+  (config.access.privateUsers.length||config.access.groups.some(rule=>rule.mode!=='closed'))&&this.isAccountReady(config));}
+ isAccountReady(config){const state=this.snapshot(config);return state.available&&state.loggedIn&&state.coreReady&&state.accountMatches;}
  stop(){this.stopped=true;this.generation++;this.readyGroup=null;}
  inspect(config){
   const key=configKey(config);
@@ -155,7 +158,7 @@ export class NapCatControl{
   if(isConnected()){this.disconnectedAt=null;this.configFailures=0;this.transport={state:'connected',checkedAt:new Date(this.now()).toISOString()};}
   else this.disconnectedAt??=this.now();
   if(this.now()<this.nextCheck)return;this.nextCheck=this.now()+5000;
-  const state=await this.inspect(config);if(!state.available||!state.accountMatches||!state.groupReady||isConnected())return;
+  await this.inspect(config);if(!this.transportReady(config)||isConnected())return;
   if(this.now()<this.configRetryAt)return;
   // Give the native reverse socket time to reconnect after a worker/API update.
   if(this.now()-this.disconnectedAt<15000){this.transport={state:'reconnect-grace',checkedAt:new Date(this.now()).toISOString()};return;}
@@ -170,7 +173,7 @@ export class NapCatControl{
    if(managed.length===1&&Object.entries(entry).every(([k,v])=>managed[0][k]===v)){
     this.transport={state:'waiting-native-reconnect',checkedAt:new Date(this.now()).toISOString()};this.configRetryAt=this.now()+30000;return;
    }
-   if(this.stopped||!this.isReady(config)||key!==this.requestedKey||isConnected())return;
+   if(this.stopped||!this.transportReady(config)||key!==this.requestedKey||isConnected())return;
    this.configRetryAt=this.now()+60000; // Persist a retry boundary before an uncertain external write.
    await this.post('/OB11Config/SetConfig',{config:JSON.stringify({...current,network:{...current.network,websocketClients:[...clients.filter(item=>!['mooyu-server','mooyu-admin-managed'].includes(item.name)),{...managed[0],...entry}]}})},true,signal);
    this.configFailures=0;this.transport={state:'config-updated',checkedAt:new Date(this.now()).toISOString()};

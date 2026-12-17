@@ -1,3 +1,4 @@
+import {QQ_PRIVATE_SCOPE} from '../../../shared/qq-capability-access.mjs';
 import { normalizeInteractionOrigin } from './agent-interaction-contracts.mjs';
 import { memoryExact, memoryFail } from './agent-memory-readonly-contracts.mjs';
 import {normalizeModeBinding} from './agent-plugins/banter/contracts.mjs';
@@ -12,9 +13,9 @@ function normalizeSource(originValue, source,allowProbe=false) {
   if (origin.channel !== 'qq' || !memoryExact(source, ['schemaVersion', 'botId', 'groupId', 'userId', 'messageId', 'mentions', 'replyMessageId',...(natural?['modeBinding']:[])])
     || !['qq-message-source-v2','qq-message-source-v3','qq-message-probe-v1'].includes(source.schemaVersion) || source.botId !== origin.botId || source.groupId !== origin.groupId
     || source.userId !== origin.actorRef || source.messageId !== origin.eventRef || !nativeMessageId(source.messageId)
-    || !Array.isArray(source.mentions) || source.mentions.length < (natural||probe?0:1) || source.mentions.length > 32
+    || !Array.isArray(source.mentions) || source.mentions.length < (natural||probe||origin.groupId===QQ_PRIVATE_SCOPE?0:1) || source.mentions.length > 32
     || source.mentions.some(id => typeof id !== 'string' || !/^[1-9][0-9]{4,15}$/.test(id) || !Number.isSafeInteger(Number(id)))
-    || (!natural&&!probe&&!source.mentions.includes(origin.botId)) || ((natural||probe)&&source.mentions.some(id=>id!==origin.botId)) || new Set(source.mentions).size !== source.mentions.length
+    || (!natural&&!probe&&origin.groupId!==QQ_PRIVATE_SCOPE&&!source.mentions.includes(origin.botId)) || ((natural||probe)&&source.mentions.some(id=>id!==origin.botId)) || new Set(source.mentions).size !== source.mentions.length
     || (source.replyMessageId !== null && !nativeMessageId(source.replyMessageId))) memoryFail('AGENT_CHANNEL_SOURCE_INVALID');
   if(natural)normalizeModeBinding(source.modeBinding);
   return structuredClone(source);
