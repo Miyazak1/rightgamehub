@@ -95,6 +95,7 @@ import { PostgresDevelopmentLogRepository, createDevelopmentLogService } from '.
 import { PostgresDiscoveryCampaignRepository, createDiscoveryCampaignService } from './discovery-campaign-service.mjs';
 import { PostgresBlogRepository } from './blog-repository.mjs';
 import { createBlogService } from './blog-service.mjs';
+import { validSubmissionSecret } from './blog-submission-routes.mjs';
 import {createAgentAvatarService,PostgresAgentAvatarRepository} from './agent-avatar-service.mjs';
 import {createAgentSecretVault} from './agent-secret-vault.mjs';
 import {createDeepSeekAgentBlogWriter} from './agent-blog-writer.mjs';
@@ -128,7 +129,7 @@ export function createRuntime({ env = process.env, mailer, loadTrustedRules = tr
   const config = loadConfig(env);
   const database = suppliedDatabase ?? createDatabase(config);
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
-  const migrations = createPublicMigrationService({pool:database.pool,root});
+  const migrations = createPublicMigrationService({pool:database.pool,root,blogSubmissions:env.BLOG_SUBMISSIONS_ENABLED === 'true'});
   const localAvatarStore = new LocalAvatarStore(config.avatarRoot);
   const localCoverStore = new LocalCoverStore(config.coverRoot);
   const localRuntimeStore = new LocalRuntimeStore(config.runtimeRoot);
@@ -235,6 +236,11 @@ export function createRuntime({ env = process.env, mailer, loadTrustedRules = tr
     repository: new PostgresDiscoveryCampaignRepository(database.pool), catalogService, siteOrigin: config.gameShareSiteOrigin,
   });
   const blogService = createBlogService({ repository: new PostgresBlogRepository(database.pool) });
+  const intakeSecret = env.QQ_ARTICLE_SUBMISSION_SECRET || undefined;
+  if (env.BLOG_SUBMISSIONS_ENABLED === 'true' && intakeSecret && !validSubmissionSecret(intakeSecret)) {
+    throw new Error('BLOG_SUBMISSION_SECRET_INVALID');
+  }
+  const blogSubmissions = env.BLOG_SUBMISSIONS_ENABLED === 'true' ? { intakeSecret } : null;
   const agentAvatarService=createAgentAvatarService({repository:new PostgresAgentAvatarRepository(database.pool,avatarStore),
     authorizeOperator:async actor=>actor?.profile?.role==='admin',processImage:authService.processAvatarUpload});
   const agentQQAdminService=createAgentQQAdminService({pool:database.pool,env});
@@ -314,6 +320,7 @@ export function createRuntime({ env = process.env, mailer, loadTrustedRules = tr
     agentUnifiedArchitecture,
     agentInteractionService,
     agentChannelSecret,
+    blogSubmissions,
     platformAgentTools,
     platformAssistantService,
     practiceService,

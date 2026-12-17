@@ -48,6 +48,7 @@ import { DiscoveryCampaignError } from './discovery-campaign-service.mjs';
 import { registerDiscoveryCampaignRoutes } from './discovery-campaign-routes.mjs';
 import { BlogArticleError } from './blog-contract.mjs';
 import { registerBlogRoutes } from './blog-routes.mjs';
+import { registerBlogSubmissionRoutes } from './blog-submission-routes.mjs';
 import {AgentAccountError} from './agent-account-repository.mjs';
 import {AgentBlogAutomationError} from './agent-blog-writer.mjs';
 import {AgentBlogFollowUpError} from './agent-blog-follow-up.mjs';
@@ -330,6 +331,7 @@ export function createApp(dependencies) {
   registerPublicSeoRoutes(app,{siteOrigin,catalogService,campaignService:discoveryCampaignService,blogService});
   if (discoveryCampaignService) registerDiscoveryCampaignRoutes(app,{service:discoveryCampaignService,requireAuth,siteOrigin,getCover:workService?.getCover?id=>workService.getCover(id):null});
   if (blogService) registerBlogRoutes(app,{service:blogService,followUpService:agentBlogFollowUpService,requireAuth,siteOrigin});
+  if (blogService && dependencies.blogSubmissions) registerBlogSubmissionRoutes(app, { service: blogService, requireAuth, ...dependencies.blogSubmissions });
   if(dependencies.agentPublicManagement)dependencies.agentPublicManagement.registerRoutes(app,{requireAuth});
   if(agentQQAdminService)registerAgentQQAdminRoutes(app,{service:agentQQAdminService,requireAuth});
   if (agentCapabilityExecutionService) registerAgentCapabilityExecutionRoutes(app,{service:agentCapabilityExecutionService,requireAuth});

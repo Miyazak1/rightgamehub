@@ -79,6 +79,31 @@ export function createBlogService({ repository, ids = () => crypto.randomUUID() 
       const articleId = blogArticleId(id);
       return result(await repository.mutate(mutation({ actor, articleId, operation: 'withdraw', body: null, idempotencyKey, ifMatch })));
     },
+    receiveQQSubmission(input) {
+      return repository.receiveQQSubmission({ ...input, id: ids() });
+    },
+    listSubmissions(actor) {
+      requireWriter(actor);
+      return repository.listSubmissions(actor);
+    },
+    async approveSubmission(actor, id, input, idempotencyKey) {
+      requireWriter(actor);
+      const submissionId = blogArticleId(id);
+      const contributor = typeof input?.contributor === 'string' ? input.contributor.trim() : '';
+      if (!contributor || contributor.length > 80 || /[\p{Cc}\p{Cf}]/u.test(contributor)) {
+        fail('BLOG_SUBMISSION_BYLINE_INVALID', 422, '请填写经投稿人确认的公开署名，最多 80 字。');
+      }
+      const body = normalizeBlogContent(input.draft);
+      const command = mutation({ actor, operation: 'approve_qq_submission', body, idempotencyKey });
+      command.articleId = ids();
+      command.contributor = contributor;
+      command.requestHash = blogRequestHash({ submissionId, contributor, body });
+      return result(await repository.approveSubmission(submissionId, command));
+    },
+    rejectSubmission(actor, id) {
+      requireWriter(actor);
+      return repository.rejectSubmission(blogArticleId(id), actor);
+    },
     async importResearchDraft(actor, input, idempotencyKey) {
       if (!input || Object.keys(input).some(key => !['draft', 'provenance'].includes(key))) fail('BLOG_PROVENANCE_INVALID', 422, '研究草稿格式无效。');
       const body = normalizeBlogContent(input.draft);
