@@ -1,0 +1,168 @@
+{
+  "schemaVersion": "qq-article-submissions-source-review-v1",
+  "approvedBase": "247588f2e554c59009aaf511109855fd866722bd",
+  "reviewedProduct": "4893211affa74e6667b8a5a461edc5bbc62876b5",
+  "productionAccessed": false,
+  "releaseAuthorized": false,
+  "scope": "QQ article intake, moderation, and article labels in pull request 13. The exact historical source gate runs against the approved base; the successor is checked against its complete reviewed delta.",
+  "acceptance": {
+    "targetRegressionTestsPassed": 37,
+    "realQqDocxChecksumMatched": true,
+    "qqSubmissionPrivateUntilManualPublish": true,
+    "modelCallsDuringRealQqAcceptance": 0,
+    "isolatedPostgresMajor": 16,
+    "legacyMigrationsVerified": 169,
+    "historicalCommonRevision": 3,
+    "publicTablesUnchanged": 312,
+    "repeatMigrationReappliedCommonUnits": 0,
+    "upgradeReceiptSha256": "ee4a922c096a16293abff800d40e7482972d507b76606f9f651cf082149f6c44"
+  },
+  "productChanges": [
+    {
+      "path": "apps/api/src/agent-public-app.mjs",
+      "operation": "M",
+      "previousBlob": "f969b31a4364f2234fa3b747c0aa4f0ae99eb40a",
+      "blob": "a9bbc624eb1e2759a104b74a976d4b9f14d32d77"
+    },
+    {
+      "path": "apps/api/src/agent-public-migrations.mjs",
+      "operation": "M",
+      "previousBlob": "ad2adc8a6103614f3e571753fcf513c7ce7bbecb",
+      "blob": "5c0c88c14af67e5a809db4c77b98b1d13cd96c4e"
+    },
+    {
+      "path": "apps/api/src/agent-public-runtime.mjs",
+      "operation": "M",
+      "previousBlob": "2547def0c208237f3f6e94a89d85cc29b39ea3fb",
+      "blob": "65cbef8ea34fd61cd0a7ee12458e36c76d9c879c"
+    },
+    {
+      "path": "apps/api/src/blog-repository.mjs",
+      "operation": "M",
+      "previousBlob": "bb60ed0dd2c5d4a3d019d20b89917d1e658b502d",
+      "blob": "60d80fedfa826e0dbc87321f4138fe2f925f846f"
+    },
+    {
+      "path": "apps/api/src/blog-seo.mjs",
+      "operation": "M",
+      "previousBlob": "e17e499f37721b6badfaff4f998f484123c2d3d9",
+      "blob": "6fa1c239dc722512987811b16ab845f17dce0dea"
+    },
+    {
+      "path": "apps/api/src/blog-service.mjs",
+      "operation": "M",
+      "previousBlob": "a83fe47b3dcc1a41cdbe8f67a7b8ea1f4b975586",
+      "blob": "c3372f88e964ca0618989d62c4570f0384f3e067"
+    },
+    {
+      "path": "apps/api/src/blog-submission-routes.mjs",
+      "operation": "A",
+      "previousBlob": "0000000000000000000000000000000000000000",
+      "blob": "f84db474076da2b8c84573cd243141f488eb9307"
+    },
+    {
+      "path": "apps/api/src/blog-submissions.sql",
+      "operation": "A",
+      "previousBlob": "0000000000000000000000000000000000000000",
+      "blob": "0be4b7404aa26bd38e60d91450206fd719b64586"
+    },
+    {
+      "path": "apps/qq-channel/package.json",
+      "operation": "M",
+      "previousBlob": "e3c32598fdb9f7eaef82ed37306cbd2123f9c189",
+      "blob": "e7d2e70b4b124bb44b0a2f508445962016cd329d"
+    },
+    {
+      "path": "apps/qq-channel/src/onebot.mjs",
+      "operation": "M",
+      "previousBlob": "71bbc3e8c702472d305a2147d3bb062c14e584ef",
+      "blob": "60324eef4c02fb8ff803787c6fe47140689c394b"
+    },
+    {
+      "path": "apps/qq-channel/src/plugins/article-submissions/docx.mjs",
+      "operation": "A",
+      "previousBlob": "0000000000000000000000000000000000000000",
+      "blob": "82e5c5309c3535fa65110004c80820fc4a5d747f"
+    },
+    {
+      "path": "apps/qq-channel/src/plugins/article-submissions/index.mjs",
+      "operation": "A",
+      "previousBlob": "0000000000000000000000000000000000000000",
+      "blob": "36f7f6c9d6ddfdcb72d0c174fd2df70f8dda9d64"
+    },
+    {
+      "path": "apps/qq-channel/src/plugins/qq/runtime.mjs",
+      "operation": "M",
+      "previousBlob": "e7dd9766a85c06630b81bfa39544e1592484243d",
+      "blob": "69c6cfd09e3a2e9930c771dcb768b48b51220401"
+    },
+    {
+      "path": "docs/qq-article-submissions.zh-CN.md",
+      "operation": "A",
+      "previousBlob": "0000000000000000000000000000000000000000",
+      "blob": "dc78a9a65b204959c9aaf74ba2b7bda02eee59d3"
+    },
+    {
+      "path": "packages/platform-api-client/src/index.mjs",
+      "operation": "M",
+      "previousBlob": "93f1a6de4ef68957baff725f652c75c34b472e12",
+      "blob": "43cf03bba61fd25fe4a145d023034f0c69f74e75"
+    },
+    {
+      "path": "packages/platform-client/src/BlogPages.jsx",
+      "operation": "M",
+      "previousBlob": "f0cc3b4f6c6a584558ed4403d09d3ceaf1632fb0",
+      "blob": "5f92ab6d7afdc98a50182ed5b0cd010fe22eee6e"
+    },
+    {
+      "path": "packages/platform-client/src/i18n.mjs",
+      "operation": "M",
+      "previousBlob": "ed71b777f723dda11848bda467e88cfa5daf0ef8",
+      "blob": "eb1e4b5322338ad323275dac77600aa43cb4619c"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "operation": "M",
+      "previousBlob": "21d8ac3724c8e97d8a44ab585f1e27f2185311af",
+      "blob": "332b4b68f9f125cfeb631092d45591a6f624049e"
+    },
+    {
+      "path": "tests/platform/qq-article-submissions.test.mjs",
+      "operation": "A",
+      "previousBlob": "0000000000000000000000000000000000000000",
+      "blob": "0f356299b8637f8731419dc671f6ae58aa007fa7"
+    }
+  ],
+  "verificationChanges": [
+    {
+      "path": ".github/ci/qq-article-submissions/package-lock.json",
+      "operation": "A",
+      "previousBlob": "0000000000000000000000000000000000000000",
+      "blob": "08a60eadf7406fd3186793040d8d7ec3d175faea"
+    },
+    {
+      "path": ".github/ci/qq-article-submissions/package.json",
+      "operation": "A",
+      "previousBlob": "0000000000000000000000000000000000000000",
+      "blob": "aea2eefe990c24c51f1cf5b0e71dcd45435cc884"
+    },
+    {
+      "path": ".github/workflows/public-agent-ci.yml",
+      "operation": "M",
+      "previousBlob": "59a326d6d7f500aa750208b16a1f679e63fa259e",
+      "blob": "39945f5cc0f32718966dcc8da4c09e889f00f797"
+    },
+    {
+      "path": "scripts/run-agent-public-qq-article-ci.mjs",
+      "operation": "A",
+      "previousBlob": "0000000000000000000000000000000000000000",
+      "blob": "f2dd54c849965d3d0d2b8fe5647ef421250f4218"
+    },
+    {
+      "path": "tests/platform/agent-public-qq-article-ci.test.mjs",
+      "operation": "A",
+      "previousBlob": "0000000000000000000000000000000000000000",
+      "blob": "2629cb5392b2587bd6b5eb9e8bf59a124c4ea33b"
+    }
+  ]
+}

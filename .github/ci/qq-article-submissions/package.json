@@ -1,0 +1,12 @@
+{
+  "name": "qq-article-submission-ci-dependencies",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "fastify": "5.12.5",
+    "pg": "8.23.0",
+    "sax": "1.6.1",
+    "ws": "8.22.0",
+    "yauzl": "3.4.0"
+  }
+}
