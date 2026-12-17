@@ -4,5 +4,5 @@
   "private": true,
   "type": "module",
   "scripts": { "start": "node src/cli.mjs" },
-  "dependencies": { "pg": "8.23.0", "ws": "8.22.0" }
+  "dependencies": { "pg": "8.23.0", "sax": "1.6.1", "ws": "8.22.0", "yauzl": "3.4.0" }
 }

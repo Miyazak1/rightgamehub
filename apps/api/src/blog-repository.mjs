@@ -6,9 +6,12 @@ import {accountAvatarView, avatarColumns} from './account-avatar-view.mjs';
 const fail = (code, statusCode, message) => { throw new BlogArticleError(code, statusCode, message); };
 const iso = value => value ? new Date(value).toISOString() : null;
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const submissionByline = `(SELECT e.details->>'contributor' FROM blog_article_events e
+  WHERE e.article_id=a.id AND e.action='draft_created' AND e.details->>'source'='qq-submission'
+  ORDER BY e.created_at,e.id LIMIT 1) AS submission_author`;
 const publicColumns = `a.*,r.id AS revision_id,r.title,r.summary,r.blocks,r.citations,r.content_hash,
   u.display_name AS author_display_name,CASE WHEN u.social_visibility='public' THEN u.profile_handle ELSE NULL END AS author_handle,
-  u.account_type,aa.badge_label AS agent_badge_label,aa.operator_label AS agent_operator_label,
+  ${submissionByline},u.account_type,aa.badge_label AS agent_badge_label,aa.operator_label AS agent_operator_label,
   ${avatarColumns('av','author')}`;
 const publicJoins = ` FROM blog_articles a
   JOIN blog_article_revisions r ON r.id=a.published_revision_id AND r.article_id=a.id
@@ -16,7 +19,7 @@ const publicJoins = ` FROM blog_articles a
   LEFT JOIN user_avatars av ON av.user_id=u.id`;
 const manageColumns = `a.*,r.id AS revision_id,r.title,r.summary,r.blocks,r.citations,r.content_hash,
   u.display_name AS author_display_name,u.profile_handle AS author_handle,u.account_type,
-  aa.badge_label AS agent_badge_label,aa.operator_label AS agent_operator_label,
+  ${submissionByline},aa.badge_label AS agent_badge_label,aa.operator_label AS agent_operator_label,
   ${avatarColumns('av','author')},
   p.source_contract_version,p.topic_id,p.report_snapshot_id,p.report_sha256,p.claim_ids,p.evidence_ids,p.generated_at`;
 const manageJoins = ` FROM blog_articles a
@@ -37,6 +40,7 @@ const publicView = row => ({
   contentHash: row.content_hash,
   revisionId: row.revision_id,
   author: author(row),
+  ...(row.submission_author ? { submissionAuthor: row.submission_author } : {}),
   publishedAt: iso(row.last_published_at),
   firstPublishedAt: iso(row.first_published_at),
   updatedAt: iso(row.updated_at),
@@ -151,7 +155,7 @@ async function createDraft(client, input) {
     throw error;
   }
   await insertRevision(client, input);
-  await appendEvent(client, input, 'draft_created', { source: input.provenance ? 'research' : 'manual' });
+  await appendEvent(client, input, 'draft_created', { source: input.contributor ? 'qq-submission' : input.provenance ? 'research' : 'manual', ...(input.contributor ? { contributor: input.contributor } : {}) });
   return manageArticle(client, input.articleId, input.actor.userId);
 }
 
@@ -278,6 +282,68 @@ export class PostgresBlogRepository {
       } else fail('BLOG_OPERATION_INVALID', 400, '文章操作无效。');
       await saveReceipt(client, input, operation, input.operation === 'create_draft' ? 201 : 200, result);
       return result;
+    });
+  }
+
+  async receiveQQSubmission(input) {
+    return withTransaction(this.pool, async client => {
+      const origin = [input.botId, input.groupId, input.senderId];
+      await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))', ['qq-submission:' + origin.join(':')]);
+      const previous = (await client.query(`
+        SELECT id,digest FROM article_submissions.qq_submissions
+        WHERE bot_id=$1 AND group_id=$2 AND sender_id=$3 AND (
+          file_id=$4 OR (digest=$5 AND received_at > now()-interval '24 hours' AND article_id IS NULL AND rejected_at IS NULL)
+        ) ORDER BY (file_id=$4) DESC,received_at DESC LIMIT 1`, [...origin, input.fileId, input.digest])).rows[0];
+      if (previous) {
+        if (previous.digest !== input.digest) fail('BLOG_SUBMISSION_FILE_CONFLICT', 409, '该文件标识已用于其他稿件。');
+        return { id: previous.id };
+      }
+      const daily = (await client.query(`
+        SELECT count(*)::int AS count FROM article_submissions.qq_submissions
+        WHERE bot_id=$1 AND group_id=$2 AND sender_id=$3 AND received_at > now()-interval '24 hours'`, origin)).rows[0].count;
+      if (daily >= 5) fail('BLOG_SUBMISSION_RATE_LIMITED', 429, '今日投稿次数已达上限。');
+      await client.query(`
+        INSERT INTO article_submissions.qq_submissions(id,bot_id,group_id,sender_id,file_id,filename,digest,draft)
+        VALUES($1,$2,$3,$4,$5,$6,$7,$8)`,
+      [input.id, ...origin, input.fileId, input.filename, input.digest, input.draft]);
+      return { id: input.id };
+    });
+  }
+
+  async listSubmissions(actor) {
+    await ensureActiveWriter(this.pool, actor);
+    return (await this.pool.query(`
+      SELECT id,filename,draft,received_at AS "receivedAt"
+      FROM article_submissions.qq_submissions WHERE article_id IS NULL AND rejected_at IS NULL
+      ORDER BY received_at DESC,id LIMIT 100`)).rows;
+  }
+
+  async approveSubmission(submissionId, input) {
+    return withTransaction(this.pool, async client => {
+      await ensureActiveWriter(client, input.actor);
+      const operation = 'blog.approve_qq_submission';
+      const replay = await replayOrConflict(client, input, operation);
+      if (replay) return replay;
+      const row = (await client.query(`
+        SELECT article_id,rejected_at FROM article_submissions.qq_submissions WHERE id=$1 FOR UPDATE`, [submissionId])).rows[0];
+      if (!row) fail('BLOG_SUBMISSION_NOT_FOUND', 404, '投稿不存在。');
+      if (row.rejected_at || row.article_id) fail('BLOG_SUBMISSION_ALREADY_REVIEWED', 409, '这份投稿已经处理。');
+      await enforceWriteLimit(client, input.actor);
+      const article = await createDraft(client, input);
+      await client.query('UPDATE article_submissions.qq_submissions SET article_id=$2 WHERE id=$1', [submissionId, input.articleId]);
+      await saveReceipt(client, input, operation, 201, article);
+      return article;
+    });
+  }
+
+  async rejectSubmission(submissionId, actor) {
+    return withTransaction(this.pool, async client => {
+      await ensureActiveWriter(client, actor);
+      const rejected = await client.query(`
+        UPDATE article_submissions.qq_submissions
+        SET rejected_at=COALESCE(rejected_at,now()),rejected_by=COALESCE(rejected_by,$2)
+        WHERE id=$1 AND article_id IS NULL RETURNING id`, [submissionId, actor.userId]);
+      if (!rejected.rowCount) fail('BLOG_SUBMISSION_ALREADY_REVIEWED', 409, '这份投稿已处理或不存在。');
     });
   }
 

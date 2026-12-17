@@ -7,6 +7,7 @@ import {NapCatControl} from '../../napcat-control.mjs';
 import {QQControlStore} from '../../control-store.mjs';
 import {startQQControlServer} from '../../control-server.mjs';
 import {createQQMessageContextAdapter} from '../../message-context.mjs';
+import {createQQArticleSubmissionPlugin,submissionSettings} from '../article-submissions/index.mjs';
 const fail=code=>{throw Object.assign(new Error(code),{code});};
 // A trusted channel adapter. It owns no Agent key, model budget, login volume or database pool.
 export function createQQChannelRuntime({config,pool,managed=false,useAgent=false,env=process.env,log=()=>{},assertAvailable=()=>{},binding={id:'mooyu.qq',version:'1.0.0'},repository=null,client=null,contextClient=null,provider=null,channelSecret=null,gatewayFactory=(c,o)=>new OneBotGateway(c,o),napcatFactory=o=>new NapCatControl(o),controlFactory=startQQControlServer}={}){
@@ -21,11 +22,12 @@ export function createQQChannelRuntime({config,pool,managed=false,useAgent=false
  repository??=new QQRepository(pool,config,{messageContext:env.QQ_AGENT_CONTEXT_ENABLED==='true'?createQQMessageContextAdapter({agentId:env.QQ_ADMIN_AGENT_USER_ID,sharedQuotes:env.QQ_AGENT_SHARED_QUOTES_ENABLED==='true'}):null});
  if(env.QQ_AGENT_CONTEXT_ENABLED==='true'&&!repository.messageContext)fail('QQ_AGENT_CONTEXT_REPOSITORY_REQUIRED');
  if(env.QQ_AGENT_SHARED_QUOTES_ENABLED==='true'&&repository.messageContext?.sharedQuoteVersion!==1)fail('QQ_AGENT_SHARED_QUOTE_REPOSITORY_REQUIRED');
- const controller=new AbortController();let service,gateway,napcat,control,starting=null,started=false,closed=false,lastFault=null,sampleTimer=null,sampling=null,lastSampleFault=null,lastSampleLogged=0;
+ const articleSettings=submissionSettings(env);
+ const controller=new AbortController();let service,articleSubmissions,gateway,napcat,control,starting=null,started=false,closed=false,lastFault=null,sampleTimer=null,sampling=null,lastSampleFault=null,lastSampleLogged=0;
  const status=()=>({plugin:{...binding},started,stopped:controller.signal.aborted,managed,executionMode:useAgent?'agent':'legacy',contextProtocol:useAgent&&(contextClient||env.QQ_AGENT_CONTEXT_ENABLED==='true')?'context-v2':'v1',lastFault,paperEnabled:false});
  const pluginStatus=()=>{let enabled=true;try{assertAvailable();}catch{enabled=false;}return {plugins:[{...binding,kind:'channel',activeVersion:true,enabled}],channelRuntime:status()};};
  const available=()=>{assertAvailable();if(closed||controller.signal.aborted)fail('QQ_CHANNEL_RUNTIME_STOPPED');};
- const receive=async event=>{available();if(!started)fail('QQ_CHANNEL_NOT_STARTED');return service.receive(event);};
+ const receive=async event=>{available();if(!started)fail('QQ_CHANNEL_NOT_STARTED');if(await articleSubmissions?.receive(event))return;return service.receive(event);};
  const stop=()=>{controller.abort();clearTimeout(sampleTimer);napcat?.stop?.();service?.stop();};
  const close=async()=>{if(closed)return;closed=true;stop();const results=await Promise.allSettled([control?.close(),gateway?.stop()]);const failed=results.find(r=>r.status==='rejected');if(failed)throw failed.reason;};
  const start=async()=>{
@@ -40,6 +42,7 @@ export function createQQChannelRuntime({config,pool,managed=false,useAgent=false
    let bridge=null;if(useAgent){await repository.enableAgentBridge();bridge=new QQAgentBridge({repository,client:client??createQQAgentClient({url:env.QQ_AGENT_API_URL??'http://api:3090',secret,agentId:env.QQ_ADMIN_AGENT_USER_ID}),contextClient:contextClient??(env.QQ_AGENT_CONTEXT_ENABLED==='true'?createQQContextAgentClient({url:env.QQ_AGENT_API_URL??'http://api:3090',secret,agentId:env.QQ_ADMIN_AGENT_USER_ID}):null)});}
    service=new QQService({config,repository,bridge,provider:useAgent?null:provider??createQQProvider({apiKey:env.DEEPSEEK_API_KEY,model:config.model}),log});
    gateway=gatewayFactory(config,{receive,log});service.gateway=gateway;
+   if(articleSettings)articleSubmissions=createQQArticleSubmissionPlugin({settings:articleSettings,botId:config.botId,gateway,signal:controller.signal,log});
    available();const address=await gateway.start();available();started=true;
    log({event:'listening',host:address.address,port:address.port,plugin:{...binding},paperEnabled:false});
    if(managed){

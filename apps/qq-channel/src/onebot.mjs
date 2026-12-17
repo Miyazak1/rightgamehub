@@ -37,8 +37,9 @@ export class OneBotGateway {
         if(Object.hasOwn(value,'echo')){
           const item=this.pending.get(value.echo);if(!item||item.socket!==socket)return;
           clearTimeout(item.timer);this.pending.delete(value.echo);
-          if(value.status==='ok'&&value.retcode===0&&Number.isSafeInteger(value.data?.message_id))item.resolve(String(value.data.message_id));
-          else item.reject(error('QQ_GATEWAY_SEND_REJECTED'));
+          const result=value.status==='ok'&&value.retcode===0?item.read(value.data):null;
+          if(result!==null)item.resolve(result);
+          else item.reject(error(item.rejection));
           return;
         }
         if(inflight>=16){socket.close(1013,'inbox busy');return;}
@@ -53,13 +54,22 @@ export class OneBotGateway {
     return this.server.address();
   }
   async send(row){
+    const message=[{type:'reply',data:{id:row.reply_to_message_id??row.message_id}},{type:'at',data:{qq:row.user_id}},{type:'text',data:{text:' '+row.reply}},...(row.image_data?[{type:'image',data:{file:'base64://'+Buffer.from(row.image_data).toString('base64')}}]:[])];
+    return this.request('send_group_msg',{group_id:Number(row.origin_group_id??this.config.groupId),message},
+      data=>Number.isSafeInteger(data?.message_id)?String(data.message_id):null,
+      'QQ_GATEWAY_SEND_REJECTED',row.image_data?Math.max(60000,this.timeout):this.timeout);
+  }
+  async getGroupFileUrl({groupId,fileId}){
+    return this.request('get_group_file_url',{group_id:String(groupId),file_id:fileId},
+      data=>typeof data?.url==='string'&&data.url.length<=4096?data.url:null,'QQ_GATEWAY_FILE_LINK_REJECTED');
+  }
+  async request(action,params,read,rejection,timeout=this.timeout){
     if(!this.connected())throw error('QQ_GATEWAY_OFFLINE',true);
     const socket=this.socket,echo=randomUUID();
-    const message=[{type:'reply',data:{id:row.reply_to_message_id??row.message_id}},{type:'at',data:{qq:row.user_id}},{type:'text',data:{text:' '+row.reply}},...(row.image_data?[{type:'image',data:{file:'base64://'+Buffer.from(row.image_data).toString('base64')}}]:[])];
     return new Promise((resolve,reject)=>{
-      const timer=setTimeout(()=>{this.pending.delete(echo);reject(error('QQ_DELIVERY_UNCERTAIN'));},row.image_data?Math.max(60000,this.timeout):this.timeout);timer.unref();
-      this.pending.set(echo,{socket,timer,resolve,reject});
-      try{socket.send(JSON.stringify({action:'send_group_msg',params:{group_id:Number(row.origin_group_id??this.config.groupId),message},echo}),err=>{
+      const timer=setTimeout(()=>{this.pending.delete(echo);reject(error('QQ_DELIVERY_UNCERTAIN'));},timeout);timer.unref();
+      this.pending.set(echo,{socket,timer,resolve,reject,read,rejection});
+      try{socket.send(JSON.stringify({action,params,echo}),err=>{
         if(err){clearTimeout(timer);this.pending.delete(echo);reject(error('QQ_DELIVERY_UNCERTAIN'));}
       });}catch{clearTimeout(timer);this.pending.delete(echo);reject(error('QQ_DELIVERY_UNCERTAIN'));}
     });
