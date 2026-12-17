@@ -24,7 +24,7 @@ export const githubAgentPlugin=Object.freeze({
  toolContracts:githubToolContracts,responseSchemas:{...BLOG_DISCOVERY_RESPONSE_SCHEMAS,...BLOG_FOUNDATION_RESPONSE_SCHEMAS,...GITHUB_QUESTION_SCHEMAS,...GITHUB_SEARCH_SCHEMAS},
  toolConfiguration:({env})=>createGitHubToolConfiguration({githubToken:normalizeGitHubResearchToken(env.AGENT_GITHUB_RESEARCH_TOKEN)}),admit:admitGitHubTask,createRuntime:createGitHubPluginRuntime,validateConfiguration:validateGitHubPluginConfiguration,
  async executeTask(row,options,{repository,service,runtime,assertAvailable}){
-  const scopedService={...service,authorize:async(...args)=>{assertAvailable();return service.authorize(...args);}};
+  const scopedService={...service,authorize:async(...args)=>{assertAvailable();return service.authorize(args[0],{...args[1],capability:'github'});}};
   const executor=row.kind==='github-question'?createAgentGitHubQuestionExecutor({repository,service:scopedService,ports:runtime.interactionPorts}):createAgentGitHubInteractionExecutor({repository,service:scopedService,runtime});
   assertAvailable();return executor(row,options);
  },

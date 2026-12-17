@@ -2,7 +2,7 @@ import {createHash,randomUUID} from 'node:crypto';
 import {assertPublicWorkAdmission,acquirePublicWorkSession,releasePublicWorkSession} from '../../../shared/publication-fence.mjs';
 import {normalizeModeBinding,parseBanterControl} from '../../api/src/agent-plugins/banter/contracts.mjs';
 import {readFile} from 'node:fs/promises';
-import {reject,parseInbound,applyQQControlPolicy} from './config.mjs';
+import {reject,parseInbound,applyQQControlPolicy,qqEventScope} from './config.mjs';
 import {qqPolicyView,qqAdminError} from '../../api/src/qq-admin-protocol.mjs';
 import {agentRequestId} from './agent-bridge.mjs';
 import {validateArticleImage} from './article-image.mjs';
@@ -27,8 +27,8 @@ export class QQRepository {
     if(denied){await this.event(client,row.message_id,'agent-result-policy-rejected');return;}
     for(const page of pages.length?pages:[null]){
     const id='-'+BigInt('0x'+createHash('sha256').update(this.id+':'+row.task_id+(page?':page:'+page.page:'')).digest('hex').slice(0,12)).toString();
-    await client.query(`INSERT INTO mooyu_qq.messages(channel_id,message_id,user_id,input_text,fingerprint,status,reply,origin_group_id,error_code)
-      VALUES($1,$2,$3,'',$4,'ready',$5,$6,$7) ON CONFLICT DO NOTHING`,[this.id,id,row.user_id,'agent-task:'+row.task_id+(page?':page:'+page.page:''),page?`${page.page===0?reply+'\n':''}文章全文 · ${page.page+1}/${page.pageCount}`:reply,row.origin_group_id,presentationError?'QQ_AGENT_IMAGE_RENDER_FAILED':'QQ_AGENT_TASK_RESULT']);
+    await client.query(`INSERT INTO mooyu_qq.messages(channel_id,message_id,user_id,input_text,fingerprint,status,reply,origin_group_id,error_code,capability)
+      VALUES($1,$2,$3,'',$4,'ready',$5,$6,$7,$8) ON CONFLICT DO NOTHING`,[this.id,id,row.user_id,'agent-task:'+row.task_id+(page?':page:'+page.page:''),page?`${page.page===0?reply+'\n':''}文章全文 · ${page.page+1}/${page.pageCount}`:reply,row.origin_group_id,presentationError?'QQ_AGENT_IMAGE_RENDER_FAILED':'QQ_AGENT_TASK_RESULT',row.capability??null]);
     await client.query('INSERT INTO mooyu_qq.agent_deliveries(channel_id,message_id,source_message_id) VALUES($1,$2,$3) ON CONFLICT DO NOTHING',[this.id,id,row.message_id]);
     if(page)await client.query('INSERT INTO mooyu_qq.agent_image_pages(channel_id,message_id,task_id,revision_id,page_no,page_count,image_data,sha256) VALUES($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT DO NOTHING',[this.id,id,row.task_id,page.revisionId,page.page,page.pageCount,Buffer.from(page.data,'base64'),page.sha256]);
     }
@@ -100,10 +100,11 @@ export class QQRepository {
   async admit(event){
     let modeBinding=null;
     const text=Array.isArray(event?.message)?event.message.filter(p=>p?.type==='text').map(p=>typeof p.data?.text==='string'?p.data.text:'').join('').trim():'';
-    if(this.naturalAdmission&&(!event?.message?.some?.(p=>p?.type==='at'&&String(p.data?.qq)===this.config.botId)||parseBanterControl(text)?.operation==='stop')){
-      const config=await this.check(),candidate=this.messageContext?.parseNaturalCandidate(config,event);if(!candidate)return{accepted:false,code:'QQ_IGNORED'};
-      let proof;try{proof=await this.naturalAdmission(config,candidate);if(proof?.allowed)modeBinding=normalizeModeBinding(proof.modeBinding);}catch{return{accepted:false,code:'QQ_MODE_ADMISSION_UNAVAILABLE'};}
-      if(!proof?.allowed||!modeBinding)return{accepted:false,code:'QQ_IGNORED'};
+    if(this.naturalAdmission&&qqEventScope(event)&&(!event?.message?.some?.(p=>p?.type==='at'&&String(p.data?.qq)===this.config.botId)||parseBanterControl(text)?.operation==='stop')){
+      const config=await this.check(),candidate=this.messageContext?.parseNaturalCandidate(config,event);
+      if(!candidate)return this.accept(event,true);
+      let proof;try{proof=await this.naturalAdmission(config,candidate);if(proof?.allowed)modeBinding=normalizeModeBinding(proof.modeBinding);}catch{if(event.message_type==='private')return this.accept(event,true);return{accepted:false,code:'QQ_MODE_ADMISSION_UNAVAILABLE'};}
+      if(!proof?.allowed||!modeBinding){if(event.message_type!=='private')return{accepted:false,code:'QQ_IGNORED'};}
     }
     return this.accept(event,true,modeBinding);
   }
@@ -115,7 +116,8 @@ export class QQRepository {
       await this.check(c);
       if(inbound){input=(this.messageContext?.parseInbound??parseInbound)(this.config,input,{modeBinding});if(!input)return {accepted:false,code:'QQ_IGNORED'};}
       else if(this.control&&!this.config.enabled)return {accepted:false,code:'QQ_DISABLED'};
-      const fingerprint=createHash('sha256').update(JSON.stringify(input)).digest('hex');
+      const {capability,...identity}=input;
+      const fingerprint=createHash('sha256').update(JSON.stringify(identity)).digest('hex');
       const prior=(await c.query('SELECT fingerprint,status FROM mooyu_qq.messages WHERE channel_id=$1 AND message_id=$2',[this.id,input.messageId])).rows[0];
       if(prior){if(prior.fingerprint!==fingerprint){await this.event(c,input.messageId,'id-conflict');return {accepted:false,code:'QQ_MESSAGE_CONFLICT'};}
         return {accepted:true,duplicate:true,status:prior.status};}
@@ -130,7 +132,7 @@ export class QQRepository {
       if(!modeStop&&(counts.daily>=this.config.dailyCalls*2||counts.user_daily>=this.config.userDailyCalls*2))return {accepted:false,code:'QQ_DAILY_MESSAGE_LIMIT'};
       if((!modeStop&&(counts.recent>=this.config.groupMinuteMessages||counts.user_recent>=this.config.userMinuteMessages||counts.pending>=50))||(modeStop&&counts.pending>=51))
         return {accepted:false,code:'QQ_RATE_LIMITED'};
-      if(this.control)await c.query('INSERT INTO mooyu_qq.messages(channel_id,message_id,user_id,input_text,fingerprint,origin_group_id) VALUES($1,$2,$3,$4,$5,$6)',[this.id,input.messageId,input.userId,input.text,fingerprint,this.config.groupId]);
+      if(this.control)await c.query('INSERT INTO mooyu_qq.messages(channel_id,message_id,user_id,input_text,fingerprint,origin_group_id,capability) VALUES($1,$2,$3,$4,$5,$6,$7)',[this.id,input.messageId,input.userId,input.text,fingerprint,input.scope??this.config.groupId,capability??null]);
       else await c.query('INSERT INTO mooyu_qq.messages(channel_id,message_id,user_id,input_text,fingerprint) VALUES($1,$2,$3,$4,$5)',[this.id,input.messageId,input.userId,input.text,fingerprint]);
       if(this.messageContext){if(!this.control)reject('QQ_CONTEXT_MANAGED_REQUIRED');await this.messageContext.record(c,input,this.config);}
       await this.event(c,input.messageId,'accepted');return {accepted:true,duplicate:false};
@@ -145,9 +147,12 @@ export class QQRepository {
       WHERE channel_id=$1 AND status='generating' RETURNING message_id`,[this.id])).rows;
     for(const row of generating)await this.event(client,row.message_id,'generation-recovered');
   });}
-  async next(c){return (await c.query(`SELECT * ${this.agentBridge?',(SELECT source_message_id FROM mooyu_qq.agent_deliveries d WHERE d.channel_id=mooyu_qq.messages.channel_id AND d.message_id=mooyu_qq.messages.message_id) AS reply_to_message_id,(SELECT image_data FROM mooyu_qq.agent_image_pages p WHERE p.channel_id=mooyu_qq.messages.channel_id AND p.message_id=mooyu_qq.messages.message_id) AS image_data,(SELECT task_id FROM mooyu_qq.agent_image_pages p WHERE p.channel_id=mooyu_qq.messages.channel_id AND p.message_id=mooyu_qq.messages.message_id) AS image_task_id':''} FROM mooyu_qq.messages WHERE channel_id=$1 AND status IN ('ready','queued') AND next_at<=now()
+  async taskForDelivery(c,row){return (await c.query(`SELECT l.task_id FROM mooyu_qq.agent_deliveries d JOIN mooyu_qq.agent_links l
+    ON l.channel_id=d.channel_id AND l.message_id=d.source_message_id WHERE d.channel_id=$1 AND d.message_id=$2`,[this.id,row.message_id])).rows[0]?.task_id;}
+  async next(c,{defaultGroupReady=true}={}){return (await c.query(`SELECT * ${this.agentBridge?',(SELECT source_message_id FROM mooyu_qq.agent_deliveries d WHERE d.channel_id=mooyu_qq.messages.channel_id AND d.message_id=mooyu_qq.messages.message_id) AS reply_to_message_id,(SELECT image_data FROM mooyu_qq.agent_image_pages p WHERE p.channel_id=mooyu_qq.messages.channel_id AND p.message_id=mooyu_qq.messages.message_id) AS image_data,(SELECT task_id FROM mooyu_qq.agent_image_pages p WHERE p.channel_id=mooyu_qq.messages.channel_id AND p.message_id=mooyu_qq.messages.message_id) AS image_task_id':''} FROM mooyu_qq.messages WHERE channel_id=$1 AND status IN ('ready','queued') AND next_at<=now()
     ${this.agentBridge?`AND NOT EXISTS(SELECT 1 FROM mooyu_qq.agent_image_pages current JOIN mooyu_qq.agent_image_pages previous ON previous.channel_id=current.channel_id AND previous.task_id=current.task_id AND previous.page_no<current.page_no JOIN mooyu_qq.messages pending ON pending.channel_id=previous.channel_id AND pending.message_id=previous.message_id WHERE current.channel_id=mooyu_qq.messages.channel_id AND current.message_id=mooyu_qq.messages.message_id AND pending.status<>'delivered')`:''}
-    ORDER BY ${this.naturalAdmission?`CASE WHEN status='queued' AND input_text ~ '^(停嘴|收手|不玩了|退出斗嘴|停止斗嘴|关闭斗嘴)[。！!]?$' AND EXISTS(SELECT 1 FROM mooyu_qq.events e WHERE e.channel_id=mooyu_qq.messages.channel_id AND e.message_id=mooyu_qq.messages.message_id AND e.event_type='message-context-v2' AND e.details->'source'->>'schemaVersion'='qq-message-source-v3') THEN 0 ELSE 1 END,`:''}CASE WHEN status='ready' THEN 0 ELSE 1 END,created_at,message_id LIMIT 1`,[this.id])).rows[0]??null;}
+    ${this.control?'AND ($2 OR origin_group_id IS DISTINCT FROM $3)':''}
+    ORDER BY ${this.naturalAdmission?`CASE WHEN status='queued' AND input_text ~ '^(停嘴|收手|不玩了|退出斗嘴|停止斗嘴|关闭斗嘴)[。！!]?$' AND EXISTS(SELECT 1 FROM mooyu_qq.events e WHERE e.channel_id=mooyu_qq.messages.channel_id AND e.message_id=mooyu_qq.messages.message_id AND e.event_type='message-context-v2' AND e.details->'source'->>'schemaVersion'='qq-message-source-v3') THEN 0 ELSE 1 END,`:''}CASE WHEN status='ready' THEN 0 ELSE 1 END,created_at,message_id LIMIT 1`,this.control?[this.id,defaultGroupReady,this.config.groupId]:[this.id])).rows[0]??null;}
   async history(c,row){
     const messages=(await c.query(`SELECT input_text,reply FROM mooyu_qq.messages WHERE channel_id=$1 AND user_id=$2 AND status='delivered' AND error_code IS NULL
       AND created_at<$3 ${this.control?'AND origin_group_id=$4':''} ORDER BY created_at DESC LIMIT 3`,this.control?[this.id,row.user_id,row.created_at,row.origin_group_id]:[this.id,row.user_id,row.created_at])).rows.reverse();

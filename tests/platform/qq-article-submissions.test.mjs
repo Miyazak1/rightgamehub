@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { createRequire } from 'node:module';
+import { mkdtemp, readdir, rmdir, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { QQ_ARTICLE_CHUNK_BYTES, QQ_PRIVATE_ARTICLE_DOWNLOAD } from '../../shared/qq-article-file-contract.mjs';
+import { streamNapCatPrivateArticle } from '../../shared/napcat-private-article-download.mjs';
 import test from 'node:test';
 import { createPublicMigrationService } from '../../apps/api/src/agent-public-migrations.mjs';
 import { blogEtag } from '../../apps/api/src/blog-contract.mjs';
@@ -119,6 +124,142 @@ test('bound users can submit concurrently and a failed save remains unconfirmed'
   assert.match(out.at(-1).reply, /未能确认/u);
 });
 
+test('configured group and private submissions use separate sessions and current permissions', async () => {
+  const secondGroup = '100011';
+  const allowGroup = { capability: 'article-submissions', groupId: secondGroup, mode: 'all', users: [] };
+  const closedGroup = { ...allowGroup, groupId, mode: 'closed' };
+  const policy = { enabled: true, botId, groupId, allowedUsers: [senderId], access: { groups: [allowGroup, closedGroup], privateUsers: [otherSender] } };
+  const word = docx('私聊文章');
+  const saved = [], replies = [], downloads = [];
+  const plugin = createQQArticleSubmissionPlugin({
+    settings, botId, clock: () => baseTime * 1000, readPolicy: async () => policy,
+    gateway: {
+      send: async row => replies.push(row),
+      getGroupFileUrl: async args => { downloads.push(args); return qqFileUrl; },
+      downloadPrivateArticle: async args => { downloads.push(args); return Buffer.from(word); },
+    },
+    fetchImpl: async (url, request) => {
+      if (request.method === 'POST') {
+        saved.push(JSON.parse(request.body));
+        return Response.json({ data: { id: randomUUID() } });
+      }
+      return new Response(word);
+    },
+  });
+  const privateEvent = (userId, id, message) => ({
+    post_type: 'message', message_type: 'private', sub_type: 'friend', self_id: Number(botId),
+    user_id: Number(userId), message_id: id, time: baseTime, message,
+  });
+  const privateCommand = id => privateEvent(otherSender,id,[{ type: 'text', data: { text: '投稿' } }]);
+  const privateUpload = id => privateEvent(otherSender,id,[{ type: 'file',
+    data: { file_id: 'same-file', file: '稿件.docx', file_size: String(word.length) },
+  }]);
+  assert.equal(await plugin.receive(command(senderId, 1)), true);
+  assert.equal(replies.length, 0);
+  await plugin.receive({ ...command(otherSender, 2), group_id: Number(secondGroup) });
+  await plugin.receive(privateUpload(3));
+  assert.equal(saved.length, 0);
+  await plugin.receive(privateCommand(4));
+  await plugin.receive(privateUpload(5));
+  await plugin.receive({ ...upload(otherSender, 'same-file', word), group_id: Number(secondGroup) });
+  assert.deepEqual(downloads, [{ userId: otherSender, fileId: 'same-file', filename: '稿件.docx', size: word.length }, { groupId: secondGroup, fileId: 'same-file' }]);
+  assert.deepEqual(saved.map(item => item.groupId), ['private', secondGroup]);
+  assert.deepEqual(replies.map(item => item.origin_group_id), [secondGroup, 'private', 'private', secondGroup]);
+  await plugin.receive(privateCommand(6));
+  policy.access.privateUsers = [];
+  await plugin.receive(privateUpload(7));
+  assert.equal(saved.length, 2);
+  assert.equal(replies.length, 5);
+});
+
+const makeNativeDocument = (word, beforeDownload = () => {}) => {
+  const reference = { peer: { chatType: 1, peerUid: 'native-contact' }, msgId: '70001', elementId: '460', fileUUID: 'file-one' };
+  const filename = '稿件.docx';
+  const payload = { user_id: senderId, file_id: reference.fileUUID, filename, size: word.length };
+  const core = { apis: {
+    MsgApi: { getMsgsByMsgId: async () => ({ msgList: [{
+      msgId: reference.msgId, chatType: 1, peerUid: reference.peer.peerUid, senderUin: senderId,
+      elements: [{ elementId: reference.elementId, fileElement: { fileUuid: reference.fileUUID, fileName: filename, fileSize: String(word.length) } }],
+    }] }) },
+    FileApi: { downloadMedia: async (id, type, peer, element, target) => {
+      assert.deepEqual([id,type,peer,element],[reference.msgId,1,reference.peer.peerUid,reference.elementId]);
+      await beforeDownload(target);
+      await writeFile(target,word,{flag:'wx'});
+      return target;
+    } },
+  } };
+  return { payload, core, privateChatType: 1, decode: id => id===reference.fileUUID?reference:null };
+};
+
+test('native private download stays in its own directory and cleans it after success and interrupted transfer', async t => {
+  const tempRoot = await mkdtemp(join(tmpdir(),'qq-article-native-test-'));
+  t.after(()=>rmdir(tempRoot));
+  const word=docx('私聊 Word 流式文件');
+  const native=makeNativeDocument(word);
+  const frames=[];
+  const good=await streamNapCatPrivateArticle(native.payload,{...native,tempRoot,send:async frame=>frames.push(frame)});
+  assert.equal(good.total_bytes,word.length);
+  assert.deepEqual(Buffer.concat(frames.slice(1).map(frame=>Buffer.from(frame.data,'base64'))),word);
+  assert.deepEqual(await readdir(tempRoot),[]);
+  const failure = new Error('fixture connection closed');
+  await assert.rejects(streamNapCatPrivateArticle(native.payload,{...native,tempRoot,send:async()=>{throw failure;}}),failure);
+  assert.deepEqual(await readdir(tempRoot),[]);
+  let downloaded=false;
+  const foreign=makeNativeDocument(word,()=>{downloaded=true;});
+  await assert.rejects(streamNapCatPrivateArticle({...foreign.payload,user_id:otherSender},{...foreign,tempRoot,send:async()=>{}}),
+    /QQ_ARTICLE_PRIVATE_FILE_INVALID/);
+  assert.equal(downloaded,false);
+  assert.deepEqual(await readdir(tempRoot),[]);
+});
+
+async function startNativePrivateGateway(t, makeFrames) {
+  const gateway=new OneBotGateway({botId,port:0,listenHost:'127.0.0.1',accessToken:secret},{receive:async()=>{}});
+  const address=await gateway.start({port:0});
+  t.after(()=>gateway.stop());
+  const {WebSocket}=useQQDependency('ws');
+  const socket=new WebSocket('ws://127.0.0.1:'+address.port+'/onebot/v11',{
+    headers:{authorization:'Bearer '+secret,'x-self-id':botId},
+  });
+  await new Promise((resolve,reject)=>{socket.once('open',resolve);socket.once('error',reject);});
+  const failures=[];
+  socket.on('message',packet=>{
+    const request=JSON.parse(packet.toString());
+    const send=async data=>socket.send(JSON.stringify({status:'ok',retcode:0,stream:'stream-action',echo:request.echo,data}));
+    if(request.action==='send_private_msg'){
+      void send({message_id:100});
+      return;
+    }
+    void (async()=>{
+      assert.equal(request.action,QQ_PRIVATE_ARTICLE_DOWNLOAD);
+      const complete=await makeFrames(request.params,send);
+      await send(complete);
+    })().catch(error=>{
+      failures.push(error);
+      socket.send(JSON.stringify({status:'failed',retcode:1200,stream:'stream-action',echo:request.echo,data:null}));
+    });
+  });
+  return {gateway,failures};
+}
+
+test('authenticated WebSocket rejects private file chunks out of sequence and retains the connection', async t => {
+  const word=Buffer.alloc(QQ_ARTICLE_CHUNK_BYTES+2,23);
+  const native=makeNativeDocument(word);
+  let invalid=true;
+  const peer=await startNativePrivateGateway(t,async (payload,send)=>{
+    assert.deepEqual(payload,native.payload);
+    await send({type:'stream',data_type:'file_info',file_name:payload.filename,file_size:payload.size});
+    await send({type:'stream',data_type:'file_chunk',index:invalid?1:0,size:QQ_ARTICLE_CHUNK_BYTES,
+      data:word.subarray(0,QQ_ARTICLE_CHUNK_BYTES).toString('base64')});
+    await send({type:'stream',data_type:'file_chunk',index:1,size:2,data:word.subarray(QQ_ARTICLE_CHUNK_BYTES).toString('base64')});
+    return {type:'response',data_type:'file_complete',total_chunks:2,total_bytes:payload.size};
+  });
+  const request={userId:senderId,fileId:native.payload.file_id,filename:native.payload.filename,size:word.length};
+  await assert.rejects(peer.gateway.downloadPrivateArticle(request),{code:'QQ_ARTICLE_PRIVATE_STREAM_INVALID'});
+  invalid=false;
+  assert.deepEqual(await peer.gateway.downloadPrivateArticle(request),word);
+  assert.deepEqual(peer.failures,[]);
+});
+
 const databaseUrl = process.env.QQ_ARTICLE_TEST_DATABASE_URL;
 test('isolated Postgres keeps intake private and publishes only after explicit admin action', { skip: !databaseUrl, timeout: 120000 }, async t => {
   const parsed = new URL(databaseUrl);
@@ -207,4 +348,39 @@ test('isolated Postgres keeps intake private and publishes only after explicit a
   assert.match(html.body, /群友投稿/u);
   assert.match(html.body, /墨鱼文章/u);
   assert.equal((await app.inject({ url: '/v1/me/blog/submissions', headers: admin })).json().data.items.length, 0);
+
+  const word=docx('私聊 Word 入库复验');
+  const tempRoot=await mkdtemp(join(tmpdir(),'qq-article-intake-test-'));
+  t.after(()=>rmdir(tempRoot));
+  const native=makeNativeDocument(word);
+  const peer=await startNativePrivateGateway(t,(payload,send)=>streamNapCatPrivateArticle(payload,{...native,tempRoot,send}));
+  let disposableBytes;
+  const downloadPrivateArticle=peer.gateway.downloadPrivateArticle.bind(peer.gateway);
+  peer.gateway.downloadPrivateArticle=async params=>{
+    disposableBytes=await downloadPrivateArticle(params);
+    return disposableBytes;
+  };
+  const privatePolicy={enabled:true,botId,groupId,allowedUsers:[],access:{privateUsers:[senderId],groups:[]}};
+  const privatePlugin=createQQArticleSubmissionPlugin({settings,botId,gateway:peer.gateway,clock:()=>baseTime*1000,
+    readPolicy:async()=>privatePolicy,fetchImpl:async (url,options)=>{
+      assert.equal(new URL(url).pathname,internal.url);
+      assert.ok(disposableBytes.some(byte=>byte!==0));
+      assert.deepEqual(await readdir(tempRoot),[]);
+      const response=await app.inject({method:'POST',url:internal.url,headers:options.headers,payload:options.body});
+      return new Response(response.body,{status:response.statusCode});
+    }});
+  const direct=(id,message)=>({post_type:'message',message_type:'private',sub_type:'friend',self_id:Number(botId),
+    user_id:Number(senderId),time:baseTime,message_id:id,message});
+  await privatePlugin.receive(direct(81,[{type:'text',data:{text:'投稿'}}]));
+  await privatePlugin.receive(direct(82,[{type:'file',data:{file_id:'file-one',file:'稿件.docx',file_size:String(word.length),
+    url:'http://unused.invalid/private-link'}}]));
+  assert.deepEqual(peer.failures,[]);
+  assert.ok(disposableBytes.every(byte=>byte===0));
+  assert.deepEqual(await readdir(tempRoot),[]);
+  const remaining=(await app.inject({url:'/v1/me/blog/submissions',headers:admin})).json().data.items;
+  assert.equal(remaining.length,1);
+  assert.equal(remaining[0].draft.title,'私聊 Word 入库复验');
+  assert.notEqual(remaining[0].id,id);
+  assert.equal((await app.inject('/v1/me/blog/submissions')).statusCode,403);
+  assert.equal((await database.pool.query("SELECT count(*)::int AS n FROM article_submissions.qq_submissions WHERE group_id='private' AND article_id IS NULL")).rows[0].n,1);
 });

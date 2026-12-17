@@ -33,7 +33,9 @@ export class QQControlStore{
     const current=(await c.query('SELECT revision,login_revision,policy FROM mooyu_qq.control_settings WHERE channel_id=$1 FOR UPDATE',[repo.id])).rows[0];
     if(command.operation==='configure'){
      if(current.revision!==command.args.expectedRevision)throw qqAdminError('QQ_SETTINGS_CONFLICT',409);
-     const saved={revision:current.revision+1,settings:qqPolicyView(candidate)};
+     const settings=qqPolicyView(candidate);
+     if(settings.access===undefined&&current.policy.access!==undefined)settings.access=current.policy.access;
+     const saved={revision:current.revision+1,settings};
      await c.query('UPDATE mooyu_qq.control_settings SET revision=$2,policy=$3,updated_at=now() WHERE channel_id=$1',[repo.id,saved.revision,JSON.stringify(saved.settings)]);
      await c.query('INSERT INTO mooyu_qq.control_requests(channel_id,request_id,digest,operation,result) VALUES($1,$2,$3,$4,$5)',[repo.id,requestId,digest,command.operation,JSON.stringify(saved)]);
      await repo.event(c,null,'admin-configured',{actorId:command.actorId,requestId,revision:saved.revision,before:current.policy,after:saved.settings});return {result:saved};

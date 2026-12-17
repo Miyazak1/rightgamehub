@@ -1,3 +1,4 @@
+import {QQ_PRIVATE_SCOPE} from '../../../shared/qq-capability-access.mjs';
 import { timingSafeEqual } from 'node:crypto';
 import { normalizeBlogContent, BlogArticleError } from './blog-contract.mjs';
 
@@ -16,7 +17,7 @@ export function registerBlogSubmissionRoutes(app, { service, requireAuth, intake
       throw new BlogArticleError('BLOG_SUBMISSION_UNAUTHORIZED', 401, '投稿入口未授权。');
     }
     const { botId, groupId, senderId, fileId, filename, digest, draft } = request.body ?? {};
-    if (![botId, groupId, senderId].every(qqId) || botId === senderId
+    if (![botId, senderId].every(qqId) || (!qqId(groupId) && groupId!==QQ_PRIVATE_SCOPE) || botId === senderId
       || typeof fileId !== 'string' || !/^[\w+/=.$-]{1,300}$/u.test(fileId)
       || typeof filename !== 'string' || !/^[^\p{Cc}/\\]{1,180}\.docx$/iu.test(filename)
       || typeof digest !== 'string' || !/^[a-f0-9]{64}$/u.test(digest)) {

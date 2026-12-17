@@ -35,6 +35,7 @@ RUN corepack enable && corepack prepare pnpm@11.7.0 --activate
 RUN pnpm install --frozen-lockfile --filter @gamehub/web... --filter gamehub-dsh-plugin... --filter @gamehub/creator-tools...
 COPY apps/web ./apps/web
 COPY packages ./packages
+COPY shared/qq-capability-access.mjs ./shared/qq-capability-access.mjs
 COPY curricula ./curricula
 COPY extensions/harness ./extensions/harness
 COPY extensions/vscode ./extensions/vscode

@@ -1,3 +1,5 @@
+import {allowsQQCapability,isQQId,normalizeQQAccess,QQ_PRIVATE_SCOPE} from '../../../shared/qq-capability-access.mjs';
+import {parseBanterControl} from '../../api/src/agent-plugins/banter/contracts.mjs';
 import {createHash} from 'node:crypto';
 import {defaultAgentBehaviorProfile} from '../../api/src/agent-behavior-profile.mjs';
 export const reject=code=>{throw Object.assign(new Error(code),{code});};
@@ -37,23 +39,32 @@ export function parseConfig(input,env={}){
 }
 
 export function parseInbound(config,event,{allowUnmentioned=false}={}){
-  if(!config.enabled||!event||event.post_type!=='message'||event.message_type!=='group'
-    ||String(event.self_id)!==config.botId||String(event.group_id)!==config.groupId
-    ||String(event.user_id)===config.botId||!config.allowedUsers.includes(String(event.user_id)))return null;
+  if(!event||event.post_type!=='message'||String(event.self_id)!==config.botId)return null;
+  const scope=qqEventScope(event),userId=String(event.user_id);
+  if(!scope||!isQQId(userId))return null;
   if(!Number.isSafeInteger(event.message_id)||!Array.isArray(event.message)||event.message.length>32)return null;
-  if(!allowUnmentioned&&!event.message.some(part=>part?.type==='at'&&String(part.data?.qq)===config.botId))return null;
+  if(scope!==QQ_PRIVATE_SCOPE&&!allowUnmentioned&&!event.message.some(part=>part?.type==='at'&&String(part.data?.qq)===config.botId))return null;
   if(event.message.some(part=>!['text','at'].includes(part?.type)))return null;
   const text=event.message.filter(part=>part.type==='text').map(part=>typeof part.data?.text==='string'?part.data.text:'').join('').trim();
   if(!text||Buffer.byteLength(text)>config.maxInputBytes||/[\x00-\x08\x0b\x0c\x0e-\x1f]/u.test(text))return null;
-  return {messageId:String(event.message_id),userId:String(event.user_id),text};
+  const capability=allowUnmentioned||parseBanterControl(text)?'banter':/^github(?:\s|[:：]|调研|研究|项目|仓库)/iu.test(text)?'github':'conversation';
+  if(!allowsQQCapability(config,capability,scope,userId))return null;
+  return {messageId:String(event.message_id),userId,text,
+    ...(scope!==config.groupId?{scope}:{}),...(capability!=='conversation'&&config.access?{capability}:{})};
+}
+export function qqEventScope(event) {
+  if(event?.message_type==='private'&&event.group_id==null&&[undefined,'friend','other'].includes(event.sub_type))return QQ_PRIVATE_SCOPE;
+  if((event?.message_type==='group'||(event?.post_type==='notice'&&event.notice_type==='group_upload'))&&isQQId(String(event.group_id)))return String(event.group_id);
+  return null;
 }
 export function applyQQControlPolicy(base,policy){
  const keys=['enabled','botId','groupId','allowedUsers','port','dailyCalls','dailyTokens','userDailyCalls','userMinuteMessages','groupMinuteMessages','maxInputBytes','maxReplyTokens','maxAttempts','model','persona','deployment'];
  const input=Object.fromEntries(keys.filter(key=>Object.hasOwn(base,key)).map(key=>[key,base[key]]));
  const mutable=['enabled','groupId','allowedUsers','dailyCalls','dailyTokens','userDailyCalls','userMinuteMessages','groupMinuteMessages'];
- if(!policy||Object.keys(policy).sort().join(',')!==[...mutable].sort().join(','))reject('QQ_CONTROL_INPUT');
- const next=parseConfig({...input,...policy},{QQ_ACCESS_TOKEN:base.accessToken,QQ_DATABASE_URL:base.databaseUrl});
+ if(!policy||Object.keys(policy).filter(key=>key!=='access').sort().join(',')!==[...mutable].sort().join(','))reject('QQ_CONTROL_INPUT');
+ const {access,...legacy}=policy;
+ const next=parseConfig({...input,...legacy},{QQ_ACCESS_TOKEN:base.accessToken,QQ_DATABASE_URL:base.databaseUrl});
  // Administrative channel identity stays stable: changing groups cannot reset
  // the daily ledger or overwrite old history. Origin group is stored per task.
- return {...next,channelId:base.channelId};
+ return {...next,channelId:base.channelId,...(access===undefined?{}:{access:normalizeQQAccess(access,base.botId)})};
 }

@@ -1,3 +1,4 @@
+import {QQ_PRIVATE_SCOPE} from '../../../shared/qq-capability-access.mjs';
 import {randomUUID} from 'node:crypto';
 import {withTransaction} from './database.mjs';
 import {withAgentMemoryReadOnly} from './agent-memory-readonly-transaction.mjs';
@@ -17,6 +18,7 @@ export function createAgentSharedSessionService({pool,interactionService,memory,
  }
  const lock=(c,key)=>c.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',[agentId+':shared-space:'+key]);
  async function invites(a,values=[]){
+  if(a.origin.groupId===QQ_PRIVATE_SCOPE&&values.some(actor=>actor!==a.origin.actorRef))memoryFail('AGENT_SESSION_INVITEE_INVALID');
   const resolved=[];
   for(let actor of values){
    if(a.origin.channel==='web'&&!interactionUuid(actor)){

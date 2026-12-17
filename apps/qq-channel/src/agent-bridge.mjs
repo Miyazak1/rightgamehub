@@ -1,3 +1,4 @@
+import {qqRowAllowed} from '../../../shared/qq-capability-access.mjs';
 import {createHash,randomUUID} from 'node:crypto';
 import {agentChannelSignature} from '../../api/src/agent-channel-protocol.mjs';
 import {validateArticleImage} from './article-image.mjs';
@@ -25,8 +26,13 @@ export const createQQContextAgentClient=options=>createQQAgentClient({...options
 export const qqAgentReply=text=>{const bytes=Buffer.from(String(text));return bytes.length<=8000?String(text):bytes.subarray(0,7900).toString('utf8').replace(/\uFFFD$/u,'')+'\n（完整结果请查看任务记录）';};
 export class QQAgentBridge{
  constructor({repository,client,contextClient=null}){Object.assign(this,{repository,client,contextClient});}
- origin(row,config){return {channel:'qq',actorRef:row.user_id,botId:config.botId,groupId:row.origin_group_id??config.groupId,conversationRef:[config.botId,row.origin_group_id??config.groupId,row.user_id].join(':'),eventRef:row.message_id};}
+ origin(row,config){return {channel:'qq',actorRef:row.user_id,botId:config.botId,groupId:row.origin_group_id??config.groupId,conversationRef:[config.botId,row.origin_group_id??config.groupId,row.user_id].join(':'),eventRef:row.message_id,...(row.capability?{capability:row.capability}:{})};}
  async verifyImageAccess(row,config,signal){return this.client({operation:'article-image-access',origin:this.origin(row,config),interactionId:row.image_task_id},{signal});}
+ async verifyTaskReplyAccess(c,row,config,signal){
+  const taskId=await this.repository.taskForDelivery(c,row);
+  if(!taskId)fail('QQ_AGENT_DELIVERY_SOURCE_REQUIRED');
+  await this.client({operation:'status',origin:this.origin(row,config),interactionId:taskId},{signal});
+ }
  async verifyReplyAccess(c,row,config,signal){
   if(!this.contextClient||!this.repository.messageContext||!await this.repository.messageContext.isContextMessage(c,row))return;
   const interactionId=await this.repository.messageContext.linkedInteraction(c,row);
@@ -44,9 +50,10 @@ export class QQAgentBridge{
    await repo.agentReady(c,row,qqAgentReply(value.reply));return {generated:true};
   }catch(error){if(error.retryable){await repo.agentDefer(c,row);return {agentWaiting:true};}await repo.agentReady(c,row,'这次请求未能完成，请在后台查看入口授权和任务状态。');return {agentRejected:true};}
  }
- async poll(c,config,signal){
+ async poll(c,config,signal,readiness){
   const row=await this.repository.agentPending(c);if(!row)return;
-  if(!config.allowedUsers.includes(row.user_id)||row.origin_group_id!==config.groupId){await this.repository.agentFinish(c,row,{denied:true});return;}
+  if(!qqRowAllowed(config,row)){await this.repository.agentFinish(c,row,{denied:true});return;}
+  if(readiness&&!readiness(config,row)){await this.repository.agentPollLater(c,row);return;}
   try{const value=await this.client({operation:'status',origin:this.origin(row,config),interactionId:row.task_id},{signal});
    if(['completed','failed','needs-review'].includes(value.state)){
     const pages=[];

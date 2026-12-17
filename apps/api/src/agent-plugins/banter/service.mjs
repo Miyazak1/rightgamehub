@@ -17,7 +17,7 @@ export function createBanterModeService({pool,interactionService,sessions,assert
  const locked=(c,key)=>c.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',[agentId+':shared-space:'+key]);
  const read=action=>withAgentMemoryReadOnly(pool,action);
  async function current(origin,c=null){
-  const a=sessionSpace(origin);await interactionService.authorize(a.origin);
+  const a=sessionSpace(origin);await interactionService.authorize(a.origin,{capability:'banter'});
   const run=db=>db.query(`SELECT m.*,s.owner_ref,s.revision AS session_revision,s.expires_at,s.state AS session_state,
    p.state AS participation,p.revision AS member_revision,p.conversation_ref
    FROM agent_session_modes m JOIN agent_shared_sessions s ON s.agent_user_id=m.agent_user_id AND s.id=m.session_id
@@ -40,10 +40,11 @@ export function createBanterModeService({pool,interactionService,sessions,assert
  }
  async function prepare(origin,input){
   const o=sessionSpace(origin).origin;if(o.channel!=='qq')return{};
-  if(parseBanterControl(input.message)){requireAvailable();return{banterControl:1,sharedSessionControl:1};}
+  if(parseBanterControl(input.message)){await interactionService.authorize(o,{capability:'banter'});requireAvailable();return{banterControl:1,sharedSessionControl:1};}
   const source=input.messageV2?.channelSource,natural=source?.schemaVersion==='qq-message-source-v3';
   if(!available()){if(natural)memoryFail('AGENT_MODE_DISABLED',409);return{};}
-  const m=await current(o);
+  let m;
+  try{m=await current(o);}catch(error){if(!natural&&error.code==='AGENT_INTERACTION_CHANNEL_DENIED')return{};throw error;}
   if(!source||!live(m)||!naturalBanterDecision({text:input.message,active:true,participant:m.participation==='joined'&&m.conversation_ref===o.conversationRef,ageSeconds:(clock()-new Date(m.last_activity_at))/1000,turns:m.turn_count,mentions:source.mentions,botId:o.botId,replyMessageId:source.replyMessageId})){if(natural)memoryFail('AGENT_MODE_SOURCE_CHANGED',409);return{};}
   if(natural&&stableHash(source.modeBinding)!==stableHash(binding(m)))memoryFail('AGENT_MODE_SOURCE_CHANGED',409);
   if(input.messageV2.sharedSession?.sessionId!==m.session_id)memoryFail('AGENT_MODE_SESSION_REQUIRED',409);
@@ -70,6 +71,7 @@ export function createBanterModeService({pool,interactionService,sessions,assert
  }
  async function execute(row){
   const p=parseBanterControl(row.input_json.message);if(row.channel!=='qq'||row.input_json.messageV2?.banterControl!==1||!p)return null;requireAvailable();
+  await interactionService.authorize(row.origin_json,{capability:'banter'});
   const saved=await read(async c=>(await c.query('SELECT input_sha256,result_json FROM agent_session_mode_controls WHERE agent_user_id=$1 AND interaction_id=$2',[agentId,row.id])).rows[0]);
   if(saved){if(saved.input_sha256!==row.input_sha256)memoryFail('AGENT_MODE_SOURCE_CHANGED',409);await interactionService.authorize(row.origin_json);return saved.result_json;}
   const a=access(row),m=await current(row.origin_json),requestId=interactionId([row.id,'mode-control',BANTER_PLUGIN]);

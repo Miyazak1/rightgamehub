@@ -1,3 +1,4 @@
+import {QQ_PRIVATE_SCOPE} from '../../../shared/qq-capability-access.mjs';
 import { normalizeInteractionOrigin, interactionUuid } from './agent-interaction-contracts.mjs';
 import { normalizeMemoryReference, memoryExact, memoryFail } from './agent-memory-readonly-contracts.mjs';
 import { withAgentMemoryReadOnly } from './agent-memory-readonly-transaction.mjs';
@@ -34,12 +35,12 @@ export function createAgentChannelMessageService({ repository, interactionServic
         || input.schemaVersion !== 'agent-channel-message-v2') memoryFail('AGENT_CHANNEL_MESSAGE_INVALID');
       const source = normalizeQQMessageSource(origin, input.source), replyTo = input.replyTo ?? null;
       if(source.schemaVersion==='qq-message-probe-v1')memoryFail('AGENT_CHANNEL_SOURCE_INVALID');
-      if(source.schemaVersion==='qq-message-source-v3'){if(!modes)memoryFail('AGENT_MODE_EXECUTOR_REQUIRED',409);await modes.verifyNaturalSource(origin,input.message,source);}
+      if(source.schemaVersion==='qq-message-source-v3'){await interactionService.authorize(origin,{capability:'banter'});if(!modes)memoryFail('AGENT_MODE_EXECUTOR_REQUIRED',409);await modes.verifyNaturalSource(origin,input.message,source);}
       const referenceResolution = normalizeChannelReferenceResolution(source, input.referenceResolution, replyTo);
       if(replyTo){
         const foreign=replyTo.actorRef!==origin.actorRef;
         if(replyTo.agentId!==agentId||replyTo.channel!=='qq'||replyTo.conversationRef!==[origin.botId,origin.groupId,replyTo.actorRef].join(':')
-          ||(foreign&&(!sharedSessions||!commonContext||referenceResolution?.reason!=='shared-native-candidate'||!['request','reply'].includes(replyTo.reference?.part))))memoryFail('AGENT_CHANNEL_REFERENCE_INVALID');
+          ||(foreign&&(origin.groupId===QQ_PRIVATE_SCOPE||!sharedSessions||!commonContext||referenceResolution?.reason!=='shared-native-candidate'||!['request','reply'].includes(replyTo.reference?.part))))memoryFail('AGENT_CHANNEL_REFERENCE_INVALID');
       }
       return submit(origin, { schemaVersion: 'agent-message-input-v2', requestId: input.requestId, message: input.message, replyTo },
         { channelSource: source, referenceResolution, requiredContextVersion:2 });

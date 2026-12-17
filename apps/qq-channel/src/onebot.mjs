@@ -1,3 +1,5 @@
+import {isQQArticleFileId,isQQArticleFilename,isQQArticleSize,QQ_ARTICLE_CHUNK_BYTES,QQ_PRIVATE_ARTICLE_DOWNLOAD} from '../../../shared/qq-article-file-contract.mjs';
+import {QQ_PRIVATE_SCOPE} from '../../../shared/qq-capability-access.mjs';
 import http from 'node:http';
 import {timingSafeEqual,randomUUID} from 'node:crypto';
 import {WebSocketServer,WebSocket} from 'ws';
@@ -36,8 +38,15 @@ export class OneBotGateway {
         if(!value||typeof value!=='object'||Array.isArray(value))return;
         if(Object.hasOwn(value,'echo')){
           const item=this.pending.get(value.echo);if(!item||item.socket!==socket)return;
+          const ok=value.status==='ok'&&value.retcode===0;
+          if(ok&&item.onChunk&&value.stream==='stream-action'&&value.data?.type==='stream'){
+            try{item.onChunk(value.data);}catch(cause){
+              clearTimeout(item.timer);this.pending.delete(value.echo);item.reject(cause);
+            }
+            return;
+          }
           clearTimeout(item.timer);this.pending.delete(value.echo);
-          const result=value.status==='ok'&&value.retcode===0?item.read(value.data):null;
+          const result=ok?item.read(value.data):null;
           if(result!==null)item.resolve(result);
           else item.reject(error(item.rejection));
           return;
@@ -54,21 +63,55 @@ export class OneBotGateway {
     return this.server.address();
   }
   async send(row){
-    const message=[{type:'reply',data:{id:row.reply_to_message_id??row.message_id}},{type:'at',data:{qq:row.user_id}},{type:'text',data:{text:' '+row.reply}},...(row.image_data?[{type:'image',data:{file:'base64://'+Buffer.from(row.image_data).toString('base64')}}]:[])];
-    return this.request('send_group_msg',{group_id:Number(row.origin_group_id??this.config.groupId),message},
+    const privateChat=row.origin_group_id===QQ_PRIVATE_SCOPE;
+    const message=[{type:'reply',data:{id:row.reply_to_message_id??row.message_id}},...(!privateChat?[{type:'at',data:{qq:row.user_id}}]:[]),{type:'text',data:{text:' '+row.reply}},...(row.image_data?[{type:'image',data:{file:'base64://'+Buffer.from(row.image_data).toString('base64')}}]:[])];
+    return this.request(privateChat?'send_private_msg':'send_group_msg',privateChat?{user_id:Number(row.user_id),message}:{group_id:Number(row.origin_group_id??this.config.groupId),message},
       data=>Number.isSafeInteger(data?.message_id)?String(data.message_id):null,
       'QQ_GATEWAY_SEND_REJECTED',row.image_data?Math.max(60000,this.timeout):this.timeout);
+  }
+  async downloadPrivateArticle({userId,fileId,filename,size}){
+    if(!isQQArticleSize(size)||!isQQArticleFileId(fileId)||!isQQArticleFilename(filename))
+      throw error('QQ_ARTICLE_PRIVATE_FILE_INVALID');
+    const bytes=Buffer.alloc(size);
+    let offset=0,index=0,started=false;
+    const onChunk=frame=>{
+      if(!started&&frame.data_type==='file_info'&&frame.file_name===filename&&frame.file_size===size){
+        started=true;
+        return;
+      }
+      const expected=Math.min(QQ_ARTICLE_CHUNK_BYTES,size-offset);
+      if(!started||frame.data_type!=='file_chunk'||frame.index!==index||!expected||frame.size!==expected
+        ||typeof frame.data!=='string'||frame.data.length!==4*Math.ceil(expected/3)||!/^[A-Za-z0-9+/]+={0,2}$/u.test(frame.data))
+        throw error('QQ_ARTICLE_PRIVATE_STREAM_INVALID');
+      const chunk=Buffer.from(frame.data,'base64');
+      try{
+        if(chunk.length!==expected||chunk.toString('base64')!==frame.data)throw error('QQ_ARTICLE_PRIVATE_STREAM_INVALID');
+        chunk.copy(bytes,offset);
+        offset+=chunk.length;
+        index++;
+      }finally{chunk.fill(0);}
+    };
+    try{
+      await this.request(QQ_PRIVATE_ARTICLE_DOWNLOAD,{user_id:userId,file_id:fileId,filename,size},
+        data=>data?.type==='response'&&data.data_type==='file_complete'&&offset===size
+          &&data.total_bytes===size&&data.total_chunks===index?true:null,
+        'QQ_ARTICLE_PRIVATE_DOWNLOAD_REJECTED',40000,onChunk);
+      return bytes;
+    }catch(cause){
+      bytes.fill(0);
+      throw cause;
+    }
   }
   async getGroupFileUrl({groupId,fileId}){
     return this.request('get_group_file_url',{group_id:String(groupId),file_id:fileId},
       data=>typeof data?.url==='string'&&data.url.length<=4096?data.url:null,'QQ_GATEWAY_FILE_LINK_REJECTED');
   }
-  async request(action,params,read,rejection,timeout=this.timeout){
+  async request(action,params,read,rejection,timeout=this.timeout,onChunk){
     if(!this.connected())throw error('QQ_GATEWAY_OFFLINE',true);
     const socket=this.socket,echo=randomUUID();
     return new Promise((resolve,reject)=>{
       const timer=setTimeout(()=>{this.pending.delete(echo);reject(error('QQ_DELIVERY_UNCERTAIN'));},timeout);timer.unref();
-      this.pending.set(echo,{socket,timer,resolve,reject,read,rejection});
+      this.pending.set(echo,{socket,timer,resolve,reject,read,rejection,onChunk});
       try{socket.send(JSON.stringify({action,params,echo}),err=>{
         if(err){clearTimeout(timer);this.pending.delete(echo);reject(error('QQ_DELIVERY_UNCERTAIN'));}
       });}catch{clearTimeout(timer);this.pending.delete(echo);reject(error('QQ_DELIVERY_UNCERTAIN'));}
