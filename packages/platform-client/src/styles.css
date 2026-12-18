@@ -2934,4 +2934,5 @@ footer.community-actions > .community-report-button {
 .agent-plugin-card dl>div{display:grid;grid-template-columns:90px 1fr;gap:10px;margin:10px 0}
 .agent-plugin-card dt{opacity:.7}.agent-plugin-card dd{margin:0;overflow-wrap:anywhere}
 .agent-plugin-card details{margin:14px 0}.agent-plugin-card summary{cursor:pointer}
+.agent-plugin-actions{display:flex;flex-wrap:wrap;gap:8px}
 .agent-plugin-id{font-size:.85rem;opacity:.7}

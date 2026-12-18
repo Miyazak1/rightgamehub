@@ -2,15 +2,18 @@ const test=require('node:test'),assert=require('node:assert/strict'),path=requir
 const playwright=process.env.GAMEHUB_COMMUNITY_PLAYWRIGHT_PATH;
 test('QQ admin UI handles StrictMode, QR privacy, CAS conflicts, pause, dirty polling and revoked access',{skip:!playwright,timeout:90000},async t=>{
  const {build}=require('../browser-build.cjs'),{chromium}=require(playwright),app=require('../../apps/api/node_modules/fastify')();let browser;const errors=[];t.after(async()=>{await browser?.close();await app.close();});
- const entry=`import React from 'react';import{createRoot}from'react-dom/client';import AgentQQAdmin from './packages/platform-client/src/AgentQQAdmin.jsx';import './packages/platform-client/src/styles.css';
+ const entry=`import React from 'react';import{createRoot}from'react-dom/client';import AgentQQAdmin from './packages/platform-client/src/AgentQQAdmin.jsx';import AgentPluginAdmin from './packages/platform-client/src/AgentPluginAdmin.jsx';import './packages/platform-client/src/styles.css';
  window.__loginCalls=0;window.__loginOutcome='submitted';window.__loginHold=false;window.__saves=[];window.__deny=false;window.__conflict=false;window.__hold=false;window.__qrHold=false;window.__qrError=null;window.__statusCalls=0;
  window.__state={revision:1,loginRevision:1,settings:{enabled:true,groupId:'200000001',allowedUsers:['300000001'],dailyCalls:20,dailyTokens:100000,userDailyCalls:10,userMinuteMessages:3,groupMinuteMessages:10},runtime:{available:true,loggedIn:false,coreReady:false,accountMatches:false,groupReady:false,connected:false,phase:'waiting_qrcode'},status:{budget:{calls:3,tokens:5000},review:[]},audit:[]};
  const api={getAdminAgentQQ:async()=>{window.__statusCalls++;await new Promise(r=>setTimeout(r,10));if(window.__deny)throw Object.assign(Error(),{code:'QQ_ADMIN_REQUIRED',status:403});if(window.__unavailable)throw Object.assign(Error(),{code:'QQ_CONTROL_UNAVAILABLE',status:503});return{data:structuredClone(window.__state)};},
+ getAdminAgentPlugins:async()=>({data:{checkedAt:new Date().toISOString(),plugins:[{id:'mooyu.qq.article-submissions',name:'Word 投稿',kind:'submission',state:'running',enabled:true,intakePaused:window.__state.settings.articleIntakePaused===true,responseEnabled:window.__state.settings.enabled}]}}),
  getAdminAgentQQCode:async()=>{if(window.__qrHold)await new Promise(r=>window.__qrRelease=r);if(window.__qrError)throw Object.assign(Error(),{code:window.__qrError,status:503});return{data:{qrText:'https://ssl.ptlogin2.qq.com/synthetic-ui-test',expiresAt:new Date(Date.now()+60000).toISOString(),loginRevision:window.__state.loginRevision}};},
  refreshAdminAgentQQCode:async(_id,body)=>{window.__state.loginRevision++;return{data:{loginRevision:window.__state.loginRevision}};},
  loginAdminAgentQQPassword:async(_id,body)=>{if(body.password!=='synthetic-ui-password')throw Object.assign(Error(),{code:'QQ_CONTROL_INPUT'});window.__loginCalls++;if(window.__loginHold)await new Promise(r=>window.__loginRelease=r);window.__state.loginRevision++;return {data:{loginRevision:window.__state.loginRevision,outcome:window.__loginOutcome,verification:'new_device'}};},
- updateAdminAgentQQ:async(_id,body)=>{window.__saves.push(structuredClone(body));if(window.__conflict||body.expectedRevision!==window.__state.revision)throw Object.assign(Error(),{code:'QQ_SETTINGS_CONFLICT',status:409});if(window.__hold)await new Promise(r=>window.__release=r);window.__state.revision++;window.__state.settings=structuredClone(body.settings);return{data:{revision:window.__state.revision}};}};
- createRoot(document.getElementById('root')).render(<React.StrictMode><main style={{maxWidth:840,margin:'20px auto',padding:20}}><AgentQQAdmin api={api} agentId="11111111-1111-4111-8111-111111111111"/></main></React.StrictMode>);`;
+ updateAdminAgentQQ:async(_id,body)=>{window.__saves.push(structuredClone(body));if(window.__conflict||body.expectedRevision!==window.__state.revision)throw Object.assign(Error(),{code:'QQ_SETTINGS_CONFLICT',status:409});if(window.__hold)await new Promise(r=>window.__release=r);window.__state.revision++;window.__state.settings={articleIntakePaused:window.__state.settings.articleIntakePaused,...structuredClone(body.settings)};return{data:structuredClone(window.__state)};}};
+ const agentId="11111111-1111-4111-8111-111111111111";
+ function AdminFixture(){const [settingsUpdate,setSettingsUpdate]=React.useState(null);return <main style={{maxWidth:840,margin:'20px auto',padding:20}}><AgentPluginAdmin api={api} agentId={agentId} onQQSettingsSaved={setSettingsUpdate}/><AgentQQAdmin api={api} agentId={agentId} settingsUpdate={settingsUpdate}/></main>;}
+ createRoot(document.getElementById('root')).render(<React.StrictMode><AdminFixture/></React.StrictMode>);`;
  const bundle=await build({stdin:{contents:entry,resolveDir:path.resolve(__dirname,'../..'),loader:'jsx'},bundle:true,write:false,platform:'browser',format:'iife',nodePaths:[path.resolve('packages/platform-client/node_modules')],logLevel:'silent'});
  app.get('/',async(_req,reply)=>reply.type('text/html').send('<!doctype html><html><meta charset="utf-8"><div id="root"></div><script src="/fixture.js"></script></html>'));app.get('/fixture.js',async(_req,reply)=>reply.type('text/javascript').send(bundle.outputFiles[0].text));
  await app.listen({host:'127.0.0.1',port:0});browser=await chromium.launch({headless:true,channel:process.env.GAMEHUB_BROWSER_CHANNEL});const page=await browser.newPage({viewport:{width:1100,height:1050}});page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:'+app.server.address().port);
@@ -36,13 +39,28 @@ test('QQ admin UI handles StrictMode, QR privacy, CAS conflicts, pause, dirty po
  await page.getByRole('button',{name:'放弃修改并重新载入',exact:true}).click();await page.waitForFunction(()=>Array.from(document.querySelectorAll('input[inputmode=numeric]')).some(input=>input.value==='200000003'));
  await page.getByLabel('默认群号').fill('200000004');await page.evaluate(()=>{window.__conflict=false;window.__hold=true;});await page.getByRole('button',{name:'保存 QQ 设置',exact:true}).click();await page.waitForFunction(()=>!!window.__release);assert.equal(await page.getByLabel('默认群号').isDisabled(),true);
  await page.evaluate(()=>{window.__hold=false;window.__release();});await page.getByRole('status').filter({hasText:'设置已保存'}).waitFor();assert.equal(await page.evaluate(()=>window.__saves.at(-1).expectedRevision),2);
- await page.getByRole('button',{name:'添加群聊规则'}).click();
- const rule=page.getByRole('group',{name:'群聊规则 1'});
- await rule.getByLabel('插件').selectOption('article-submissions');await rule.getByLabel('群号').fill('200000005');
+ const articleCard=page.getByRole('article',{name:'Word 投稿'});
+ await articleCard.getByRole('button',{name:'管理投稿群权限'}).click();
+ const articleRules=page.getByRole('group',{name:'Word 投稿群权限'});
+ await articleRules.getByRole('button',{name:'添加投稿群规则'}).click();
+ const rule=articleRules.getByRole('group',{name:'投稿群规则 1'});
+ await rule.getByLabel('群号').fill('200000005');
+ assert.equal(await rule.getByLabel('开放范围').inputValue(),'closed');
+ await rule.getByLabel('开放范围').selectOption('selected');
+ await rule.getByLabel('群聊授权 QQ').fill('300000009');
+ await page.getByRole('button',{name:'保存 QQ 设置',exact:true}).click();
+ await page.waitForFunction(()=>window.__state.settings.access?.groups[0].mode==='selected');
  await rule.getByLabel('开放范围').selectOption('all');await page.getByRole('group',{name:'私聊白名单'}).getByLabel('授权 QQ').fill('300000009');
  await page.getByRole('button',{name:'保存 QQ 设置',exact:true}).click();
  await page.waitForFunction(()=>window.__state.settings.access?.privateUsers.includes('300000009'));
  assert.deepEqual(await page.evaluate(()=>window.__state.settings.access.groups),[{capability:'article-submissions',groupId:'200000005',mode:'all',users:[]}]);
+ const beforePause=await page.evaluate(()=>JSON.parse(JSON.stringify(window.__state.settings)));
+ await articleCard.getByRole('button',{name:'暂停接收新稿'}).click();
+ await articleCard.getByRole('status').filter({hasText:'仍可审核已有投稿'}).waitFor();
+ assert.deepEqual(await page.evaluate(()=>window.__state.settings),{...beforePause,articleIntakePaused:true});
+ await articleCard.getByRole('button',{name:'恢复接收新稿'}).click();
+ await articleCard.getByRole('status').filter({hasText:'已恢复接收新稿'}).waitFor();
+ assert.deepEqual(await page.evaluate(()=>window.__state.settings),{...beforePause,articleIntakePaused:false});
  await page.getByLabel('启用 QQ 能力').uncheck();await page.getByRole('button',{name:'保存 QQ 设置',exact:true}).click();await page.waitForFunction(()=>window.__state.settings.enabled===false);assert.equal(await page.evaluate(()=>window.__state.status.budget.calls),3);
  await page.getByRole('button',{name:'显示登录二维码',exact:true}).click();await page.locator('.qq-admin-qr svg').waitFor();await page.evaluate(()=>{window.__state.runtime={available:true,loggedIn:true,coreReady:true,accountMatches:true,groupReady:true,connected:true,phase:'ready'};});await page.locator('.qq-admin-qr').waitFor({state:'detached',timeout:8000});await page.getByText('登录状态已保存在服务器',{exact:false}).waitFor();
  if(process.env.MOOYU_QQ_SCREENSHOT_DIR){await fs.mkdir(process.env.MOOYU_QQ_SCREENSHOT_DIR,{recursive:true});await page.screenshot({path:path.join(process.env.MOOYU_QQ_SCREENSHOT_DIR,'qq-admin-desktop.png'),fullPage:true});await page.setViewportSize({width:390,height:1000});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);await page.screenshot({path:path.join(process.env.MOOYU_QQ_SCREENSHOT_DIR,'qq-admin-mobile.png'),fullPage:true});}

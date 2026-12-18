@@ -1,4 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict'),crypto=require('node:crypto'),path=require('node:path'),fs=require('node:fs/promises'),os=require('node:os');
+const {execFileSync}=require('node:child_process');
 const {createRequire}=require('node:module'),qqRequire=createRequire(path.resolve('apps/qq-channel/package.json')),{Pool}=qqRequire('pg');
 const enabled=process.env.QA_LEDGER_TEST_ISOLATED==='1'&&Boolean(process.env.QA_LEDGER_TEST_URL);
 test('QQ administrator controls use real isolated PostgreSQL, authenticated HTTP, durable CAS and scoped history',{skip:!enabled,timeout:180000},async t=>{
@@ -18,6 +19,43 @@ test('QQ administrator controls use real isolated PostgreSQL, authenticated HTTP
   const row=async id=>(await pool.query('SELECT * FROM mooyu_qq.messages WHERE channel_id=$1 AND message_id=$2',[repo.id,String(id)])).rows[0];
   return {input,env,config,repo,service,calls,sends,event,row,store:new QQControlStore(repo),enable:()=>repo.enableControl()};
  }
+ await t.test('Word intake pause is durable, versioned and separate from the existing QQ policy',async()=>{
+  const f=await fixture();
+  await f.service.receive(f.event(899));await f.service.tick();await f.service.tick();
+  const originalBudget=(await f.repo.status()).budget;
+  const deployedSchema=execFileSync('git',['show','bec3b833e482ce94093110b68220201363d4a9b6:apps/qq-channel/src/control-schema.sql'],{encoding:'utf8'});
+  await pool.query(deployedSchema);
+  assert.equal((await pool.query("SELECT 1 FROM information_schema.columns WHERE table_schema='mooyu_qq' AND table_name='control_settings' AND column_name='article_intake_paused'")).rowCount,0);
+  const legacyPolicy={...qqPolicyView(f.config),access:{privateUsers:['300000002'],groups:[{capability:'github',groupId:f.config.groupId,mode:'selected',users:['300000001']}]}};
+  await pool.query('INSERT INTO mooyu_qq.control_settings(channel_id,bootstrap_hash,revision,login_revision,policy) VALUES($1,$2,7,3,$3)',[f.repo.id,f.config.policyHash,JSON.stringify(legacyPolicy)]);
+  await pool.query('UPDATE mooyu_qq.settings SET policy_hash=$2 WHERE channel_id=$1',[f.repo.id,'managed:'+f.config.policyHash]);
+  await pool.query('UPDATE mooyu_qq.messages SET origin_group_id=$2 WHERE channel_id=$1 AND origin_group_id IS NULL',[f.repo.id,f.config.groupId]);
+  const originalMessage=await f.row(899);
+  const fixtureRequest=crypto.randomUUID();
+  await pool.query("INSERT INTO mooyu_qq.control_requests(channel_id,request_id,digest,operation,result) VALUES($1,$2,'fixture','configure',$3)",[f.repo.id,fixtureRequest,JSON.stringify({revision:7,settings:legacyPolicy})]);
+  await f.enable();await f.enable();
+  const initial=await f.store.view();
+  assert.equal(initial.settings.articleIntakePaused,false);
+  assert.equal(initial.revision,7);assert.equal(initial.loginRevision,3);
+  assert.deepEqual(initial.settings,{...legacyPolicy,articleIntakePaused:false});
+  const retained=(await pool.query('SELECT result FROM mooyu_qq.control_requests WHERE channel_id=$1 AND request_id=$2',[f.repo.id,fixtureRequest])).rows[0];
+  assert.deepEqual(retained.result,{revision:7,settings:legacyPolicy});
+  assert.deepEqual(await f.row(899),originalMessage);
+  assert.deepEqual(initial.status.budget,originalBudget);
+  const paused=await f.store.mutate(crypto.randomUUID(),command({...initial.settings,articleIntakePaused:true},initial.revision));
+  assert.equal(paused.settings.articleIntakePaused,true);
+  const stored=(await pool.query('SELECT policy,article_intake_paused FROM mooyu_qq.control_settings WHERE channel_id=$1',[f.repo.id])).rows[0];
+  assert.equal(stored.article_intake_paused,true);
+  assert.equal(Object.hasOwn(stored.policy,'articleIntakePaused'),false);
+  assert.equal((await f.repo.check()).articleIntakePaused,true);
+  const {articleIntakePaused,...oldClientSettings}=initial.settings;
+  const afterOldClient=await f.store.mutate(crypto.randomUUID(),command(oldClientSettings,paused.revision));
+  assert.equal(afterOldClient.settings.articleIntakePaused,true);
+  assert.equal((await f.service.receive(f.event(900))).accepted,true);
+  await f.store.mutate(crypto.randomUUID(),command({...oldClientSettings,articleIntakePaused:false},afterOldClient.revision));
+  assert.equal((await f.store.policy()).settings.articleIntakePaused,false);
+  assert.equal((await f.store.view()).loginRevision,initial.loginRevision);
+ });
  await t.test('group and private policy survives updates, preserves legacy counters and revokes queued replies',async()=>{
   const f=await fixture();await f.enable();
   const baseline=await f.store.view();

@@ -240,10 +240,13 @@ export function createRuntime({ env = process.env, mailer, loadTrustedRules = tr
   if (env.BLOG_SUBMISSIONS_ENABLED === 'true' && intakeSecret && !validSubmissionSecret(intakeSecret)) {
     throw new Error('BLOG_SUBMISSION_SECRET_INVALID');
   }
-  const blogSubmissions = env.BLOG_SUBMISSIONS_ENABLED === 'true' ? { intakeSecret } : null;
   const agentAvatarService=createAgentAvatarService({repository:new PostgresAgentAvatarRepository(database.pool,avatarStore),
     authorizeOperator:async actor=>actor?.profile?.role==='admin',processImage:authService.processAvatarUpload});
   const agentQQAdminService=createAgentQQAdminService({pool:database.pool,env});
+  const blogSubmissions = env.BLOG_SUBMISSIONS_ENABLED === 'true' ? {
+    intakeSecret,
+    ...(env.QQ_ADMIN_ENABLED === 'true' ? { readQQPolicy: agentQQAdminService.readBoundChannelPolicy } : {}),
+  } : null;
   const agentSecretVault=createAgentSecretVault({masterKey:config.agentSecretEncryptionKey});
   const agentBlogWriter=createDeepSeekAgentBlogWriter({timeoutMs:config.agentBlogProviderTimeoutMs});
   const agentBlogRuntimeShadowProjector=createAgentBlogRuntimeShadowProjector({repository:new PostgresAgentBlogRuntimeShadowRepository(database.pool),runtimeRepository:new PostgresAgentRuntimeRepository(database.pool),mode:config.agentBlogFoundationMode});
@@ -310,7 +313,7 @@ export function createRuntime({ env = process.env, mailer, loadTrustedRules = tr
   const agentUnifiedArchitecture=agentPublicComposition?.architecture??null;
   const agentInteractionService=agentUnifiedArchitecture?.guardedInteractions??agentInteractionBaseService;
   const platformAgentTools=agentUnifiedArchitecture?.platformTools??originalPlatformAgentTools;
-  const agentPublicManagement=createPublicAgentManagement({pool:database.pool,composition:agentPublicComposition??undefined,vault:agentSecretVault,writer:agentBlogWriter,avatarService:agentAvatarService,qqAdminService:agentQQAdminService,shadowProjector:agentBlogRuntimeShadowProjector,publicationCutover:agentBlogPublicationCutoverService,publicOperations:agentBlogPublicOperationsService,runtimeRead:agentRuntimeReadService});
+  const agentPublicManagement=createPublicAgentManagement({pool:database.pool,composition:agentPublicComposition??undefined,vault:agentSecretVault,writer:agentBlogWriter,avatarService:agentAvatarService,qqAdminService:agentQQAdminService,articleIntakeAvailable:!!blogSubmissions?.intakeSecret,shadowProjector:agentBlogRuntimeShadowProjector,publicationCutover:agentBlogPublicationCutoverService,publicOperations:agentBlogPublicOperationsService,runtimeRead:agentRuntimeReadService});
   const {accountService:agentAccountService,automation:agentBlogAutomation,pluginService:agentPluginAdminService}=agentPublicManagement;
   const platformAssistantService = agentInteractionService?createAgentWebAssistantAdapter(agentInteractionService):createPlatformAssistantService({practiceService,tools:platformAgentTools,
     provider: env.PLATFORM_ASSISTANT_ENABLED === 'true' ? createPlatformAssistantProvider({

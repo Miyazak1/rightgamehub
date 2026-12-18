@@ -2,6 +2,7 @@ import {allowsQQCapability,isQQId,normalizeQQAccess,QQ_PRIVATE_SCOPE} from '../.
 import {parseBanterControl} from '../../api/src/agent-plugins/banter/contracts.mjs';
 import {createHash} from 'node:crypto';
 import {defaultAgentBehaviorProfile} from '../../api/src/agent-behavior-profile.mjs';
+import {qqMutableKeys,qqOptionalPolicyKeys} from '../../api/src/qq-admin-protocol.mjs';
 export const reject=code=>{throw Object.assign(new Error(code),{code});};
 const id=value=>{if(typeof value!=='string'||!/^[1-9][0-9]{4,15}$/u.test(value)||!Number.isSafeInteger(Number(value)))reject('QQ_ID_INVALID');return value;};
 const integer=(value,fallback,min,max)=>{const n=value??fallback;if(!Number.isSafeInteger(n)||n<min||n>max)reject('QQ_LIMIT_INVALID');return n;};
@@ -60,11 +61,12 @@ export function qqEventScope(event) {
 export function applyQQControlPolicy(base,policy){
  const keys=['enabled','botId','groupId','allowedUsers','port','dailyCalls','dailyTokens','userDailyCalls','userMinuteMessages','groupMinuteMessages','maxInputBytes','maxReplyTokens','maxAttempts','model','persona','deployment'];
  const input=Object.fromEntries(keys.filter(key=>Object.hasOwn(base,key)).map(key=>[key,base[key]]));
- const mutable=['enabled','groupId','allowedUsers','dailyCalls','dailyTokens','userDailyCalls','userMinuteMessages','groupMinuteMessages'];
- if(!policy||Object.keys(policy).filter(key=>key!=='access').sort().join(',')!==[...mutable].sort().join(','))reject('QQ_CONTROL_INPUT');
- const {access,...legacy}=policy;
+ if(!policy||Object.keys(policy).filter(key=>!qqOptionalPolicyKeys.includes(key)).sort().join(',')!==[...qqMutableKeys].sort().join(','))reject('QQ_CONTROL_INPUT');
+ const {access,articleIntakePaused,...legacy}=policy;
+ if(Object.hasOwn(policy,'articleIntakePaused')&&typeof articleIntakePaused!=='boolean')reject('QQ_CONTROL_INPUT');
  const next=parseConfig({...input,...legacy},{QQ_ACCESS_TOKEN:base.accessToken,QQ_DATABASE_URL:base.databaseUrl});
  // Administrative channel identity stays stable: changing groups cannot reset
  // the daily ledger or overwrite old history. Origin group is stored per task.
- return {...next,channelId:base.channelId,...(access===undefined?{}:{access:normalizeQQAccess(access,base.botId)})};
+ return {...next,channelId:base.channelId,...(access===undefined?{}:{access:normalizeQQAccess(access,base.botId)}),
+  ...(articleIntakePaused===undefined?{}:{articleIntakePaused})};
 }

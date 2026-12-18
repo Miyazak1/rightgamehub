@@ -31,6 +31,7 @@ export function normalizeQQAccess(value, botId) {
 
 export function allowsQQCapability(policy, capability, groupId, userId, legacySubmission) {
   if (!policy?.enabled || !isQQId(userId) || userId === policy.botId || !QQ_GROUP_CAPABILITIES.includes(capability)) return false;
+  if (capability === 'article-submissions' && policy.articleIntakePaused === true) return false;
   if (groupId === QQ_PRIVATE_SCOPE) return policy.access?.privateUsers.includes(userId) ?? false;
   if (!isQQId(groupId)) return false;
   const rule = policy.access?.groups.find(item => item.capability === capability && item.groupId === groupId);

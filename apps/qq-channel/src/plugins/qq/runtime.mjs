@@ -24,7 +24,7 @@ export function createQQChannelRuntime({config,pool,managed=false,useAgent=false
  if(env.QQ_AGENT_SHARED_QUOTES_ENABLED==='true'&&repository.messageContext?.sharedQuoteVersion!==1)fail('QQ_AGENT_SHARED_QUOTE_REPOSITORY_REQUIRED');
  const articleSettings=submissionSettings(env);
  const controller=new AbortController();let service,articleSubmissions,gateway,napcat,control,starting=null,started=false,closed=false,lastFault=null,sampleTimer=null,sampling=null,lastSampleFault=null,lastSampleLogged=0;
- const status=()=>({plugin:{...binding},started,stopped:controller.signal.aborted,managed,executionMode:useAgent?'agent':'legacy',contextProtocol:useAgent&&(contextClient||env.QQ_AGENT_CONTEXT_ENABLED==='true')?'context-v2':'v1',lastFault,paperEnabled:false});
+ const status=()=>({plugin:{...binding},started,stopped:controller.signal.aborted,managed,executionMode:useAgent?'agent':'legacy',contextProtocol:useAgent&&(contextClient||env.QQ_AGENT_CONTEXT_ENABLED==='true')?'context-v2':'v1',articleIntakeConfigured:!!articleSettings,lastFault,paperEnabled:false});
  const pluginStatus=()=>{let enabled=true;try{assertAvailable();}catch{enabled=false;}return {plugins:[{...binding,kind:'channel',activeVersion:true,enabled}],channelRuntime:status()};};
  const available=()=>{assertAvailable();if(closed||controller.signal.aborted)fail('QQ_CHANNEL_RUNTIME_STOPPED');};
  const receive=async event=>{available();if(!started)fail('QQ_CHANNEL_NOT_STARTED');if(await articleSubmissions?.receive(event))return;return service.receive(event);};

@@ -2,9 +2,9 @@ import React,{useEffect,useRef,useState} from 'react';
 import {QQ_GROUP_CAPABILITIES,QQ_MAX_GROUP_RULES} from '../../../shared/qq-capability-access.mjs';
 import {QRCodeSVG} from 'qrcode.react';
 import {buildQQSettings,qqForm,qqAdminErrorLabel,qqRuntimeView,qqRuntimeReadFailure} from './qq-admin-settings.mjs';
-const capabilityLabels={conversation:'普通问答',github:'GitHub 调研',banter:'轻松斗嘴','article-submissions':'Word 投稿'};
+const capabilityLabels={conversation:'普通问答',github:'GitHub 调研',banter:'轻松斗嘴'};
 const numericFields=[['dailyCalls','群每日模型调用',1,200],['userDailyCalls','每人每日模型调用',1,100],['dailyTokens','每日预留 Token',1024,2000000],['userMinuteMessages','每人每分钟消息',1,10],['groupMinuteMessages','群每分钟消息',1,30]];
-export default function AgentQQAdmin({api,agentId}){
+export default function AgentQQAdmin({api,agentId,settingsUpdate}){
  const [snapshot,setSnapshot]=useState(null),[form,setForm]=useState(null),[dirty,setDirty]=useState(false),[busy,setBusy]=useState(''),[error,setError]=useState(''),[actionError,setActionError]=useState(''),[notice,setNotice]=useState(''),[qr,setQR]=useState(null),[loginUin,setLoginUin]=useState('');
  const passwordInput=useRef(null);
  const clearPassword=()=>{if(passwordInput.current)passwordInput.current.value='';};
@@ -12,16 +12,41 @@ export default function AgentQQAdmin({api,agentId}){
  const load=async(reset=false)=>{
   if(reset)setActionError('');
   if(loading.current)return;loading.current=true;const generation=epoch.current;
-  try{const result=(await api.getAdminAgentQQ(agentId,{signal:controller.current.signal})).data;if(!alive.current||generation!==epoch.current)return;latest.current=result;setSnapshot(result);
+  try{const result=(await api.getAdminAgentQQ(agentId,{signal:controller.current.signal})).data;
+   if(!alive.current||generation!==epoch.current||result.revision<latest.current?.revision)return;
+   latest.current=result;setSnapshot(result);
    if(reset||!dirtyRef.current){setForm(qqForm(result.settings));revision.current=result.revision;dirtyRef.current=false;setDirty(false);}
    if(result.runtime.available&&result.runtime.loggedIn){setQR(null);clearPassword();}if(!dirtyRef.current)setError('');
   }catch(e){if(alive.current&&generation===epoch.current&&e.name!=='AbortError'){setError(qqAdminErrorLabel(e));setSnapshot(current=>current?{...current,runtime:qqRuntimeReadFailure(current.runtime)}:current);if([401,403,404].includes(e.status)){setActionError('');clearPassword();setLoginUin('');setQR(null);setSnapshot(null);setForm(null);latest.current=null;}}}finally{if(generation===epoch.current)loading.current=false;}
  };
  useEffect(()=>{clearPassword();setLoginUin('');setActionError('');alive.current=true;epoch.current++;loading.current=false;controller.current=new AbortController();load();const timer=setInterval(()=>load(),5000);return()=>{clearPassword();alive.current=false;clearInterval(timer);controller.current.abort();};},[agentId,api]);
+ useEffect(()=>{
+  if(settingsUpdate?.agentId!==agentId||!latest.current||settingsUpdate.revision<=latest.current.revision)return;
+  const {revision:savedRevision,settings}=settingsUpdate;
+  latest.current={...latest.current,revision:savedRevision,settings};
+  setSnapshot(current=>current&&({...current,revision:savedRevision,settings}));
+  if(!dirtyRef.current){revision.current=savedRevision;setForm(qqForm(settings));}
+ },[agentId,settingsUpdate]);
  useEffect(()=>{if(!qr)return;const timer=setTimeout(()=>setQR(null),Math.max(0,new Date(qr.expiresAt).getTime()-Date.now()));return()=>clearTimeout(timer);},[qr]);
  const change=(key,value)=>{setForm(current=>({...current,[key]:value}));dirtyRef.current=true;setDirty(true);pending.current=null;setNotice('');};
  const changeAccess=(key,value)=>{change(key,value);setForm(current=>({...current,accessEdited:true}));};
  const changeRule=(index,key,value)=>changeAccess('groupRules',form.groupRules.map((rule,i)=>i===index?{...rule,[key]:value}:rule));
+ const addRule=capability=>changeAccess('groupRules',[...form.groupRules,{capability,groupId:form.groupId,mode:'closed',userText:''}]);
+ const renderGroupRules=articleOnly=>form.groupRules.map((rule,index)=>{
+  if((rule.capability==='article-submissions')!==articleOnly)return null;
+  return <fieldset key={index} className="qq-admin-fields">
+   <legend>{articleOnly?'投稿群规则':'群聊规则'} {index+1}</legend>
+   {!articleOnly&&<label>插件<select value={rule.capability} onChange={e=>changeRule(index,'capability',e.target.value)}>
+    {QQ_GROUP_CAPABILITIES.filter(key=>key!=='article-submissions').map(key=><option key={key} value={key}>{capabilityLabels[key]}</option>)}
+   </select></label>}
+   <label>群号<input inputMode="numeric" value={rule.groupId} onChange={e=>changeRule(index,'groupId',e.target.value)}/></label>
+   <label>开放范围<select value={rule.mode} onChange={e=>changeRule(index,'mode',e.target.value)}>
+    <option value="closed">关闭</option><option value="selected">指定 QQ</option><option value="all">全体群友</option>
+   </select></label>
+   {rule.mode==='selected'&&<label>群聊授权 QQ<textarea rows={3} value={rule.userText} onChange={e=>changeRule(index,'userText',e.target.value)}/></label>}
+   <button type="button" className="button button--secondary" onClick={()=>changeAccess('groupRules',form.groupRules.filter((_,i)=>i!==index))}>删除此规则</button>
+  </fieldset>;
+ });
  const operation=async(kind,fn)=>{if(busy)return;setBusy(kind);setError('');setActionError('');setNotice('');try{await fn();}catch(e){if(alive.current)setActionError(e.code?qqAdminErrorLabel(e):e.message);}finally{if(alive.current)setBusy('');}};
  const save=()=>operation('save',async()=>{
   const settings=buildQQSettings(form),identity=JSON.stringify({expectedRevision:revision.current,settings});
@@ -74,23 +99,17 @@ export default function AgentQQAdmin({api,agentId}){
    </fieldset>
    <fieldset disabled={!!busy} className="qq-admin-fields">
     <legend>群聊插件权限</legend>
-    <p>规则覆盖该插件在指定群的默认权限。删除规则会恢复默认权限。Word 投稿沿用原投稿配置，直到设置该群的规则。单独开放 GitHub 调研时，请在群消息开头写 GitHub。</p>
-    {form.groupRules.map((rule,index)=>
-     <fieldset key={index} className="qq-admin-fields">
-      <legend>群聊规则 {index+1}</legend>
-      <label>插件<select value={rule.capability} onChange={e=>changeRule(index,'capability',e.target.value)}>
-       {QQ_GROUP_CAPABILITIES.map(key=><option key={key} value={key}>{capabilityLabels[key]}</option>)}
-      </select></label>
-      <label>群号<input inputMode="numeric" value={rule.groupId} onChange={e=>changeRule(index,'groupId',e.target.value)}/></label>
-      <label>开放范围<select value={rule.mode} onChange={e=>changeRule(index,'mode',e.target.value)}>
-       <option value="closed">关闭</option><option value="selected">指定 QQ</option><option value="all">全体群友</option>
-      </select></label>
-      {rule.mode==='selected'&&<label>群聊授权 QQ<textarea rows={3} value={rule.userText} onChange={e=>changeRule(index,'userText',e.target.value)}/></label>}
-      <button type="button" className="button button--secondary" onClick={()=>changeAccess('groupRules',form.groupRules.filter((_,i)=>i!==index))}>删除此规则</button>
-     </fieldset>
-    )}
+    <p>规则覆盖该插件在指定群的默认权限。单独开放 GitHub 调研时，请在群消息开头写 GitHub。</p>
+    {renderGroupRules(false)}
     <button type="button" className="button button--secondary" disabled={form.groupRules.length>=QQ_MAX_GROUP_RULES}
-      onClick={()=>changeAccess('groupRules',[...form.groupRules,{capability:'conversation',groupId:form.groupId,mode:'closed',userText:''}])}>添加群聊规则</button>
+      onClick={()=>addRule('conversation')}>添加群聊规则</button>
+   </fieldset>
+   <fieldset id={`agent-qq-article-groups-${agentId}`} disabled={!!busy} className="qq-admin-fields">
+    <legend>Word 投稿群权限</legend>
+    <p>未设置规则的群沿用原投稿权限。保存 QQ 设置后生效。</p>
+    {renderGroupRules(true)}
+    <button type="button" className="button button--secondary" disabled={form.groupRules.length>=QQ_MAX_GROUP_RULES}
+      onClick={()=>addRule('article-submissions')}>添加投稿群规则</button>
    </fieldset>
    <fieldset disabled={!!busy} className="qq-admin-fields">
     <legend>私聊白名单</legend>

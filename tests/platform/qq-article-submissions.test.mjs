@@ -124,6 +124,40 @@ test('bound users can submit concurrently and a failed save remains unconfirmed'
   assert.match(out.at(-1).reply, /未能确认/u);
 });
 
+test('a pause stops an in-flight file before saving and resumes on a new submission', async () => {
+  const word = docx('暂停期间的投稿测试');
+  const replies = [], saved = [];
+  let paused = false;
+  const plugin = createQQArticleSubmissionPlugin({
+    settings, botId, clock: () => baseTime * 1000,
+    readPolicy: async () => ({ enabled: true, botId, articleIntakePaused: paused }),
+    gateway: {
+      send: async row => replies.push(row),
+      getGroupFileUrl: async ({ fileId }) => qqFileUrl + fileId,
+    },
+    fetchImpl: async (url, request) => {
+      if (url.hostname === 'download.ftn.qq.com') {
+        if (url.searchParams.get('fname') === 'interrupted') paused = true;
+        return new Response(word);
+      }
+      saved.push(JSON.parse(request.body).fileId);
+      return Response.json({ data: { id: randomUUID() } });
+    },
+  });
+  await plugin.receive(command(senderId, 61));
+  await plugin.receive(upload(senderId, 'interrupted', word));
+  assert.deepEqual(saved, []);
+  assert.equal(await plugin.receive(command(senderId, 62)), true);
+  await plugin.receive(upload(senderId, 'while-paused', word));
+  assert.equal(replies.length, 1);
+  paused = false;
+  await plugin.receive(upload(senderId, 'while-paused', word));
+  assert.deepEqual(saved, []);
+  await plugin.receive(command(senderId, 63));
+  await plugin.receive(upload(senderId, 'after-resume', word));
+  assert.deepEqual(saved, ['after-resume']);
+});
+
 test('configured group and private submissions use separate sessions and current permissions', async () => {
   const secondGroup = '100011';
   const allowGroup = { capability: 'article-submissions', groupId: secondGroup, mode: 'all', users: [] };
@@ -284,7 +318,11 @@ test('isolated Postgres keeps intake private and publishes only after explicit a
   const service = createBlogService({ repository: new PostgresBlogRepository(database.pool) });
   const requireAuth = async request => { request.actor = request.headers['x-test-author'] === 'admin' ? writer : { userId: randomUUID(), profile: { role: 'user' }, scopes: [] }; };
   registerBlogRoutes(app, { service, requireAuth });
-  registerBlogSubmissionRoutes(app, { service, requireAuth, intakeSecret: secret });
+  let intakePaused = false;
+  registerBlogSubmissionRoutes(app, {
+    service, requireAuth, intakeSecret: secret,
+    readQQPolicy: async () => ({ binding: { botId }, settings: { articleIntakePaused: intakePaused } }),
+  });
   const { draft, digest } = await parseSubmissionDocx(docx('测试文章清单'), '稿件.docx', 'qq-article-isolated');
   const intake = { botId, groupId, senderId, fileId: 'file-one', filename: '测试稿件.docx', draft, digest };
   const internal = { method: 'POST', url: '/v1/internal/blog/qq-submissions', payload: intake };
@@ -325,6 +363,15 @@ test('isolated Postgres keeps intake private and publishes only after explicit a
   assert.equal(Object.hasOwn(list[0], 'sender_id'), false);
   assert.equal((await app.inject('/v1/blog/articles/' + list[0].draft.slug)).statusCode, 404);
 
+  intakePaused = true;
+  const blocked = await app.inject({
+    ...internal, headers: { authorization: 'Bearer ' + secret },
+    payload: { ...intake, fileId: 'file-while-paused', digest: 'e'.repeat(64) },
+  });
+  assert.equal(blocked.statusCode, 409, blocked.body);
+  assert.equal(blocked.json().code, 'BLOG_SUBMISSION_INTAKE_PAUSED');
+  assert.equal((await app.inject({ url: '/v1/me/blog/submissions', headers: admin })).json().data.items.length, 1);
+
   const approve = key => app.inject({
     method: 'POST', url: '/v1/me/blog/submissions/' + id + '/approve',
     headers: { ...admin, 'idempotency-key': key }, payload: { draft, contributor: '书屋读者' },
@@ -337,6 +384,7 @@ test('isolated Postgres keeps intake private and publishes only after explicit a
   assert.equal((await approve(winningKey)).json().data.id, approved.id);
   assert.equal(approved.publicationState, 'draft');
   assert.equal((await app.inject('/v1/blog/articles/' + draft.slug)).statusCode, 404);
+  intakePaused = false;
   const published = await app.inject({
     method: 'POST', url: '/v1/me/blog/articles/' + approved.id + '/publish',
     headers: { ...admin, 'idempotency-key': randomUUID(), 'if-match': blogEtag(approved) },
