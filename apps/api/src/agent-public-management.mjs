@@ -6,11 +6,11 @@ import {createAgentPluginAdminService,registerAgentPluginAdminRoutes} from './ag
 import {registerPublicAgentAccountRoutes} from './agent-public-account-routes.mjs';
 import {createPublicAgentApplication} from './agent-public-composition.mjs';
 const fail=code=>{throw Object.assign(Error(code),{code,statusCode:503});};
-export function createPublicAgentManagement({pool,composition,vault,writer,avatarService,qqAdminService,shadowProjector,publicationCutover,publicOperations,runtimeRead}){
+export function createPublicAgentManagement({pool,composition,vault,writer,avatarService,qqAdminService,articleIntakeAvailable,shadowProjector,publicationCutover,publicOperations,runtimeRead}){
  if(!pool?.query||!pool?.connect||(composition!==undefined&&!composition?.service)||!vault||!writer||!['authorize','upload','reset'].every(key=>typeof avatarService?.[key]==='function'))fail('AGENT_PUBLIC_MANAGEMENT_INPUT_REQUIRED');
  const accountService=createAgentAccountService({repository:new PostgresAgentAccountRepository(pool),authorizeOperator:async actor=>actor?.profile?.role==='admin',avatarService});
  const automation=createAgentBlogAutomation({repository:new PostgresAgentBlogAutomationRepository(pool),vault,writer,shadowProjector});
- const pluginService=createAgentPluginAdminService({pool,interactionService:composition?.service,qqAdminService});
+ const pluginService=createAgentPluginAdminService({pool,interactionService:composition?.service,qqAdminService,articleIntakeAvailable});
  let closed=false,closing;
  return Object.freeze({
   accountService,automation,pluginService,

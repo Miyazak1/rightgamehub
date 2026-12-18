@@ -110,7 +110,7 @@ export function createQQArticleSubmissionPlugin({
         if (seen.has(key)) return true;
         seen.set(key, now + windowMs);
         sessions.set(sessionKey, { commandId, since: eventTime, expires: now + windowMs, processing: false });
-        await reply(scope, senderId, '请在 3 分钟内上传一份 .docx 文件。管理员审核通过后，稿件将在「文章」公开。', commandId);
+        await reply(scope, senderId, '请在 3 分钟内上传一份 .docx 文件。审核通过后会先保存为私有草稿，公开发布由管理员另行操作。', commandId);
         return true;
       }
       if (!current || current.processing || eventTime < current.since) return true;

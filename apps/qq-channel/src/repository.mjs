@@ -65,9 +65,9 @@ export class QQRepository {
   }));}
   async check(client=this.pool){
     if(this.control){
-      const row=(await client.query('SELECT s.policy_hash,c.bootstrap_hash,c.policy FROM mooyu_qq.settings s JOIN mooyu_qq.control_settings c USING(channel_id) WHERE s.channel_id=$1',[this.id])).rows[0];
+      const row=(await client.query('SELECT s.policy_hash,c.bootstrap_hash,c.policy,c.article_intake_paused FROM mooyu_qq.settings s JOIN mooyu_qq.control_settings c USING(channel_id) WHERE s.channel_id=$1',[this.id])).rows[0];
       if(row?.bootstrap_hash!==this.bootstrap.policyHash||row?.policy_hash!=='managed:'+this.bootstrap.policyHash)reject('QQ_POLICY_REINITIALIZATION_REQUIRED');
-      this.config=applyQQControlPolicy(this.bootstrap,row.policy);return this.config;
+      this.config={...applyQQControlPolicy(this.bootstrap,row.policy),articleIntakePaused:row.article_intake_paused};return this.config;
     }
     const row=(await client.query('SELECT policy_hash FROM mooyu_qq.settings WHERE channel_id=$1',[this.id])).rows[0];
     if(row?.policy_hash!==this.config.policyHash)reject('QQ_POLICY_REINITIALIZATION_REQUIRED');

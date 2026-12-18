@@ -32,6 +32,21 @@ const origin = (user, group, capability) => ({
   ...(capability ? { capability } : {}),
 });
 
+test('pausing Word intake applies to every group and private submissions while other capabilities remain available', () => {
+  const policy = { ...legacy, access, articleIntakePaused: true };
+  assert.equal(allowsQQCapability(policy, 'article-submissions', newGroup, visitor), false);
+  assert.equal(allowsQQCapability(policy, 'article-submissions', 'private', visitor), false);
+  assert.equal(allowsQQCapability(policy, 'github', newGroup, visitor), true);
+  assert.equal(allowsQQCapability(policy, 'conversation', oldGroup, oldUser), true);
+  assert.equal(allowsQQCapability(policy, 'conversation', 'private', visitor), true);
+  const resumed = { ...policy, articleIntakePaused: false };
+  assert.equal(allowsQQCapability(resumed, 'article-submissions', newGroup, visitor), true);
+  assert.equal(allowsQQCapability(resumed, 'article-submissions', 'private', visitor), true);
+  const selected = { ...resumed, access: { ...access, groups: [rule('article-submissions', newGroup, 'selected', [visitor])] } };
+  assert.equal(allowsQQCapability(selected, 'article-submissions', newGroup, visitor), true);
+  assert.equal(allowsQQCapability(selected, 'article-submissions', newGroup, oldUser), false);
+});
+
 test('group access applies per plugin and group while older settings retain their permissions', () => {
   const policy = { ...legacy, access };
   assert.equal(allowsQQCapability(policy,'article-submissions',newGroup,visitor),true);

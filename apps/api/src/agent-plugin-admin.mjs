@@ -6,7 +6,7 @@ import {interactionFail,interactionUuid} from './agent-interaction-contracts.mjs
 const safeCode=value=>/^[A-Z][A-Z0-9_]{0,79}$/u.test(value??'')?value:null;
 // Read-only aggregation. Plugin presence is not an Agent capability grant and
 // an API host snapshot is not proof that a separate executor is healthy.
-export function createAgentPluginAdminService({pool,interactionService,qqAdminService}){
+export function createAgentPluginAdminService({pool,interactionService,qqAdminService,articleIntakeAvailable=false}){
  const repository=new PostgresAgentInteractionRepository(pool);
  return {async read(actor,agentId){
   if(!interactionUuid(agentId))interactionFail('AGENT_INTERACTION_NOT_FOUND',404);
@@ -22,10 +22,20 @@ export function createAgentPluginAdminService({pool,interactionService,qqAdminSe
   let admission={state:'not-configured',reasonCode:null};
   if(host){try{const ready=await interactionService.capabilities();admission={state:ready.available?'ready':'blocked',reasonCode:safeCode(ready.reasonCode)};}catch(e){admission={state:'unavailable',reasonCode:safeCode(e.code)??'AGENT_INTERACTION_UNAVAILABLE'};}}
   let qq;
+  let article={id:'mooyu.qq.article-submissions',name:'Word 投稿',kind:'submission',state:'unavailable',enabled:null,intakePaused:null};
   try{
    const value=await qqAdminService.execute(actor,agentId,'status');
    const installed=value.plugins?.find(p=>p.id==='mooyu.qq'&&p.activeVersion!==false);
    const runtime=value.channelRuntime;
+   const workerConfigured=runtime?.articleIntakeConfigured;
+   const articleReady=articleIntakeAvailable&&workerConfigured===true;
+   article={...article,
+    enabled:!articleIntakeAvailable||workerConfigured===false?false:articleReady?true:null,
+    state:articleReady?(runtime.stopped?'stopped':runtime.started?'running':'unknown'):
+     !articleIntakeAvailable||workerConfigured===false?'not-configured':'upgrade-required',
+    intakePaused:articleReady&&value.settings?value.settings.articleIntakePaused===true:null,
+    responseEnabled:value.settings?.enabled===true,
+   };
    qq={id:'mooyu.qq',name:'QQ 沟通渠道',kind:'channel',version:installed?.version??null,enabled:installed?.enabled??null,
     state:!installed?'upgrade-required':runtime?.stopped?'stopped':runtime?.started?'running':'unknown',
     responseEnabled:typeof value.settings?.enabled==='boolean'?value.settings.enabled:null,
@@ -34,7 +44,7 @@ export function createAgentPluginAdminService({pool,interactionService,qqAdminSe
     reasonCode:!installed?'QQ_PLUGIN_STATUS_UPGRADE_REQUIRED':null};
   }catch(e){qq={id:'mooyu.qq',name:'QQ 沟通渠道',kind:'channel',version:null,enabled:null,state:'unavailable',reasonCode:safeCode(e.code)??'QQ_CONTROL_UNAVAILABLE'};}
   const presentation=host?.status().find(p=>p.id===BANTER_PLUGIN_MANIFEST.id&&p.activeVersion);
-  return {checkedAt:new Date().toISOString(),plugins:[{id:GITHUB_PLUGIN_MANIFEST.id,name:GITHUB_PLUGIN_MANIFEST.displayName,kind:'capability',version:github?.version??GITHUB_PLUGIN_MANIFEST.version,enabled:github?.enabled??null,state:host?'assembled':'not-configured',admission,executorState:'not-probed',grants:grants.map(r=>({key:r.capability_key,version:r.contract_version,status:r.status,effective:r.effective})),recentFaults:faults},qq,...(presentation?[{id:presentation.id,name:BANTER_PLUGIN_MANIFEST.displayName,version:presentation.version,kind:'presentation',enabled:presentation.enabled,state:'assembled',admission,grants:[],recentFaults:[]}]:[])],activationMode:'service-config',paperEnabled:false};
+  return {checkedAt:new Date().toISOString(),plugins:[{id:GITHUB_PLUGIN_MANIFEST.id,name:GITHUB_PLUGIN_MANIFEST.displayName,kind:'capability',version:github?.version??GITHUB_PLUGIN_MANIFEST.version,enabled:github?.enabled??null,state:host?'assembled':'not-configured',admission,executorState:'not-probed',grants:grants.map(r=>({key:r.capability_key,version:r.contract_version,status:r.status,effective:r.effective})),recentFaults:faults},qq,...(presentation?[{id:presentation.id,name:BANTER_PLUGIN_MANIFEST.displayName,version:presentation.version,kind:'presentation',enabled:presentation.enabled,state:'assembled',admission,grants:[],recentFaults:[]}]:[]),article],activationMode:'service-config',paperEnabled:false};
  }};
 }
 

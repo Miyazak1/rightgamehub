@@ -6,6 +6,7 @@ CREATE TABLE IF NOT EXISTS mooyu_qq.control_settings (
  login_revision integer NOT NULL DEFAULT 1 CHECK(login_revision>0),
  policy jsonb NOT NULL CHECK(jsonb_typeof(policy)='object'), updated_at timestamptz NOT NULL DEFAULT now()
 );
+ALTER TABLE mooyu_qq.control_settings ADD COLUMN IF NOT EXISTS article_intake_paused boolean NOT NULL DEFAULT false;
 CREATE TABLE IF NOT EXISTS mooyu_qq.control_requests (
  channel_id text NOT NULL REFERENCES mooyu_qq.settings(channel_id), request_id uuid NOT NULL,
  digest text NOT NULL, operation text NOT NULL CHECK(operation IN ('configure','refresh','password')),

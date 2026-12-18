@@ -9,7 +9,7 @@ const access={type:'object',additionalProperties:false,required:['privateUsers',
  }}}
 }};
 const policy={type:'object',additionalProperties:false,required:['enabled','groupId','allowedUsers','dailyCalls','dailyTokens','userDailyCalls','userMinuteMessages','groupMinuteMessages'],properties:{
- access,enabled:{type:'boolean'},groupId:{type:'string',pattern:'^[1-9][0-9]{4,15}$'},allowedUsers:{type:'array',minItems:1,maxItems:20,uniqueItems:true,items:{type:'string',pattern:'^[1-9][0-9]{4,15}$'}},
+ access,articleIntakePaused:{type:'boolean'},enabled:{type:'boolean'},groupId:{type:'string',pattern:'^[1-9][0-9]{4,15}$'},allowedUsers:{type:'array',minItems:1,maxItems:20,uniqueItems:true,items:{type:'string',pattern:'^[1-9][0-9]{4,15}$'}},
  dailyCalls:{type:'integer',minimum:1,maximum:200},dailyTokens:{type:'integer',minimum:1024,maximum:2000000},userDailyCalls:{type:'integer',minimum:1,maximum:100},userMinuteMessages:{type:'integer',minimum:1,maximum:10},groupMinuteMessages:{type:'integer',minimum:1,maximum:30}
 }};
 export function registerAgentQQAdminRoutes(app,{service,requireAuth}){
