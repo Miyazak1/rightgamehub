@@ -144,7 +144,7 @@
       "path": ".github/workflows/public-agent-ci.yml",
       "operation": "M",
       "previousBlob": "776a5ac738f50b3fc60cda7cade21e320d780093",
-      "blob": "f83a2f9bbc610131fe6a27db171d72664fcf5352"
+      "blob": "9566d2a40c54fdb56e44c4451267c2340dd45021"
     },
     {
       "path": "scripts/run-agent-public-qq-intake-admin-ci.mjs",

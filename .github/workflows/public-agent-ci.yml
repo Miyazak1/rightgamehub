@@ -68,6 +68,8 @@ jobs:
           (cd "$RUNNER_TEMP/qq-article-deps" && npm ci --ignore-scripts --no-audit --no-fund)
           test ! -e node_modules
           ln -s "$RUNNER_TEMP/qq-article-deps/node_modules" node_modules
+          mkdir apps/api/node_modules
+          ln -s "$RUNNER_TEMP/qq-article-deps/node_modules/fastify" apps/api/node_modules/fastify
       - name: Prepare separate permissions and intake test databases
         env:
           TEST_DATABASE_CONTAINER: ${{ job.services.postgres.id }}
