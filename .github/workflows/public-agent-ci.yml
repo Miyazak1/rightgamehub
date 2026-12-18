@@ -38,6 +38,15 @@ jobs:
         options: >-
           --health-cmd "pg_isready -U postgres -d qq_article_test"
           --health-interval 2s --health-timeout 3s --health-retries 15
+      intake-postgres:
+        image: postgres:16.10-alpine@sha256:029660641a0cfc575b14f336ba448fb8a75fd595d42e1fa316b9fb4378742297
+        env:
+          POSTGRES_DB: qq_article_test
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: [5432/tcp]
+        options: >-
+          --health-cmd "pg_isready -U postgres -d qq_article_test"
+          --health-interval 2s --health-timeout 3s --health-retries 15
     steps:
       - name: Check out the exact candidate with provenance history
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -59,27 +68,34 @@ jobs:
           (cd "$RUNNER_TEMP/qq-article-deps" && npm ci --ignore-scripts --no-audit --no-fund)
           test ! -e node_modules
           ln -s "$RUNNER_TEMP/qq-article-deps/node_modules" node_modules
-      - name: Prepare the permissions test database
+      - name: Prepare separate permissions and intake test databases
         env:
           TEST_DATABASE_CONTAINER: ${{ job.services.postgres.id }}
+          INTAKE_DATABASE_CONTAINER: ${{ job.services.intake-postgres.id }}
         run: |
-          docker exec "$TEST_DATABASE_CONTAINER" createuser -U postgres --superuser qa_ledger_test
-          docker exec "$TEST_DATABASE_CONTAINER" createdb -U postgres -O qa_ledger_test qa_ledger_test_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-      - name: Verify predecessor checks and run the QQ permissions and intake regressions
+          for database in "$TEST_DATABASE_CONTAINER" "$INTAKE_DATABASE_CONTAINER"; do
+            docker exec "$database" createuser -U postgres --superuser qa_ledger_test
+            docker exec "$database" createdb -U postgres -O qa_ledger_test qa_ledger_test_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+          done
+      - name: Verify predecessor checks and run the Word intake and upgrade regressions
         env:
           PUBLIC_AGENT_CI_PG_ENTRY: ${{ runner.temp }}/public-agent-deps/node_modules/pg/lib/index.js
           QQ_ARTICLE_TEST_DATABASE_URL: postgresql://postgres@127.0.0.1:${{ job.services.postgres.ports[5432] }}/qq_article_test
           QQ_ARTICLE_PREDECESSOR_DATABASE_URL: postgresql://postgres@127.0.0.1:${{ job.services.predecessor-postgres.ports[5432] }}/qq_article_test
           QA_LEDGER_TEST_ISOLATED: '1'
           QA_LEDGER_TEST_URL: postgresql://qa_ledger_test@127.0.0.1:${{ job.services.postgres.ports[5432] }}/qa_ledger_test_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+          QQ_INTAKE_TEST_DATABASE_URL: postgresql://postgres@127.0.0.1:${{ job.services.intake-postgres.ports[5432] }}/qq_article_test
+          QQ_INTAKE_QA_DATABASE_URL: postgresql://qa_ledger_test@127.0.0.1:${{ job.services.intake-postgres.ports[5432] }}/qa_ledger_test_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
           TMPDIR: ${{ runner.temp }}
           TMP: ${{ runner.temp }}
           TEMP: ${{ runner.temp }}
         run: |
           git worktree add --detach "$RUNNER_TEMP/public-agent-baseline" 247588f2e554c59009aaf511109855fd866722bd
           git worktree add --detach "$RUNNER_TEMP/qq-article-predecessor" a3bdf64e8394dacc94216fe74a48f555afc24045
+          git worktree add --detach "$RUNNER_TEMP/qq-capability-predecessor" bec3b833e482ce94093110b68220201363d4a9b6
           ln -s "$RUNNER_TEMP/qq-article-deps/node_modules" "$RUNNER_TEMP/qq-article-predecessor/node_modules"
-          node scripts/run-agent-public-qq-capability-ci.mjs tests "$RUNNER_TEMP/public-agent-tests" "$RUNNER_TEMP/qq-article-predecessor" "$RUNNER_TEMP/public-agent-baseline"
+          ln -s "$RUNNER_TEMP/qq-article-deps/node_modules" "$RUNNER_TEMP/qq-capability-predecessor/node_modules"
+          node scripts/run-agent-public-qq-intake-admin-ci.mjs tests "$RUNNER_TEMP/public-agent-tests" "$RUNNER_TEMP/qq-capability-predecessor" "$RUNNER_TEMP/qq-article-predecessor" "$RUNNER_TEMP/public-agent-baseline"
 
   source-boundary:
     name: Exact source boundary (source-only)
@@ -97,8 +113,9 @@ jobs:
         with:
           node-version: '22'
           package-manager-cache: false
-      - name: Verify both predecessor source records and the candidate delta
+      - name: Verify predecessor source records and the candidate delta
         run: |
           git worktree add --detach "$RUNNER_TEMP/public-agent-baseline" 247588f2e554c59009aaf511109855fd866722bd
           git worktree add --detach "$RUNNER_TEMP/qq-article-predecessor" a3bdf64e8394dacc94216fe74a48f555afc24045
-          node scripts/run-agent-public-qq-capability-ci.mjs source "$RUNNER_TEMP/public-agent-source" "$RUNNER_TEMP/qq-article-predecessor" "$RUNNER_TEMP/public-agent-baseline"
+          git worktree add --detach "$RUNNER_TEMP/qq-capability-predecessor" bec3b833e482ce94093110b68220201363d4a9b6
+          node scripts/run-agent-public-qq-intake-admin-ci.mjs source "$RUNNER_TEMP/public-agent-source" "$RUNNER_TEMP/qq-capability-predecessor" "$RUNNER_TEMP/qq-article-predecessor" "$RUNNER_TEMP/public-agent-baseline"
